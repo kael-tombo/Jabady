@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import {
   Brain,
   TrendingUp,
@@ -14,120 +13,127 @@ import {
   Megaphone,
   Building2,
   Layers,
+  ArrowUpRight,
 } from 'lucide-react';
+import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
 const services = [
   {
     icon: Brain,
     title: 'AI & Intelligent Systems',
     desc: 'Design and deploy AI systems that automate decisions, predict outcomes, and enhance operations across your business.',
+    tag: 'AI',
   },
   {
     icon: TrendingUp,
     title: 'Machine Learning & Predictive Analytics',
     desc: 'Build predictive models that forecast trends, identify risks, and uncover hidden opportunities in your data.',
+    tag: 'ML',
   },
   {
     icon: Sparkles,
     title: 'Generative AI & LLM Systems',
     desc: 'Implement custom GPT-powered assistants, content generators, and AI copilots tailored to your business workflows.',
+    tag: 'GenAI',
   },
   {
     icon: Database,
     title: 'Data Engineering & Architecture',
     desc: 'Design robust data pipelines, warehouses, and architectures that make your data accessible, clean, and actionable.',
+    tag: 'Data',
   },
   {
     icon: BarChart3,
     title: 'Business Intelligence & Analytics',
     desc: 'Create dashboards and reporting systems that turn raw data into real-time business insights and decisions.',
+    tag: 'BI',
   },
   {
     icon: Code2,
     title: 'Software Engineering & SaaS Platforms',
     desc: 'Build custom software, web apps, and SaaS platforms designed to scale with your business growth.',
+    tag: 'SaaS',
   },
   {
     icon: Cloud,
     title: 'Cloud & DevOps Infrastructure',
     desc: 'Architect and manage cloud infrastructure with CI/CD pipelines, monitoring, and auto-scaling capabilities.',
+    tag: 'DevOps',
   },
   {
     icon: Workflow,
     title: 'Automation & Workflow Engineering',
     desc: 'Automate repetitive tasks and design intelligent workflows that eliminate bottlenecks and save time.',
+    tag: 'Auto',
   },
   {
     icon: Users,
     title: 'CRM & Sales Systems',
     desc: 'Implement and optimize CRM platforms with automated pipelines, lead scoring, and sales intelligence.',
+    tag: 'CRM',
   },
   {
     icon: Megaphone,
     title: 'Digital Marketing Automation',
     desc: 'Build automated marketing systems for lead generation, nurturing, and conversion across all channels.',
+    tag: 'Mktg',
   },
   {
     icon: Building2,
     title: 'HR & Finance Systems Digitization',
     desc: 'Digitize and automate HR processes, payroll, finance workflows, and compliance reporting systems.',
+    tag: 'HR/Fn',
   },
   {
     icon: Layers,
     title: 'Industry-Specific Solutions',
     desc: 'Custom solutions tailored to the unique challenges and opportunities of your specific industry vertical.',
+    tag: 'Ind',
   },
 ];
 
 export default function ServicesGrid() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.05 }
-    );
-    const el = ref.current;
-    if (el) observer.observe(el);
-    return () => { if (el) observer.unobserve(el); };
-  }, []);
-
   return (
-    <section ref={ref} id="services" className="section-reveal py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#00B8FF] mb-3">
-            Core Services
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-5">
+    <section id="services" className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+          <SectionLabel>Core Services</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
             12 Domains of Digital Transformation
           </h2>
           <p className="text-lg text-[#6B7280] leading-relaxed">
-            From AI strategy to infrastructure, we cover every dimension of your digital transformation journey. Each service is designed to integrate seamlessly with your existing operations.
+            From AI strategy to infrastructure, we cover every dimension of your digital transformation journey. Each service is designed to integrate seamlessly with your existing operations and deliver measurable business outcomes.
           </p>
-        </div>
+        </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" staggerDelay={0.06}>
           {services.map((service, i) => {
             const Icon = service.icon;
             return (
-              <div
-                key={i}
-                className="group relative p-6 rounded-xl border border-gray-100 bg-white hover:border-[#00B8FF]/25 hover:shadow-lg hover:shadow-[#00B8FF]/5 transition-all duration-300"
-              >
-                <div className="w-11 h-11 rounded-lg bg-[#0B1F3B]/5 flex items-center justify-center mb-4 group-hover:bg-[#0B1F3B] transition-colors">
-                  <Icon className="w-5 h-5 text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors" />
+              <StaggerItem key={i}>
+                <div className="group relative p-6 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#0B1F3B]/[0.04] flex items-center justify-center group-hover:bg-[#0B1F3B] transition-all duration-300">
+                      <Icon className="w-5 h-5 text-[#0B1F3B]/60 group-hover:text-[#00B8FF] transition-colors duration-300" />
+                    </div>
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-[#00B8FF]/50 bg-[#00B8FF]/5 px-2 py-1 rounded-md">
+                      {service.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-semibold text-[#111827] mb-2 text-[15px] group-hover:text-[#0B1F3B] transition-colors">{service.title}</h3>
+                  <p className="text-sm text-[#6B7280] leading-relaxed">{service.desc}</p>
+                  {/* Learn more arrow */}
+                  <div className="mt-4 flex items-center gap-1 text-[#00B8FF] opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
+                    <span className="text-xs font-semibold">Learn more</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </div>
                 </div>
-                <h3 className="font-semibold text-[#111827] mb-2 text-[15px]">{service.title}</h3>
-                <p className="text-sm text-[#6B7280] leading-relaxed">{service.desc}</p>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

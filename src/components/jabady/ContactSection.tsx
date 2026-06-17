@@ -1,159 +1,192 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { MessageSquare, Mail, Phone, Linkedin, Facebook, Instagram } from 'lucide-react';
+import { MessageSquare, Mail, Phone, Linkedin, Facebook, Instagram, Check, ArrowRight, Send } from 'lucide-react';
+import { AnimatedSection, SectionLabel } from './AnimatedSection';
 
 export default function ContactSection() {
-  const ref = useRef<HTMLElement>(null);
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.05 }
-    );
-    const el = ref.current;
-    if (el) observer.observe(el);
-    return () => { if (el) observer.unobserve(el); };
-  }, []);
+  const [formData, setFormData] = useState({ name: '', email: '', company: '', phone: '', message: '' });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
-    <section ref={ref} id="contact" className="section-reveal py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#00B8FF] mb-3">
-            Contact Us
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-5">
+    <section id="contact" className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px] translate-x-1/3 translate-y-1/3" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+          <SectionLabel>Contact Us</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
             Start Your Transformation
           </h2>
           <p className="text-lg text-[#6B7280] leading-relaxed">
             Ready to automate, optimize, and scale? Reach out and our team will respond within 24 hours with a tailored approach for your business.
           </p>
-        </div>
+        </AnimatedSection>
 
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Contact Form */}
-          <div className="lg:col-span-3">
+          <AnimatedSection variant="fadeRight" delay={0.1} className="lg:col-span-3">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">Full Name</label>
+                  <label className="block text-sm font-medium text-[#111827] mb-2">Full Name</label>
                   <Input
                     placeholder="John Smith"
-                    className="h-11 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">Email Address</label>
+                  <label className="block text-sm font-medium text-[#111827] mb-2">Email Address</label>
                   <Input
                     type="email"
                     placeholder="john@company.com"
-                    className="h-11 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
                     required
                   />
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">Company</label>
+                  <label className="block text-sm font-medium text-[#111827] mb-2">Company</label>
                   <Input
                     placeholder="Your Company"
-                    className="h-11 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-1.5">Phone</label>
+                  <label className="block text-sm font-medium text-[#111827] mb-2">Phone</label>
                   <Input
                     type="tel"
                     placeholder="+1 (555) 000-0000"
-                    className="h-11 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#111827] mb-1.5">
+                <label className="block text-sm font-medium text-[#111827] mb-2">
                   How can we help?
                 </label>
                 <Textarea
                   placeholder="Tell us about your project, challenges, and goals..."
                   rows={4}
-                  className="border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 resize-none"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 resize-none rounded-xl bg-[#F5F7FA]/50"
                   required
                 />
               </div>
               <Button
                 type="submit"
-                className="w-full h-12 bg-[#0B1F3B] hover:bg-[#0B1F3B]/90 text-white font-semibold rounded-lg text-base"
+                className="w-full h-13 py-4 bg-[#0B1F3B] hover:bg-[#0B1F3B]/90 text-white font-semibold rounded-xl text-base shadow-lg shadow-[#0B1F3B]/10 hover:shadow-[#0B1F3B]/20 transition-all duration-300"
               >
-                {submitted ? 'Thank you! We\'ll be in touch soon.' : 'Book Free Consultation'}
+                <AnimatePresence mode="wait">
+                  {submitted ? (
+                    <motion.span
+                      key="success"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="flex items-center gap-2"
+                    >
+                      <Check className="w-5 h-5" />
+                      Thank you! We&apos;ll be in touch soon.
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="default"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="flex items-center gap-2"
+                    >
+                      <Send className="w-4 h-4" />
+                      Book Free Consultation
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </Button>
             </form>
-          </div>
+          </AnimatedSection>
 
           {/* Contact Info */}
-          <div className="lg:col-span-2 space-y-6">
-            <div className="p-6 rounded-xl bg-[#F5F7FA] border border-gray-100">
-              <h3 className="font-semibold text-[#111827] mb-4">Quick Contact</h3>
-              <div className="space-y-4">
-                <a
-                  href="https://wa.me/1234567890"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-[#111827] hover:text-[#00B8FF] transition-colors group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center group-hover:bg-green-100 transition-colors">
-                    <MessageSquare className="w-5 h-5 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">WhatsApp</p>
-                    <p className="text-xs text-[#6B7280]">Chat with us instantly</p>
-                  </div>
-                </a>
-                <a
-                  href="mailto:contact@jabady.com"
-                  className="flex items-center gap-3 text-[#111827] hover:text-[#00B8FF] transition-colors group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition-colors">
-                    <Mail className="w-5 h-5 text-blue-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">Email</p>
-                    <p className="text-xs text-[#6B7280]">contact@jabady.com</p>
-                  </div>
-                </a>
-                <a
-                  href="tel:+1234567890"
-                  className="flex items-center gap-3 text-[#111827] hover:text-[#00B8FF] transition-colors group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center group-hover:bg-purple-100 transition-colors">
-                    <Phone className="w-5 h-5 text-purple-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">Phone</p>
-                    <p className="text-xs text-[#6B7280]">+1 (234) 567-890</p>
-                  </div>
-                </a>
+          <AnimatedSection variant="fadeLeft" delay={0.2} className="lg:col-span-2 space-y-6">
+            <div className="p-6 rounded-2xl bg-[#F5F7FA] border border-gray-100/80">
+              <h3 className="font-semibold text-[#111827] mb-5">Quick Contact</h3>
+              <div className="space-y-5">
+                {[
+                  {
+                    icon: MessageSquare,
+                    label: 'WhatsApp',
+                    sublabel: 'Chat with us instantly',
+                    href: 'https://wa.me/1234567890',
+                    bg: 'bg-green-50',
+                    color: 'text-green-600',
+                    hoverBg: 'group-hover:bg-green-100',
+                  },
+                  {
+                    icon: Mail,
+                    label: 'Email',
+                    sublabel: 'contact@jabady.com',
+                    href: 'mailto:contact@jabady.com',
+                    bg: 'bg-blue-50',
+                    color: 'text-blue-600',
+                    hoverBg: 'group-hover:bg-blue-100',
+                  },
+                  {
+                    icon: Phone,
+                    label: 'Phone',
+                    sublabel: '+1 (234) 567-890',
+                    href: 'tel:+1234567890',
+                    bg: 'bg-purple-50',
+                    color: 'text-purple-600',
+                    hoverBg: 'group-hover:bg-purple-100',
+                  },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={i}
+                      href={item.href}
+                      target={item.href.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-4 text-[#111827] hover:text-[#00B8FF] transition-colors group"
+                    >
+                      <div className={`w-11 h-11 rounded-xl ${item.bg} ${item.hoverBg} flex items-center justify-center transition-colors`}>
+                        <Icon className={`w-5 h-5 ${item.color}`} />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold">{item.label}</p>
+                        <p className="text-xs text-[#6B7280]">{item.sublabel}</p>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="p-6 rounded-xl bg-[#0B1F3B] text-white">
-              <h3 className="font-semibold mb-3">Follow Us</h3>
-              <div className="flex gap-3">
+            <div className="p-6 rounded-2xl bg-[#0B1F3B] text-white overflow-hidden relative noise-overlay">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#00B8FF]/5 rounded-full blur-3xl" />
+              <h3 className="font-semibold mb-4 relative">Follow Us</h3>
+              <div className="flex gap-2.5 relative">
                 {[
                   { icon: Linkedin, label: 'LinkedIn', href: '#' },
                   { icon: Facebook, label: 'Facebook', href: '#' },
@@ -167,16 +200,24 @@ export default function ContactSection() {
                       href={social.href}
                       target={social.href.startsWith('http') ? '_blank' : undefined}
                       rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[#00B8FF]/20 transition-colors"
+                      className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center hover:bg-[#00B8FF]/20 transition-all duration-300 hover:shadow-lg hover:shadow-[#00B8FF]/10"
                       aria-label={social.label}
                     >
-                      <Icon className="w-4 h-4 text-white/70" />
+                      <Icon className="w-4 h-4 text-white/60 hover:text-white" />
                     </a>
                   );
                 })}
               </div>
             </div>
-          </div>
+
+            {/* Response time badge */}
+            <div className="flex items-center gap-3 p-4 rounded-2xl border border-green-100 bg-green-50/50">
+              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              <p className="text-sm text-green-800 font-medium">
+                Average response time: under 24 hours
+              </p>
+            </div>
+          </AnimatedSection>
         </div>
       </div>
     </section>
