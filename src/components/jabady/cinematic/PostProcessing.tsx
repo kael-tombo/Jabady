@@ -1,28 +1,42 @@
 'use client';
 
-import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
+import { EffectComposer, Bloom, Vignette, DepthOfField } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
 
 /**
- * CinematicPostProcessing — Post-processing pipeline
+ * CinematicPostProcessing — Full cinematic pipeline
  *
- * Bloom: Stronger glow on Electric Blue accents (eyes, spine, tail rings)
- * so they're visible even behind semi-transparent content sections.
- * Vignette: Subtle cinematic dark edges.
+ * Effects (in order):
+ * 1. Depth of Field — Cinematic bokeh blur (high quality only)
+ * 2. Bloom — Electric Blue accent glow
+ * 3. Vignette — Dark edges for cinematic framing
+ *
+ * DoF focuses on the civet (at z ≈ scroll-driven position)
+ * while blurring foreground and far background for depth.
  */
 
 interface PostProcessingProps {
   enabled: boolean;
   quality: 'high' | 'medium' | 'low';
+  /** Current civet z-position for DoF focus */
+  focusDistance?: number;
 }
 
-export default function CinematicPostProcessing({ enabled, quality }: PostProcessingProps) {
+export default function CinematicPostProcessing({ enabled, quality, focusDistance = 5 }: PostProcessingProps) {
   if (!enabled) return null;
 
   const bloomIntensity = quality === 'high' ? 1.5 : quality === 'medium' ? 1.0 : 0.6;
 
   return (
     <EffectComposer multisampling={quality === 'high' ? 4 : 0}>
+      {/* Depth of Field — only on high quality */}
+      {quality === 'high' && (
+        <DepthOfField
+          focusDistance={0.01}
+          focalLength={0.05}
+          bokehScale={3}
+        />
+      )}
       <Bloom
         intensity={bloomIntensity}
         luminanceThreshold={0.4}

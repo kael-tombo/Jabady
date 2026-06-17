@@ -3,6 +3,7 @@
 import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import InstancedTrees from './InstancedTrees';
 
 /**
  * ForestEnvironment — Enhanced abstract Madagascar night forest
@@ -332,16 +333,8 @@ export default function ForestEnvironment({ quality, scrollProgress }: ForestPro
         <GroundLightPool key={i} position={pos} />
       ))}
 
-      {/* ─── Trees ───────────────────────────────────────── */}
-      {trees.map((tree, i) => (
-        <GlassTree
-          key={i}
-          position={tree.pos}
-          height={tree.height}
-          quality={quality}
-          variant={tree.variant}
-        />
-      ))}
+      {/* ─── Trees (Instanced for performance) ────────────── */}
+      <InstancedTrees trees={trees} quality={quality} />
 
       {/* ─── Volumetric Fog Planes ───────────────────────── */}
       <group ref={fogRef}>
