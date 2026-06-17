@@ -15,6 +15,7 @@ import BusinessImpact from '@/components/jabady/BusinessImpact';
 import CaseStudies from '@/components/jabady/CaseStudies';
 import ROICalculator from '@/components/jabady/ROICalculator';
 import MaturityAssessment from '@/components/jabady/MaturityAssessment';
+import AutomationScanner from '@/components/jabady/AutomationScanner';
 import FAQSection from '@/components/jabady/FAQSection';
 import ConversionCTA from '@/components/jabady/ConversionCTA';
 import Footer from '@/components/jabady/Footer';
@@ -273,6 +274,7 @@ export default function Home() {
         <WhyJabady />
         <CaseStudies />
         <ROICalculator />
+        <AutomationScanner />
         <MaturityAssessment />
         <FAQSection />
         <ExploreMore />

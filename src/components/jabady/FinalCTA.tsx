@@ -59,14 +59,14 @@ export default function FinalCTA() {
         <AnimatedSection delay={0.3}>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="#contact"
+              href="/book-consultation"
               className="group inline-flex items-center gap-2 px-8 py-4 bg-[#00B8FF] text-[#0B1F3B] font-bold rounded-xl hover:bg-[#00B8FF]/90 transition-all duration-300 shadow-xl shadow-[#00B8FF]/20 hover:shadow-[#00B8FF]/30 text-base hover:-translate-y-0.5"
             >
               Get Started
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
             <a
-              href="#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/15 text-white font-semibold rounded-xl hover:border-white/30 hover:bg-white/5 transition-all duration-300 text-base"
             >
               Book Consultation
