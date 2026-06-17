@@ -1,0 +1,109 @@
+'use client';
+
+import { AnimatedSection } from './AnimatedSection';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { siteConfig } from '@/data/content';
+
+interface ConversionCTAProps {
+  headline?: string;
+  subtext?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  variant?: 'navy' | 'electric' | 'light';
+}
+
+export default function ConversionCTA({
+  headline = 'Ready to Transform Your Business?',
+  subtext = 'Book a free consultation and discover how AI, automation, and intelligent systems can reduce your costs by 40-70% and scale your operations.',
+  primaryCta = { label: 'Book Free Consultation', href: '/book-consultation' },
+  secondaryCta = { label: 'View Our Services', href: '/services' },
+  variant = 'navy',
+}: ConversionCTAProps) {
+  const isNavy = variant === 'navy';
+  const isElectric = variant === 'electric';
+
+  return (
+    <section className={`relative py-20 overflow-hidden ${
+      isNavy ? 'bg-[#0B1F3B]' : isElectric ? 'bg-[#00B8FF]' : 'bg-[#F5F7FA]'
+    }`}>
+      {/* Decorative elements */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-10 left-10 w-32 h-32 rounded-full border border-white/20" />
+        <div className="absolute bottom-10 right-10 w-48 h-48 rounded-full border border-white/20" />
+      </div>
+
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <AnimatedSection variant="fadeUp">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 mb-6">
+            <Sparkles className="w-4 h-4 text-[#00B8FF]" />
+            <span className={`text-xs font-semibold tracking-wide uppercase ${
+              isNavy ? 'text-[#00B8FF]' : isElectric ? 'text-white' : 'text-[#0B1F3B]'
+            }`}>
+              Start Your Transformation
+            </span>
+          </div>
+
+          <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 ${
+            isNavy || isElectric ? 'text-white' : 'text-[#0B1F3B]'
+          }`}>
+            {headline}
+          </h2>
+
+          <p className={`text-lg leading-relaxed mb-10 max-w-2xl mx-auto ${
+            isNavy || isElectric ? 'text-white/60' : 'text-[#6B7280]'
+          }`}>
+            {subtext}
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href={primaryCta.href}
+              className={`group inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl ${
+                isNavy || isElectric
+                  ? 'bg-white text-[#0B1F3B] hover:bg-white/90'
+                  : 'bg-[#0B1F3B] text-white hover:bg-[#0B1F3B]/90'
+              }`}
+            >
+              {primaryCta.label}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+            {secondaryCta && (
+              <Link
+                href={secondaryCta.href}
+                className={`inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold rounded-lg border transition-all duration-300 ${
+                  isNavy || isElectric
+                    ? 'border-white/20 text-white hover:bg-white/10'
+                    : 'border-[#0B1F3B]/20 text-[#0B1F3B] hover:bg-white'
+                }`}
+              >
+                {secondaryCta.label}
+              </Link>
+            )}
+          </div>
+
+          {/* Trust indicators */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm">
+            {[
+              'Free 30-Min Consultation',
+              'No Obligation',
+              'Response Within 24 Hours',
+            ].map((text) => (
+              <span
+                key={text}
+                className={`flex items-center gap-1.5 ${
+                  isNavy || isElectric ? 'text-white/40' : 'text-[#6B7280]/60'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${
+                  isNavy || isElectric ? 'bg-[#00B8FF]' : 'bg-[#0B1F3B]'
+                }`} />
+                {text}
+              </span>
+            ))}
+          </div>
+        </AnimatedSection>
+      </div>
+    </section>
+  );
+}
