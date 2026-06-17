@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { MessageSquare, Mail, Phone, Linkedin, Facebook, Instagram, Check, Send, AlertCircle } from 'lucide-react';
+import { MessageSquare, Mail, Phone, Linkedin, Facebook, Instagram, Check, Send, AlertCircle, ArrowRight } from 'lucide-react';
 import { AnimatedSection, SectionLabel } from './AnimatedSection';
 import { siteConfig } from '@/data/content';
 
@@ -234,6 +234,15 @@ export default function ContactSection() {
                 Average response time: under 24 hours
               </p>
             </div>
+
+            {/* Book Consultation CTA */}
+            <a
+              href="/book-consultation"
+              className="group flex items-center justify-center gap-2 w-full p-4 rounded-2xl bg-[#00B8FF] text-white font-semibold hover:bg-[#00B8FF]/90 transition-all duration-300"
+            >
+              Book a Free 30-Min Consultation
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </a>
           </AnimatedSection>
         </div>
       </div>

@@ -113,7 +113,7 @@ export default function ServicesGrid() {
             const Icon = service.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative p-6 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
+                <a href="/services" className="block group relative p-6 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-11 h-11 rounded-xl bg-[#0B1F3B]/[0.04] flex items-center justify-center group-hover:bg-[#0B1F3B] transition-all duration-300">
                       <Icon className="w-5 h-5 text-[#0B1F3B]/60 group-hover:text-[#00B8FF] transition-colors duration-300" />
@@ -129,7 +129,7 @@ export default function ServicesGrid() {
                     <span className="text-xs font-semibold">Learn more</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </div>
-                </div>
+                </a>
               </StaggerItem>
             );
           })}

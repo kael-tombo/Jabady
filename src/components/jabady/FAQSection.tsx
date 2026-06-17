@@ -42,7 +42,7 @@ export default function FAQSection() {
         <AnimatedSection delay={0.3} className="mt-10 text-center">
           <p className="text-[#6B7280] mb-4">Still have questions?</p>
           <a
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-xl hover:bg-[#0B1F3B]/90 transition-all duration-300 text-sm"
           >
             Ask Us Anything

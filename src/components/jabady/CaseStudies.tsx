@@ -1,6 +1,6 @@
 'use client';
 
-import { Building2, Users, Bot, Share2, ArrowUpRight } from 'lucide-react';
+import { Building2, Users, Bot, Share2, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
 const caseStudies = [
@@ -115,6 +115,16 @@ export default function CaseStudies() {
             );
           })}
         </StaggerContainer>
+
+        <AnimatedSection className="text-center mt-10">
+          <a
+            href="/case-studies"
+            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0B1F3B] text-[#0B1F3B] font-semibold rounded-lg hover:bg-[#0B1F3B] hover:text-white transition-all duration-300"
+          >
+            View All Case Studies
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </a>
+        </AnimatedSection>
       </div>
     </section>
   );
