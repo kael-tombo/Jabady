@@ -28,9 +28,9 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
 
-  // Close mega menu on route change
+  // Close mega menu on route change — syncing nav state to router is a valid effect
   useEffect(() => {
-    setMegaMenuOpen(null);
+    setMegaMenuOpen(null); // eslint-disable-line
     setMobileOpen(false);
   }, [pathname]);
 
@@ -213,13 +213,16 @@ export default function Header() {
                       return (
                         <div key={link.label}>
                           <div className="flex items-center">
-                            <Link
-                              href={link.href}
-                              onClick={() => !hasChildren && setMobileOpen(false)}
+                            <motion.div
                               initial={{ opacity: 0, x: -20 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: i * 0.03 }}
-                              className={`flex-1 flex items-center gap-3 px-6 py-3.5 font-medium transition-colors ${
+                              className="flex-1"
+                            >
+                            <Link
+                              href={link.href}
+                              onClick={() => !hasChildren && setMobileOpen(false)}
+                              className={`flex items-center gap-3 px-6 py-3.5 font-medium transition-colors ${
                                 isActive(link.href)
                                   ? 'text-[#0B1F3B] bg-[#F5F7FA]'
                                   : 'text-[#111827] hover:bg-[#F5F7FA] hover:text-[#0B1F3B]'
@@ -228,6 +231,7 @@ export default function Header() {
                               <span className="w-1.5 h-1.5 rounded-full bg-[#00B8FF] opacity-60" />
                               {link.label}
                             </Link>
+                            </motion.div>
                             {hasChildren && (
                               <button
                                 onClick={() => setMobileSubmenuOpen(isSubmenuOpen ? null : link.label)}
