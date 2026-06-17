@@ -5,12 +5,13 @@ import { Canvas } from '@react-three/fiber';
 import { Preload } from '@react-three/drei';
 import * as THREE from 'three';
 import AbstractCivet from './AbstractCivet';
-import ForestEnvironment from './ForestEnvironment';
+import ZoneEnvironments from './ZoneEnvironments';
 import CameraRig from './CameraRig';
 import CinematicPostProcessing from './PostProcessing';
 import CivetTrail from './CivetTrail';
 import CinematicLoader from './CinematicLoader';
 import SceneDataBridge from './SceneDataBridge';
+import HoverScanEffect from './HoverScanEffect';
 import { useScrollTracker, type ScrollState } from './useScrollTracker';
 import { useCursorTracker, type CursorState } from './useCursorTracker';
 import { useAdaptiveQuality } from './useAdaptiveQuality';
@@ -18,32 +19,21 @@ import { getMoodForPath, useEnvironmentMood } from './EnvironmentMood';
 import { useSectionReveals } from './useSectionReveals';
 import { usePageTransition } from './usePageTransition';
 import { useSceneData } from './SceneData';
+import { useZoneStore, getZoneForRoute, ZONES, type ZoneId } from './ZoneStore';
 
 /**
- * Scene — Inner R3F scene with all cinematic systems
+ * Scene — Persistent 3D game world
  *
- * Architecture (v5 — Ref-based data bridge):
- * - SceneDataBridge writes live data at 60fps into a shared ref
- * - All components read from SceneData ref in their useFrame loops
- * - No stale prop snapshots — terrain, cursor, ripples all live
- * - Page transitions trigger civet leap animation
+ * Architecture (v6 — Zone-based persistent game world):
+ * - 4 distinct zones seamlessly connected
+ * - Camera smoothly travels between zone coordinates
+ * - Civet acts as player character / guide
+ * - FOV dynamics respond to scroll velocity
+ * - Hover scanning effect on interactive elements
+ * - Zone-aware routing (no page reloads, camera moves instead)
+ * - All zones always mounted for seamless transitions
  *
- * Systems:
- * 1. 7-light cinematic rig (mood-adaptive per page)
- * 2. Section-aware camera with cursor parallax
- * 3. Sky dome, forest, civet, particles, ground pools
- * 4. Reflective obsidian terrain with shader-based ripples + cursor glow
- * 5. Volumetric god rays through forest canopy
- * 6. Cursor-ground interaction (Electric Blue glow pool)
- * 7. Falling leaf particles
- * 8. Terrain ripple system (civet footstep impact)
- * 9. Velocity-reactive depth fog
- * 10. CivetTrail — 3D Electric Blue particle trail
- * 11. Bloom + DoF + vignette post-processing
- * 12. GSAP-enhanced scroll tracking with section detection
- * 13. Environment mood system (page-specific lighting)
- * 14. Page transition civet leap animation
- * 15. GSAP section reveal animations (HTML content)
+ * "The website feels like an on-rails cinematic game."
  */
 function Scene() {
   const scrollState = useScrollTracker();
@@ -53,10 +43,57 @@ function Scene() {
   const sceneData = useSceneData();
   const civetGroupRef = useRef<THREE.Group>(null);
 
+  // Zone state
+  const currentZone = useZoneStore((s) => s.currentZone);
+  const setZone = useZoneStore((s) => s.setZone);
+  const isTransitioning = useZoneStore((s) => s.isTransitioning);
+  const setTransitionProgress = useZoneStore((s) => s.setTransitionProgress);
+  const completeTransition = useZoneStore((s) => s.completeTransition);
+  const setScrollVelocity = useZoneStore((s) => s.setScrollVelocity);
+
   const scrollRef = useRef<ScrollState>(scrollState.current);
   const cursorRef = useRef<CursorState>(cursorState.current);
   scrollRef.current = scrollState.current;
   cursorRef.current = cursorState.current;
+
+  // Zone transition animation
+  useEffect(() => {
+    if (!isTransitioning) return;
+
+    const duration = 1200; // ms
+    const startTime = performance.now();
+
+    const animate = () => {
+      const elapsed = performance.now() - startTime;
+      const progress = Math.min(1, elapsed / duration);
+
+      // Smooth ease-in-out
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      setTransitionProgress(eased);
+
+      if (progress >= 1) {
+        completeTransition();
+      } else {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [isTransitioning, setTransitionProgress, completeTransition]);
+
+  // Update scroll velocity in zone store
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const scroll = scrollRef.current;
+      if (scroll) {
+        setScrollVelocity(Math.abs(scroll.velocity));
+      }
+    }, 100);
+    return () => clearInterval(interval);
+  }, [setScrollVelocity]);
 
   // Page-specific mood
   const [currentMood, setCurrentMood] = useState<string>('home');
@@ -64,21 +101,29 @@ function Scene() {
     const updateMood = () => {
       const mood = getMoodForPath(window.location.pathname);
       setCurrentMood(mood);
+
+      // Update zone based on route
+      const zone = getZoneForRoute(window.location.pathname);
+      setZone(zone);
     };
     updateMood();
     window.addEventListener('popstate', updateMood);
     const originalPushState = history.pushState;
     history.pushState = function (...args) {
       originalPushState.apply(this, args);
-      setTimeout(updateMood, 100);
+      setTimeout(updateMood, 50);
     };
     return () => {
       window.removeEventListener('popstate', updateMood);
       history.pushState = originalPushState;
     };
-  }, []);
+  }, [setZone]);
 
   const mood = useEnvironmentMood(currentMood as any);
+
+  // Get current zone atmosphere
+  const zoneConfig = ZONES[currentZone];
+  const zoneAtmo = zoneConfig.atmosphere;
 
   return (
     <>
@@ -91,10 +136,15 @@ function Scene() {
         civetGroupRef={civetGroupRef}
       />
 
-      <CameraRig scrollState={scrollRef} cursorState={cursorRef} />
+      {/* ─── Zone-Aware Camera with FOV dynamics ─────────────── */}
+      <CameraRig
+        scrollState={scrollRef}
+        cursorState={cursorRef}
+        sceneData={sceneData}
+      />
 
-      {/* ─── Mood-Adaptive 7-Light Cinematic Rig ──────────────── */}
-      <ambientLight intensity={mood.ambientIntensity} color={mood.ambientColor} />
+      {/* ─── Mood + Zone-Adaptive Light Rig ─────────────────────── */}
+      <ambientLight intensity={zoneAtmo.ambientIntensity} color={zoneAtmo.ambientColor} />
 
       <directionalLight
         position={[5, 12, 8]}
@@ -111,31 +161,33 @@ function Scene() {
         shadow-camera-bottom={-15}
       />
 
-      {/* Key rim — mood-adaptive */}
-      <spotLight position={[-5, 4, -6]} angle={0.7} penumbra={0.8} intensity={mood.rimIntensity} color={mood.rimColor} />
+      {/* Key rim — zone-adaptive */}
+      <spotLight position={[-5, 4, -6]} angle={0.7} penumbra={0.8} intensity={zoneAtmo.rimIntensity} color={zoneAtmo.rimColor} />
 
-      {/* Secondary rim — mood-adaptive */}
+      {/* Secondary rim */}
       <spotLight position={[6, 3, -4]} angle={0.5} penumbra={0.9} intensity={mood.secondaryRimIntensity} color={mood.secondaryRimColor} />
 
       {/* Fill */}
       <pointLight position={[4, 2, 3]} intensity={0.15} color={0x2244aa} distance={20} />
 
-      {/* Ground bounce — mood-adaptive */}
+      {/* Ground bounce */}
       <pointLight position={[0, -1, -2]} intensity={0.3} color={mood.groundLightColor} distance={12} />
 
       {/* Hemisphere */}
       <hemisphereLight color={0x0B1F3B} groundColor={0x000508} intensity={0.1} />
 
-      {/* Fog — mood-adaptive */}
-      <fog attach="fog" args={[mood.fogColor, mood.fogNear, mood.fogFar]} />
+      {/* Fog — zone-adaptive */}
+      <fog attach="fog" args={[zoneAtmo.fogColor, zoneAtmo.fogNear, zoneAtmo.fogFar]} />
 
-      {/* Environment — reads from shared sceneData ref */}
-      <ForestEnvironment
+      {/* ─── Zone Environments (all mounted, visibility-controlled) ── */}
+      <ZoneEnvironments
         quality={quality.tier}
         sceneData={sceneData}
+        currentZone={currentZone}
+        transitionProgress={1}
       />
 
-      {/* Civet — receives sceneData for transition leap */}
+      {/* ─── Civet — Player Character / Guide ──────────────────── */}
       <AbstractCivet
         scrollState={scrollRef}
         cursorState={cursorRef}
@@ -144,12 +196,17 @@ function Scene() {
         sceneData={sceneData}
       />
 
-      {/* Civet Trail — 3D Electric Blue particle trail */}
+      {/* ─── Civet Trail ──────────────────────────────────────────── */}
       {quality.tier !== 'low' && (
         <CivetTrail civetRef={civetGroupRef as React.MutableRefObject<THREE.Group | null>} quality={quality.tier} />
       )}
 
-      {/* Post-Processing */}
+      {/* ─── Hover Scan Effect ────────────────────────────────────── */}
+      {quality.tier !== 'low' && (
+        <HoverScanEffect sceneData={sceneData} />
+      )}
+
+      {/* ─── Post-Processing ──────────────────────────────────────── */}
       <CinematicPostProcessing enabled={quality.postProcessingEnabled} quality={quality.tier} />
 
       <Preload all />
@@ -226,7 +283,10 @@ function ReducedMotionFallback() {
  * Three rendering paths:
  * 1. Reduced motion → Static CSS gradient
  * 2. Mobile/touch → Animated CSS gradient + particles
- * 3. Desktop → Full R3F WebGL cinematic scene
+ * 3. Desktop → Full persistent 3D game world
+ *
+ * The persistent canvas never unmounts between page navigations.
+ * Route changes trigger zone transitions (camera moves to new coordinates).
  */
 export default function CinematicExperience() {
   const quality = useAdaptiveQuality();
@@ -236,7 +296,7 @@ export default function CinematicExperience() {
   // Initialize GSAP section reveals
   useSectionReveals();
 
-  // Simulate loading progress
+  // Loading progress
   useEffect(() => {
     if (quality.reducedMotion || quality.useMobileFallback) {
       setIsLoading(false);
@@ -257,24 +317,15 @@ export default function CinematicExperience() {
     return () => clearInterval(timer);
   }, [quality.reducedMotion, quality.useMobileFallback]);
 
-  // Path 1: Accessibility
-  if (quality.reducedMotion) {
-    return <ReducedMotionFallback />;
-  }
+  if (quality.reducedMotion) return <ReducedMotionFallback />;
+  if (quality.useMobileFallback) return <MobileFallback />;
 
-  // Path 2: Mobile
-  if (quality.useMobileFallback) {
-    return <MobileFallback />;
-  }
-
-  // Path 3: Full WebGL
   return (
     <div
       className="fixed inset-0 pointer-events-none"
       style={{ zIndex: -1 }}
       aria-hidden="true"
     >
-      {/* Loading overlay */}
       {isLoading && (
         <div
           className="absolute inset-0 flex items-center justify-center"
@@ -320,7 +371,7 @@ export default function CinematicExperience() {
           fov: 50,
           near: 0.1,
           far: 100,
-          position: [3, 2.5, 5],
+          position: [4, 3, 6],
         }}
         style={{ opacity: 1.0 }}
       >

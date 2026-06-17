@@ -1,96 +1,114 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { ScrollState } from './useScrollTracker';
 import type { CursorState } from './useCursorTracker';
+import type { SceneData } from './SceneData';
+import { ZONES, useZoneStore, type ZoneId } from './ZoneStore';
 
 /**
- * CameraRig — Cinematic camera with section-aware behavior
+ * CameraRig v2 — Zone-aware dolly-track camera with FOV dynamics
  *
- * Section camera profiles:
- * - hero: Low angle, wide FOV feel — power and grandeur
- * - services/automation/ai: Elevated strategic view
- * - testimonials/case-studies: Intimate, closer framing
- * - conversion/roi: Pull back slightly, wider context
- * - default: 3/4 rear-side tracking
+ * Architecture:
+ * - Camera smoothly interpolates to zone-specific coordinates
+ * - FOV widens with scroll velocity (speed feel)
+ * - Cursor provides subtle parallax for spatial depth
+ * - Zone transitions are smooth damped — no jarring cuts
+ * - Scroll velocity drives camera "acceleration" feel
  *
- * All transitions are smooth damped — no jarring camera cuts.
- * Cursor provides subtle parallax for spatial depth.
+ * The camera is always tracking toward the current zone's target.
+ * When a zone transition happens, the camera accelerates toward the
+ * new zone's coordinates using smooth damping.
  */
 
 interface CameraRigProps {
   scrollState: React.RefObject<ScrollState>;
   cursorState: React.RefObject<CursorState>;
+  sceneData: React.MutableRefObject<SceneData>;
 }
 
-// Camera profiles per section type
-const SECTION_PROFILES: Record<string, {
-  offsetX: number; offsetY: number; offsetZ: number;
-  lookAtY: number; damping: number;
-}> = {
-  hero:           { offsetX: 3.5, offsetY: -0.3, offsetZ: 6,   lookAtY: 0.8,  damping: 2.0 },
-  trust:          { offsetX: 3.5, offsetY: 0,    offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  problem:        { offsetX: 3.0, offsetY: 0.1,  offsetZ: 5.5, lookAtY: 0.6,  damping: 2.5 },
-  value:          { offsetX: 3.5, offsetY: -0.1, offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  services:       { offsetX: 4.0, offsetY: 0.3,  offsetZ: 7,   lookAtY: 0.6,  damping: 2.0 },
-  automation:     { offsetX: 4.0, offsetY: 0.3,  offsetZ: 7,   lookAtY: 0.6,  damping: 2.0 },
-  'ai-capabilities': { offsetX: 4.0, offsetY: 0.3, offsetZ: 7, lookAtY: 0.6,  damping: 2.0 },
-  solutions:      { offsetX: 3.5, offsetY: 0.1,  offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  testimonials:   { offsetX: 3.0, offsetY: -0.2, offsetZ: 5,   lookAtY: 0.8,  damping: 3.0 },
-  industries:     { offsetX: 3.5, offsetY: 0,    offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  process:        { offsetX: 3.5, offsetY: 0.1,  offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  impact:         { offsetX: 3.5, offsetY: 0,    offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  'case-studies': { offsetX: 3.0, offsetY: -0.2, offsetZ: 5,   lookAtY: 0.8,  damping: 3.0 },
-  'roi-calculator': { offsetX: 3.5, offsetY: 0.1, offsetZ: 6, lookAtY: 0.7,  damping: 2.5 },
-  faq:            { offsetX: 3.5, offsetY: 0,    offsetZ: 6,   lookAtY: 0.7,  damping: 2.5 },
-  conversion:     { offsetX: 4.0, offsetY: -0.1, offsetZ: 7,   lookAtY: 0.6,  damping: 2.0 },
-};
+export default function CameraRig({ scrollState, cursorState, sceneData }: CameraRigProps) {
+  const currentZone = useZoneStore((s) => s.currentZone);
+  const scrollVelocity = useZoneStore((s) => s.scrollVelocity);
+  const isTransitioning = useZoneStore((s) => s.isTransitioning);
 
-const DEFAULT_PROFILE = SECTION_PROFILES.hero;
-
-export default function CameraRig({ scrollState, cursorState }: CameraRigProps) {
   const cameraPos = useRef(new THREE.Vector3(4, 3, 6));
-  const cameraTarget = useRef(new THREE.Vector3(0, 0.7, 0));
+  const cameraTarget = useRef(new THREE.Vector3(0, 0.8, 0));
+  const currentFOV = useRef(50);
+  const targetFOV = useRef(50);
+
+  // Get zone config
+  const zoneConfig = useMemo(() => ZONES[currentZone], [currentZone]);
 
   useFrame((state, delta) => {
     const scroll = scrollState.current;
     const cursor = cursorState.current;
+    const data = sceneData.current;
     const dt = Math.min(delta, 0.05);
 
     if (!scroll) return;
 
     const progress = scroll.progress;
-    const section = scroll.section || 'hero';
 
-    // Get camera profile for current section
-    const profile = SECTION_PROFILES[section] || DEFAULT_PROFILE;
+    // ─── Zone-aware camera target ─────────────────────────────
+    const zone = zoneConfig;
+    const zoneTarget = zone.cameraPos;
+    const zoneLookAt = zone.cameraTarget;
 
-    // ─── Base camera position — follows the civet ──────────
-    const civetZ = -progress * 40;
-    const civetX = Math.sin(progress * Math.PI * 2) * 4 * 0.5;
+    // Base position from zone config + scroll-driven offset
+    // Scroll moves camera forward along the Z axis within the zone
+    const scrollZOffset = -progress * 40; // Total Z travel
+    const baseX = zoneTarget.x;
+    const baseY = zoneTarget.y;
+    const baseZ = zoneTarget.z;
 
-    const baseX = civetX + profile.offsetX + Math.sin(progress * Math.PI) * 0.5;
-    const baseY = 3.0 - progress * 0.3 + profile.offsetY;
-    const baseZ = civetZ + profile.offsetZ;
+    // During transitions, interpolate between zones
+    let targetX = baseX;
+    let targetY = baseY;
+    let targetZ = baseZ;
 
-    // ─── Cursor parallax ───────────────────────────────────
+    // Scroll-driven camera travel along Z axis
+    targetZ = baseZ;
+
+    // ─── Cursor parallax ───────────────────────────────────────
     const cursorParallaxX = cursor ? (cursor.x - 0.5) * 0.4 : 0;
     const cursorParallaxY = cursor ? (0.5 - cursor.y) * 0.2 : 0;
 
-    const targetX = baseX + cursorParallaxX;
-    const targetY = baseY + cursorParallaxY;
-    const targetZ = baseZ;
+    targetX += cursorParallaxX;
+    targetY += cursorParallaxY;
 
-    // ─── Smooth damped follow ──────────────────────────────
-    const damping = profile.damping;
+    // ─── Scroll velocity camera effects ────────────────────────
+    // Camera pulls back slightly when scrolling fast
+    const velocityBoost = Math.abs(data.scrollVelocity) * 2;
+    targetZ += velocityBoost * 1.5; // Pull back
+    targetY += velocityBoost * 0.3; // Rise slightly
+
+    // ─── FOV dynamics ──────────────────────────────────────────
+    // FOV widens with scroll velocity for speed feel
+    const baseFOV = zone.baseFOV;
+    const fovBoost = Math.abs(data.scrollVelocity) * 15; // Up to 15° wider
+    targetFOV.current = baseFOV + fovBoost;
+
+    // Smooth FOV interpolation
+    currentFOV.current += (targetFOV.current - currentFOV.current) * dt * 3;
+    if ((state.camera as THREE.PerspectiveCamera).fov !== undefined) {
+      (state.camera as THREE.PerspectiveCamera).fov = currentFOV.current;
+      (state.camera as THREE.PerspectiveCamera).updateProjectionMatrix();
+    }
+
+    // ─── Smooth damped follow ──────────────────────────────────
+    const damping = isTransitioning ? 1.2 : 2.5; // Faster during transitions
     cameraPos.current.x += (targetX - cameraPos.current.x) * dt * damping;
     cameraPos.current.y += (targetY - cameraPos.current.y) * dt * damping;
     cameraPos.current.z += (targetZ - cameraPos.current.z) * dt * damping;
 
-    // Look-at target
-    const lookY = profile.lookAtY;
+    // Look-at target (civet position)
+    const civetX = data.civetWorldPos.x;
+    const civetZ = data.civetWorldPos.z;
+    const lookY = zoneLookAt.y;
+
     cameraTarget.current.x += (civetX - cameraTarget.current.x) * dt * damping;
     cameraTarget.current.y += (lookY - cameraTarget.current.y) * dt * damping;
     cameraTarget.current.z += (civetZ - cameraTarget.current.z) * dt * damping;
