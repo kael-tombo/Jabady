@@ -86,4 +86,47 @@ Stage Summary:
 - Page transition civet leap animation integrated and working
 - 2 new reactive effects: scroll-velocity fog, firefly proximity glow
 - SceneDataBridge architecture ensures no stale snapshots anywhere
+- Build passes cleanly (final)
+
+---
+Task ID: 7
+Agent: Main
+Task: Build GOD-TIER Persistent 3D Game Engine — Zone-based world, dolly-track camera, FOV dynamics, hover scanning
+
+Work Log:
+- **Created ZoneStore.ts**: Zustand store for zone management. 4 zones defined (neon-canopy, neural-canyons, holographic-archive, apex-summit), each with camera positions, civet positions/behaviors, FOV, atmosphere configs, and route mappings. Route→Zone mapping function `getZoneForRoute()`
+- **Created ZoneEnvironments.tsx**: 4 distinct 3D zone environments:
+  - ZONE 1 Neon Canopy: Bioluminescent forest with instanced trees, firefly particles, ground light pools
+  - ZONE 2 Neural Canyons: Abstract geometric canyons with glass monoliths, vertical data rain particles, horizontal data streams
+  - ZONE 3 Holographic Archive: Serene plaza with floating holographic displays (animated hover), reflective obsidian floor, central light column
+  - ZONE 4 Apex Summit: Mountain peak platform with cityscape of interconnected nodes (60 nodes, connection lines), reflective surface
+  - All zones always mounted for seamless transitions (no unmount/remount)
+- **Overhauled CameraRig.tsx**: Zone-aware dolly-track camera system:
+  - Camera interpolates to zone-specific coordinates on route change
+  - FOV widens dynamically with scroll velocity (up to +15° for speed feel)
+  - Camera pulls back and rises slightly during fast scrolling
+  - Faster damping during zone transitions for responsive feel
+  - Cursor parallax maintained
+- **Created HoverScanEffect.tsx**: Game-like scanning effect:
+  - Laser beam extends from civet eye position toward cursor/hover target
+  - Data pulse travels along the beam
+  - Concentric ring grid appears at scan target
+  - All effects fade in/out smoothly
+- **Zone transition system**: Route changes trigger zone transitions via Zustand store:
+  - 1200ms cubic ease-in-out camera travel to new zone coordinates
+  - Progress tracked in store for other components to read
+  - Seamless — no page reloads, no canvas unmount
+- **CinematicExperience overhauled**: Wires zone store, zone environments, hover scan, and zone-aware lighting:
+  - Zone atmosphere (fog, ambient, rim) updates reactively when zone changes
+  - Scroll velocity pushed to zone store every 100ms
+  - Zone transitions animated with requestAnimationFrame + eased progress
+- **Fixed ZoneEnvironments TS error**: Replaced `<line>` JSX with imperative `THREE.Line` via `useMemo` + `<primitive>`
+- **Fixed HoverScanEffect null ref**: Added null check for `gridRef.current`
+- **Build validation**: `npx tsc --noEmit` = 0 cinematic errors, `npx next build` = clean compile
+
+Stage Summary:
+- Complete persistent game world architecture with 4 zones
+- Zone-aware dolly-track camera with FOV dynamics
+- Hover scanning effect for game-like interaction
+- Route → Zone mapping with seamless transitions
 - Build passes cleanly
