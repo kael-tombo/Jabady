@@ -1,42 +1,45 @@
 # Jabady Consulting — Worklog
 
 ---
-Task ID: 1
+Task ID: 1-2
 Agent: Main
-Task: Build Cinematic 3D Civet Background System
+Task: Build + Fix Cinematic 3D Civet Background System
 
 Work Log:
-- Installed @react-three/fiber, @react-three/drei, @react-three/postprocessing, postprocessing, gsap
-- Created `/src/components/jabady/cinematic/` directory with 8 new files
-- Built AbstractCivet: Stylized geometric 3D civet with galloping/prowling/observing/focus animations
-- Built ForestEnvironment: Abstract geometric night forest with glass trees, obsidian terrain, dust particles
-- Built CameraRig, PostProcessing, useAdaptiveQuality, useScrollTracker, useCursorTracker
-- Updated EnvironmentalSystem to use new CinematicExperience
+- Built initial R3F cinematic system replacing 6 Canvas 2D layers
+- Fixed rendering visibility (removed double-dimming overlay, fixed lighting)
+- VLM confirmed: 3D civet visible, trees visible, Electric Blue glow working
 
 ---
-Task ID: 2
+Task ID: 3
 Agent: Main
-Task: Fix rendering issues and improve 3D scene visibility
+Task: Implement Next Steps — GSAP, GLB Loader, Page Transitions, Enhanced Environment
 
 Work Log:
-- Diagnosed: Canvas opacity was 0.5-0.75 + dark overlay 0.35-0.55 = scene nearly invisible
-- Removed dark gradient overlay (scene handles own atmosphere via fog + materials)
-- Set canvas opacity to 1.0 (scene manages transparency internally)
-- Increased fog near/far from (4,30) to (8,50) so civet isn't fogged out
-- Improved lighting: ambient 0.06→0.15, directional 0.12→0.4, rim 0.4→1.2, added second rim, ground light
-- Increased civet scale from 1.0 to 1.5 for visibility
-- Added eye glow halos, secondary spine glow, darker fur layers, nose material
-- Increased bloom intensity 0.8→1.5, lowered threshold 0.6→0.4 for more visible glow
-- Made trees more visible: trunk opacity 0.4→0.5, wireframe 0.08→0.15, canopy 0.25→0.35
-- Added glow canopy overlay, point lights at tree bases, more accent lights
-- Increased particle count 200→250, particle size 0.03→0.05, opacity 0.15→0.25
-- Increased terrain reflectivity (roughness 0.15→0.1, envMapIntensity 0.5→0.8, opacity 0.6→0.7)
-- Fixed camera tracking to properly follow civet's z-position during scroll
-- Fixed StrategicCivet.tsx TypeScript error (forEach→for...of for proper type narrowing)
-- VLM verification confirmed: 3D animal visible, abstract trees visible, Electric Blue glow working, no rendering issues
+- Enhanced useScrollTracker with GSAP ScrollTrigger integration and section detection
+- Added 16 named section IDs with per-section trigger progress tracking
+- Built CivetModelLoader with GLB-ready infrastructure (useGLTF stub)
+- Enhanced procedural civet with section-aware behavior:
+  - Hero: more alert prowl
+  - Tech sections: active movement
+  - Proof sections: observation mode
+  - CTA sections: focus when cursor near
+- Built usePageTransition hook for route change detection
+- Created CameraRig with 16 section-specific camera profiles
+- Replaced SkyDome with GLSL shader (gradient + horizon glow + aurora + stars)
+- Added FireflyParticles (300 count, pulsing opacity, floating motion)
+- Added GroundLightPool (Electric Blue light puddles on terrain)
+- Added tree variants: sentinel (tall), bush (short), standard
+- Built MobileFallback (CSS gradient + animated particles, no WebGL)
+- Built ReducedMotionFallback (static CSS gradient)
+- Adaptive quality now routes: reduced motion → mobile → desktop WebGL
+- Build passes with 0 TypeScript errors
 
 Stage Summary:
-- All rendering issues fixed
-- 3D scene is now clearly visible with the civet model, forest environment, and glow effects
-- Build passes with zero TypeScript errors
-- VLM analysis confirms high-quality rendering with cohesive design
+- Complete cinematic 3D system with all next-step features implemented
+- GSAP ScrollTrigger for precise section-to-animation mapping
+- GLB-ready model loader (drop .glb at /public/models/civet.glb)
+- Section-aware civet behavior and camera profiles
+- Shader-based sky dome with stars, aurora, horizon glow
+- Mobile and accessibility fallbacks
+- 0 TypeScript errors, clean build
