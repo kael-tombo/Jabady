@@ -51,7 +51,7 @@ export default function AICapabilities() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">
             AI-Powered Business Intelligence
           </h2>
-          <p className="text-lg text-white/50 leading-relaxed">
+          <p className="text-lg text-white/60 leading-relaxed">
             We don&apos;t just implement AI tools — we engineer intelligent systems that learn, adapt, and continuously improve your business operations. Every AI capability is designed for real business impact, not just technical novelty.
           </p>
         </AnimatedSection>
@@ -70,7 +70,7 @@ export default function AICapabilities() {
                       <Icon className="w-6 h-6 text-[#00B8FF]" />
                     </div>
                     <h3 className="font-semibold text-white mb-3 text-lg">{item.title}</h3>
-                    <p className="text-sm text-white/40 leading-relaxed group-hover:text-white/55 transition-colors duration-300">{item.desc}</p>
+                    <p className="text-sm text-white/60 leading-relaxed group-hover:text-white/75 transition-colors duration-300">{item.desc}</p>
                   </div>
                 </div>
               </StaggerItem>
