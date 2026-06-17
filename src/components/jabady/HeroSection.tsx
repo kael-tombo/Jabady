@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, TrendingUp, Zap, Building2, BarChart3 } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
 import { siteConfig } from '@/data/content';
+import MeshBackground from './MeshBackground';
 import Link from 'next/link';
 
 function SystemDiagram() {
@@ -129,11 +130,10 @@ const stats = [
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden" aria-labelledby="hero-heading">
-      {/* Background layers */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white via-[#F5F7FA]/30 to-white grid-pattern" />
+      {/* Background layers — Jabady Observation Mesh */}
+      <MeshBackground />
       <div className="absolute top-10 right-0 w-[600px] h-[600px] bg-[#00B8FF]/[0.03] rounded-full blur-[120px]" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0B1F3B]/[0.03] rounded-full blur-[100px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px]" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">

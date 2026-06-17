@@ -3,6 +3,7 @@
 import { Linkedin, Facebook, Instagram, MessageSquare, ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig } from '@/data/content';
+import { JabadyLogoDark } from './JabadyLogo';
 
 export default function Footer() {
   return (
@@ -14,15 +15,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center">
-                <span className="text-[#00B8FF] font-bold text-lg">J</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-lg text-white tracking-tight leading-none">Jabady</span>
-                <span className="text-[8px] font-medium text-white/30 tracking-[0.15em] uppercase leading-none mt-0.5">Consulting</span>
-              </div>
-            </div>
+            <JabadyLogoDark className="mb-5" />
             <p className="text-sm text-white/35 leading-relaxed mb-6 max-w-xs">
               AI, Automation & Digital Transformation Consulting. Turning operations into intelligent systems that scale.
             </p>

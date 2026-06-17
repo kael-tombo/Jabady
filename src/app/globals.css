@@ -81,6 +81,23 @@
   --sidebar-accent-foreground: #111827;
   --sidebar-border: #E5E7EB;
   --sidebar-ring: #00B8FF;
+
+  /* ==========================================
+     JABADY MOTION SYSTEM — Design Tokens
+     ========================================== */
+  --ease-jabady: cubic-bezier(0.25, 0.1, 0.25, 1.0);
+  --ease-snap: cubic-bezier(0.22, 0.68, 0, 1.0);
+  --ease-magnetic: cubic-bezier(0.3, 0, 0, 1);
+  --ease-observe: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-deliberate: 500ms;
+  --duration-cinematic: 800ms;
+
+  --space-micro: 2px;
+  --space-unit: 8px;
 }
 
 @layer base {
@@ -96,20 +113,21 @@
 }
 
 /* ==========================================
-   ACCESSIBILITY — Reduced Motion
+   ACCESSIBILITY — Reduced Motion (Jabady Respect)
+   All animations snap to final state with 100ms crossfades
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: var(--duration-instant) !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: var(--duration-instant) !important;
     scroll-behavior: auto !important;
   }
-  .animate-marquee {
+  .animate-marquee, .animate-ping, .animate-float, .animate-pulse-glow {
     animation: none !important;
   }
-  .animate-ping {
-    animation: none !important;
+  .jabady-cursor, .jabady-cursor-trail {
+    display: none !important;
   }
 }
 
@@ -125,7 +143,7 @@
   color: #FFFFFF;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0.5rem;
-  transition: top 0.2s;
+  transition: top 0.2s var(--ease-jabady);
 }
 .skip-to-content:focus {
   top: 0;
@@ -139,7 +157,69 @@
 }
 
 /* ==========================================
-   ADVANCED ANIMATIONS & EFFECTS
+   JABADY CUSTOM CURSOR SYSTEM
+   ========================================== */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role="button"], input, textarea, select, label[for],
+  [data-cursor="pointer"], .cursor-pointer {
+    cursor: none;
+  }
+}
+
+.jabady-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #00B8FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease-snap), height 0.25s var(--ease-snap), background 0.25s var(--ease-jabady);
+  will-change: transform;
+}
+
+.jabady-cursor--hover {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1.5px solid #00B8FF;
+}
+
+.jabady-cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #00B8FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  opacity: 0.15;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  transition: opacity 0.5s ease;
+}
+
+/* Hide custom cursor on touch devices */
+@media (pointer: coarse) {
+  .jabady-cursor, .jabady-cursor-trail {
+    display: none !important;
+  }
+  body, a, button, input, textarea, select {
+    cursor: auto !important;
+  }
+}
+
+/* ==========================================
+   JABADY MOTION — Keyframes
    ========================================== */
 
 @keyframes float {
@@ -173,6 +253,49 @@
   100% { transform: translateX(-50%); }
 }
 
+/* Jabady Node Construction — Logo build animation */
+@keyframes node-construct {
+  0% { opacity: 0; transform: scale(0); }
+  60% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes line-construct {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  30% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes text-reveal-up {
+  0% { opacity: 0; transform: translateY(30px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+
+/* Magnetic snap for cards */
+@keyframes magnetic-snap {
+  0% { transform: translateY(20px); opacity: 0; }
+  70% { transform: translateY(-2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Electric Blue underline draw */
+@keyframes underline-draw {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* Node pulse for loading */
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Data etch — for case study metrics */
+@keyframes data-etch {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 .animate-flow-dash { animation: flow-dash 3s linear infinite; stroke-dasharray: 200; }
@@ -192,13 +315,30 @@
   animation-play-state: paused;
 }
 
+.animate-node-construct { animation: node-construct 0.8s var(--ease-snap) forwards; }
+.animate-line-construct { animation: line-construct 1s var(--ease-jabady) forwards; stroke-dasharray: 100; }
+.animate-text-reveal { animation: text-reveal-up 0.6s var(--ease-observe) forwards; }
+.animate-magnetic-snap { animation: magnetic-snap 0.5s var(--ease-snap) forwards; }
+.animate-data-etch { animation: data-etch 1s var(--ease-jabady) forwards; }
+
 /* ==========================================
-   CUSTOM SCROLLBAR
+   JABADY CUSTOM SCROLLBAR — Ultra-thin Electric Blue
    ========================================== */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #F5F7FA; }
-::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 184, 255, 0.3);
+  border-radius: 2px;
+  transition: background 0.3s var(--ease-jabady);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 184, 255, 0.6);
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 184, 255, 0.3) transparent;
+}
 
 /* ==========================================
    GRID PATTERN BACKGROUNDS
@@ -218,14 +358,23 @@
 }
 
 /* ==========================================
-   CARD EFFECTS
+   JABADY CARD EFFECTS — Magnetic Snap + Grid Reconfigure
    ========================================== */
 .card-hover {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.4s var(--ease-snap), box-shadow 0.4s var(--ease-jabady);
 }
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px rgba(11, 31, 59, 0.08), 0 0 0 1px rgba(0, 184, 255, 0.1);
+}
+
+.card-magnetic {
+  transition: transform 0.35s var(--ease-snap), box-shadow 0.35s var(--ease-jabady);
+  will-change: transform;
+}
+.card-magnetic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 31, 59, 0.06), 0 0 0 1px rgba(0, 184, 255, 0.08);
 }
 
 .card-glow:hover {
@@ -233,7 +382,7 @@
 }
 
 /* ==========================================
-   GRADIENT BORDERS
+   JABADY GRADIENT BORDERS
    ========================================== */
 .gradient-border {
   position: relative;
@@ -253,12 +402,12 @@
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s var(--ease-jabady);
 }
 .gradient-border:hover::before { opacity: 1; }
 
 /* ==========================================
-   TEXT EFFECTS
+   JABADY TEXT EFFECTS
    ========================================== */
 .text-gradient {
   background: linear-gradient(135deg, #0B1F3B, #00B8FF);
@@ -272,7 +421,49 @@
 }
 
 /* ==========================================
-   NOISE TEXTURE OVERLAY
+   JABADY BUTTON EFFECTS — Electric Blue Underline Draw
+   ========================================== */
+.btn-jabady {
+  position: relative;
+  overflow: hidden;
+}
+.btn-jabady::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00B8FF;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-jabady);
+}
+.btn-jabady:hover::after {
+  transform: scaleX(1);
+}
+
+/* Forward momentum — subtle 2px shift on hover */
+.btn-momentum {
+  transition: transform 0.25s var(--ease-jabady);
+}
+.btn-momentum:hover {
+  transform: translateX(2px);
+}
+
+/* ==========================================
+   JABADY MAGNETIC INPUT FIELDS
+   ========================================== */
+.magnetic-field {
+  transition: border-color 0.25s var(--ease-jabady), box-shadow 0.25s var(--ease-jabady), transform 0.35s var(--ease-magnetic);
+}
+.magnetic-field:focus {
+  border-color: #00B8FF;
+  box-shadow: 0 0 0 3px rgba(0, 184, 255, 0.1), 0 0 20px rgba(0, 184, 255, 0.05);
+}
+
+/* ==========================================
+   JABADY NOISE TEXTURE OVERLAY
    ========================================== */
 .noise-overlay::after {
   content: '';
@@ -290,4 +481,34 @@
    ========================================== */
 .stat-counter {
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   JABADY NODE LOADING STATE
+   ========================================== */
+.node-loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.node-loader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00B8FF;
+  animation: node-pulse 1.5s var(--ease-jabady) infinite;
+}
+.node-loader-dot:nth-child(2) { animation-delay: 0.2s; }
+.node-loader-dot:nth-child(3) { animation-delay: 0.4s; }
+.node-loader-dot:nth-child(4) { animation-delay: 0.6s; }
+.node-loader-dot:nth-child(5) { animation-delay: 0.8s; }
+
+/* ==========================================
+   JABADY WEBGL CANVAS
+   ========================================== */
+.jabady-mesh-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
 }
