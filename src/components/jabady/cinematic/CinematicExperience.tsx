@@ -1,58 +1,74 @@
 'use client';
 
-import { Suspense, useRef } from 'react';
+import { Suspense, useRef, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Preload } from '@react-three/drei';
+import * as THREE from 'three';
 import AbstractCivet from './AbstractCivet';
 import ForestEnvironment from './ForestEnvironment';
 import CameraRig from './CameraRig';
 import CinematicPostProcessing from './PostProcessing';
+import CivetTrail from './CivetTrail';
+import CinematicLoader from './CinematicLoader';
 import { useScrollTracker, type ScrollState } from './useScrollTracker';
 import { useCursorTracker, type CursorState } from './useCursorTracker';
 import { useAdaptiveQuality } from './useAdaptiveQuality';
+import { getMoodForPath, useEnvironmentMood } from './EnvironmentMood';
+import { useSectionReveals } from './useSectionReveals';
 
 /**
- * LoadingFallback — NodeLoader-style 3 Electric Blue dots
- */
-function LoadingFallback() {
-  return (
-    <group>
-      {[-0.15, 0, 0.15].map((offset, i) => (
-        <mesh key={i} position={[offset, 0, 0]}>
-          <sphereGeometry args={[0.03, 8, 8]} />
-          <meshBasicMaterial color={0x00B8FF} transparent opacity={0.4} />
-        </mesh>
-      ))}
-    </group>
-  );
-}
-
-/**
- * Scene — Inner R3F scene
+ * Scene — Inner R3F scene with all cinematic systems
  *
- * Full cinematic setup:
- * - 7-light rig (ambient, directional, 2 rim, fill, ground, hemisphere)
- * - Section-aware camera with cursor parallax
- * - Sky dome, forest, civet, particles, ground pools
- * - Bloom + vignette post-processing
- * - GSAP-enhanced scroll tracking with section detection
+ * Systems:
+ * 1. 7-light cinematic rig (mood-adaptive per page)
+ * 2. Section-aware camera with cursor parallax
+ * 3. Sky dome, forest, civet, particles, ground pools
+ * 4. CivetTrail — 3D Electric Blue particle trail
+ * 5. Bloom + DoF + vignette post-processing
+ * 6. GSAP-enhanced scroll tracking with section detection
+ * 7. Environment mood system (page-specific lighting)
+ * 8. GSAP section reveal animations (HTML content)
  */
 function Scene() {
   const scrollState = useScrollTracker();
   const cursorState = useCursorTracker();
   const quality = useAdaptiveQuality();
+  const civetGroupRef = useRef<THREE.Group>(null);
 
   const scrollRef = useRef<ScrollState>(scrollState.current);
   const cursorRef = useRef<CursorState>(cursorState.current);
   scrollRef.current = scrollState.current;
   cursorRef.current = cursorState.current;
 
+  // Page-specific mood
+  const [currentMood, setCurrentMood] = useState<string>('home');
+  useEffect(() => {
+    const updateMood = () => {
+      const mood = getMoodForPath(window.location.pathname);
+      setCurrentMood(mood);
+    };
+    updateMood();
+    // Listen for route changes
+    window.addEventListener('popstate', updateMood);
+    const originalPushState = history.pushState;
+    history.pushState = function (...args) {
+      originalPushState.apply(this, args);
+      setTimeout(updateMood, 100);
+    };
+    return () => {
+      window.removeEventListener('popstate', updateMood);
+      history.pushState = originalPushState;
+    };
+  }, []);
+
+  const mood = useEnvironmentMood(currentMood as any);
+
   return (
     <>
       <CameraRig scrollState={scrollRef} cursorState={cursorRef} />
 
-      {/* ─── 7-Light Cinematic Rig ──────────────────────────── */}
-      <ambientLight intensity={0.15} color={0x1a2a4a} />
+      {/* ─── Mood-Adaptive 7-Light Cinematic Rig ──────────────── */}
+      <ambientLight intensity={mood.ambientIntensity} color={mood.ambientColor} />
 
       <directionalLight
         position={[5, 12, 8]}
@@ -69,29 +85,34 @@ function Scene() {
         shadow-camera-bottom={-15}
       />
 
-      {/* Key rim — Electric Blue from behind-left */}
-      <spotLight position={[-5, 4, -6]} angle={0.7} penumbra={0.8} intensity={1.2} color={0x00B8FF} />
+      {/* Key rim — mood-adaptive */}
+      <spotLight position={[-5, 4, -6]} angle={0.7} penumbra={0.8} intensity={mood.rimIntensity} color={mood.rimColor} />
 
-      {/* Secondary rim — from opposite side */}
-      <spotLight position={[6, 3, -4]} angle={0.5} penumbra={0.9} intensity={0.6} color={0x0066aa} />
+      {/* Secondary rim — mood-adaptive */}
+      <spotLight position={[6, 3, -4]} angle={0.5} penumbra={0.9} intensity={mood.secondaryRimIntensity} color={mood.secondaryRimColor} />
 
       {/* Fill */}
       <pointLight position={[4, 2, 3]} intensity={0.15} color={0x2244aa} distance={20} />
 
-      {/* Ground bounce */}
-      <pointLight position={[0, -1, -2]} intensity={0.3} color={0x00B8FF} distance={12} />
+      {/* Ground bounce — mood-adaptive */}
+      <pointLight position={[0, -1, -2]} intensity={0.3} color={mood.groundLightColor} distance={12} />
 
       {/* Hemisphere */}
       <hemisphereLight color={0x0B1F3B} groundColor={0x000508} intensity={0.1} />
 
-      {/* Fog */}
-      <fog attach="fog" args={[0x050c17, 8, 50]} />
+      {/* Fog — mood-adaptive */}
+      <fog attach="fog" args={[mood.fogColor, mood.fogNear, mood.fogFar]} />
 
       {/* Environment */}
       <ForestEnvironment quality={quality.tier} scrollProgress={scrollRef.current?.progress ?? 0} />
 
       {/* Civet */}
-      <AbstractCivet scrollState={scrollRef} cursorState={cursorRef} quality={quality.tier} />
+      <AbstractCivet scrollState={scrollRef} cursorState={cursorRef} quality={quality.tier} civetGroupRef={civetGroupRef} />
+
+      {/* Civet Trail — 3D Electric Blue particle trail */}
+      {quality.tier !== 'low' && (
+        <CivetTrail civetRef={civetGroupRef} quality={quality.tier} />
+      )}
 
       {/* Post-Processing */}
       <CinematicPostProcessing enabled={quality.postProcessingEnabled} quality={quality.tier} />
@@ -101,13 +122,10 @@ function Scene() {
   );
 }
 
+// THREE imported at top of file
+
 /**
  * MobileFallback — CSS-only animated background for mobile/touch
- *
- * Replaces the WebGL canvas with:
- * - Animated gradient background (Deep Navy → Electric Blue accents)
- * - CSS particle animation (floating dots)
- * - No GPU-heavy WebGL — preserves battery life
  */
 function MobileFallback() {
   return (
@@ -116,7 +134,6 @@ function MobileFallback() {
       style={{ zIndex: -1 }}
       aria-hidden="true"
     >
-      {/* Animated gradient background */}
       <div
         className="absolute inset-0"
         style={{
@@ -130,8 +147,6 @@ function MobileFallback() {
           backgroundSize: '200% 200%',
         }}
       />
-
-      {/* CSS particle dots */}
       <div className="absolute inset-0">
         {Array.from({ length: 20 }).map((_, i) => (
           <div
@@ -154,7 +169,7 @@ function MobileFallback() {
 }
 
 /**
- * ReducedMotionFallback — Static CSS gradient for accessibility
+ * ReducedMotionFallback — Static CSS gradient
  */
 function ReducedMotionFallback() {
   return (
@@ -177,11 +192,41 @@ function ReducedMotionFallback() {
  *
  * Three rendering paths:
  * 1. Reduced motion → Static CSS gradient
- * 2. Mobile/touch → Animated CSS gradient + particles (no WebGL)
+ * 2. Mobile/touch → Animated CSS gradient + particles
  * 3. Desktop → Full R3F WebGL cinematic scene
+ *
+ * Also initializes:
+ * - GSAP section reveal animations (HTML content)
+ * - Loading sequence tracking
  */
 export default function CinematicExperience() {
   const quality = useAdaptiveQuality();
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadProgress, setLoadProgress] = useState(0);
+
+  // Initialize GSAP section reveals
+  useSectionReveals();
+
+  // Simulate loading progress (real assets load via Suspense)
+  useEffect(() => {
+    if (quality.reducedMotion || quality.useMobileFallback) {
+      setIsLoading(false);
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setLoadProgress(prev => {
+        if (prev >= 1) {
+          clearInterval(timer);
+          setTimeout(() => setIsLoading(false), 500);
+          return 1;
+        }
+        return prev + 0.05;
+      });
+    }, 100);
+
+    return () => clearInterval(timer);
+  }, [quality.reducedMotion, quality.useMobileFallback]);
 
   // Path 1: Accessibility
   if (quality.reducedMotion) {
@@ -200,6 +245,33 @@ export default function CinematicExperience() {
       style={{ zIndex: -1 }}
       aria-hidden="true"
     >
+      {/* Loading overlay */}
+      {isLoading && (
+        <div
+          className="absolute inset-0 flex items-center justify-center"
+          style={{
+            zIndex: 2,
+            background: 'linear-gradient(135deg, #020810 0%, #050c17 50%, #0B1F3B 100%)',
+            transition: 'opacity 0.8s ease',
+            opacity: loadProgress >= 1 ? 0 : 1,
+          }}
+        >
+          <div className="flex gap-3">
+            {[0, 1, 2].map(i => (
+              <div
+                key={i}
+                className="w-2 h-2 rounded-full"
+                style={{
+                  backgroundColor: '#00B8FF',
+                  animation: `node-pulse 1.5s var(--ease-jabady) infinite`,
+                  animationDelay: `${i * 0.2}s`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       <Canvas
         shadows={quality.tier === 'high'}
         dpr={
@@ -223,7 +295,7 @@ export default function CinematicExperience() {
         }}
         style={{ opacity: 1.0 }}
       >
-        <Suspense fallback={<LoadingFallback />}>
+        <Suspense fallback={<CinematicLoader progress={loadProgress} />}>
           <Scene />
         </Suspense>
       </Canvas>

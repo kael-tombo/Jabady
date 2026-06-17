@@ -40,11 +40,15 @@ interface CivetProps {
   scrollState: React.RefObject<ScrollState>;
   cursorState: React.RefObject<CursorState>;
   quality: 'high' | 'medium' | 'low';
+  /** External ref to the civet's group — used by CivetTrail */
+  civetGroupRef?: React.RefObject<THREE.Group>;
 }
 
 // ─── Procedural Civet Component ──────────────────────────────────
-function ProceduralCivet({ scrollState, cursorState, quality }: CivetProps) {
-  const groupRef = useRef<THREE.Group>(null);
+function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: CivetProps) {
+  const internalGroupRef = useRef<THREE.Group>(null);
+  // Use external ref if provided, otherwise use internal
+  const groupRef = civetGroupRef || internalGroupRef;
   const bodyRef = useRef<THREE.Group>(null);
   const headRef = useRef<THREE.Group>(null);
   const leftEarRef = useRef<THREE.Group>(null);

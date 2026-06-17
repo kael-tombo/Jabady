@@ -1,45 +1,45 @@
 # Jabady Consulting — Worklog
 
 ---
-Task ID: 1-2
+Task ID: 1-3
 Agent: Main
-Task: Build + Fix Cinematic 3D Civet Background System
+Task: Build + Fix + Next Steps (GSAP, GLB Loader, Page Transitions, Environment)
 
-Work Log:
-- Built initial R3F cinematic system replacing 6 Canvas 2D layers
-- Fixed rendering visibility (removed double-dimming overlay, fixed lighting)
-- VLM confirmed: 3D civet visible, trees visible, Electric Blue glow working
+(Previous work summarized in earlier log entries)
 
 ---
-Task ID: 3
+Task ID: 4
 Agent: Main
-Task: Implement Next Steps — GSAP, GLB Loader, Page Transitions, Enhanced Environment
+Task: Continue on Next Steps — Cinematic Loader, Civet Trail, DoF, Moods, Section Reveals, Instanced Trees
 
 Work Log:
-- Enhanced useScrollTracker with GSAP ScrollTrigger integration and section detection
-- Added 16 named section IDs with per-section trigger progress tracking
-- Built CivetModelLoader with GLB-ready infrastructure (useGLTF stub)
-- Enhanced procedural civet with section-aware behavior:
-  - Hero: more alert prowl
-  - Tech sections: active movement
-  - Proof sections: observation mode
-  - CTA sections: focus when cursor near
-- Built usePageTransition hook for route change detection
-- Created CameraRig with 16 section-specific camera profiles
-- Replaced SkyDome with GLSL shader (gradient + horizon glow + aurora + stars)
-- Added FireflyParticles (300 count, pulsing opacity, floating motion)
-- Added GroundLightPool (Electric Blue light puddles on terrain)
-- Added tree variants: sentinel (tall), bush (short), standard
-- Built MobileFallback (CSS gradient + animated particles, no WebGL)
-- Built ReducedMotionFallback (static CSS gradient)
-- Adaptive quality now routes: reduced motion → mobile → desktop WebGL
+- Built CinematicLoader component: 3 Electric Blue dots → connecting lines → "A" shape → dissolve
+- Built CivetTrail: 80 particles following the civet's tail, Electric Blue additive blending, speed-scaled spawn rate
+- Added DepthOfField to PostProcessing (high quality only, bokehScale=3)
+- Built EnvironmentMood system: 11 page-specific mood configs modifying ambient/rim/fog/ground lights
+  - Home: cinematic dramatic, Services: cool analytical, Solutions: bright innovation, Blog: warm conversational
+  - Mood auto-detects from URL pathname, updates on route change
+- Built useSectionReveals hook: GSAP ScrollTrigger creates per-section reveal timelines
+  - Headings: fade+slide+blur-in (0.6s), paragraphs stagger (0.4s), cards scale-in (0.5s), buttons fade (0.3s)
+  - All respect prefers-reduced-motion
+- Built InstancedTrees: 5 instanced meshes instead of 28×5 individual meshes
+  - Reduces draw calls from ~140 to 5 for the entire forest
+  - Trunk, trunk wireframe, canopy, canopy wireframe, canopy glow all instanced
+  - Per-tree point lights limited to 10 on high quality
+- Added loading overlay with NodeLoader-style 3 pulsing dots
+- Updated CinematicExperience to integrate all systems
+- AbstractCivet now accepts external civetGroupRef for trail tracking
 - Build passes with 0 TypeScript errors
 
 Stage Summary:
-- Complete cinematic 3D system with all next-step features implemented
-- GSAP ScrollTrigger for precise section-to-animation mapping
-- GLB-ready model loader (drop .glb at /public/models/civet.glb)
-- Section-aware civet behavior and camera profiles
-- Shader-based sky dome with stars, aurora, horizon glow
-- Mobile and accessibility fallbacks
-- 0 TypeScript errors, clean build
+- Complete cinematic 3D system with 8 major subsystems:
+  1. AbstractCivet (procedural + GLB-ready)
+  2. ForestEnvironment (sky dome, instanced trees, particles, pools)
+  3. CameraRig (16 section profiles)
+  4. CivetTrail (3D particle trail)
+  5. CinematicLoader (reveal animation)
+  6. EnvironmentMood (11 page moods)
+  7. PostProcessing (bloom + DoF + vignette)
+  8. useSectionReveals (GSAP HTML animations)
+- Performance optimized with InstancedMesh
+- All paths: desktop WebGL / mobile CSS / reduced motion static
