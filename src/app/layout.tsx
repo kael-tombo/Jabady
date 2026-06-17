@@ -4,6 +4,7 @@ import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import CustomCursor from "@/components/jabady/CustomCursor";
+import EnvironmentalSystem from "@/components/jabady/EnvironmentalSystem";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -90,6 +91,7 @@ export default function RootLayout({
         className={`${inter.variable} ${geistMono.variable} antialiased bg-background text-foreground font-sans`}
       >
         <CustomCursor />
+        <EnvironmentalSystem />
         {children}
         <Toaster />
       </body>
