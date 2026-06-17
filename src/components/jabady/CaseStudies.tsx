@@ -1,119 +1,120 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { Building2, Users, Bot, Share2 } from 'lucide-react';
+import { Building2, Users, Bot, Share2, ArrowUpRight } from 'lucide-react';
+import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
 const caseStudies = [
   {
     icon: Building2,
     title: 'SME Automation Transformation',
-    challenge: 'A 50-person services company was drowning in manual invoicing, reporting, and client communication across disconnected tools.',
-    solution: 'We built an integrated automation layer connecting their CRM, email, accounting, and project management — with AI-powered reporting.',
-    result: '65% reduction in manual admin work, 40% faster invoicing, and real-time visibility into all operations.',
+    challenge: 'A 50-person services company was drowning in manual invoicing, reporting, and client communication across disconnected tools — losing 20+ hours per week on admin work.',
+    solution: 'We built an integrated automation layer connecting their CRM, email, accounting, and project management — with AI-powered reporting and automated client communication flows.',
+    result: '65% reduction in manual admin work, 40% faster invoicing, and real-time visibility into all operations across every department.',
     tags: ['Automation', 'CRM Integration', 'Reporting'],
+    metric: '65%',
+    metricLabel: 'Less Manual Work',
   },
   {
     icon: Users,
     title: 'CRM + Sales Automation System',
-    challenge: 'A growing e-commerce brand had 3,000+ leads per month with no automated qualification, scoring, or follow-up system.',
-    solution: 'We implemented a full CRM with automated lead scoring, email sequences, pipeline management, and sales intelligence dashboards.',
-    result: '3x increase in qualified meetings, 45% improvement in conversion rates, and 24/7 automated lead nurturing.',
+    challenge: 'A growing e-commerce brand had 3,000+ leads per month with no automated qualification, scoring, or follow-up system — resulting in massive lead leakage and missed revenue.',
+    solution: 'We implemented a full CRM with automated lead scoring, email sequences, pipeline management, and sales intelligence dashboards with real-time performance tracking.',
+    result: '3x increase in qualified meetings, 45% improvement in conversion rates, and 24/7 automated lead nurturing that never misses a follow-up.',
     tags: ['Sales Automation', 'CRM', 'Lead Scoring'],
+    metric: '3x',
+    metricLabel: 'More Qualified Leads',
   },
   {
     icon: Bot,
     title: 'AI Chatbot Deployment',
-    challenge: 'A healthcare company was spending $15K/month on customer support with 48-hour average response times and growing ticket volumes.',
-    solution: 'We deployed a custom AI chatbot trained on their knowledge base, integrated with their ticketing and CRM systems.',
-    result: '80% of queries resolved by AI, response times under 30 seconds, and $10K/month in support cost savings.',
+    challenge: 'A healthcare company was spending $15K/month on customer support with 48-hour average response times and growing ticket volumes that overwhelmed their small team.',
+    solution: 'We deployed a custom AI chatbot trained on their knowledge base, integrated with their ticketing and CRM systems, with intelligent escalation to human agents when needed.',
+    result: '80% of queries resolved by AI, response times under 30 seconds, and $10K/month in support cost savings while improving satisfaction scores.',
     tags: ['AI Chatbot', 'Customer Support', 'NLP'],
+    metric: '80%',
+    metricLabel: 'AI Resolution Rate',
   },
   {
     icon: Share2,
     title: 'Social Media Lead Automation',
-    challenge: 'A real estate firm was manually tracking leads from Facebook, Instagram, and WhatsApp with no unified pipeline or follow-up system.',
-    solution: 'We built automated lead capture from all social channels with instant CRM entry, AI qualification, and automated nurture sequences.',
-    result: '500+ leads captured monthly on autopilot, 5x faster response time, and 30% increase in qualified showings.',
+    challenge: 'A real estate firm was manually tracking leads from Facebook, Instagram, and WhatsApp with no unified pipeline — resulting in lost leads and delayed responses.',
+    solution: 'We built automated lead capture from all social channels with instant CRM entry, AI qualification, and automated nurture sequences triggered by engagement signals.',
+    result: '500+ leads captured monthly on autopilot, 5x faster response time, and 30% increase in qualified property showings that convert to deals.',
     tags: ['Social Automation', 'Lead Capture', 'WhatsApp'],
+    metric: '500+',
+    metricLabel: 'Monthly Leads Auto-Captured',
   },
 ];
 
 export default function CaseStudies() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.05 }
-    );
-    const el = ref.current;
-    if (el) observer.observe(el);
-    return () => { if (el) observer.unobserve(el); };
-  }, []);
-
   return (
-    <section ref={ref} className="section-reveal py-20 lg:py-28 bg-[#F5F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#00B8FF] mb-3">
-            Case Studies
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-5">
+    <section className="py-20 lg:py-28 bg-[#F5F7FA] relative overflow-hidden">
+      <div className="absolute inset-0 grid-pattern opacity-30" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+          <SectionLabel>Case Studies</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
             Real Transformations, Real Results
           </h2>
           <p className="text-lg text-[#6B7280] leading-relaxed">
-            Every engagement is a story of transformation. Here are some examples of how we&apos;ve helped businesses move from manual chaos to automated intelligence.
+            Every engagement is a story of transformation. Here are examples of how we have helped businesses move from manual chaos to automated intelligence — with measurable outcomes.
           </p>
-        </div>
+        </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <StaggerContainer className="grid sm:grid-cols-2 gap-6" staggerDelay={0.1}>
           {caseStudies.map((item, i) => {
             const Icon = item.icon;
             return (
-              <div
-                key={i}
-                className="group p-6 lg:p-8 rounded-xl bg-white border border-gray-100 hover:border-[#00B8FF]/20 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-lg bg-[#0B1F3B] flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#00B8FF]" />
+              <StaggerItem key={i}>
+                <div className="group relative p-7 lg:p-8 rounded-2xl bg-white border border-gray-100/80 card-hover h-full flex flex-col">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-xl bg-[#0B1F3B] flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-[#00B8FF]" />
+                      </div>
+                      <h3 className="font-semibold text-[#111827] text-lg">{item.title}</h3>
+                    </div>
+                    {/* Metric badge */}
+                    <div className="text-right shrink-0 ml-4">
+                      <p className="text-2xl font-bold text-[#00B8FF]">{item.metric}</p>
+                      <p className="text-[10px] text-[#6B7280] font-medium leading-tight">{item.metricLabel}</p>
+                    </div>
                   </div>
-                  <h3 className="font-semibold text-[#111827] text-lg">{item.title}</h3>
-                </div>
 
-                <div className="space-y-4 mb-5">
-                  <div>
-                    <span className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Challenge</span>
-                    <p className="text-sm text-[#6B7280] leading-relaxed mt-1">{item.challenge}</p>
+                  {/* Content */}
+                  <div className="space-y-4 flex-1">
+                    <div>
+                      <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-[0.15em]">Challenge</span>
+                      <p className="text-sm text-[#6B7280] leading-relaxed mt-1">{item.challenge}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-[0.15em]">Solution</span>
+                      <p className="text-sm text-[#6B7280] leading-relaxed mt-1">{item.solution}</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#00B8FF]/[0.04] border border-[#00B8FF]/10">
+                      <span className="text-[10px] font-bold text-[#00B8FF] uppercase tracking-[0.15em]">Result</span>
+                      <p className="text-sm text-[#111827] font-medium leading-relaxed mt-1">{item.result}</p>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Solution</span>
-                    <p className="text-sm text-[#6B7280] leading-relaxed mt-1">{item.solution}</p>
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-[#00B8FF] uppercase tracking-wider">Result</span>
-                    <p className="text-sm text-[#111827] font-medium leading-relaxed mt-1">{item.result}</p>
-                  </div>
-                </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {item.tags.map((tag, j) => (
-                    <span
-                      key={j}
-                      className="px-2.5 py-1 text-xs font-medium rounded-full bg-[#F5F7FA] text-[#6B7280]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-gray-50">
+                    {item.tags.map((tag, j) => (
+                      <span
+                        key={j}
+                        className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[#F5F7FA] text-[#6B7280]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

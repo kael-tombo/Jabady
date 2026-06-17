@@ -1,116 +1,115 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { MessageSquare, Instagram, Bot, RefreshCw, Funnel, BarChart3, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { MessageSquare, Instagram, Bot, RefreshCw, Funnel, BarChart3, ArrowRight, Zap } from 'lucide-react';
+import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
 const automations = [
   {
     icon: MessageSquare,
     title: 'WhatsApp / Messenger Automation',
-    desc: 'Automated conversations, lead qualification, and customer support running 24/7 on messaging platforms.',
+    desc: 'Automated conversations, lead qualification, and customer support running 24/7 on messaging platforms — so you never miss an inquiry.',
     input: 'Customer Message',
     output: 'Auto-Response + Lead Tag',
+    color: 'bg-green-50 text-green-600',
   },
   {
     icon: Instagram,
     title: 'Facebook & Instagram Lead Capture',
-    desc: 'Automatically capture leads from social media ads, DMs, and comments directly into your CRM.',
+    desc: 'Automatically capture leads from social media ads, DMs, and comments directly into your CRM with instant follow-up triggers.',
     input: 'Social Lead',
-    output: 'CRM Entry + Nurture Flow',
+    output: 'CRM Entry + Nurture',
+    color: 'bg-pink-50 text-pink-600',
   },
   {
     icon: Bot,
     title: 'AI Chatbot Customer Support',
-    desc: 'Intelligent chatbots that resolve customer queries, escalate complex issues, and learn from every interaction.',
+    desc: 'Intelligent chatbots that resolve customer queries, escalate complex issues, and learn from every interaction to continuously improve.',
     input: 'Support Request',
-    output: 'Resolved Ticket or Escalation',
+    output: 'Resolved or Escalated',
+    color: 'bg-violet-50 text-violet-600',
   },
   {
     icon: RefreshCw,
     title: 'CRM Auto-Updating Pipelines',
-    desc: 'Deals, contacts, and activities update automatically based on customer interactions and behaviors.',
+    desc: 'Deals, contacts, and activities update automatically based on customer interactions and behaviors — no manual data entry required.',
     input: 'Customer Action',
-    output: 'Pipeline Update + Alert',
+    output: 'Pipeline Update',
+    color: 'bg-blue-50 text-blue-600',
   },
   {
     icon: Funnel,
     title: 'Sales Funnel Automation',
-    desc: 'Automated lead scoring, nurturing sequences, and handoff workflows from marketing to sales teams.',
+    desc: 'Automated lead scoring, nurturing sequences, and handoff workflows from marketing to sales teams — converting more leads with less effort.',
     input: 'New Lead',
     output: 'Qualified Opportunity',
+    color: 'bg-amber-50 text-amber-600',
   },
   {
     icon: BarChart3,
     title: 'Auto Reporting Dashboards',
-    desc: 'Real-time dashboards that compile data from all sources, generate reports, and alert on anomalies automatically.',
+    desc: 'Real-time dashboards that compile data from all sources, generate reports, and alert on anomalies automatically — zero manual reporting.',
     input: 'Raw Data',
-    output: 'Live Dashboard + Report',
+    output: 'Live Dashboard',
+    color: 'bg-cyan-50 text-cyan-600',
   },
 ];
 
-export default function AutomationShowcase() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.05 }
-    );
-    const el = ref.current;
-    if (el) observer.observe(el);
-    return () => { if (el) observer.unobserve(el); };
-  }, []);
-
+function FlowDiagram({ input, output }: { input: string; output: string }) {
   return (
-    <section ref={ref} id="automation" className="section-reveal py-20 lg:py-28 bg-[#F5F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#00B8FF] mb-3">
-            Automation
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-5">
+    <div className="flex items-center gap-2 text-xs mt-5 pt-4 border-t border-gray-50">
+      <span className="px-2.5 py-1.5 rounded-lg bg-[#0B1F3B]/[0.04] text-[#0B1F3B] font-medium shrink-0">
+        {input}
+      </span>
+      <div className="flex items-center gap-1 flex-1 min-w-0">
+        <div className="h-px flex-1 bg-gradient-to-r from-[#0B1F3B]/10 to-[#00B8FF]/30" />
+        <div className="w-6 h-6 rounded-full bg-[#00B8FF]/10 flex items-center justify-center shrink-0">
+          <Zap className="w-3 h-3 text-[#00B8FF]" />
+        </div>
+        <div className="h-px flex-1 bg-gradient-to-r from-[#00B8FF]/30 to-[#0B1F3B]/10" />
+      </div>
+      <span className="px-2.5 py-1.5 rounded-lg bg-[#00B8FF]/[0.06] text-[#00B8FF] font-medium shrink-0">
+        {output}
+      </span>
+    </div>
+  );
+}
+
+export default function AutomationShowcase() {
+  return (
+    <section id="automation" className="py-20 lg:py-28 bg-[#F5F7FA] relative overflow-hidden">
+      <div className="absolute inset-0 grid-pattern opacity-30" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+          <SectionLabel>Automation</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
             From Manual Work to Fully Automated Systems
           </h2>
           <p className="text-lg text-[#6B7280] leading-relaxed">
-            Every repetitive task in your business is an opportunity for automation. We design systems that work around the clock, so your team can focus on strategy and growth.
+            Every repetitive task in your business is an opportunity for automation. We design systems that work around the clock, so your team can focus on strategy, creativity, and growth instead of manual execution.
           </p>
-        </div>
+        </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
           {automations.map((item, i) => {
             const Icon = item.icon;
             return (
-              <div
-                key={i}
-                className="group p-6 rounded-xl bg-white border border-gray-100 hover:border-[#00B8FF]/20 hover:shadow-md transition-all duration-300"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#00B8FF]/10 flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#00B8FF]" />
+              <StaggerItem key={i}>
+                <div className="group p-7 rounded-2xl bg-white border border-gray-100/80 card-hover h-full flex flex-col">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className={`w-10 h-10 rounded-xl ${item.color.split(' ')[0]} flex items-center justify-center`}>
+                      <Icon className={`w-5 h-5 ${item.color.split(' ')[1]}`} />
+                    </div>
+                    <h3 className="font-semibold text-[#111827]">{item.title}</h3>
                   </div>
-                  <h3 className="font-semibold text-[#111827]">{item.title}</h3>
+                  <p className="text-sm text-[#6B7280] leading-relaxed flex-1">{item.desc}</p>
+                  <FlowDiagram input={item.input} output={item.output} />
                 </div>
-                <p className="text-sm text-[#6B7280] leading-relaxed mb-5">{item.desc}</p>
-                {/* Flow diagram */}
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="px-2.5 py-1 rounded bg-[#0B1F3B]/5 text-[#0B1F3B] font-medium">
-                    {item.input}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#00B8FF] flex-shrink-0" />
-                  <div className="w-8 h-0.5 bg-gradient-to-r from-[#00B8FF] to-[#00B8FF]/40" />
-                  <ArrowRight className="w-3.5 h-3.5 text-[#00B8FF] flex-shrink-0" />
-                  <span className="px-2.5 py-1 rounded bg-[#00B8FF]/10 text-[#00B8FF] font-medium">
-                    {item.output}
-                  </span>
-                </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

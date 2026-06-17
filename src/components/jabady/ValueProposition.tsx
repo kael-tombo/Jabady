@@ -1,79 +1,79 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Users, GitBranch, Database, Settings, HeartHandshake } from 'lucide-react';
+import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
 const connectors = [
-  { icon: Users, label: 'People', desc: 'Empower teams with intelligent tools and workflows that amplify productivity.' },
-  { icon: GitBranch, label: 'Processes', desc: 'Automate and optimize business processes from end to end, eliminating bottlenecks.' },
-  { icon: Database, label: 'Data', desc: 'Unify data sources into a single source of truth for smarter decisions.' },
-  { icon: Settings, label: 'Systems', desc: 'Integrate all tools and platforms into a seamless operational ecosystem.' },
-  { icon: HeartHandshake, label: 'Customers', desc: 'Deliver personalized, automated experiences that drive retention and growth.' },
+  { icon: Users, label: 'People', desc: 'Empower teams with intelligent tools and workflows that amplify productivity and eliminate busywork.' },
+  { icon: GitBranch, label: 'Processes', desc: 'Automate and optimize business processes end to end, eliminating bottlenecks and accelerating throughput.' },
+  { icon: Database, label: 'Data', desc: 'Unify all data sources into a single source of truth for smarter, faster, more confident decisions.' },
+  { icon: Settings, label: 'Systems', desc: 'Integrate all tools and platforms into a seamless operational ecosystem that works as one.' },
+  { icon: HeartHandshake, label: 'Customers', desc: 'Deliver personalized, automated experiences at scale that drive retention, loyalty, and growth.' },
 ];
 
 export default function ValueProposition() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const el = ref.current;
-    if (el) observer.observe(el);
-    return () => { if (el) observer.unobserve(el); };
-  }, []);
-
   return (
-    <section ref={ref} className="section-reveal py-20 lg:py-28 bg-[#F5F7FA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#00B8FF] mb-3">
-            Our Approach
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-5">
+    <section className="py-20 lg:py-28 bg-[#F5F7FA] relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 grid-pattern opacity-50" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#00B8FF]/[0.02] rounded-full blur-[120px]" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+          <SectionLabel>Our Approach</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
             We Turn Operations Into Intelligent Systems
           </h2>
           <p className="text-lg text-[#6B7280] leading-relaxed">
             We design integrated digital ecosystems that connect every layer of your business — from people and processes to data, systems, and customers — creating a unified, intelligent operation that scales effortlessly.
           </p>
-        </div>
+        </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5" staggerDelay={0.1}>
           {connectors.map((item, i) => {
             const Icon = item.icon;
             return (
-              <div
-                key={i}
-                className="group relative flex flex-col items-center text-center p-6 rounded-xl bg-white border border-gray-100 hover:border-[#00B8FF]/20 hover:shadow-lg hover:shadow-[#00B8FF]/5 transition-all duration-300"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-[#0B1F3B] flex items-center justify-center mb-4 group-hover:bg-[#0B1F3B]/90 transition-colors">
-                  <Icon className="w-6 h-6 text-[#00B8FF]" />
+              <StaggerItem key={i}>
+                <div className="group relative flex flex-col items-center text-center p-7 rounded-2xl bg-white border border-gray-100/80 card-hover h-full">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0B1F3B] flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:shadow-[#00B8FF]/10 transition-all duration-300">
+                    <Icon className="w-6 h-6 text-[#00B8FF]" />
+                  </div>
+                  <h3 className="font-semibold text-[#111827] text-lg mb-2">{item.label}</h3>
+                  <p className="text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
+
+                  {/* Connection indicator */}
+                  {i < connectors.length - 1 && (
+                    <div className="hidden lg:flex absolute top-1/2 -right-3 items-center">
+                      <div className="w-6 h-px bg-gradient-to-r from-[#00B8FF]/20 to-transparent" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#00B8FF]/20" />
+                    </div>
+                  )}
                 </div>
-                <h3 className="font-semibold text-[#111827] text-lg mb-2">{item.label}</h3>
-                <p className="text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
-                {/* Connection line to next */}
-                {i < connectors.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-3 w-6 border-t-2 border-dashed border-[#00B8FF]/20" />
-                )}
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
-        {/* Visual: Integration flow */}
-        <div className="mt-12 p-8 rounded-2xl bg-[#0B1F3B] text-white text-center">
-          <p className="text-lg font-medium mb-2">
-            Core Promise
-          </p>
-          <p className="text-2xl lg:text-3xl font-bold text-[#00B8FF]">
-            Turn business operations into intelligent systems that run faster, cheaper, and smarter.
-          </p>
-        </div>
+        {/* Core Promise Banner */}
+        <AnimatedSection delay={0.3} className="mt-14">
+          <div className="relative p-10 lg:p-14 rounded-2xl bg-[#0B1F3B] text-center overflow-hidden noise-overlay">
+            {/* Background glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-[#00B8FF]/10 rounded-full blur-[80px]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3B] via-[#0B1F3B]/95 to-[#00B8FF]/5" />
+
+            <div className="relative">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-white/50 mb-3">
+                Core Promise
+              </p>
+              <p className="text-2xl lg:text-4xl font-bold text-white leading-snug max-w-3xl mx-auto">
+                Turn business operations into{' '}
+                <span className="text-[#00B8FF] text-glow">intelligent systems</span>{' '}
+                that run faster, cheaper, and smarter.
+              </p>
+            </div>
+          </div>
+        </AnimatedSection>
       </div>
     </section>
   );

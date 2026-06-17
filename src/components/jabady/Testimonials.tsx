@@ -1,0 +1,130 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Quote, Star } from 'lucide-react';
+import { AnimatedSection, SectionLabel } from './AnimatedSection';
+
+const testimonials = [
+  {
+    quote: 'Jabady transformed our entire operation. What used to take our team 20 hours a week now runs automatically. The ROI was visible within the first month.',
+    name: 'Sarah Mitchell',
+    title: 'CEO, TechScale Solutions',
+    industry: 'SaaS',
+    rating: 5,
+  },
+  {
+    quote: 'Their AI chatbot deployment reduced our support costs by 70% and actually improved customer satisfaction scores. The team understood our business before writing a single line of code.',
+    name: 'David Chen',
+    title: 'COO, MediCare Plus',
+    industry: 'Healthcare',
+    rating: 5,
+  },
+  {
+    quote: 'We went from manual lead tracking in spreadsheets to a fully automated sales pipeline. Our conversion rate tripled and our sales team finally focuses on closing, not data entry.',
+    name: 'Amara Johnson',
+    title: 'VP Sales, PropertyHub',
+    industry: 'Real Estate',
+    rating: 5,
+  },
+  {
+    quote: 'The automation systems Jabady built for our e-commerce operation handle everything from order processing to customer follow-ups. We scaled 4x without adding a single team member.',
+    name: 'Michael Torres',
+    title: 'Founder, ShopWave',
+    industry: 'E-commerce',
+    rating: 5,
+  },
+];
+
+export default function Testimonials() {
+  const [current, setCurrent] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % testimonials.length);
+    }, 6000);
+    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+  }, []);
+
+  const goTo = (index: number) => {
+    setCurrent(index);
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % testimonials.length);
+    }, 6000);
+  };
+
+  return (
+    <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px]" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+          <SectionLabel>Testimonials</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+            Trusted by Growing Businesses
+          </h2>
+          <p className="text-lg text-[#6B7280] leading-relaxed">
+            Real results from real clients. Our partners see measurable impact within weeks, not months.
+          </p>
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.2}>
+          <div className="max-w-4xl mx-auto">
+            <div className="relative p-8 lg:p-12 rounded-2xl bg-[#F5F7FA] border border-gray-100">
+              <Quote className="absolute top-6 left-8 w-10 h-10 text-[#00B8FF]/10" />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  {/* Stars */}
+                  <div className="flex gap-1 mb-6">
+                    {[...Array(testimonials[current].rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-[#00B8FF] text-[#00B8FF]" />
+                    ))}
+                  </div>
+
+                  <blockquote className="text-xl lg:text-2xl font-medium text-[#0B1F3B] leading-relaxed mb-8">
+                    &ldquo;{testimonials[current].quote}&rdquo;
+                  </blockquote>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-semibold text-[#111827]">{testimonials[current].name}</p>
+                      <p className="text-sm text-[#6B7280]">{testimonials[current].title}</p>
+                    </div>
+                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#00B8FF]/10 text-[#00B8FF]">
+                      {testimonials[current].industry}
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Navigation dots */}
+            <div className="flex items-center justify-center gap-3 mt-8">
+              {testimonials.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => goTo(i)}
+                  className={`transition-all duration-300 rounded-full ${
+                    i === current
+                      ? 'w-8 h-2 bg-[#00B8FF]'
+                      : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
+                  }`}
+                  aria-label={`Go to testimonial ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
+      </div>
+    </section>
+  );
+}

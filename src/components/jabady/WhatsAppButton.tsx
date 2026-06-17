@@ -1,23 +1,50 @@
 'use client';
 
-import { MessageSquare } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MessageSquare, X } from 'lucide-react';
+import { useState } from 'react';
 
 export default function WhatsAppButton() {
+  const [showTooltip, setShowTooltip] = useState(true);
+
   return (
-    <a
-      href="https://wa.me/1234567890"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 hover:scale-110 transition-all duration-300 group"
-      aria-label="Chat on WhatsApp"
-    >
-      <MessageSquare className="w-6 h-6 text-white" />
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
       {/* Tooltip */}
-      <span className="absolute right-full mr-3 px-3 py-1.5 bg-[#0B1F3B] text-white text-xs font-medium rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-        Chat with us
-      </span>
-      {/* Pulse ring */}
-      <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20" />
-    </a>
+      <AnimatePresence>
+        {showTooltip && (
+          <motion.div
+            initial={{ opacity: 0, x: 10, scale: 0.9 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 10, scale: 0.9 }}
+            className="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-white rounded-xl shadow-xl shadow-black/10 border border-gray-100"
+          >
+            <p className="text-sm font-medium text-[#0B1F3B] whitespace-nowrap">
+              Need help? Chat with us
+            </p>
+            <button
+              onClick={() => setShowTooltip(false)}
+              className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+            >
+              <X className="w-3 h-3 text-gray-500" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Button */}
+      <motion.a
+        href="https://wa.me/1234567890"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:shadow-[#25D366]/40 transition-shadow duration-300 relative"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+        aria-label="Chat on WhatsApp"
+      >
+        <MessageSquare className="w-6 h-6 text-white" />
+        {/* Pulse ring */}
+        <span className="absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping" />
+      </motion.a>
+    </div>
   );
 }
