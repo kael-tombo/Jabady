@@ -6,6 +6,7 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ScrollState } from './useScrollTracker';
 import type { CursorState } from './useCursorTracker';
+import type { SceneData } from './SceneData';
 
 /**
  * CivetModelLoader — GLB-ready model loader with procedural fallback
@@ -42,10 +43,12 @@ interface CivetProps {
   quality: 'high' | 'medium' | 'low';
   /** External ref to the civet's group — used by CivetTrail */
   civetGroupRef?: React.RefObject<THREE.Group | null>;
+  /** Shared scene data — provides transition state */
+  sceneData?: React.MutableRefObject<SceneData>;
 }
 
 // ─── Procedural Civet Component ──────────────────────────────────
-function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: CivetProps) {
+function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sceneData }: CivetProps) {
   const internalGroupRef = useRef<THREE.Group>(null);
   // Use external ref if provided, otherwise use internal
   const groupRef = (civetGroupRef as React.RefObject<THREE.Group>) || internalGroupRef;
@@ -77,6 +80,7 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: C
     tailWave: 0,
     locomotionBlend: 0,
     lookAroundPhase: 0,
+    transitionLeapY: 0,
   });
 
   // Pre-allocated vectors to avoid per-frame GC pressure
@@ -271,6 +275,42 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: C
     if (leftEyeRef.current) (leftEyeRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = eyeIntensity + eyePulse;
     if (rightEyeRef.current) (rightEyeRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = eyeIntensity + eyePulse;
     if (noseRef.current) (noseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.1 + Math.sin(elapsed * 1.5) * 0.05;
+
+    // ─── Page transition leap animation ────────────────────────
+    if (sceneData) {
+      const transition = sceneData.current.transition;
+      if (transition.isTransitioning) {
+        const t = transition.progress;
+        if (transition.phase === 'crouch') {
+          // Compress down
+          anim.transitionLeapY = -t * 0.3;
+          if (bodyRef.current) bodyRef.current.scale.y = 1 - t * 0.2;
+        } else if (transition.phase === 'leap') {
+          // Launch upward
+          const leapT = (t - 0.25) / 0.375;
+          anim.transitionLeapY = -0.3 + leapT * 1.5;
+          if (bodyRef.current) bodyRef.current.scale.y = 1 + leapT * 0.1;
+        } else if (transition.phase === 'land') {
+          // Settle back down
+          const landT = (t - 0.625) / 0.375;
+          anim.transitionLeapY = 1.2 * (1 - landT);
+          if (bodyRef.current) bodyRef.current.scale.y = 1.1 - landT * 0.1;
+        }
+      } else {
+        // Settle transition leap
+        anim.transitionLeapY *= 0.9;
+        if (bodyRef.current && Math.abs(bodyRef.current.scale.y - 1) > 0.001) {
+          bodyRef.current.scale.y += (1 - bodyRef.current.scale.y) * dt * 5;
+        }
+      }
+
+      // Apply transition leap offset
+      if (groupRef.current && Math.abs(anim.transitionLeapY) > 0.001) {
+        groupRef.current.position.y = anim.transitionLeapY;
+      } else if (groupRef.current) {
+        groupRef.current.position.y = 0;
+      }
+    }
 
     // ─── Section-aware pathing ──────────────────────────────
     if (groupRef.current && scroll) {
