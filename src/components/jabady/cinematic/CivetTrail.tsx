@@ -15,11 +15,12 @@ import * as THREE from 'three';
  * - When idle, trail dissipates; when galloping, trail intensifies
  *
  * Max 80 concurrent particles for performance.
+ * Handles null civetRef gracefully — no trail when ref is null.
  */
 
 interface CivetTrailProps {
-  /** The civet's group ref — trail follows this */
-  civetRef: React.RefObject<THREE.Group>;
+  /** The civet's group ref — trail follows this. May be null on first render. */
+  civetRef: React.RefObject<THREE.Group | null> | React.MutableRefObject<THREE.Group | null>;
   quality: 'high' | 'medium' | 'low';
 }
 
@@ -41,7 +42,6 @@ export default function CivetTrail({ civetRef, quality }: CivetTrailProps) {
   // Particle positions buffer (pre-allocated)
   const positions = useMemo(() => new Float32Array(maxParticles * 3), [maxParticles]);
   const sizes = useMemo(() => new Float32Array(maxParticles), [maxParticles]);
-  const opacities = useMemo(() => new Float32Array(maxParticles), [maxParticles]);
 
   const geometry = useMemo(() => {
     const geo = new THREE.BufferGeometry();
@@ -62,38 +62,84 @@ export default function CivetTrail({ civetRef, quality }: CivetTrailProps) {
     });
   }, []);
 
+  // Track last known civet position for speed estimation
+  const lastCivetPos = useRef<THREE.Vector3 | null>(null);
+
+  // Pre-allocated vectors to avoid per-frame GC pressure
+  const _tempWorldPos = useMemo(() => new THREE.Vector3(), []);
+  const _tailOffset = useMemo(() => new THREE.Vector3(), []);
+
   useFrame((state, delta) => {
-    if (!civetRef.current || !pointsRef.current) return;
+    if (!pointsRef.current) return;
 
     const dt = Math.min(delta, 0.05);
-    const elapsed = state.clock.elapsedTime;
     const particles = particlesRef.current;
 
-    // Get civet world position
-    const civetWorldPos = new THREE.Vector3();
-    civetRef.current.getWorldPosition(civetWorldPos);
+    // Null-check the civet ref — skip spawning if ref not yet assigned
+    const civetObj = civetRef.current;
+    if (!civetObj) {
+      // Still update existing particles even if civet is null
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) {
+          particles.splice(i, 1);
+          continue;
+        }
+        p.position.x += p.velocity.x * dt;
+        p.position.y += p.velocity.y * dt;
+        p.position.z += p.velocity.z * dt;
+        p.velocity.multiplyScalar(0.95);
+      }
 
-    // Estimate civet speed from frame delta
-    const civetSpeed = Math.sqrt(
-      civetRef.current.position.x ** 2 + civetRef.current.position.z ** 2
-    );
+      // Update buffer
+      const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < maxParticles; i++) {
+        if (i < particles.length) {
+          const p = particles[i];
+          positions[i * 3] = p.position.x;
+          positions[i * 3 + 1] = p.position.y;
+          positions[i * 3 + 2] = p.position.z;
+        } else {
+          positions[i * 3] = 0;
+          positions[i * 3 + 1] = -100;
+          positions[i * 3 + 2] = 0;
+          sizes[i] = 0;
+        }
+      }
+      posAttr.needsUpdate = true;
+      return;
+    }
+
+    // Get civet world position (reusing pre-allocated vector)
+    civetObj.getWorldPosition(_tempWorldPos);
+
+    // Estimate civet speed from position delta
+    let civetSpeed = 0;
+    if (lastCivetPos.current) {
+      civetSpeed = _tempWorldPos.distanceTo(lastCivetPos.current) / Math.max(dt, 0.001);
+      // Update last position in-place
+      lastCivetPos.current.copy(_tempWorldPos);
+    } else {
+      lastCivetPos.current = _tempWorldPos.clone();
+    }
 
     // Spawn new particles based on speed
     spawnTimer.current += dt;
-    const spawnInterval = civetSpeed > 0.5 ? 0.02 : 0.08; // More particles when moving
+    const spawnInterval = civetSpeed > 0.5 ? 0.02 : 0.08;
 
     if (spawnTimer.current > spawnInterval && particles.length < maxParticles) {
       spawnTimer.current = 0;
 
-      // Spawn at tail position (behind the civet)
-      const tailOffset = new THREE.Vector3(-0.8, 0.5, 0);
-      tailOffset.applyQuaternion(civetRef.current.quaternion);
+      // Spawn at tail position (reusing pre-allocated vector)
+      _tailOffset.set(-0.8, 0.5, 0);
+      _tailOffset.applyQuaternion(civetObj.quaternion);
 
       particles.push({
         position: new THREE.Vector3(
-          civetWorldPos.x + tailOffset.x + (Math.random() - 0.5) * 0.3,
-          civetWorldPos.y + tailOffset.y + Math.random() * 0.2,
-          civetWorldPos.z + tailOffset.z + (Math.random() - 0.5) * 0.3
+          _tempWorldPos.x + _tailOffset.x + (Math.random() - 0.5) * 0.3,
+          _tempWorldPos.y + _tailOffset.y + Math.random() * 0.2,
+          _tempWorldPos.z + _tailOffset.z + (Math.random() - 0.5) * 0.3
         ),
         velocity: new THREE.Vector3(
           (Math.random() - 0.5) * 0.2,

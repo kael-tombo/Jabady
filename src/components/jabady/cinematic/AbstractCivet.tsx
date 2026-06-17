@@ -41,14 +41,14 @@ interface CivetProps {
   cursorState: React.RefObject<CursorState>;
   quality: 'high' | 'medium' | 'low';
   /** External ref to the civet's group — used by CivetTrail */
-  civetGroupRef?: React.RefObject<THREE.Group>;
+  civetGroupRef?: React.RefObject<THREE.Group | null>;
 }
 
 // ─── Procedural Civet Component ──────────────────────────────────
 function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: CivetProps) {
   const internalGroupRef = useRef<THREE.Group>(null);
   // Use external ref if provided, otherwise use internal
-  const groupRef = civetGroupRef || internalGroupRef;
+  const groupRef = (civetGroupRef as React.RefObject<THREE.Group>) || internalGroupRef;
   const bodyRef = useRef<THREE.Group>(null);
   const headRef = useRef<THREE.Group>(null);
   const leftEarRef = useRef<THREE.Group>(null);
@@ -78,6 +78,9 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: C
     locomotionBlend: 0,
     lookAroundPhase: 0,
   });
+
+  // Pre-allocated vectors to avoid per-frame GC pressure
+  const _tempWorldPos = useMemo(() => new THREE.Vector3(), []);
 
   const materials = useMemo(() => ({
     body: new THREE.MeshStandardMaterial({ color: NAVY, roughness: 0.8, metalness: 0.15, transparent: true, opacity: 0.95 }),
@@ -188,12 +191,11 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef }: C
 
     // Head tracking
     if (cursor && groupRef.current) {
-      const worldPos = new THREE.Vector3();
-      groupRef.current.getWorldPosition(worldPos);
+      groupRef.current.getWorldPosition(_tempWorldPos);
       const targetX = (cursor.x - 0.5) * 20;
       const targetY = (0.5 - cursor.y) * 12;
-      anim.targetHeadRotY = Math.max(-0.7, Math.min(0.7, (targetX - worldPos.x) * 0.25));
-      anim.targetHeadRotX = Math.max(-0.4, Math.min(0.4, (targetY - worldPos.y) * 0.15));
+      anim.targetHeadRotY = Math.max(-0.7, Math.min(0.7, (targetX - _tempWorldPos.x) * 0.25));
+      anim.targetHeadRotX = Math.max(-0.4, Math.min(0.4, (targetY - _tempWorldPos.y) * 0.15));
     }
 
     if (newState === 'idle' && !isObserving) {

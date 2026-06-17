@@ -23,11 +23,16 @@ import { useSectionReveals } from './useSectionReveals';
  * 1. 7-light cinematic rig (mood-adaptive per page)
  * 2. Section-aware camera with cursor parallax
  * 3. Sky dome, forest, civet, particles, ground pools
- * 4. CivetTrail — 3D Electric Blue particle trail
- * 5. Bloom + DoF + vignette post-processing
- * 6. GSAP-enhanced scroll tracking with section detection
- * 7. Environment mood system (page-specific lighting)
- * 8. GSAP section reveal animations (HTML content)
+ * 4. Reflective obsidian terrain with shader-based ripples
+ * 5. Volumetric god rays through forest canopy
+ * 6. Cursor-ground interaction (Electric Blue glow pool)
+ * 7. Falling leaf particles
+ * 8. Terrain ripple system (civet footstep impact)
+ * 9. CivetTrail — 3D Electric Blue particle trail
+ * 10. Bloom + DoF + vignette post-processing
+ * 11. GSAP-enhanced scroll tracking with section detection
+ * 12. Environment mood system (page-specific lighting)
+ * 13. GSAP section reveal animations (HTML content)
  */
 function Scene() {
   const scrollState = useScrollTracker();
@@ -40,6 +45,9 @@ function Scene() {
   scrollRef.current = scrollState.current;
   cursorRef.current = cursorState.current;
 
+  // Track civet world position for terrain ripples
+  const civetWorldPos = useRef<THREE.Vector3>(new THREE.Vector3());
+
   // Page-specific mood
   const [currentMood, setCurrentMood] = useState<string>('home');
   useEffect(() => {
@@ -48,7 +56,6 @@ function Scene() {
       setCurrentMood(mood);
     };
     updateMood();
-    // Listen for route changes
     window.addEventListener('popstate', updateMood);
     const originalPushState = history.pushState;
     history.pushState = function (...args) {
@@ -62,6 +69,11 @@ function Scene() {
   }, []);
 
   const mood = useEnvironmentMood(currentMood as any);
+
+  // Extract cursor position for ground interaction
+  const cursorPos = cursorRef.current
+    ? { x: cursorRef.current.x, y: cursorRef.current.y }
+    : undefined;
 
   return (
     <>
@@ -103,15 +115,20 @@ function Scene() {
       {/* Fog — mood-adaptive */}
       <fog attach="fog" args={[mood.fogColor, mood.fogNear, mood.fogFar]} />
 
-      {/* Environment */}
-      <ForestEnvironment quality={quality.tier} scrollProgress={scrollRef.current?.progress ?? 0} />
+      {/* Environment — now accepts cursor + civet positions */}
+      <ForestEnvironment
+        quality={quality.tier}
+        scrollProgress={scrollRef.current?.progress ?? 0}
+        cursorPosition={cursorPos}
+        civetPosition={civetWorldPos.current}
+      />
 
       {/* Civet */}
       <AbstractCivet scrollState={scrollRef} cursorState={cursorRef} quality={quality.tier} civetGroupRef={civetGroupRef} />
 
       {/* Civet Trail — 3D Electric Blue particle trail */}
       {quality.tier !== 'low' && (
-        <CivetTrail civetRef={civetGroupRef} quality={quality.tier} />
+        <CivetTrail civetRef={civetGroupRef as React.MutableRefObject<THREE.Group | null>} quality={quality.tier} />
       )}
 
       {/* Post-Processing */}
@@ -121,8 +138,6 @@ function Scene() {
     </>
   );
 }
-
-// THREE imported at top of file
 
 /**
  * MobileFallback — CSS-only animated background for mobile/touch

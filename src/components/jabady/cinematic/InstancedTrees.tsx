@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -11,7 +11,7 @@ import * as THREE from 'three';
  * for trunk + wireframe + canopy), this uses THREE.InstancedMesh to render
  * all trees of the same type in a single draw call.
  *
- * Three instance groups:
+ * Five instance groups:
  * 1. Trunks — Dark metallic cylinders
  * 2. Wireframe trunks — Electric Blue wireframe cylinders
  * 3. Canopies — Dark metallic icosahedrons
@@ -19,6 +19,9 @@ import * as THREE from 'three';
  * 5. Canopy glow — Emissive blue icosahedrons
  *
  * This reduces draw calls from ~140 (28 trees × 5 meshes) to just 5.
+ *
+ * Matrices are set via useEffect (not requestAnimationFrame in useMemo)
+ * to ensure reliable, deterministic initialization.
  */
 
 interface TreeData {
@@ -33,10 +36,9 @@ interface InstancedTreesProps {
 }
 
 // Shared geometries (created once, reused for all instances)
-const TRUNK_GEO = new THREE.CylinderGeometry(0.1, 0.18, 1, 6); // Height set per instance
+const TRUNK_GEO = new THREE.CylinderGeometry(0.1, 0.18, 1, 6);
 const TRUNK_WIRE_GEO = new THREE.CylinderGeometry(0.12, 0.2, 1, 6);
-const CANOPY_GEO = new THREE.IcosahedronGeometry(1, 1); // Scale set per instance
-const CANOPY_WIRE_GEO = new THREE.IcosahedronGeometry(1, 1);
+const CANOPY_GEO = new THREE.IcosahedronGeometry(1, 1);
 const CANOPY_GLOW_GEO = new THREE.IcosahedronGeometry(1, 1);
 
 export default function InstancedTrees({ trees, quality }: InstancedTreesProps) {
@@ -81,7 +83,7 @@ export default function InstancedTrees({ trees, quality }: InstancedTreesProps) 
       // Trunk instance — positioned at base, scaled to height
       tempPosition.set(tree.position[0], tree.position[1], tree.position[2]);
       tempQuaternion.identity();
-      tempScale.set(1, tree.height, 1); // Scale Y to tree height
+      tempScale.set(1, tree.height, 1);
       tempMatrix.compose(tempPosition, tempQuaternion, tempScale);
       tM.push(tempMatrix.clone());
 
@@ -108,36 +110,71 @@ export default function InstancedTrees({ trees, quality }: InstancedTreesProps) 
     return { trunkMatrices: tM, canopyMatrices: cM, canopyWireMatrices: cWM, glowMatrices: gM, lightPositions: lP };
   }, [trees]);
 
-  // Set instance matrices on mount
+  // Set instance matrices via useEffect (reliable, not rAF-in-useMemo)
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const canopyRef = useRef<THREE.InstancedMesh>(null);
-  const canopyWireRef = useRef<TREE.InstancedMesh>(null);
+  const canopyWireRef = useRef<THREE.InstancedMesh>(null);
   const glowRef = useRef<THREE.InstancedMesh>(null);
 
-  useMemo(() => {
-    // This will run when refs are assigned
-    const setMatrices = () => {
-      if (trunkRef.current) {
-        trunkMatrices.forEach((m, i) => trunkRef.current!.setMatrixAt(i, m));
-        trunkRef.current.instanceMatrix.needsUpdate = true;
-      }
-      if (canopyRef.current) {
-        canopyMatrices.forEach((m, i) => canopyRef.current!.setMatrixAt(i, m));
-        canopyRef.current.instanceMatrix.needsUpdate = true;
-      }
-      if (canopyWireRef.current) {
-        canopyWireMatrices.forEach((m, i) => canopyWireRef.current!.setMatrixAt(i, m));
-        canopyWireRef.current.instanceMatrix.needsUpdate = true;
-      }
-      if (glowRef.current) {
-        glowMatrices.forEach((m, i) => glowRef.current!.setMatrixAt(i, m));
-        glowRef.current.instanceMatrix.needsUpdate = true;
-      }
-    };
-
-    // Delay to ensure refs are set
-    requestAnimationFrame(setMatrices);
+  useEffect(() => {
+    if (trunkRef.current) {
+      trunkMatrices.forEach((m, i) => trunkRef.current!.setMatrixAt(i, m));
+      trunkRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (canopyRef.current) {
+      canopyMatrices.forEach((m, i) => canopyRef.current!.setMatrixAt(i, m));
+      canopyRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (canopyWireRef.current) {
+      canopyWireMatrices.forEach((m, i) => canopyWireRef.current!.setMatrixAt(i, m));
+      canopyWireRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (glowRef.current) {
+      glowMatrices.forEach((m, i) => glowRef.current!.setMatrixAt(i, m));
+      glowRef.current.instanceMatrix.needsUpdate = true;
+    }
   }, [trunkMatrices, canopyMatrices, canopyWireMatrices, glowMatrices]);
+
+  // Gentle canopy sway on high quality
+  useFrame((state) => {
+    if (quality !== 'high') return;
+    const time = state.clock.elapsedTime;
+
+    if (canopyRef.current && canopyWireRef.current && glowRef.current) {
+      // Subtle breathing — slightly scale canopy instances based on time
+      // This is very lightweight since we only update every few frames
+      if (Math.floor(time * 10) % 3 === 0) return; // Skip 2/3 frames
+
+      trees.forEach((tree, i) => {
+        const sway = 1 + Math.sin(time * 0.5 + tree.position[0] * 0.5) * 0.02;
+        const canopySize = tree.variant === 'sentinel' ? 0.9 : tree.variant === 'bush' ? 0.45 : 0.7;
+
+        const tempMatrix = new THREE.Matrix4();
+        const pos = new THREE.Vector3(
+          tree.position[0],
+          tree.position[1] + tree.height * 0.5,
+          tree.position[2]
+        );
+        const quat = new THREE.Quaternion();
+        const scale = new THREE.Vector3(canopySize * sway, canopySize, canopySize * sway);
+        tempMatrix.compose(pos, quat, scale);
+
+        canopyRef.current!.setMatrixAt(i, tempMatrix);
+
+        const wireScale = new THREE.Vector3(canopySize * 1.05 * sway, canopySize * 1.05, canopySize * 1.05 * sway);
+        tempMatrix.compose(pos, quat, wireScale);
+        canopyWireRef.current!.setMatrixAt(i, tempMatrix);
+
+        const glowScale = new THREE.Vector3(canopySize * 1.15 * sway, canopySize * 1.15, canopySize * 1.15 * sway);
+        tempMatrix.compose(pos, quat, glowScale);
+        glowRef.current!.setMatrixAt(i, tempMatrix);
+      });
+
+      canopyRef.current.instanceMatrix.needsUpdate = true;
+      canopyWireRef.current.instanceMatrix.needsUpdate = true;
+      glowRef.current.instanceMatrix.needsUpdate = true;
+    }
+  });
 
   return (
     <group>
