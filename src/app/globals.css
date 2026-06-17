@@ -512,3 +512,98 @@
   pointer-events: none;
   opacity: 0.4;
 }
+
+/* ==========================================
+   JABADY GLASSMORPHISM — 3D Bleeds Through HTML
+   Content sections with backdrop blur that let
+   the cinematic 3D background bleed through
+   ========================================== */
+.glass-section {
+  background: rgba(2, 8, 16, 0.65);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border: 1px solid rgba(0, 184, 255, 0.08);
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 184, 255, 0.04) 0%,
+    transparent 40%,
+    rgba(11, 31, 59, 0.03) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 184, 255, 0.2),
+    rgba(0, 184, 255, 0.35),
+    rgba(0, 184, 255, 0.2),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Variant: stronger blur for hero sections */
+.glass-section-hero {
+  background: rgba(2, 8, 16, 0.55);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(0, 184, 255, 0.12);
+}
+
+/* Variant: lighter glass for cards */
+.glass-card {
+  background: rgba(5, 12, 23, 0.5);
+  backdrop-filter: blur(8px) saturate(1.2);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  border: 1px solid rgba(0, 184, 255, 0.06);
+  border-radius: 0.75rem;
+  transition: border-color 0.4s var(--ease-jabady), box-shadow 0.4s var(--ease-jabady);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 184, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 184, 255, 0.08), inset 0 1px 0 rgba(0, 184, 255, 0.05);
+}
+
+/* Variant: glass for navigation */
+.glass-nav {
+  background: rgba(2, 8, 16, 0.75);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(0, 184, 255, 0.08);
+}
+
+/* Electric Blue glow accent line */
+.glass-glow-line {
+  position: relative;
+}
+.glass-glow-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 184, 255, 0.5), transparent);
+  border-radius: 1px;
+  filter: blur(1px);
+  pointer-events: none;
+}

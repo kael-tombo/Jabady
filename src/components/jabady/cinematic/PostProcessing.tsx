@@ -27,28 +27,38 @@ export default function CinematicPostProcessing({ enabled, quality, focusDistanc
 
   const bloomIntensity = quality === 'high' ? 1.5 : quality === 'medium' ? 1.0 : 0.6;
 
+  // Build effects array conditionally to avoid TS issues with && in JSX children
+  const effects = [
+    <Bloom
+      key="bloom"
+      intensity={bloomIntensity}
+      luminanceThreshold={0.4}
+      luminanceSmoothing={0.8}
+      mipmapBlur
+      radius={0.8}
+    />,
+    <Vignette
+      key="vignette"
+      offset={0.25}
+      darkness={0.6}
+      blendFunction={BlendFunction.NORMAL}
+    />,
+  ];
+
+  if (quality === 'high') {
+    effects.unshift(
+      <DepthOfField
+        key="dof"
+        focusDistance={0.01}
+        focalLength={0.05}
+        bokehScale={3}
+      />
+    );
+  }
+
   return (
     <EffectComposer multisampling={quality === 'high' ? 4 : 0}>
-      {/* Depth of Field — only on high quality */}
-      {quality === 'high' && (
-        <DepthOfField
-          focusDistance={0.01}
-          focalLength={0.05}
-          bokehScale={3}
-        />
-      )}
-      <Bloom
-        intensity={bloomIntensity}
-        luminanceThreshold={0.4}
-        luminanceSmoothing={0.8}
-        mipmapBlur
-        radius={0.8}
-      />
-      <Vignette
-        offset={0.25}
-        darkness={0.6}
-        blendFunction={BlendFunction.NORMAL}
-      />
+      {effects}
     </EffectComposer>
   );
 }

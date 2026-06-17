@@ -8,12 +8,11 @@ import * as THREE from 'three';
  * CinematicLoader — Premium geometric loading animation
  *
  * Plays while the main scene assets are loading:
- * 1. Three Electric Blue dots pulse in sequence (0-1s)
- * 2. Connecting lines form between them (1-2s)
- * 3. The "A" shape (Jabady logo) constructs (2-3s)
- * 4. Everything dissolves as the main scene fades in (3-3.5s)
+ * 1. Three Electric Blue dots pulse in sequence (0-30%)
+ * 2. Connecting lines form between them (30-70%)
+ * 3. Everything dissolves as the main scene fades in (70-100%)
  *
- * After the loading is complete, the component fades out.
+ * Uses imperative THREE.Line to avoid R3F <line> + <bufferAttribute> TS issues.
  */
 
 interface CinematicLoaderProps {
@@ -24,17 +23,18 @@ interface CinematicLoaderProps {
 export default function CinematicLoader({ progress }: CinematicLoaderProps) {
   const groupRef = useRef<THREE.Group>(null);
   const dotsRef = useRef<THREE.Mesh[]>([]);
-  const linesRef = useRef<THREE.Line[]>([]);
+  const line1Ref = useRef<THREE.Line>(null);
+  const line2Ref = useRef<THREE.Line>(null);
+  const line3Ref = useRef<THREE.Line>(null);
 
   // Node positions for the "A" formation (Jabady logo)
-  // 3 primary nodes + 2 connecting nodes
   const nodePositions = useMemo(() => [
     new THREE.Vector3(0, 0.5, 0),       // Apex
     new THREE.Vector3(-0.4, -0.3, 0),    // Bottom left
     new THREE.Vector3(0.4, -0.3, 0),     // Bottom right
   ], []);
 
-  // Animation phases
+  // Shared materials
   const dotMat = useMemo(() => new THREE.MeshBasicMaterial({
     color: 0x00B8FF,
     transparent: true,
@@ -46,6 +46,37 @@ export default function CinematicLoader({ progress }: CinematicLoaderProps) {
     transparent: true,
     opacity: 0,
   }), []);
+
+  // Create line geometries imperatively (avoids <bufferAttribute> TS errors)
+  const line1Geo = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    const positions = new Float32Array([
+      nodePositions[0].x, nodePositions[0].y, nodePositions[0].z,
+      nodePositions[1].x, nodePositions[1].y, nodePositions[1].z,
+    ]);
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    return geo;
+  }, [nodePositions]);
+
+  const line2Geo = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    const positions = new Float32Array([
+      nodePositions[0].x, nodePositions[0].y, nodePositions[0].z,
+      nodePositions[2].x, nodePositions[2].y, nodePositions[2].z,
+    ]);
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    return geo;
+  }, [nodePositions]);
+
+  const line3Geo = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    const positions = new Float32Array([
+      nodePositions[1].x * 0.5, 0, 0,
+      nodePositions[2].x * 0.5, 0, 0,
+    ]);
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    return geo;
+  }, [nodePositions]);
 
   useFrame((state) => {
     const elapsed = state.clock.elapsedTime;
@@ -71,9 +102,9 @@ export default function CinematicLoader({ progress }: CinematicLoaderProps) {
       });
 
       const lineP = (p - 0.3) / 0.4;
-      linesRef.current.forEach((line) => {
-        if (!line) return;
-        (line.material as THREE.LineBasicMaterial).opacity = lineP * 0.4;
+      [line1Ref, line2Ref, line3Ref].forEach((ref) => {
+        if (!ref.current) return;
+        (ref.current.material as THREE.LineBasicMaterial).opacity = lineP * 0.4;
       });
     }
     // Phase 3 (0.7-1.0): Dissolve out
@@ -87,9 +118,9 @@ export default function CinematicLoader({ progress }: CinematicLoaderProps) {
         dot.scale.setScalar(1 + dissolveP * 0.5);
       });
 
-      linesRef.current.forEach((line) => {
-        if (!line) return;
-        (line.material as THREE.LineBasicMaterial).opacity = fadeOut * 0.4;
+      [line1Ref, line2Ref, line3Ref].forEach((ref) => {
+        if (!ref.current) return;
+        (ref.current.material as THREE.LineBasicMaterial).opacity = fadeOut * 0.4;
       });
 
       if (groupRef.current) {
@@ -112,39 +143,10 @@ export default function CinematicLoader({ progress }: CinematicLoaderProps) {
         </mesh>
       ))}
 
-      {/* Connecting lines (apex to each base) */}
-      {[1, 2].map((targetIdx, i) => (
-        <line key={i} ref={(el) => { if (el) linesRef.current[i] = el; }}>
-          <bufferGeometry>
-            <bufferAttribute
-              attach="attributes-position"
-              count={2}
-              array={new Float32Array([
-                nodePositions[0].x, nodePositions[0].y, nodePositions[0].z,
-                nodePositions[targetIdx].x, nodePositions[targetIdx].y, nodePositions[targetIdx].z,
-              ])}
-              itemSize={3}
-            />
-          </bufferGeometry>
-          <lineBasicMaterial color={0x00B8FF} transparent opacity={0} />
-        </line>
-      ))}
-
-      {/* Crossbar of the "A" */}
-      <line ref={(el) => { if (el) linesRef.current[2] = el; }}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={2}
-            array={new Float32Array([
-              nodePositions[1].x * 0.5, 0, 0,
-              nodePositions[2].x * 0.5, 0, 0,
-            ])}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <lineBasicMaterial color={0x00B8FF} transparent opacity={0} />
-      </line>
+      {/* Connecting lines — imperative THREE.Line avoids <bufferAttribute> TS issues */}
+      <primitive ref={line1Ref} object={new THREE.Line(line1Geo, lineMat)} />
+      <primitive ref={line2Ref} object={new THREE.Line(line2Geo, lineMat.clone())} />
+      <primitive ref={line3Ref} object={new THREE.Line(line3Geo, lineMat.clone())} />
 
       {/* Ambient glow */}
       <pointLight position={[0, 0, 1]} color={0x00B8FF} intensity={0.5} distance={3} />
