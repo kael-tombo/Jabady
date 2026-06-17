@@ -6,6 +6,7 @@ import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
 import Breadcrumbs from '@/components/jabady/Breadcrumbs';
 import ConversionCTA from '@/components/jabady/ConversionCTA';
+import { usePageEnvironment } from '@/hooks/use-environmental-physics';
 import {
   AnimatedSection,
   StaggerContainer,
@@ -201,6 +202,7 @@ const differentiators = [
 // SERVICES PAGE
 // ===========================================================================
 export default function ServicesPage() {
+  usePageEnvironment('services');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);

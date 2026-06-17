@@ -13,6 +13,7 @@ import IndustriesServed from '@/components/jabady/IndustriesServed';
 import ProcessSection from '@/components/jabady/ProcessSection';
 import BusinessImpact from '@/components/jabady/BusinessImpact';
 import CaseStudies from '@/components/jabady/CaseStudies';
+import { usePageEnvironment } from '@/hooks/use-environmental-physics';
 import ROICalculator from '@/components/jabady/ROICalculator';
 import MaturityAssessment from '@/components/jabady/MaturityAssessment';
 import AutomationScanner from '@/components/jabady/AutomationScanner';
@@ -254,6 +255,7 @@ function ExploreMore() {
 }
 
 export default function Home() {
+  usePageEnvironment('home');
   return (
     <div className="min-h-screen flex flex-col">
       <JsonLd />
