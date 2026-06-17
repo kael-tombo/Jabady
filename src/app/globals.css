@@ -41,8 +41,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-  /* Jabady Brand Colors */
   --color-navy: #0B1F3B;
   --color-electric: #00B8FF;
   --color-surface: #F5F7FA;
@@ -98,81 +96,86 @@
 }
 
 /* ==========================================
+   ACCESSIBILITY — Reduced Motion
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: #0B1F3B;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition: top 0.2s;
+}
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid #00B8FF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ==========================================
    ADVANCED ANIMATIONS & EFFECTS
    ========================================== */
 
-/* Floating animation */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-12px); }
 }
 
-/* Gentle pulse glow */
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.3; transform: scale(1); }
   50% { opacity: 0.8; transform: scale(1.05); }
 }
 
-/* Flow dash for SVG lines */
 @keyframes flow-dash {
   0% { stroke-dashoffset: 200; }
   100% { stroke-dashoffset: 0; }
 }
 
-/* Fade in up */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Shimmer effect for loading/premium feel */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 
-/* Gradient shift */
 @keyframes gradient-shift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* Orbit animation for hero nodes */
-@keyframes orbit-slow {
-  from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
-}
-
-@keyframes orbit-medium {
-  from { transform: rotate(120deg) translateX(120px) rotate(-120deg); }
-  to { transform: rotate(480deg) translateX(120px) rotate(-480deg); }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Particle drift */
-@keyframes drift {
-  0% { transform: translateY(0) translateX(0); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
-}
-
-/* Counter tick */
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-float { animation: float 6s ease-in-out infinite; }
-.animate-float-delay { animation: float 6s ease-in-out infinite 2s; }
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 .animate-flow-dash { animation: flow-dash 3s linear infinite; stroke-dasharray: 200; }
-.animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
 .animate-shimmer {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
   background-size: 200% 100%;
@@ -182,38 +185,20 @@
   background-size: 200% 200%;
   animation: gradient-shift 8s ease infinite;
 }
-.animate-orbit-slow { animation: orbit-slow 20s linear infinite; }
-.animate-orbit-medium { animation: orbit-medium 15s linear infinite; }
-.animate-spin-slow { animation: spin-slow 30s linear infinite; }
-
-/* ==========================================
-   MARQUEE / INFINITE SCROLL
-   ========================================== */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 .animate-marquee {
   animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* ==========================================
    CUSTOM SCROLLBAR
    ========================================== */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #F5F7FA;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F5F7FA; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
 /* ==========================================
    GRID PATTERN BACKGROUNDS
@@ -238,7 +223,6 @@
 .card-hover {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px rgba(11, 31, 59, 0.08), 0 0 0 1px rgba(0, 184, 255, 0.1);
@@ -256,7 +240,6 @@
   background: white;
   border-radius: 0.75rem;
 }
-
 .gradient-border::before {
   content: '';
   position: absolute;
@@ -272,10 +255,7 @@
   opacity: 0;
   transition: opacity 0.4s ease;
 }
-
-.gradient-border:hover::before {
-  opacity: 1;
-}
+.gradient-border:hover::before { opacity: 1; }
 
 /* ==========================================
    TEXT EFFECTS
@@ -303,4 +283,11 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
+}
+
+/* ==========================================
+   STAT COUNTER
+   ========================================== */
+.stat-counter {
+  font-variant-numeric: tabular-nums;
 }

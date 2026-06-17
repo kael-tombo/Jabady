@@ -5,27 +5,53 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { MessageSquare, Mail, Phone, Linkedin, Facebook, Instagram, Check, ArrowRight, Send } from 'lucide-react';
+import { MessageSquare, Mail, Phone, Linkedin, Facebook, Instagram, Check, Send, AlertCircle } from 'lucide-react';
 import { AnimatedSection, SectionLabel } from './AnimatedSection';
+import { siteConfig } from '@/data/content';
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', company: '', phone: '', message: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    setError('');
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || 'Something went wrong.');
+        return;
+      }
+
+      setSubmitted(true);
+      setFormData({ name: '', email: '', company: '', phone: '', message: '' });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch {
+      setError('Network error. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <section id="contact" className="py-20 lg:py-28 bg-white relative overflow-hidden" aria-labelledby="contact-heading">
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px] translate-x-1/3 translate-y-1/3" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Contact Us</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
             Start Your Transformation
           </h2>
           <p className="text-lg text-[#6B7280] leading-relaxed">
@@ -36,34 +62,39 @@ export default function ContactSection() {
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Contact Form */}
           <AnimatedSection variant="fadeRight" delay={0.1} className="lg:col-span-3">
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-2">Full Name</label>
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#111827] mb-2">Full Name <span className="text-red-500">*</span></label>
                   <Input
+                    id="contact-name"
                     placeholder="John Smith"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
                     required
+                    aria-required="true"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-2">Email Address</label>
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#111827] mb-2">Email Address <span className="text-red-500">*</span></label>
                   <Input
+                    id="contact-email"
                     type="email"
                     placeholder="john@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
                     required
+                    aria-required="true"
                   />
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-2">Company</label>
+                  <label htmlFor="contact-company" className="block text-sm font-medium text-[#111827] mb-2">Company</label>
                   <Input
+                    id="contact-company"
                     placeholder="Your Company"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -71,8 +102,9 @@ export default function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#111827] mb-2">Phone</label>
+                  <label htmlFor="contact-phone" className="block text-sm font-medium text-[#111827] mb-2">Phone</label>
                   <Input
+                    id="contact-phone"
                     type="tel"
                     placeholder="+1 (555) 000-0000"
                     value={formData.phone}
@@ -82,21 +114,33 @@ export default function ContactSection() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#111827] mb-2">
-                  How can we help?
+                <label htmlFor="contact-message" className="block text-sm font-medium text-[#111827] mb-2">
+                  How can we help? <span className="text-red-500">*</span>
                 </label>
                 <Textarea
+                  id="contact-message"
                   placeholder="Tell us about your project, challenges, and goals..."
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 resize-none rounded-xl bg-[#F5F7FA]/50"
                   required
+                  aria-required="true"
                 />
               </div>
+
+              {/* Error message */}
+              {error && (
+                <div className="flex items-center gap-2 text-red-600 text-sm" role="alert">
+                  <AlertCircle className="w-4 h-4" />
+                  <span>{error}</span>
+                </div>
+              )}
+
               <Button
                 type="submit"
-                className="w-full h-13 py-4 bg-[#0B1F3B] hover:bg-[#0B1F3B]/90 text-white font-semibold rounded-xl text-base shadow-lg shadow-[#0B1F3B]/10 hover:shadow-[#0B1F3B]/20 transition-all duration-300"
+                disabled={loading}
+                className="w-full h-13 py-4 bg-[#0B1F3B] hover:bg-[#0B1F3B]/90 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl text-base shadow-lg shadow-[#0B1F3B]/10 hover:shadow-[#0B1F3B]/20 transition-all duration-300"
               >
                 <AnimatePresence mode="wait">
                   {submitted ? (
@@ -119,7 +163,7 @@ export default function ContactSection() {
                       className="flex items-center gap-2"
                     >
                       <Send className="w-4 h-4" />
-                      Book Free Consultation
+                      {loading ? 'Sending...' : 'Book Free Consultation'}
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -133,33 +177,9 @@ export default function ContactSection() {
               <h3 className="font-semibold text-[#111827] mb-5">Quick Contact</h3>
               <div className="space-y-5">
                 {[
-                  {
-                    icon: MessageSquare,
-                    label: 'WhatsApp',
-                    sublabel: 'Chat with us instantly',
-                    href: 'https://wa.me/1234567890',
-                    bg: 'bg-green-50',
-                    color: 'text-green-600',
-                    hoverBg: 'group-hover:bg-green-100',
-                  },
-                  {
-                    icon: Mail,
-                    label: 'Email',
-                    sublabel: 'contact@jabady.com',
-                    href: 'mailto:contact@jabady.com',
-                    bg: 'bg-blue-50',
-                    color: 'text-blue-600',
-                    hoverBg: 'group-hover:bg-blue-100',
-                  },
-                  {
-                    icon: Phone,
-                    label: 'Phone',
-                    sublabel: '+1 (234) 567-890',
-                    href: 'tel:+1234567890',
-                    bg: 'bg-purple-50',
-                    color: 'text-purple-600',
-                    hoverBg: 'group-hover:bg-purple-100',
-                  },
+                  { icon: MessageSquare, label: 'WhatsApp', sublabel: 'Chat with us instantly', href: siteConfig.whatsapp, bg: 'bg-green-50', color: 'text-green-600' },
+                  { icon: Mail, label: 'Email', sublabel: siteConfig.email, href: `mailto:${siteConfig.email}`, bg: 'bg-blue-50', color: 'text-blue-600' },
+                  { icon: Phone, label: 'Phone', sublabel: siteConfig.phone, href: siteConfig.phoneHref, bg: 'bg-purple-50', color: 'text-purple-600' },
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -170,7 +190,7 @@ export default function ContactSection() {
                       rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                       className="flex items-center gap-4 text-[#111827] hover:text-[#00B8FF] transition-colors group"
                     >
-                      <div className={`w-11 h-11 rounded-xl ${item.bg} ${item.hoverBg} flex items-center justify-center transition-colors`}>
+                      <div className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center transition-colors`}>
                         <Icon className={`w-5 h-5 ${item.color}`} />
                       </div>
                       <div>
@@ -188,22 +208,19 @@ export default function ContactSection() {
               <h3 className="font-semibold mb-4 relative">Follow Us</h3>
               <div className="flex gap-2.5 relative">
                 {[
-                  { icon: Linkedin, label: 'LinkedIn', href: '#' },
-                  { icon: Facebook, label: 'Facebook', href: '#' },
-                  { icon: Instagram, label: 'Instagram', href: '#' },
-                  { icon: MessageSquare, label: 'WhatsApp', href: 'https://wa.me/1234567890' },
+                  { icon: Linkedin, label: 'LinkedIn', href: siteConfig.social.linkedin },
+                  { icon: Facebook, label: 'Facebook', href: siteConfig.social.facebook },
+                  { icon: Instagram, label: 'Instagram', href: siteConfig.social.instagram },
                 ].map((social, i) => {
                   const Icon = social.icon;
                   return (
                     <a
                       key={i}
                       href={social.href}
-                      target={social.href.startsWith('http') ? '_blank' : undefined}
-                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center hover:bg-[#00B8FF]/20 transition-all duration-300 hover:shadow-lg hover:shadow-[#00B8FF]/10"
+                      className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center hover:bg-[#00B8FF]/20 transition-all duration-300"
                       aria-label={social.label}
                     >
-                      <Icon className="w-4 h-4 text-white/60 hover:text-white" />
+                      <Icon className="w-4 h-4 text-white/60" />
                     </a>
                   );
                 })}
@@ -211,7 +228,7 @@ export default function ContactSection() {
             </div>
 
             {/* Response time badge */}
-            <div className="flex items-center gap-3 p-4 rounded-2xl border border-green-100 bg-green-50/50">
+            <div className="flex items-center gap-3 p-4 rounded-2xl border border-green-100 bg-green-50/50" role="status">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
               <p className="text-sm text-green-800 font-medium">
                 Average response time: under 24 hours
