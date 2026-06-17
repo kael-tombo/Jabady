@@ -16,9 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jabady Consulting — AI, Automation & Digital Transformation",
+  title: {
+    default: "Jabady Consulting — AI, Automation & Digital Transformation",
+    template: "%s | Jabady Consulting",
+  },
   description:
-    "We help companies transform operations using AI, automation, data, and modern software systems. Build intelligent systems that automate your business.",
+    "We help companies transform operations using AI, automation, data, and modern software systems. Build intelligent systems that automate your business. 40-70% cost reduction. 3-5x productivity gains.",
   keywords: [
     "AI consulting",
     "automation",
@@ -31,23 +34,47 @@ export const metadata: Metadata = {
     "DevOps",
     "workflow automation",
     "Jabady Consulting",
+    "AI automation",
+    "n8n automation",
+    "generative AI",
+    "predictive analytics",
+    "cloud infrastructure",
+    "business automation Africa",
   ],
   authors: [{ name: "Jabady Consulting" }],
+  creator: "Jabady Consulting",
+  publisher: "Jabady Consulting",
+  metadataBase: new URL("https://jabady.com"),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/logo.svg",
   },
   openGraph: {
     title: "Jabady Consulting — AI, Automation & Digital Transformation",
     description:
-      "Build intelligent systems that automate your business. End-to-end digital transformation for SMEs and enterprises.",
+      "Build intelligent systems that automate your business. End-to-end digital transformation for SMEs and enterprises. 40-70% cost reduction.",
     siteName: "Jabady Consulting",
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "Jabady Consulting — AI, Automation & Digital Transformation",
     description:
-      "Build intelligent systems that automate your business.",
+      "Build intelligent systems that automate your business. AI, automation, and digital transformation consulting.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

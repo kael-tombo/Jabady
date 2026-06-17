@@ -13,13 +13,17 @@ import IndustriesServed from '@/components/jabady/IndustriesServed';
 import ProcessSection from '@/components/jabady/ProcessSection';
 import BusinessImpact from '@/components/jabady/BusinessImpact';
 import CaseStudies from '@/components/jabady/CaseStudies';
+import ROICalculator from '@/components/jabady/ROICalculator';
+import MaturityAssessment from '@/components/jabady/MaturityAssessment';
 import FAQSection from '@/components/jabady/FAQSection';
-import FinalCTA from '@/components/jabady/FinalCTA';
-import ContactSection from '@/components/jabady/ContactSection';
+import ConversionCTA from '@/components/jabady/ConversionCTA';
 import Footer from '@/components/jabady/Footer';
 import WhatsAppButton from '@/components/jabady/WhatsAppButton';
 import BackToTop from '@/components/jabady/BackToTop';
-import { siteConfig } from '@/data/content';
+import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSection';
+import { siteConfig, serviceCategories, solutions } from '@/data/content';
+import { ArrowRight, ArrowUpRight, Sparkles, Users, Zap, TrendingUp, Globe, Shield, Brain } from 'lucide-react';
+import Link from 'next/link';
 
 function JsonLd() {
   const structuredData = {
@@ -54,14 +58,10 @@ function JsonLd() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Digital Transformation Services',
-      itemListElement: [
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI & Intelligent Systems' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Machine Learning & Predictive Analytics' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Automation & Workflow Engineering' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Data Engineering & Architecture' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Business Intelligence & Analytics' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Software Engineering & SaaS Platforms' } },
-      ],
+      itemListElement: serviceCategories.slice(0, 8).map(cat => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: cat.title },
+      })),
     },
   };
 
@@ -79,6 +79,179 @@ function JsonLd() {
   );
 }
 
+/* Quick Solutions Preview Section */
+function SolutionsPreview() {
+  return (
+    <section className="py-20 bg-[#F5F7FA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection variant="fadeUp">
+          <div className="text-center mb-12">
+            <SectionLabel>Solutions</SectionLabel>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3B] tracking-tight mb-4">
+              Complete Transformation <span className="text-gradient">Solutions</span>
+            </h2>
+            <p className="text-lg text-[#6B7280] max-w-2xl mx-auto">
+              End-to-end transformation systems — not just consulting, but fully engineered solutions that deliver measurable results from day one.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {solutions.slice(0, 3).map((sol, i) => (
+            <AnimatedSection key={sol.id} variant="fadeUp" delay={i * 0.1}>
+              <div className="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+                <div className="w-12 h-12 rounded-xl bg-[#0B1F3B]/[0.04] flex items-center justify-center mb-4">
+                  <Sparkles className="w-6 h-6 text-[#00B8FF]" />
+                </div>
+                <span className="text-xs font-semibold text-[#00B8FF] uppercase tracking-wider mb-2">{sol.category}</span>
+                <h3 className="text-xl font-bold text-[#0B1F3B] mb-3">{sol.title}</h3>
+                <p className="text-sm text-[#6B7280] leading-relaxed mb-4 flex-1">{sol.desc}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {sol.outcomes.slice(0, 2).map((outcome, j) => (
+                    <span key={j} className="text-xs px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full font-medium">
+                      {outcome}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href={`/solutions#${sol.id}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3B] hover:text-[#00B8FF] transition-colors"
+                >
+                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <Link
+            href="/solutions"
+            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0B1F3B] text-[#0B1F3B] font-semibold rounded-lg hover:bg-[#0B1F3B] hover:text-white transition-all duration-300"
+          >
+            View All Solutions
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Why Jabady Section */
+function WhyJabady() {
+  const differentiators = [
+    {
+      icon: Brain,
+      title: 'Strategy + Technology + Execution',
+      desc: 'We don\'t just advise — we architect, build, deploy, and optimize. Every engagement delivers working systems, not just slide decks and recommendations that gather dust on shelves.',
+    },
+    {
+      icon: Users,
+      title: 'Not an Agency. Not Freelancers.',
+      desc: 'We are a transformation partner with a dedicated team of AI specialists, automation architects, data engineers, and software developers who collaborate to deliver integrated solutions.',
+    },
+    {
+      icon: Zap,
+      title: 'Speed to Value',
+      desc: 'Our 5-phase methodology delivers measurable results in weeks, not months. Most clients see ROI within the first 1-3 months, with full transformation completed in 4-10 weeks.',
+    },
+    {
+      icon: TrendingUp,
+      title: 'Proven at Scale',
+      desc: '50+ businesses transformed, 200+ automations deployed, 40-70% cost reductions delivered. Our track record speaks for itself — every project is designed for measurable outcomes.',
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection variant="fadeUp">
+          <div className="text-center mb-12">
+            <SectionLabel>Why Jabady</SectionLabel>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3B] tracking-tight mb-4">
+              Your Transformation <span className="text-gradient">Partner</span>
+            </h2>
+            <p className="text-lg text-[#6B7280] max-w-2xl mx-auto">
+              We combine the strategic depth of McKinsey with the technical execution of a world-class engineering team. Not just advice — real, working systems.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {differentiators.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <AnimatedSection key={i} variant="fadeUp" delay={i * 0.1}>
+                <div className="flex gap-5 p-6 rounded-xl bg-[#F5F7FA] hover:bg-white hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
+                  <div className="w-14 h-14 rounded-xl bg-[#0B1F3B] flex items-center justify-center flex-shrink-0 group-hover:bg-[#00B8FF] transition-colors duration-300">
+                    <Icon className="w-7 h-7 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-[#0B1F3B] mb-2">{item.title}</h3>
+                    <p className="text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              </AnimatedSection>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Explore Pages CTA Section */
+function ExploreMore() {
+  const pages = [
+    { label: 'About Us', desc: 'Our story, team & values', href: '/about', icon: Users },
+    { label: 'Services', desc: '11 service categories', href: '/services', icon: Brain },
+    { label: 'Industries', desc: '10 industry verticals', href: '/industries', icon: Globe },
+    { label: 'Solutions', desc: '6 transformation solutions', href: '/solutions', icon: Zap },
+    { label: 'Case Studies', desc: 'Real results & impact', href: '/case-studies', icon: TrendingUp },
+    { label: 'Resources', desc: 'Guides, tools & templates', href: '/resources', icon: Shield },
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection variant="fadeUp">
+          <div className="text-center mb-12">
+            <SectionLabel>Explore</SectionLabel>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3B] tracking-tight mb-4">
+              Dive <span className="text-gradient">Deeper</span>
+            </h2>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {pages.map((page, i) => {
+            const Icon = page.icon;
+            return (
+              <AnimatedSection key={page.href} variant="fadeUp" delay={i * 0.05}>
+                <Link
+                  href={page.href}
+                  className="group flex flex-col items-center text-center p-6 rounded-xl bg-[#F5F7FA] hover:bg-[#0B1F3B] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#0B1F3B]/[0.06] group-hover:bg-[#00B8FF]/20 flex items-center justify-center mb-3 transition-colors duration-300">
+                    <Icon className="w-6 h-6 text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors duration-300" />
+                  </div>
+                  <span className="text-sm font-bold text-[#0B1F3B] group-hover:text-white transition-colors duration-300 mb-1">
+                    {page.label}
+                  </span>
+                  <span className="text-xs text-[#6B7280] group-hover:text-white/50 transition-colors duration-300">
+                    {page.desc}
+                  </span>
+                </Link>
+              </AnimatedSection>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -92,14 +265,18 @@ export default function Home() {
         <ServicesGrid />
         <AutomationShowcase />
         <AICapabilities />
+        <SolutionsPreview />
         <Testimonials />
         <IndustriesServed />
         <ProcessSection />
         <BusinessImpact />
+        <WhyJabady />
         <CaseStudies />
+        <ROICalculator />
+        <MaturityAssessment />
         <FAQSection />
-        <FinalCTA />
-        <ContactSection />
+        <ExploreMore />
+        <ConversionCTA />
       </main>
       <Footer />
       <WhatsAppButton />

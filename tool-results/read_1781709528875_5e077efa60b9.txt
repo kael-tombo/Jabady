@@ -1,0 +1,302 @@
+   286→export const industries: Industry[] = [
+   287→  {
+   288→    id: 'ecommerce',
+   289→    icon: 'ShoppingBag',
+   290→    label: 'E-Commerce',
+   291→    desc: 'Automated storefronts, inventory management, and customer journey optimization',
+   292→    challenges: ['Cart abandonment and lost revenue', 'Manual inventory tracking across channels', 'Slow order fulfillment and shipping', 'Disconnected marketing and sales data', 'No personalized customer experience at scale'],
+   293→    solutions: ['Automated order processing and fulfillment', 'AI-powered product recommendations', 'Real-time inventory sync across channels', 'Automated abandoned cart recovery', 'Customer journey analytics and optimization'],
+   294→    stats: [{ label: 'Cart Recovery', value: '+35%' }, { label: 'Order Speed', value: '3x Faster' }, { label: 'Revenue Growth', value: '+45%' }],
+   295→  },
+   296→  {
+   297→    id: 'real-estate',
+   298→    icon: 'Home',
+   299→    label: 'Real Estate',
+   300→    desc: 'Lead management, property matching algorithms, and deal flow automation',
+   301→    challenges: ['Leads lost between channels', 'Manual property matching and scheduling', 'No automated follow-up sequences', 'Paper-heavy transaction processes', 'Inconsistent client communication'],
+   302→    solutions: ['Multi-channel lead capture automation', 'AI property matching and recommendations', 'Automated showing scheduling and follow-ups', 'Digital transaction management', 'Client journey automation from inquiry to close'],
+   303→    stats: [{ label: 'Lead Response', value: '< 5 min' }, { label: 'Conversion Rate', value: '+40%' }, { label: 'Deal Closure', value: '2x Faster' }],
+   304→  },
+   305→  {
+   306→    id: 'healthcare',
+   307→    icon: 'Heart',
+   308→    label: 'Healthcare',
+   309→    desc: 'Patient workflow automation, data compliance, and operational intelligence',
+   310→    challenges: ['Manual patient intake and scheduling', 'Compliance and regulatory complexity', 'Disconnected clinical and administrative systems', 'Slow reporting and quality metrics tracking', 'High administrative overhead costs'],
+   311→    solutions: ['Automated patient intake and scheduling', 'HIPAA-compliant data management systems', 'Integrated clinical-administrative workflows', 'Real-time quality and compliance dashboards', 'AI-powered administrative task automation'],
+   312→    stats: [{ label: 'Admin Reduction', value: '60%' }, { label: 'Compliance', value: '100%' }, { label: 'Patient Wait', value: '-50%' }],
+   313→  },
+   314→  {
+   315→    id: 'education',
+   316→    icon: 'GraduationCap',
+   317→    label: 'Education',
+   318→    desc: 'Learning platforms, student management systems, and enrollment analytics',
+   319→    challenges: ['Manual enrollment and registration', 'No personalized learning paths', 'Administrative overhead consuming resources', 'Disconnected student data across systems', 'Limited engagement tracking and analytics'],
+   320→    solutions: ['Automated enrollment and onboarding', 'AI-powered personalized learning recommendations', 'Administrative workflow automation', 'Unified student data platform', 'Engagement analytics and early intervention systems'],
+   321→    stats: [{ label: 'Enrollment Speed', value: '4x Faster' }, { label: 'Admin Savings', value: '45%' }, { label: 'Engagement', value: '+55%' }],
+   322→  },
+   323→  {
+   324→    id: 'finance',
+   325→    icon: 'DollarSign',
+   326→    label: 'Finance',
+   327→    desc: 'Risk modeling, compliance automation, and real-time reporting systems',
+   328→    challenges: ['Manual risk assessment and scoring', 'Complex compliance requirements', 'Slow financial reporting cycles', 'Fraud detection gaps and blind spots', 'Disconnected financial systems'],
+   329→    solutions: ['Automated risk scoring and monitoring', 'Compliance automation and audit trails', 'Real-time financial dashboards and reporting', 'AI-powered fraud detection systems', 'Unified financial data platform'],
+   330→    stats: [{ label: 'Risk Detection', value: '+80%' }, { label: 'Report Time', value: '-70%' }, { label: 'Compliance', value: '100%' }],
+   331→  },
+   332→  {
+   333→    id: 'logistics',
+   334→    icon: 'Truck',
+   335→    label: 'Logistics & Supply Chain',
+   336→    desc: 'Route optimization, real-time tracking, and warehouse automation',
+   337→    challenges: ['Inefficient route planning and dispatching', 'No real-time shipment visibility', 'Manual warehouse operations', 'Demand forecasting inaccuracies', 'Disconnected supply chain data'],
+   338→    solutions: ['AI-optimized route planning and dispatch', 'Real-time shipment tracking and alerts', 'Warehouse automation and inventory management', 'Demand forecasting with ML models', 'Unified supply chain data platform'],
+   339→    stats: [{ label: 'Delivery Speed', value: '+30%' }, { label: 'Cost Savings', value: '40%' }, { label: 'Accuracy', value: '99.5%' }],
+   340→  },
+   341→  {
+   342→    id: 'manufacturing',
+   343→    icon: 'Factory',
+   344→    label: 'Manufacturing',
+   345→    desc: 'Production monitoring, quality control, and supply chain intelligence',
+   346→    challenges: ['Manual production monitoring and reporting', 'Quality control inconsistencies', 'Supply chain visibility gaps', 'Equipment downtime and maintenance delays', 'Disconnected ERP and shop floor systems'],
+   347→    solutions: ['IoT-enabled production monitoring', 'AI-powered quality inspection systems', 'Supply chain visibility and analytics platform', 'Predictive maintenance with ML models', 'Integrated ERP and MES systems'],
+   348→    stats: [{ label: 'Downtime', value: '-45%' }, { label: 'Quality', value: '+35%' }, { label: 'Efficiency', value: '+50%' }],
+   349→  },
+   350→  {
+   351→    id: 'retail',
+   352→    icon: 'Store',
+   353→    label: 'Retail',
+   354→    desc: 'Inventory automation, POS integration, and customer analytics',
+   355→    challenges: ['Manual inventory management', 'Disconnected online and offline channels', 'No customer behavior analytics', 'Slow pricing and promotion execution', 'High employee scheduling overhead'],
+   356→    solutions: ['Automated inventory replenishment', 'Omnichannel integration platform', 'Customer behavior analytics and segmentation', 'Dynamic pricing and promotion automation', 'AI-powered workforce scheduling'],
+   357→    stats: [{ label: 'Stock-outs', value: '-60%' }, { label: 'Revenue', value: '+25%' }, { label: 'Labor Cost', value: '-30%' }],
+   358→  },
+   359→  {
+   360→    id: 'hospitality',
+   361→    icon: 'UtensilsCrossed',
+   362→    label: 'Hospitality',
+   363→    desc: 'Booking automation, guest experience systems, and revenue management',
+   364→    challenges: ['Manual booking and reservation management', 'Inconsistent guest experiences', 'No revenue optimization strategy', 'Manual review and feedback management', 'High staff scheduling complexity'],
+   365→    solutions: ['Automated booking and reservation system', 'Guest experience automation and personalization', 'AI-powered revenue management', 'Review monitoring and automated responses', 'Smart workforce scheduling and optimization'],
+   366→    stats: [{ label: 'Occupancy', value: '+20%' }, { label: 'RevPAR', value: '+35%' }, { label: 'Guest Score', value: '+40%' }],
+   367→  },
+   368→  {
+   369→    id: 'ngo',
+   370→    icon: 'Globe',
+   371→    label: 'NGOs & Non-Profits',
+   372→    desc: 'Donor management, impact reporting, and operational efficiency',
+   373→    challenges: ['Manual donor tracking and communication', 'Complex grant and compliance reporting', 'Limited operational efficiency with tight budgets', 'No centralized impact measurement', 'Disconnected program management systems'],
+   374→    solutions: ['Automated donor CRM and communication', 'Grant and compliance reporting automation', 'Operational efficiency through process automation', 'Centralized impact measurement dashboard', 'Integrated program management platform'],
+   375→    stats: [{ label: 'Donor Retention', value: '+45%' }, { label: 'Reporting Time', value: '-65%' }, { label: 'Program Reach', value: '+30%' }],
+   376→  },
+   377→];
+   378→
+   379→// ============================================================
+   380→// SOLUTIONS
+   381→// ============================================================
+   382→export const solutions: Solution[] = [
+   383→  {
+   384→    id: 'intelligent-automation',
+   385→    icon: 'Zap',
+   386→    title: 'Intelligent Automation Platform',
+   387→    desc: 'End-to-end automation that connects all your tools, eliminates manual work, and runs your operations on autopilot — from lead capture to invoice processing.',
+   388→    category: 'Automation',
+   389→    features: ['Multi-app workflow automation', 'AI-powered decision routing', 'Real-time monitoring & alerts', 'Self-healing error recovery', 'Custom API integrations'],
+   390→    outcomes: ['90% reduction in manual tasks', '3-5x faster process execution', 'Zero-error data transfer', '24/7 automated operations'],
+   391→    relatedServices: ['automation', 'ai-systems', 'data-engineering'],
+   392→  },
+   393→  {
+   394→    id: 'ai-customer-engine',
+   395→    icon: 'Bot',
+   396→    title: 'AI Customer Engine',
+   397→    desc: 'An AI-powered customer acquisition and service system that captures leads, qualifies prospects, and provides instant support across every channel — simultaneously.',
+   398→    category: 'AI',
+   399→    features: ['Multi-channel AI chatbot', 'Automated lead qualification', 'Intelligent escalation routing', 'Sentiment analysis & insights', '24/7 autonomous operation'],
+   400→    outcomes: ['80% of queries resolved by AI', '5x faster lead response', '70% support cost reduction', '+30 NPS improvement'],
+   401→    relatedServices: ['ai-systems', 'social-selling', 'software-engineering'],
+   402→  },
+   403→  {
+   404→    id: 'data-intelligence-hub',
+   405→    icon: 'BarChart3',
+   406→    title: 'Data Intelligence Hub',
+   407→    desc: 'A centralized data platform that unifies all your data sources, generates real-time insights, and powers predictive analytics for strategic decision-making.',
+   408→    category: 'Data',
+   409→    features: ['Unified data warehouse', 'Real-time ETL pipelines', 'Executive dashboards', 'Predictive analytics models', 'Data governance framework'],
+   410→    outcomes: ['100% data visibility', 'Real-time decision intelligence', '10x faster reporting', 'AI-ready data foundation'],
+   411→    relatedServices: ['data-engineering', 'bi-analytics', 'machine-learning'],
+   412→  },
+   413→  {
+   414→    id: 'digital-operations-platform',
+   415→    icon: 'Rocket',
+   416→    title: 'Digital Operations Platform',
+   417→    desc: 'A complete digital transformation solution that modernizes legacy systems, automates workflows, and builds a scalable operational foundation for future growth.',
+   418→    category: 'Transformation',
+   419→    features: ['Legacy system migration', 'Process optimization', 'Change management support', 'Cloud-native architecture', 'Continuous improvement framework'],
+   420→    outcomes: ['65% cost reduction', '10x operational scalability', 'Zero business disruption', 'Future-ready infrastructure'],
+   421→    relatedServices: ['digital-transformation', 'cloud-devops', 'software-engineering'],
+   422→  },
+   423→  {
+   424→    id: 'social-revenue-system',
+   425→    icon: 'Share2',
+   426→    title: 'Social Revenue System',
+   427→    desc: 'An automated social selling machine that captures leads from every social platform, nurtures them through intelligent sequences, and converts them into customers — on autopilot.',
+   428→    category: 'Sales',
+   429→    features: ['Multi-platform lead capture', 'AI-powered nurturing sequences', 'Automated CRM integration', 'Sales intelligence dashboards', 'Conversion optimization'],
+   430→    outcomes: ['500+ leads captured monthly', '3x conversion rate improvement', '24/7 automated selling', 'Unified pipeline management'],
+   431→    relatedServices: ['social-selling', 'automation', 'ai-systems'],
+   432→  },
+   433→  {
+   434→    id: 'predictive-business-engine',
+   435→    icon: 'TrendingUp',
+   436→    title: 'Predictive Business Engine',
+   437→    desc: 'Machine learning models that forecast demand, predict customer behavior, detect risks, and optimize operations — turning your data into a strategic crystal ball.',
+   438→    category: 'ML',
+   439→    features: ['Demand forecasting', 'Churn prediction', 'Revenue modeling', 'Risk detection', 'Anomaly detection'],
+   440→    outcomes: ['85% forecast accuracy', '60% churn reduction', 'Real-time risk alerts', 'Data-driven strategy'],
+   441→    relatedServices: ['machine-learning', 'bi-analytics', 'data-engineering'],
+   442→  },
+   443→];
+   444→
+   445→// ============================================================
+   446→// PAIN POINTS, CONNECTORS, AUTOMATIONS, AI, PROCESS, IMPACT
+   447→// ============================================================
+   448→export const painPoints: PainPoint[] = [
+   449→  { icon: 'AlertTriangle', title: 'Too many repetitive tasks', desc: 'Your team spends countless hours on manual data entry, approvals, reporting, and follow-ups that should be running on autopilot. This drains productivity and morale across every department.', accent: 'bg-red-50', iconColor: 'text-red-500' },
+   450→  { icon: 'Unplug', title: 'Disconnected tools & systems', desc: 'Your CRM, email, analytics, accounting, and project management tools operate in complete isolation — no data flows between them, creating information silos and manual transfer work.', accent: 'bg-orange-50', iconColor: 'text-orange-500' },
+   451→  { icon: 'Timer', title: 'Slow decision-making', desc: 'Without real-time data and automated reporting, leadership decisions rely on outdated spreadsheets and guesswork instead of live intelligence — costing time and competitive advantage.', accent: 'bg-amber-50', iconColor: 'text-amber-500' },
+   452→  { icon: 'Bot', title: 'Lack of automation', desc: 'Every workflow — from lead capture to customer onboarding to invoice processing — requires manual human intervention. Nothing runs automatically, creating bottlenecks at every stage.', accent: 'bg-purple-50', iconColor: 'text-purple-500' },
+   453→  { icon: 'Eye', title: 'No centralized data visibility', desc: 'Business data is scattered across dozens of spreadsheets, inboxes, and tools with no single source of truth. Leaders cannot see the full picture, leading to blind spots and missed opportunities.', accent: 'bg-blue-50', iconColor: 'text-blue-500' },
+   454→];
+   455→
+   456→export const connectors: Connector[] = [
+   457→  { icon: 'Users', label: 'People', desc: 'Empower teams with intelligent tools and workflows that amplify productivity and eliminate busywork.' },
+   458→  { icon: 'GitBranch', label: 'Processes', desc: 'Automate and optimize business processes end to end, eliminating bottlenecks and accelerating throughput.' },
+   459→  { icon: 'Database', label: 'Data', desc: 'Unify all data sources into a single source of truth for smarter, faster, more confident decisions.' },
+   460→  { icon: 'Settings', label: 'Systems', desc: 'Integrate all tools and platforms into a seamless operational ecosystem that works as one.' },
+   461→  { icon: 'HeartHandshake', label: 'Customers', desc: 'Deliver personalized, automated experiences at scale that drive retention, loyalty, and growth.' },
+   462→];
+   463→
+   464→export const automations: Automation[] = [
+   465→  { icon: 'MessageSquare', title: 'WhatsApp / Messenger Automation', desc: 'Automated conversations, lead qualification, and customer support running 24/7 on messaging platforms — so you never miss an inquiry.', input: 'Customer Message', output: 'Auto-Response + Lead Tag', color: 'bg-green-50 text-green-600' },
+   466→  { icon: 'Instagram', title: 'Facebook & Instagram Lead Capture', desc: 'Automatically capture leads from social media ads, DMs, and comments directly into your CRM with instant follow-up triggers.', input: 'Social Lead', output: 'CRM Entry + Nurture', color: 'bg-pink-50 text-pink-600' },
+   467→  { icon: 'Bot', title: 'AI Chatbot Customer Support', desc: 'Intelligent chatbots that resolve customer queries, escalate complex issues, and learn from every interaction to continuously improve.', input: 'Support Request', output: 'Resolved or Escalated', color: 'bg-violet-50 text-violet-600' },
+   468→  { icon: 'RefreshCw', title: 'CRM Auto-Updating Pipelines', desc: 'Deals, contacts, and activities update automatically based on customer interactions and behaviors — no manual data entry required.', input: 'Customer Action', output: 'Pipeline Update', color: 'bg-blue-50 text-blue-600' },
+   469→  { icon: 'Funnel', title: 'Sales Funnel Automation', desc: 'Automated lead scoring, nurturing sequences, and handoff workflows from marketing to sales teams — converting more leads with less effort.', input: 'New Lead', output: 'Qualified Opportunity', color: 'bg-amber-50 text-amber-600' },
+   470→  { icon: 'BarChart3', title: 'Auto Reporting Dashboards', desc: 'Real-time dashboards that compile data from all sources, generate reports, and alert on anomalies automatically — zero manual reporting.', input: 'Raw Data', output: 'Live Dashboard', color: 'bg-cyan-50 text-cyan-600' },
+   471→];
+   472→
+   473→export const aiCapabilities: AICapability[] = [
+   474→  { icon: 'Cpu', title: 'AI Copilots for Teams', desc: 'Embedded AI assistants that help your teams write, analyze, code, and decide faster — integrated directly into their daily tools and workflows for seamless adoption.' },
+   475→  { icon: 'TrendingUp', title: 'Predictive Business Models', desc: 'Machine learning models that forecast demand, revenue, churn, and market shifts — giving you a strategic advantage before events unfold, not after.' },
+   476→  { icon: 'Zap', title: 'Decision Automation Systems', desc: 'Rule-based and AI-powered decision engines that automate routine decisions, approvals, and routing — freeing leadership for high-impact strategic work.' },
+   477→  { icon: 'Sparkles', title: 'Generative AI Assistants', desc: 'Custom GPT-style assistants trained on your business data that generate reports, proposals, emails, and insights on demand — securely and accurately.' },
+   478→  { icon: 'FileText', title: 'Document Intelligence Systems', desc: 'AI that reads, extracts, classifies, and processes documents — from invoices and contracts to research papers and compliance filings — at enterprise scale.' },
+   479→  { icon: 'Bot', title: 'Autonomous AI Agents', desc: 'Self-directed AI agents that execute multi-step tasks, monitor systems, and take corrective action without human intervention — 24/7 intelligent operations.' },
+   480→];
+   481→
+   482→export const processSteps: ProcessStep[] = [
+   483→  { icon: 'Search', step: '01', title: 'Discovery & Business Audit', desc: 'We analyze your current operations, identify inefficiencies, map pain points, and define a clear transformation roadmap aligned with your business goals and growth trajectory.' },
+   484→  { icon: 'PenTool', step: '02', title: 'System Architecture Design', desc: 'Our architects design integrated systems — data flows, automation layers, AI models, and software components — all mapped to your specific operational needs and future scale.' },
+   485→  { icon: 'Code', step: '03', title: 'Development & Integration', desc: 'We build and integrate all components — AI models, automation pipelines, dashboards, and platforms — with rigorous testing and quality assurance at every stage.' },
+   486→  { icon: 'Zap', step: '04', title: 'Automation Deployment', desc: 'We deploy automated workflows, AI systems, and intelligent tools into production — ensuring seamless transition with zero business disruption and full team adoption.' },
+   487→  { icon: 'TrendingUp', step: '05', title: 'Optimization & Scaling', desc: 'Post-launch, we continuously monitor, optimize, and scale your systems — adding new capabilities and ensuring peak performance as your business evolves and grows.' },
+   488→];
+   489→
+   490→export const impactMetrics: ImpactMetric[] = [
+   491→  { icon: 'DollarSign', metric: '40-70%', suffix: '', endValue: 70, title: 'Reduce Operational Costs', desc: 'Automate repetitive processes and eliminate manual work, dramatically cutting overhead across departments and freeing budget for growth initiatives.' },
+   492→  { icon: 'Ban', metric: '90%+', suffix: '', endValue: 90, title: 'Eliminate Manual Repetitive Work', desc: 'Free your team from data entry, report generation, follow-ups, and other low-value tasks through intelligent automation that never sleeps.' },
+   493→  { icon: 'Zap', metric: '3-5x', suffix: 'x', endValue: 5, title: 'Increase Productivity', desc: 'Empower every team member with AI tools and automated workflows that multiply their output and effectiveness across all operations.' },
+   494→  { icon: 'Clock', metric: 'Real-time', suffix: '', endValue: 0, title: 'Improve Decision Speed', desc: 'Live dashboards and AI-powered insights mean decisions happen in minutes, not days — with data to back them up and confidence to act.' },
+   495→  { icon: 'TrendingUp', metric: '10x', suffix: 'x', endValue: 10, title: 'Scale Without Increasing Headcount', desc: 'Automated systems handle growth that would otherwise require large team expansions — scale profitably without proportional cost increases.' },
+   496→  { icon: 'Unlock', metric: '100%', suffix: '', endValue: 100, title: 'Unlock Hidden Business Efficiency', desc: 'Centralized data and process intelligence reveal inefficiencies and opportunities that were previously invisible to leadership and teams.' },
+   497→  { icon: 'Heart', metric: '+30', suffix: ' NPS', endValue: 30, title: 'Create Exceptional Customer Experience', desc: 'Faster responses, personalized interactions, and 24/7 automated support create exceptional customer satisfaction and long-term loyalty.' },
+   498→];
+   499→
+   500→// ============================================================
+   501→// CASE STUDIES
+   502→// ============================================================
+   503→export const caseStudies: CaseStudy[] = [
+   504→  {
+   505→    id: 'sme-automation',
+   506→    icon: 'Building2', title: 'SME Automation Transformation',
+   507→    challenge: 'A 50-person services company was drowning in manual invoicing, reporting, and client communication across disconnected tools — losing 20+ hours per week on admin work.',
+   508→    solution: 'We built an integrated automation layer connecting their CRM, email, accounting, and project management — with AI-powered reporting and automated client communication flows.',
+   509→    result: '65% reduction in manual admin work, 40% faster invoicing, and real-time visibility into all operations across every department.',
+   510→    tags: ['Automation', 'CRM Integration', 'Reporting'], metric: '65%', metricLabel: 'Less Manual Work',
+   511→    industry: 'SME', services: ['automation', 'data-engineering'], duration: '8 weeks', clientType: 'Mid-size Services Company',
+   512→  },
+   513→  {
+   514→    id: 'crm-sales',
+   515→    icon: 'Users', title: 'CRM + Sales Automation System',
+   516→    challenge: 'A growing e-commerce brand had 3,000+ leads per month with no automated qualification, scoring, or follow-up system — resulting in massive lead leakage and missed revenue.',
+   517→    solution: 'We implemented a full CRM with automated lead scoring, email sequences, pipeline management, and sales intelligence dashboards with real-time performance tracking.',
+   518→    result: '3x increase in qualified meetings, 45% improvement in conversion rates, and 24/7 automated lead nurturing that never misses a follow-up.',
+   519→    tags: ['Sales Automation', 'CRM', 'Lead Scoring'], metric: '3x', metricLabel: 'More Qualified Leads',
+   520→    industry: 'E-Commerce', services: ['automation', 'social-selling', 'software-engineering'], duration: '6 weeks', clientType: 'E-Commerce Brand',
+   521→  },
+   522→  {
+   523→    id: 'ai-chatbot',
+   524→    icon: 'Bot', title: 'AI Chatbot Deployment for Healthcare',
+   525→    challenge: 'A healthcare company was spending $15K/month on customer support with 48-hour average response times and growing ticket volumes that overwhelmed their small team.',
+   526→    solution: 'We deployed a custom AI chatbot trained on their knowledge base, integrated with their ticketing and CRM systems, with intelligent escalation to human agents when needed.',
+   527→    result: '80% of queries resolved by AI, response times under 30 seconds, and $10K/month in support cost savings while improving satisfaction scores.',
+   528→    tags: ['AI Chatbot', 'Customer Support', 'NLP'], metric: '80%', metricLabel: 'AI Resolution Rate',
+   529→    industry: 'Healthcare', services: ['ai-systems', 'generative-ai'], duration: '4 weeks', clientType: 'Healthcare Provider',
+   530→  },
+   531→  {
+   532→    id: 'social-lead-automation',
+   533→    icon: 'Share2', title: 'Social Media Lead Automation',
+   534→    challenge: 'A real estate firm was manually tracking leads from Facebook, Instagram, and WhatsApp with no unified pipeline — resulting in lost leads and delayed responses.',
+   535→    solution: 'We built automated lead capture from all social channels with instant CRM entry, AI qualification, and automated nurture sequences triggered by engagement signals.',
+   536→    result: '500+ leads captured monthly on autopilot, 5x faster response time, and 30% increase in qualified property showings that convert to deals.',
+   537→    tags: ['Social Automation', 'Lead Capture', 'WhatsApp'], metric: '500+', metricLabel: 'Monthly Leads Auto-Captured',
+   538→    industry: 'Real Estate', services: ['social-selling', 'automation'], duration: '5 weeks', clientType: 'Real Estate Firm',
+   539→  },
+   540→  {
+   541→    id: 'data-platform',
+   542→    icon: 'Database', title: 'Enterprise Data Intelligence Platform',
+   543→    challenge: 'A financial services firm had data scattered across 12 different systems with no unified view — making strategic decisions based on incomplete, outdated information.',
+   544→    solution: 'We built a centralized data warehouse with automated ETL pipelines from all sources, real-time dashboards, and predictive analytics models for forecasting and risk detection.',
+   545→    result: '100% data visibility across all departments, 10x faster reporting, 85% forecast accuracy, and $200K+ annual savings from eliminated manual reporting.',
+   546→    tags: ['Data Engineering', 'BI', 'Predictive Analytics'], metric: '$200K+', metricLabel: 'Annual Savings',
+   547→    industry: 'Finance', services: ['data-engineering', 'bi-analytics', 'machine-learning'], duration: '10 weeks', clientType: 'Financial Services Firm',
+   548→  },
+   549→  {
+   550→    id: 'saas-platform',
+   551→    icon: 'Code2', title: 'SaaS Platform Development',
+   552→    challenge: 'A professional services company needed to productize their consulting methodology into a scalable SaaS platform — from concept to production in 12 weeks.',
+   553→    solution: 'We designed and built a multi-tenant SaaS platform with subscription management, user administration, analytics dashboards, and API integrations for third-party services.',
+   554→    result: 'Platform launched on schedule with 50+ beta users in month one, processing 10,000+ transactions monthly, and generating $30K MRR within 90 days of launch.',
+   555→    tags: ['SaaS', 'Software Engineering', 'Cloud'], metric: '$30K', metricLabel: 'MRR at Launch',
+   556→    industry: 'Professional Services', services: ['software-engineering', 'cloud-devops'], duration: '12 weeks', clientType: 'Consulting Firm',
+   557→  },
+   558→];
+   559→
+   560→// ============================================================
+   561→// TESTIMONIALS
+   562→// ============================================================
+   563→export const testimonials: Testimonial[] = [
+   564→  { quote: 'Jabady transformed our entire operation. What used to take our team 20 hours a week now runs automatically. The ROI was visible within the first month.', name: 'Sarah Mitchell', title: 'CEO', industry: 'SaaS', rating: 5, company: 'TechScale Solutions' },
+   565→  { quote: 'Their AI chatbot deployment reduced our support costs by 70% and actually improved customer satisfaction scores. The team understood our business before writing a single line of code.', name: 'David Chen', title: 'COO', industry: 'Healthcare', rating: 5, company: 'MediCare Plus' },
+   566→  { quote: 'We went from manual lead tracking in spreadsheets to a fully automated sales pipeline. Our conversion rate tripled and our sales team finally focuses on closing, not data entry.', name: 'Amara Johnson', title: 'VP Sales', industry: 'Real Estate', rating: 5, company: 'PropertyHub' },
+   567→  { quote: 'The automation systems Jabady built for our e-commerce operation handle everything from order processing to customer follow-ups. We scaled 4x without adding a single team member.', name: 'Michael Torres', title: 'Founder', industry: 'E-commerce', rating: 5, company: 'ShopWave' },
+   568→  { quote: 'Their data platform gave us visibility we never had before. We can now make decisions in minutes instead of waiting weeks for reports. Game-changer for our leadership team.', name: 'Lisa Wang', title: 'CFO', industry: 'Finance', rating: 5, company: 'CapitalCore' },
+   569→  { quote: 'From strategy to execution, Jabady delivered a complete digital transformation that exceeded every target. Our operations are faster, cheaper, and more scalable than we imagined possible.', name: 'James Okafor', title: 'Managing Director', industry: 'Logistics', rating: 5, company: 'SwiftMove Logistics' },
+   570→];
+   571→
+   572→// ============================================================
+   573→// FAQS
+   574→// ============================================================
+   575→export const faqs: FAQ[] = [
+   576→  { question: 'What types of businesses do you work with?', answer: 'We work primarily with SMEs (10-500 employees), growing startups, e-commerce businesses, and service-based companies across industries like healthcare, real estate, finance, education, and logistics. Our solutions are tailored to each industry\'s unique challenges and regulatory requirements.', category: 'general' },
+   577→  { question: 'How long does a typical automation project take?', answer: 'Most projects follow our 5-step process: Discovery (1-2 weeks), Architecture Design (1 week), Development & Integration (2-6 weeks depending on complexity), Deployment (1 week), and ongoing Optimization. A typical end-to-end project takes 4-10 weeks from kickoff to production deployment.', category: 'process' },
+   578→  { question: 'Do you offer ongoing support after project completion?', answer: 'Absolutely. Every engagement includes a post-launch optimization period where we monitor system performance, fix issues, and fine-tune automations. We also offer ongoing retainer packages for continuous improvement, scaling, and adding new capabilities as your business evolves.', category: 'support' },
+   579→  { question: 'What is the typical ROI we can expect?', answer: 'Our clients typically see 40-70% reduction in operational costs, 3-5x productivity gains, and measurable ROI within the first 1-3 months. During our Discovery phase, we build a detailed ROI projection specific to your business before any development begins.', category: 'results' },
+   580→  { question: 'Can you integrate with our existing tools and systems?', answer: 'Yes — integration is core to what we do. We work with CRMs (Salesforce, HubSpot), ERPs, marketing platforms, communication tools, databases, and custom APIs. If it has an API or data export, we can integrate it into your automated ecosystem.', category: 'technical' },
+   581→  { question: 'How do you ensure data security and compliance?', answer: 'We follow enterprise-grade security practices including encrypted data transmission, role-based access controls, and compliance with GDPR, HIPAA, and SOC 2 requirements where applicable. All systems are built with security-by-design principles from the architecture phase.', category: 'security' },
+   582→  { question: 'What makes Jabady different from other consulting firms?', answer: 'We are a transformation partner, not an agency or freelancer collective. We combine strategy, technology, automation, and execution into a single engagement. Our team includes AI specialists, data engineers, automation architects, and software developers who work together to deliver end-to-end solutions.', category: 'general' },
+   583→  { question: 'Do you work with companies outside Kenya?', answer: 'Yes, we serve clients globally. While we are based in Nairobi, Kenya, our team works remotely with companies across Africa, Europe, North America, and the Middle East. We use modern collaboration tools and async communication to deliver projects seamlessly regardless of location.', category: 'general' },
+   584→];
+   585→
+
+[showing lines 286-585 of 653; use offset=586 with limit to continue reading]

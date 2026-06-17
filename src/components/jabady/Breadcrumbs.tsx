@@ -1,0 +1,47 @@
+'use client';
+
+import Link from 'next/link';
+import { ChevronRight, Home } from 'lucide-react';
+import type { BreadcrumbItem } from '@/types';
+
+interface BreadcrumbsProps {
+  items: BreadcrumbItem[];
+}
+
+export default function Breadcrumbs({ items }: BreadcrumbsProps) {
+  return (
+    <nav aria-label="Breadcrumb" className="py-3">
+      <ol className="flex items-center flex-wrap gap-1 text-sm">
+        <li>
+          <Link
+            href="/"
+            className="flex items-center gap-1 text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+          >
+            <Home className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Home</span>
+          </Link>
+        </li>
+        {items.map((item, i) => {
+          const isLast = i === items.length - 1;
+          return (
+            <li key={item.href} className="flex items-center gap-1">
+              <ChevronRight className="w-3.5 h-3.5 text-[#D1D5DB]" />
+              {isLast ? (
+                <span className="text-[#0B1F3B] font-medium" aria-current="page">
+                  {item.label}
+                </span>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+                >
+                  {item.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
