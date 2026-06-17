@@ -5,14 +5,16 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 /**
  * useAdaptiveQuality — Dynamic quality scaling based on performance
  *
- * Monitors frame rate and adjusts quality tier:
- * - HIGH: 55+ fps → Full post-processing, high-res geometry, 200 particles
- * - MEDIUM: 40-55 fps → Reduced post-processing, mid-res geometry, 100 particles
- * - LOW: Below 40 fps → No post-processing, low-res geometry, 40 particles, mobile fallback
+ * v2 Enhancements:
+ * - Mobile devices get a CSS gradient + particle overlay instead of 3D
+ * - FPS monitoring auto-scales quality in real-time
+ * - Detects touch devices, small screens, and low-end GPUs
+ * - Provides isMobile flag for conditional rendering
  *
- * Also detects:
- * - Mobile/touch devices → Start at MEDIUM
- * - prefers-reduced-motion → Disable all animation (return LOW + disabled flag)
+ * Quality tiers:
+ * - HIGH: 55+ fps → Full post-processing, high-res geometry, 300 particles
+ * - MEDIUM: 40-55 fps → Reduced post-processing, mid-res geometry, 150 particles
+ * - LOW: Below 40 fps → No post-processing, low-res geometry, 60 particles
  */
 
 export type QualityTier = 'high' | 'medium' | 'low';
@@ -23,16 +25,28 @@ export interface AdaptiveQualityState {
   animationEnabled: boolean;
   isMobile: boolean;
   reducedMotion: boolean;
+  /** On mobile, use CSS-only background instead of WebGL */
+  useMobileFallback: boolean;
 }
 
 export function useAdaptiveQuality(): AdaptiveQualityState {
   const [state, setState] = useState<AdaptiveQualityState>(() => {
-    const isMobile = typeof window !== 'undefined'
-      ? window.innerWidth < 768 || !window.matchMedia('(pointer: fine)').matches
-      : false;
-    const reducedMotion = typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false;
+    if (typeof window === 'undefined') {
+      return {
+        tier: 'high',
+        postProcessingEnabled: true,
+        animationEnabled: true,
+        isMobile: false,
+        reducedMotion: false,
+        useMobileFallback: false,
+      };
+    }
+
+    const isMobile = window.innerWidth < 768 || !window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Mobile: use CSS fallback (no WebGL) to preserve battery
+    const useMobileFallback = isMobile;
 
     return {
       tier: isMobile ? 'low' : 'high',
@@ -40,6 +54,7 @@ export function useAdaptiveQuality(): AdaptiveQualityState {
       animationEnabled: !reducedMotion,
       isMobile,
       reducedMotion,
+      useMobileFallback,
     };
   });
 
@@ -50,24 +65,24 @@ export function useAdaptiveQuality(): AdaptiveQualityState {
     const now = performance.now();
 
     frameTimes.current.push(now);
-    // Keep only last 60 frames
     if (frameTimes.current.length > 60) {
       frameTimes.current = frameTimes.current.slice(-60);
     }
 
-    // Check every 2 seconds
     if (now - lastCheck.current < 2000) return;
     lastCheck.current = now;
 
     if (frameTimes.current.length < 30) return;
 
-    // Calculate average frame time
     const times = frameTimes.current;
     const totalTime = times[times.length - 1] - times[0];
     const avgFrameTime = totalTime / (times.length - 1);
     const fps = 1000 / avgFrameTime;
 
     setState(prev => {
+      // Mobile always stays on low or CSS fallback
+      if (prev.useMobileFallback) return prev;
+
       let newTier = prev.tier;
 
       if (fps < 35 && prev.tier !== 'low') {
@@ -91,7 +106,7 @@ export function useAdaptiveQuality(): AdaptiveQualityState {
   }, []);
 
   useEffect(() => {
-    if (state.reducedMotion) return;
+    if (state.reducedMotion || state.useMobileFallback) return;
 
     let rafId = 0;
     const tick = () => {
@@ -101,7 +116,7 @@ export function useAdaptiveQuality(): AdaptiveQualityState {
     rafId = requestAnimationFrame(tick);
 
     return () => cancelAnimationFrame(rafId);
-  }, [measurePerformance, state.reducedMotion]);
+  }, [measurePerformance, state.reducedMotion, state.useMobileFallback]);
 
   return state;
 }
