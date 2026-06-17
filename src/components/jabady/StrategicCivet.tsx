@@ -156,7 +156,7 @@ export default function StrategicCivet() {
       let closestElement: Element | null = null;
       let closestDist = Infinity;
 
-      sections.forEach(section => {
+      for (const section of sections) {
         const rect = section.getBoundingClientRect();
         const sx = rect.left + rect.width / 2;
         const sy = rect.top + rect.height / 2;
@@ -166,7 +166,7 @@ export default function StrategicCivet() {
           closestDist = dist;
           closestElement = section;
         }
-      });
+      }
 
       if (closestElement && !isPaused) {
         const rect = closestElement.getBoundingClientRect();
