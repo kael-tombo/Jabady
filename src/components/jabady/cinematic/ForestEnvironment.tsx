@@ -4,11 +4,14 @@ import { useRef, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import InstancedTrees from './InstancedTrees';
+import type { SceneData } from './SceneData';
 
 /**
  * ForestEnvironment — Enhanced abstract Madagascar night forest
  *
- * v4 Enhancements:
+ * v5 Architecture:
+ * - Reads live data from SceneData ref (updated at 60fps by SceneDataBridge)
+ * - No more stale prop snapshots — terrain shader, cursor, ripples all live
  * - Reflective obsidian terrain with CubeCamera
  * - Volumetric god rays through forest canopy
  * - Cursor-ground interaction (Electric Blue glow pool)
@@ -17,21 +20,19 @@ import InstancedTrees from './InstancedTrees';
  * - Sky dome with GLSL shader (gradient, stars, aurora)
  * - Firefly particles with pulse and drift
  * - InstancedMesh trees for performance
+ * - Scroll-velocity reactive depth fog
  */
 
 interface ForestProps {
   quality: 'high' | 'medium' | 'low';
-  scrollProgress: number;
-  /** Normalized cursor position for ground interaction */
-  cursorPosition?: { x: number; y: number };
-  /** Civet world position for terrain ripples */
-  civetPosition?: THREE.Vector3;
+  /** Shared scene data ref — updated every frame by SceneDataBridge */
+  sceneData: React.MutableRefObject<SceneData>;
 }
 
 // ─── Reflective Obsidian Terrain ────────────────────────────────────
-function ObsidianTerrain({ quality, scrollProgress }: {
+function ObsidianTerrain({ quality, sceneData }: {
   quality: 'high' | 'medium' | 'low';
-  scrollProgress: number;
+  sceneData: React.MutableRefObject<SceneData>;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const { gl, scene } = useThree();
@@ -48,6 +49,14 @@ function ObsidianTerrain({ quality, scrollProgress }: {
     return camera;
   }, [quality]);
 
+  // Ripple tracking state
+  const rippleState = useRef({
+    centers: [new THREE.Vector3(0, 0, -10), new THREE.Vector3(2, 0, -5)],
+    times: [0, 0],
+    lastCivetZ: 0,
+    spawnTimer: 0,
+  });
+
   // Custom terrain shader with obsidian reflection + ripples
   const terrainMat = useMemo(() => new THREE.ShaderMaterial({
     uniforms: {
@@ -62,6 +71,7 @@ function ObsidianTerrain({ quality, scrollProgress }: {
       uRippleTime2: { value: 0 },
       uCursorPos: { value: new THREE.Vector2(0.5, 0.5) },
       uHasCursor: { value: 0 },
+      uScrollVelocity: { value: 0 },
     },
     vertexShader: `
       uniform float uTime;
@@ -74,8 +84,6 @@ function ObsidianTerrain({ quality, scrollProgress }: {
       varying vec3 vWorldPos;
       varying vec3 vNormal;
       varying vec2 vUv;
-      varying float vDistToRipple1;
-      varying float vDistToRipple2;
 
       void main() {
         vec3 pos = position;
@@ -108,8 +116,6 @@ function ObsidianTerrain({ quality, scrollProgress }: {
         vWorldPos = (modelMatrix * vec4(pos, 1.0)).xyz;
         vNormal = normalize(normalMatrix * normal);
         vUv = uv;
-        vDistToRipple1 = dist1;
-        vDistToRipple2 = dist2;
 
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
@@ -121,12 +127,11 @@ function ObsidianTerrain({ quality, scrollProgress }: {
       uniform float uReflectIntensity;
       uniform vec2 uCursorPos;
       uniform float uHasCursor;
+      uniform float uScrollVelocity;
 
       varying vec3 vWorldPos;
       varying vec3 vNormal;
       varying vec2 vUv;
-      varying float vDistToRipple1;
-      varying float vDistToRipple2;
 
       void main() {
         // Base obsidian color with subtle variation
@@ -147,13 +152,16 @@ function ObsidianTerrain({ quality, scrollProgress }: {
 
         // Cursor-ground interaction — Electric Blue glow follows the cursor
         if (uHasCursor > 0.5) {
-          // Map cursor to world XZ
           float cursorWorldX = (uCursorPos.x - 0.5) * 20.0;
           float cursorWorldZ = -uCursorPos.y * 40.0 - 5.0;
           float cursorDist = distance(vWorldPos.xz, vec2(cursorWorldX, cursorWorldZ));
           float cursorGlow = exp(-cursorDist * cursorDist * 0.3) * 0.25;
           color += uReflectColor * cursorGlow;
         }
+
+        // Scroll velocity intensifies the blue — faster scroll = more energy
+        float velocityGlow = abs(uScrollVelocity) * 0.08;
+        color += uReflectColor * velocityGlow * fresnel;
 
         // Pulsing env map intensity
         float pulse = 0.6 + sin(uTime * 0.5) * 0.15;
@@ -165,13 +173,47 @@ function ObsidianTerrain({ quality, scrollProgress }: {
     side: THREE.DoubleSide,
   }), []);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
+    const data = sceneData.current;
+    const dt = Math.min(delta, 0.05);
+
+    // Update shader uniforms from live data
     terrainMat.uniforms.uTime.value = state.clock.elapsedTime;
-    terrainMat.uniforms.uScrollProgress.value = scrollProgress;
+    terrainMat.uniforms.uScrollProgress.value = data.scrollProgress;
+    terrainMat.uniforms.uCursorPos.value.set(data.cursor.x, data.cursor.y);
+    terrainMat.uniforms.uHasCursor.value = data.hasCursor ? 1.0 : 0.0;
+    terrainMat.uniforms.uScrollVelocity.value = data.scrollVelocity;
+
+    // Terrain ripple logic — spawn ripples when civet moves
+    const ripples = rippleState.current;
+    ripples.times[0] = Math.max(0, ripples.times[0] - dt);
+    ripples.times[1] = Math.max(0, ripples.times[1] - dt);
+
+    const civetZ = data.civetWorldPos.z;
+    const civetMoved = Math.abs(civetZ - ripples.lastCivetZ);
+    ripples.spawnTimer += dt;
+
+    if (civetMoved > 1.5 && ripples.spawnTimer > 0.4) {
+      ripples.spawnTimer = 0;
+      // Replace the oldest ripple
+      if (ripples.times[0] <= 0) {
+        ripples.centers[0].set(data.civetWorldPos.x, 0, civetZ);
+        ripples.times[0] = 1.5;
+      } else if (ripples.times[1] <= 0) {
+        ripples.centers[1].set(data.civetWorldPos.x, 0, civetZ);
+        ripples.times[1] = 1.5;
+      }
+      ripples.lastCivetZ = civetZ;
+    }
+
+    // Write ripple data to shader
+    terrainMat.uniforms.uRippleCenter1.value.copy(ripples.centers[0]);
+    terrainMat.uniforms.uRippleCenter2.value.copy(ripples.centers[1]);
+    terrainMat.uniforms.uRippleTime1.value = ripples.times[0] > 0 ? 1.5 - ripples.times[0] : 0;
+    terrainMat.uniforms.uRippleTime2.value = ripples.times[1] > 0 ? 1.5 - ripples.times[1] : 0;
 
     // Update CubeCamera for reflections every 4th frame on high quality
     if (cubeCamera && Math.floor(state.clock.elapsedTime * 15) % 4 === 0) {
-      // Hide terrain mesh before rendering cube map to avoid self-reflection
       if (meshRef.current) meshRef.current.visible = false;
       cubeCamera.update(gl, scene);
       if (meshRef.current) meshRef.current.visible = true;
@@ -182,7 +224,6 @@ function ObsidianTerrain({ quality, scrollProgress }: {
 
   return (
     <>
-      {/* CubeCamera added to scene imperatively */}
       {cubeCamera && <primitive object={cubeCamera} />}
       <mesh
         ref={meshRef}
@@ -239,7 +280,6 @@ function GodRays({ quality }: { quality: 'high' | 'medium' | 'low' }) {
     // Gentle sway of god rays
     groupRef.current.children.forEach((child, i) => {
       child.position.x += Math.sin(time * 0.1 + i * 1.5) * 0.002;
-      (child as THREE.Mesh).material = rayMat;
     });
 
     // Pulse opacity
@@ -260,7 +300,7 @@ function GodRays({ quality }: { quality: 'high' | 'medium' | 'low' }) {
 }
 
 // ─── Cursor Ground Interaction ──────────────────────────────────────
-function CursorGroundLight({ cursorPosition }: { cursorPosition?: { x: number; y: number } }) {
+function CursorGroundLight({ sceneData }: { sceneData: React.MutableRefObject<SceneData> }) {
   const lightRef = useRef<THREE.PointLight>(null);
   const poolRef = useRef<THREE.Mesh>(null);
   const poolMat = useMemo(() => new THREE.MeshBasicMaterial({
@@ -273,11 +313,12 @@ function CursorGroundLight({ cursorPosition }: { cursorPosition?: { x: number; y
   }), []);
 
   useFrame(() => {
-    if (!cursorPosition || !lightRef.current || !poolRef.current) return;
+    const data = sceneData.current;
+    if (!data.hasCursor || !lightRef.current || !poolRef.current) return;
 
     // Map normalized cursor to world coordinates
-    const worldX = (cursorPosition.x - 0.5) * 20;
-    const worldZ = -cursorPosition.y * 40 - 5;
+    const worldX = (data.cursor.x - 0.5) * 20;
+    const worldZ = -data.cursor.y * 40 - 5;
 
     // Smooth follow
     lightRef.current.position.x += (worldX - lightRef.current.position.x) * 0.05;
@@ -317,28 +358,25 @@ function FallingLeaves({ quality }: { quality: 'high' | 'medium' | 'low' }) {
   const pointsRef = useRef<THREE.Points>(null);
   const count = quality === 'high' ? 40 : quality === 'medium' ? 20 : 0;
 
-  const [positions, velocities, phases, rotations] = useMemo(() => {
-    if (count === 0) return [new Float32Array(0), new Float32Array(0), new Float32Array(0), new Float32Array(0)];
+  const [positions, velocities, phases] = useMemo(() => {
+    if (count === 0) return [new Float32Array(0), new Float32Array(0), new Float32Array(0)];
 
     const pos = new Float32Array(count * 3);
     const vel = new Float32Array(count * 3);
     const ph = new Float32Array(count);
-    const rot = new Float32Array(count);
 
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 30;
       pos[i * 3 + 1] = Math.random() * 15;
       pos[i * 3 + 2] = (Math.random() - 0.5) * 50 - 5;
 
-      // Slow downward drift with horizontal sway
       vel[i * 3] = (Math.random() - 0.5) * 0.3;
       vel[i * 3 + 1] = -(0.2 + Math.random() * 0.3);
       vel[i * 3 + 2] = (Math.random() - 0.5) * 0.1;
 
       ph[i] = Math.random() * Math.PI * 2;
-      rot[i] = Math.random() * Math.PI * 2;
     }
-    return [pos, vel, ph, rot];
+    return [pos, vel, ph];
   }, [count]);
 
   const geometry = useMemo(() => {
@@ -384,7 +422,6 @@ function FallingLeaves({ quality }: { quality: 'high' | 'medium' | 'low' }) {
     }
     posAttr.needsUpdate = true;
 
-    // Pulse opacity
     (pointsRef.current.material as THREE.PointsMaterial).opacity =
       0.25 + Math.sin(time * 0.6) * 0.1;
   });
@@ -395,7 +432,7 @@ function FallingLeaves({ quality }: { quality: 'high' | 'medium' | 'low' }) {
 }
 
 // ─── Firefly Particles (enhanced dust with pulsing) ──────────────
-function FireflyParticles({ quality }: { quality: 'high' | 'medium' | 'low' }) {
+function FireflyParticles({ quality, sceneData }: { quality: 'high' | 'medium' | 'low'; sceneData: React.MutableRefObject<SceneData> }) {
   const particlesRef = useRef<THREE.Points>(null);
   const count = quality === 'high' ? 300 : quality === 'medium' ? 150 : 60;
 
@@ -430,24 +467,25 @@ function FireflyParticles({ quality }: { quality: 'high' | 'medium' | 'low' }) {
   useFrame((state) => {
     if (!particlesRef.current) return;
     const time = state.clock.elapsedTime;
+    const data = sceneData.current;
     const posAttr = particlesRef.current.geometry.attributes.position;
+
+    // Fireflies glow brighter near the civet
+    const civetProximityBoost = data.civetSpeed > 0.5 ? 0.1 : 0;
 
     for (let i = 0; i < count; i++) {
       const idx = i * 3;
-      // Gentle floating motion
       posAttr.array[idx] += Math.sin(time * 0.2 + phases[i]) * 0.001;
       posAttr.array[idx + 1] += Math.sin(time * 0.3 + phases[i] * 2) * 0.0008;
       posAttr.array[idx + 2] += Math.cos(time * 0.15 + phases[i]) * 0.0005;
 
-      // Wrap around if too far
       if (posAttr.array[idx + 1] > 12) posAttr.array[idx + 1] = 0;
       if (posAttr.array[idx + 1] < 0) posAttr.array[idx + 1] = 12;
     }
     posAttr.needsUpdate = true;
 
-    // Pulse opacity for firefly effect
     (particlesRef.current.material as THREE.PointsMaterial).opacity =
-      0.2 + Math.sin(time * 0.8) * 0.1;
+      0.2 + Math.sin(time * 0.8) * 0.1 + civetProximityBoost;
   });
 
   return <points ref={particlesRef} material={particleMat} geometry={geometry} />;
@@ -475,11 +513,9 @@ function SkyDome() {
       varying vec3 vWorldPosition;
 
       void main() {
-        // Height-based gradient (bottom = horizon, top = zenith)
         float height = normalize(vWorldPosition).y;
         float t = max(0.0, height);
 
-        // Deep navy zenith → slightly lighter horizon
         vec3 zenith = vec3(0.008, 0.03, 0.06);
         vec3 horizon = vec3(0.04, 0.12, 0.24);
         vec3 groundColor = vec3(0.02, 0.05, 0.09);
@@ -491,23 +527,19 @@ function SkyDome() {
           color = mix(horizon, groundColor, pow(-t, 0.4));
         }
 
-        // Electric Blue horizon glow (subtle band near the horizon)
         float horizonDist = abs(height);
         float horizonGlow = exp(-horizonDist * 8.0) * 0.15;
         color += vec3(0.0, 0.72, 1.0) * horizonGlow;
 
-        // Subtle pulsing aurora effect
         float aurora = sin(vWorldPosition.x * 0.1 + uTime * 0.15) *
                        sin(vWorldPosition.z * 0.08 + uTime * 0.1) *
                        exp(-abs(height - 0.3) * 4.0) * 0.03;
         color += vec3(0.0, 0.4, 0.8) * max(0.0, aurora);
 
-        // Stars at the zenith
         float starField = step(0.998, fract(sin(dot(vWorldPosition.xz, vec2(12.9898, 78.233))) * 43758.5453));
         starField *= pow(t, 2.0) * 0.5;
         color += vec3(1.0) * starField;
 
-        // Second layer of dimmer stars
         float starField2 = step(0.997, fract(sin(dot(vWorldPosition.xz, vec2(93.989, 67.345))) * 23421.631));
         starField2 *= pow(t, 1.5) * 0.25;
         color += vec3(0.7, 0.85, 1.0) * starField2;
@@ -517,8 +549,6 @@ function SkyDome() {
     `,
   }), []);
 
-  const meshRef = useRef<THREE.Mesh>(null);
-
   useFrame((state) => {
     if (skyMat.uniforms.uTime) {
       skyMat.uniforms.uTime.value = state.clock.elapsedTime;
@@ -526,7 +556,7 @@ function SkyDome() {
   });
 
   return (
-    <mesh ref={meshRef} material={skyMat}>
+    <mesh material={skyMat}>
       <sphereGeometry args={[48, 24, 24]} />
     </mesh>
   );
@@ -550,12 +580,14 @@ function GroundLightPool({ position }: { position: [number, number, number] }) {
   );
 }
 
-// ─── Terrain Ripple System ──────────────────────────────────────────
-function TerrainRipples({ civetPosition }: { civetPosition?: THREE.Vector3 }) {
+// ─── Terrain Ripple System (Ring geometry) ──────────────────────────
+function TerrainRipples({ sceneData }: { sceneData: React.MutableRefObject<SceneData> }) {
   const ripplesRef = useRef<{ center: THREE.Vector3; time: number; active: boolean }[]>([]);
   const lastCivetPos = useRef(new THREE.Vector3());
   const rippleTimer = useRef(0);
   const meshRefs = useRef<THREE.Mesh[]>([]);
+
+  const MAX_RIPPLES = 4;
 
   const rippleMat = useMemo(() => new THREE.MeshBasicMaterial({
     color: 0x00B8FF,
@@ -566,42 +598,28 @@ function TerrainRipples({ civetPosition }: { civetPosition?: THREE.Vector3 }) {
     blending: THREE.AdditiveBlending,
   }), []);
 
-  // Create pool of ripple mesh objects
-  const MAX_RIPPLES = 4;
-  const rippleMeshes = useMemo(() => {
-    const meshes: { position: [number, number, number]; scale: [number, number, number] }[] = [];
-    for (let i = 0; i < MAX_RIPPLES; i++) {
-      meshes.push({
-        position: [0, -100, 0], // Hidden below
-        scale: [0.1, 0.1, 0.1],
-      });
-    }
-    return meshes;
-  }, []);
-
   useFrame((state, delta) => {
-    if (!civetPosition) return;
+    const data = sceneData.current;
     const dt = Math.min(delta, 0.05);
 
-    // Track civet movement and spawn ripples
-    rippleTimer.current += dt;
-    const dist = civetPosition.distanceTo(lastCivetPos.current);
+    const civetPos = new THREE.Vector3(data.civetWorldPos.x, data.civetWorldPos.y, data.civetWorldPos.z);
+    const dist = civetPos.distanceTo(lastCivetPos.current);
 
     if (dist > 1.5 && rippleTimer.current > 0.4) {
       rippleTimer.current = 0;
-      // Find an inactive ripple slot or reuse oldest
       let slot = ripplesRef.current.findIndex(r => !r.active);
       if (slot === -1) slot = 0;
 
       ripplesRef.current[slot] = {
-        center: civetPosition.clone(),
+        center: civetPos.clone(),
         time: 0,
         active: true,
       };
-      lastCivetPos.current.copy(civetPosition);
+      lastCivetPos.current.copy(civetPos);
     }
 
-    // Update ripples
+    rippleTimer.current += dt;
+
     ripplesRef.current.forEach((ripple, i) => {
       if (!ripple.active) return;
       ripple.time += dt;
@@ -609,14 +627,13 @@ function TerrainRipples({ civetPosition }: { civetPosition?: THREE.Vector3 }) {
       const mesh = meshRefs.current[i];
       if (!mesh) return;
 
-      const progress = ripple.time / 1.5; // 1.5s lifetime
+      const progress = ripple.time / 1.5;
       if (progress >= 1) {
         ripple.active = false;
-        mesh.position.y = -100; // Hide
+        mesh.position.y = -100;
         return;
       }
 
-      // Expand ring
       const radius = 0.5 + progress * 3;
       mesh.position.set(ripple.center.x, -0.1, ripple.center.z);
       mesh.scale.set(radius, radius, 1);
@@ -626,7 +643,7 @@ function TerrainRipples({ civetPosition }: { civetPosition?: THREE.Vector3 }) {
 
   return (
     <>
-      {rippleMeshes.map((_, i) => (
+      {Array.from({ length: MAX_RIPPLES }).map((_, i) => (
         <mesh
           key={i}
           ref={(el) => { if (el) meshRefs.current[i] = el; }}
@@ -641,10 +658,52 @@ function TerrainRipples({ civetPosition }: { civetPosition?: THREE.Vector3 }) {
   );
 }
 
-// ─── Main Forest Component ───────────────────────────────────────
-export default function ForestEnvironment({ quality, scrollProgress, cursorPosition, civetPosition }: ForestProps) {
-  const fogRef = useRef<THREE.Group>(null);
+// ─── Scroll-Velocity Reactive Depth Fog ─────────────────────────────
+function DepthFogLayers({ quality, sceneData }: { quality: 'high' | 'medium' | 'low'; sceneData: React.MutableRefObject<SceneData> }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const fogCount = quality === 'high' ? 6 : quality === 'medium' ? 3 : 1;
 
+  const fogPlanes = useMemo(() => {
+    const planes: { pos: [number, number, number] }[] = [];
+    for (let i = 0; i < fogCount; i++) {
+      planes.push({
+        pos: [0, 0.4 + Math.random() * 0.5, -i * 8 - 4],
+      });
+    }
+    return planes;
+  }, [fogCount]);
+
+  const fogMat = useMemo(() => new THREE.MeshBasicMaterial({
+    color: 0x0B1F3B, transparent: true, opacity: 0.04,
+    side: THREE.DoubleSide, depthWrite: false,
+  }), []);
+
+  useFrame((state) => {
+    if (!groupRef.current) return;
+    const time = state.clock.elapsedTime;
+    const data = sceneData.current;
+
+    // Fog drifts more when scrolling fast
+    const velocityFactor = 1 + Math.abs(data.scrollVelocity) * 3;
+
+    groupRef.current.children.forEach((plane, i) => {
+      plane.position.x = Math.sin(time * 0.1 * velocityFactor + i) * 2;
+    });
+  });
+
+  return (
+    <group ref={groupRef}>
+      {fogPlanes.map((plane, i) => (
+        <mesh key={i} position={plane.pos} rotation={[-Math.PI / 2, 0, 0]} material={fogMat}>
+          <planeGeometry args={[35, 14]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+// ─── Main Forest Component ───────────────────────────────────────
+export default function ForestEnvironment({ quality, sceneData }: ForestProps) {
   // Tree positions — varied types along the civet's path
   const trees = useMemo(() => {
     const positions: { position: [number, number, number]; height: number; variant: 'sentinel' | 'bush' | 'standard' }[] = [];
@@ -664,23 +723,6 @@ export default function ForestEnvironment({ quality, scrollProgress, cursorPosit
     return positions;
   }, [quality]);
 
-  const fogPlanes = useMemo(() => {
-    const planes: { pos: [number, number, number]; opacity: number }[] = [];
-    const count = quality === 'high' ? 6 : quality === 'medium' ? 3 : 1;
-    for (let i = 0; i < count; i++) {
-      planes.push({
-        pos: [0, 0.4 + Math.random() * 0.5, -i * 8 - 4],
-        opacity: 0.02 + Math.random() * 0.02,
-      });
-    }
-    return planes;
-  }, [quality]);
-
-  const fogMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: 0x0B1F3B, transparent: true, opacity: 0.04,
-    side: THREE.DoubleSide, depthWrite: false,
-  }), []);
-
   // Ground light pools — scattered Electric Blue puddles
   const lightPools = useMemo(() => {
     const pools: [number, number, number][] = [];
@@ -695,21 +737,13 @@ export default function ForestEnvironment({ quality, scrollProgress, cursorPosit
     return pools;
   }, [quality]);
 
-  useFrame((state) => {
-    if (fogRef.current) {
-      fogRef.current.children.forEach((plane, i) => {
-        plane.position.x = Math.sin(state.clock.elapsedTime * 0.1 + i) * 2;
-      });
-    }
-  });
-
   return (
     <group>
       {/* ─── Sky Dome ─────────────────────────────────────── */}
       {quality !== 'low' && <SkyDome />}
 
       {/* ─── Reflective Obsidian Terrain ────────────────────── */}
-      <ObsidianTerrain quality={quality} scrollProgress={scrollProgress} />
+      <ObsidianTerrain quality={quality} sceneData={sceneData} />
 
       {/* ─── Ground Light Pools ──────────────────────────── */}
       {lightPools.map((pos, i) => (
@@ -723,22 +757,16 @@ export default function ForestEnvironment({ quality, scrollProgress, cursorPosit
       <GodRays quality={quality} />
 
       {/* ─── Cursor Ground Interaction ────────────────────── */}
-      <CursorGroundLight cursorPosition={cursorPosition} />
+      <CursorGroundLight sceneData={sceneData} />
 
       {/* ─── Terrain Ripples (civet footstep impact) ──────── */}
-      <TerrainRipples civetPosition={civetPosition} />
+      <TerrainRipples sceneData={sceneData} />
 
-      {/* ─── Volumetric Fog Planes ───────────────────────── */}
-      <group ref={fogRef}>
-        {fogPlanes.map((plane, i) => (
-          <mesh key={i} position={plane.pos} rotation={[-Math.PI / 2, 0, 0]} material={fogMat}>
-            <planeGeometry args={[35, 14]} />
-          </mesh>
-        ))}
-      </group>
+      {/* ─── Velocity-Reactive Depth Fog ──────────────────── */}
+      <DepthFogLayers quality={quality} sceneData={sceneData} />
 
       {/* ─── Firefly Particles ───────────────────────────── */}
-      <FireflyParticles quality={quality} />
+      <FireflyParticles quality={quality} sceneData={sceneData} />
 
       {/* ─── Falling Leaf Particles ───────────────────────── */}
       <FallingLeaves quality={quality} />

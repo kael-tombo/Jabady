@@ -10,43 +10,53 @@ import CameraRig from './CameraRig';
 import CinematicPostProcessing from './PostProcessing';
 import CivetTrail from './CivetTrail';
 import CinematicLoader from './CinematicLoader';
+import SceneDataBridge from './SceneDataBridge';
 import { useScrollTracker, type ScrollState } from './useScrollTracker';
 import { useCursorTracker, type CursorState } from './useCursorTracker';
 import { useAdaptiveQuality } from './useAdaptiveQuality';
 import { getMoodForPath, useEnvironmentMood } from './EnvironmentMood';
 import { useSectionReveals } from './useSectionReveals';
+import { usePageTransition } from './usePageTransition';
+import { useSceneData } from './SceneData';
 
 /**
  * Scene — Inner R3F scene with all cinematic systems
+ *
+ * Architecture (v5 — Ref-based data bridge):
+ * - SceneDataBridge writes live data at 60fps into a shared ref
+ * - All components read from SceneData ref in their useFrame loops
+ * - No stale prop snapshots — terrain, cursor, ripples all live
+ * - Page transitions trigger civet leap animation
  *
  * Systems:
  * 1. 7-light cinematic rig (mood-adaptive per page)
  * 2. Section-aware camera with cursor parallax
  * 3. Sky dome, forest, civet, particles, ground pools
- * 4. Reflective obsidian terrain with shader-based ripples
+ * 4. Reflective obsidian terrain with shader-based ripples + cursor glow
  * 5. Volumetric god rays through forest canopy
  * 6. Cursor-ground interaction (Electric Blue glow pool)
  * 7. Falling leaf particles
  * 8. Terrain ripple system (civet footstep impact)
- * 9. CivetTrail — 3D Electric Blue particle trail
- * 10. Bloom + DoF + vignette post-processing
- * 11. GSAP-enhanced scroll tracking with section detection
- * 12. Environment mood system (page-specific lighting)
- * 13. GSAP section reveal animations (HTML content)
+ * 9. Velocity-reactive depth fog
+ * 10. CivetTrail — 3D Electric Blue particle trail
+ * 11. Bloom + DoF + vignette post-processing
+ * 12. GSAP-enhanced scroll tracking with section detection
+ * 13. Environment mood system (page-specific lighting)
+ * 14. Page transition civet leap animation
+ * 15. GSAP section reveal animations (HTML content)
  */
 function Scene() {
   const scrollState = useScrollTracker();
   const cursorState = useCursorTracker();
   const quality = useAdaptiveQuality();
+  const transitionState = usePageTransition();
+  const sceneData = useSceneData();
   const civetGroupRef = useRef<THREE.Group>(null);
 
   const scrollRef = useRef<ScrollState>(scrollState.current);
   const cursorRef = useRef<CursorState>(cursorState.current);
   scrollRef.current = scrollState.current;
   cursorRef.current = cursorState.current;
-
-  // Track civet world position for terrain ripples
-  const civetWorldPos = useRef<THREE.Vector3>(new THREE.Vector3());
 
   // Page-specific mood
   const [currentMood, setCurrentMood] = useState<string>('home');
@@ -70,13 +80,17 @@ function Scene() {
 
   const mood = useEnvironmentMood(currentMood as any);
 
-  // Extract cursor position for ground interaction
-  const cursorPos = cursorRef.current
-    ? { x: cursorRef.current.x, y: cursorRef.current.y }
-    : undefined;
-
   return (
     <>
+      {/* ─── Data Bridge — writes live data every frame ──────────── */}
+      <SceneDataBridge
+        sceneData={sceneData}
+        scrollState={scrollRef}
+        cursorState={cursorRef}
+        transitionState={transitionState}
+        civetGroupRef={civetGroupRef}
+      />
+
       <CameraRig scrollState={scrollRef} cursorState={cursorRef} />
 
       {/* ─── Mood-Adaptive 7-Light Cinematic Rig ──────────────── */}
@@ -115,16 +129,20 @@ function Scene() {
       {/* Fog — mood-adaptive */}
       <fog attach="fog" args={[mood.fogColor, mood.fogNear, mood.fogFar]} />
 
-      {/* Environment — now accepts cursor + civet positions */}
+      {/* Environment — reads from shared sceneData ref */}
       <ForestEnvironment
         quality={quality.tier}
-        scrollProgress={scrollRef.current?.progress ?? 0}
-        cursorPosition={cursorPos}
-        civetPosition={civetWorldPos.current}
+        sceneData={sceneData}
       />
 
-      {/* Civet */}
-      <AbstractCivet scrollState={scrollRef} cursorState={cursorRef} quality={quality.tier} civetGroupRef={civetGroupRef} />
+      {/* Civet — receives sceneData for transition leap */}
+      <AbstractCivet
+        scrollState={scrollRef}
+        cursorState={cursorRef}
+        quality={quality.tier}
+        civetGroupRef={civetGroupRef}
+        sceneData={sceneData}
+      />
 
       {/* Civet Trail — 3D Electric Blue particle trail */}
       {quality.tier !== 'low' && (
@@ -209,10 +227,6 @@ function ReducedMotionFallback() {
  * 1. Reduced motion → Static CSS gradient
  * 2. Mobile/touch → Animated CSS gradient + particles
  * 3. Desktop → Full R3F WebGL cinematic scene
- *
- * Also initializes:
- * - GSAP section reveal animations (HTML content)
- * - Loading sequence tracking
  */
 export default function CinematicExperience() {
   const quality = useAdaptiveQuality();
@@ -222,7 +236,7 @@ export default function CinematicExperience() {
   // Initialize GSAP section reveals
   useSectionReveals();
 
-  // Simulate loading progress (real assets load via Suspense)
+  // Simulate loading progress
   useEffect(() => {
     if (quality.reducedMotion || quality.useMobileFallback) {
       setIsLoading(false);

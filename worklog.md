@@ -62,3 +62,28 @@ Stage Summary:
 - Performance optimized: pre-allocated vectors, frame-skipping, throttled CubeCamera, SSR safety
 - Build passes cleanly with zero TypeScript errors
 - Cinematic system now has 14 major subsystems
+
+---
+Task ID: 6
+Agent: Main
+Task: Fix Data Flow + Integrate Page Transitions + Wire Live Shader Data + Velocity-Reactive Fog
+
+Work Log:
+- **Created SceneData.ts**: Shared ref-based data bridge for the 3D scene. Provides SceneData interface with cursor, civetWorldPos, civetSpeed, scrollProgress, currentSection, transition, scrollVelocity — all updated at 60fps with zero React re-renders
+- **Created SceneDataBridge.tsx**: Component that writes live data into SceneData ref every frame. Reads from scroll/cursor/transition refs, computes civet world position + speed, updates transition phase timing
+- **Fixed critical data flow bug**: civetWorldPos ref in Scene was never updated (stale Vector3). Now SceneDataBridge reads civetGroupRef.getWorldPosition() every frame
+- **Fixed cursor position data flow**: cursorPos was a stale render-time snapshot. Now terrain shader reads uCursorPos + uHasCursor from SceneData ref updated every frame
+- **Wired terrain shader to live data**: uCursorPos, uHasCursor, uScrollVelocity, uRippleCenter1/2, uRippleTime1/2 all update from SceneData in useFrame. Added scroll-velocity-reactive blue glow (faster scroll = more Electric Blue energy in terrain)
+- **Integrated usePageTransition**: Now wired into Scene component. Triggers civet leap animation on route changes. 3-phase animation: crouch (0-200ms, compress down), leap (200-500ms, launch upward), land (500-800ms, settle back)
+- **AbstractCivet transition leap**: Added transitionLeapY to animState. Reads transition state from SceneData. Applies body scale compression/expansion + group Y position offset during leap
+- **Velocity-reactive depth fog**: Replaced static fog planes with DepthFogLayers component that reads scrollVelocity from SceneData. Fog drifts faster when user scrolls faster
+- **Firefly proximity glow**: FireflyParticles now read civetSpeed from SceneData. When civet is moving, fireflies glow brighter (proximity boost)
+- **ForestEnvironment refactored**: All components now accept sceneData ref instead of stale props. ObsidianTerrain, CursorGroundLight, FireflyParticles, TerrainRipples, DepthFogLayers all read live data
+- **Build validation**: `npx tsc --noEmit` = 0 cinematic errors, `npx next build` = clean compile
+
+Stage Summary:
+- Critical data flow bug fixed — terrain, cursor, ripples all receive live 60fps data
+- Page transition civet leap animation integrated and working
+- 2 new reactive effects: scroll-velocity fog, firefly proximity glow
+- SceneDataBridge architecture ensures no stale snapshots anywhere
+- Build passes cleanly
