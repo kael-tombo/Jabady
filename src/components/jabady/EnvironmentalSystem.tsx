@@ -1,45 +1,42 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEnvironmentalPhysics, useCivetHover } from '@/hooks/use-environmental-physics';
+import { useEnvironmentalPhysics, useCivetHover, usePageEnvironment } from '@/hooks/use-environmental-physics';
 
-// Dynamic imports to avoid SSR issues with Three.js and Canvas
-const CivetEnvironment = dynamic(() => import('./CivetEnvironment'), { ssr: false });
-const NocturnalParticleField = dynamic(() => import('./NocturnalParticleField'), { ssr: false });
-const ScentTrailSystem = dynamic(() => import('./ScentTrailSystem'), { ssr: false });
-const StrategicCivet = dynamic(() => import('./StrategicCivet'), { ssr: false });
-const CivetPathEngine = dynamic(() => import('./CivetPathEngine'), { ssr: false });
-const CivetInteractionLayer = dynamic(() => import('./CivetInteractionLayer'), { ssr: false });
+// New cinematic 3D experience — replaces all 6 canvas layers
+const CinematicExperience = dynamic(() => import('./cinematic/CinematicExperience'), {
+  ssr: false,
+  loading: () => (
+    <div
+      className="fixed inset-0 pointer-events-none"
+      style={{ zIndex: -1, background: 'radial-gradient(ellipse at 30% 50%, rgba(0, 184, 255, 0.02) 0%, transparent 60%)' }}
+      aria-hidden="true"
+    />
+  ),
+});
 
 /**
- * EnvironmentalSystem — Orchestrator for the complete 3D Civet Environment
+ * EnvironmentalSystem — Orchestrator for the Cinematic 3D Civet Experience
  *
- * Layer stack (bottom to top):
- * 1. CivetEnvironment — Three.js terrain mesh with cursor ripples (z-0)
- * 2. NocturnalParticleField — 150 ambient light particles (z-1)
- * 3. ScentTrailSystem — Electric Blue scent trails on scroll (z-2)
- * 4. StrategicCivet — 12-node geometric entity with galloping motion (z-3)
- * 5. CivetPathEngine — Strategic pathing lines (z-4)
- * 6. CivetInteractionLayer — Page-specific interaction behaviors (z-5)
- * 7. EnvironmentalPhysics — custom easing, terrain breathing, micro-shifts
+ * Architecture (v2 — Cinematic):
+ * - Single R3F Canvas replaces the previous 6-layer Canvas 2D system
+ * - AbstractCivet: Stylized geometric 3D civet with procedural galloping
+ * - ForestEnvironment: Abstract night forest with glass trees + fog
+ * - CameraRig: Scroll-driven cinematic camera with cursor parallax
+ * - PostProcessing: Bloom, vignette, chromatic aberration
+ * - AdaptiveQuality: Auto-scales based on frame rate
  *
  * All systems respect prefers-reduced-motion.
- * All systems are GPU-accelerated where possible.
- * The civet is felt but never seen — only its strategic intelligence.
+ * All systems are GPU-accelerated via WebGL.
+ * The civet is felt as cinematic presence — strategic intelligence in motion.
  */
 export default function EnvironmentalSystem() {
-  // Initialize environmental physics
+  // Keep environmental physics hooks for CSS-level effects
   useEnvironmentalPhysics();
   useCivetHover();
 
-  return (
-    <>
-      <CivetEnvironment />
-      <NocturnalParticleField />
-      <ScentTrailSystem />
-      <StrategicCivet />
-      <CivetPathEngine />
-      <CivetInteractionLayer />
-    </>
-  );
+  return <CinematicExperience />;
 }
+
+// Re-export usePageEnvironment for page-level use
+export { usePageEnvironment };
