@@ -8,22 +8,7 @@ import { Menu, ArrowRight, Phone, ChevronDown, ChevronRight } from 'lucide-react
 import { navLinks, siteConfig, serviceCategories } from '@/data/content';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-function JabadyLogo({ className = '' }: { className?: string }) {
-  return (
-    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="#0B1F3B"/>
-      <path d="M10 10L20 30L30 10" stroke="#00B8FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <circle cx="10" cy="10" r="2.5" fill="#00B8FF"/>
-      <circle cx="20" cy="30" r="2.5" fill="#00B8FF"/>
-      <circle cx="30" cy="10" r="2.5" fill="#00B8FF"/>
-      <line x1="10" y1="10" x2="15" y2="20" stroke="#00B8FF" strokeWidth="1" opacity="0.4"/>
-      <line x1="30" y1="10" x2="25" y2="20" stroke="#00B8FF" strokeWidth="1" opacity="0.4"/>
-      <circle cx="15" cy="20" r="1.5" fill="#00B8FF" opacity="0.5"/>
-      <circle cx="25" cy="20" r="1.5" fill="#00B8FF" opacity="0.5"/>
-    </svg>
-  );
-}
+import { JabadyLogoFull } from './JabadyLogo';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -89,12 +74,8 @@ export default function Header() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group" aria-label={`${siteConfig.companyName} — Home`}>
               <div className="relative overflow-hidden rounded-lg group-hover:shadow-lg group-hover:shadow-[#00B8FF]/20 transition-all duration-300">
-                <JabadyLogo />
+                <JabadyLogoFull />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#00B8FF]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-lg text-[#0B1F3B] tracking-tight leading-none">Jabady</span>
-                <span className="text-[8px] font-semibold text-[#6B7280] tracking-[0.18em] uppercase leading-none mt-0.5">Consulting</span>
               </div>
             </Link>
 
@@ -222,11 +203,7 @@ export default function Header() {
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 <div className="flex flex-col h-full">
                   <div className="flex items-center gap-2.5 p-6 border-b border-gray-100">
-                    <JabadyLogo />
-                    <div className="flex flex-col">
-                      <span className="font-bold text-lg text-[#0B1F3B] leading-none">Jabady</span>
-                      <span className="text-[8px] font-semibold text-[#6B7280] tracking-[0.15em] uppercase leading-none mt-0.5">Consulting</span>
-                    </div>
+                    <JabadyLogoFull />
                   </div>
                   <nav className="flex-1 py-4" aria-label="Mobile navigation">
                     {navLinks.map((link, i) => {
