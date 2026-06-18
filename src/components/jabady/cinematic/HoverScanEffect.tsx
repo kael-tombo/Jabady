@@ -22,9 +22,6 @@ interface ScanEffectProps {
 }
 
 export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
-  const isScanning = useZoneStore((s) => s.isScanning);
-  const scanTarget = useZoneStore((s) => s.scanTarget);
-
   const beamRef = useRef<THREE.Mesh>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
   const gridRef = useRef<THREE.Group>(null);
@@ -53,6 +50,8 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
 
   useFrame((state) => {
     const data = sceneData.current;
+    // Read Zustand state inside useFrame to avoid React re-renders on every scan toggle
+    const isScanning = useZoneStore.getState().isScanning;
 
     if (!isScanning || !beamRef.current || !pulseRef.current || !gridRef.current) {
       // Fade out

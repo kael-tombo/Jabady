@@ -183,7 +183,7 @@ export default function SolutionsPage() {
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
       {/* Page Hero */}
@@ -197,9 +197,13 @@ export default function SolutionsPage() {
       />
 
       {/* Breadcrumbs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <Breadcrumbs items={[{ label: 'Solutions', href: '/solutions' }]} />
+      <div className="bg-[#F5F7FA] border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <Breadcrumbs items={[{ label: 'Solutions', href: '/solutions' }]} />
+        </div>
       </div>
+
+      <main id="main-content" role="main" className="flex-1">
 
       {/* ─── Solutions Grid ──────────────────────────────── */}
       <section className="py-16 lg:py-24 bg-[#F5F7FA]">
@@ -375,9 +379,11 @@ export default function SolutionsPage() {
         variant="navy"
       />
 
+      </main>
+
       <div className="mt-auto">
         <Footer />
       </div>
-    </main>
+    </div>
   );
 }

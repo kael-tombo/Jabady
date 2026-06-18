@@ -55,12 +55,12 @@ export function usePageTransition(callbacks?: RouteChangeCallbacks) {
       direction,
     };
 
-    // Auto-reset after 800ms
+    // Auto-reset after 1200ms — synchronized with zone transition duration
     setTimeout(() => {
       transitionRef.current.isTransitioning = false;
       transitionRef.current.phase = 'idle';
       transitionRef.current.progress = 0;
-    }, 800);
+    }, 1200);
   }, []);
 
   useEffect(() => {

@@ -280,7 +280,7 @@ export default function CaseStudiesPage() {
   const hasFilters = activeIndustry || activeTag;
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
       {/* Page Hero */}
@@ -294,9 +294,13 @@ export default function CaseStudiesPage() {
       />
 
       {/* Breadcrumbs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <Breadcrumbs items={[{ label: 'Case Studies', href: '/case-studies' }]} />
+      <div className="bg-[#F5F7FA] border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <Breadcrumbs items={[{ label: 'Case Studies', href: '/case-studies' }]} />
+        </div>
       </div>
+
+      <main id="main-content" role="main" className="flex-1">
 
       {/* ─── Filter Bar ──────────────────────────────────── */}
       <section className="py-8 bg-[#F5F7FA] border-b border-[#E5E7EB]">
@@ -431,9 +435,11 @@ export default function CaseStudiesPage() {
         variant="navy"
       />
 
+      </main>
+
       <div className="mt-auto">
         <Footer />
       </div>
-    </main>
+    </div>
   );
 }

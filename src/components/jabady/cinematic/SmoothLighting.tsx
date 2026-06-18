@@ -48,6 +48,7 @@ export default function SmoothLighting({ mood, zoneId }: SmoothLightingProps) {
   const currentRimIntensity = useRef(zoneAtmo.rimIntensity);
   const currentSecondaryRimIntensity = useRef(targetMood.secondaryRimIntensity);
   const currentGroundIntensity = useRef(0.3);
+  const targetGroundIntensity = useRef(0.3);
 
   useFrame((_, delta) => {
     // Delta-time independent lerping: speed * dt * 60 normalizes to ~1s at 60fps
@@ -64,6 +65,7 @@ export default function SmoothLighting({ mood, zoneId }: SmoothLightingProps) {
     currentAmbientIntensity.current += (zoneAtmo.ambientIntensity - currentAmbientIntensity.current) * lerpSpeed;
     currentRimIntensity.current += (zoneAtmo.rimIntensity - currentRimIntensity.current) * lerpSpeed;
     currentSecondaryRimIntensity.current += (targetMood.secondaryRimIntensity - currentSecondaryRimIntensity.current) * lerpSpeed;
+    currentGroundIntensity.current += (targetGroundIntensity.current - currentGroundIntensity.current) * lerpSpeed;
 
     // Apply to lights
     if (ambientRef.current) {
@@ -80,6 +82,7 @@ export default function SmoothLighting({ mood, zoneId }: SmoothLightingProps) {
     }
     if (groundRef.current) {
       groundRef.current.color.copy(currentGroundColor);
+      groundRef.current.intensity = currentGroundIntensity.current;
     }
   });
 

@@ -13,6 +13,7 @@ import CinematicLoader from './CinematicLoader';
 import SceneDataBridge from './SceneDataBridge';
 import HoverScanEffect from './HoverScanEffect';
 import SmoothLighting from './SmoothLighting';
+import SmoothFog from './SmoothFog';
 import { useScrollTracker, type ScrollState } from './useScrollTracker';
 import { useCursorTracker, type CursorState } from './useCursorTracker';
 import { useAdaptiveQuality } from './useAdaptiveQuality';
@@ -188,8 +189,8 @@ function Scene() {
       {/* Hemisphere */}
       <hemisphereLight color={0x0B1F3B} groundColor={0x000508} intensity={0.1} />
 
-      {/* Fog — zone-adaptive */}
-      <fog attach="fog" args={[zoneAtmo.fogColor, zoneAtmo.fogNear, zoneAtmo.fogFar]} />
+      {/* Fog — smooth zone transitions */}
+      <SmoothFog zoneId={currentZone} />
 
       {/* ─── Zone Environments (all mounted, visibility-controlled) ── */}
       <ZoneEnvironments
@@ -369,6 +370,7 @@ export default function CinematicExperience() {
     // Real progress would come from THREE.DefaultLoadingManager but since
     // procedural geometry doesn't trigger it, we simulate with easing
     let progress = 0;
+    let doneTimer: ReturnType<typeof setTimeout> | null = null;
     const timer = setInterval(() => {
       // Ease progress: fast start, slow finish (feels more natural)
       progress += (1 - progress) * 0.08 + 0.01;
@@ -376,11 +378,14 @@ export default function CinematicExperience() {
       setLoadProgress(progress);
       if (progress >= 1) {
         clearInterval(timer);
-        setTimeout(() => setIsLoading(false), 600);
+        doneTimer = setTimeout(() => setIsLoading(false), 600);
       }
     }, 80);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      if (doneTimer) clearTimeout(doneTimer);
+    };
   }, [quality.reducedMotion, quality.useMobileFallback]);
 
   if (quality.reducedMotion) return <ReducedMotionFallback />;

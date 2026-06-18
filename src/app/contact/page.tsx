@@ -235,6 +235,7 @@ export default function ContactPage() {
                             <input
                               id="contact-name"
                               type="text"
+                              autoComplete="name"
                               value={form.name}
                               onChange={(e) => updateField('name', e.target.value)}
                               placeholder="John Doe"
@@ -262,6 +263,7 @@ export default function ContactPage() {
                             <input
                               id="contact-email"
                               type="email"
+                              autoComplete="email"
                               value={form.email}
                               onChange={(e) => updateField('email', e.target.value)}
                               placeholder="john@company.com"
@@ -293,6 +295,7 @@ export default function ContactPage() {
                             <input
                               id="contact-company"
                               type="text"
+                              autoComplete="organization"
                               value={form.company}
                               onChange={(e) => updateField('company', e.target.value)}
                               placeholder="Acme Inc."
@@ -312,6 +315,7 @@ export default function ContactPage() {
                             <input
                               id="contact-phone"
                               type="tel"
+                              autoComplete="tel"
                               value={form.phone}
                               onChange={(e) => updateField('phone', e.target.value)}
                               placeholder="+1 (234) 567-890"

@@ -16,6 +16,8 @@ import * as THREE from 'three';
  *
  * Max 80 concurrent particles for performance.
  * Handles null civetRef gracefully — no trail when ref is null.
+ *
+ * v2: Object pool + swap-and-pop for zero GC pressure in hot loops.
  */
 
 interface CivetTrailProps {
@@ -24,20 +26,40 @@ interface CivetTrailProps {
   quality: 'high' | 'medium' | 'low';
 }
 
+// Pre-allocated particle type — reused from pool, never allocated in useFrame
 interface TrailParticle {
   position: THREE.Vector3;
   velocity: THREE.Vector3;
   life: number;
   maxLife: number;
   size: number;
+  active: boolean;
 }
 
 export default function CivetTrail({ civetRef, quality }: CivetTrailProps) {
   const pointsRef = useRef<THREE.Points>(null);
-  const particlesRef = useRef<TrailParticle[]>([]);
   const spawnTimer = useRef(0);
 
   const maxParticles = quality === 'high' ? 80 : quality === 'medium' ? 40 : 20;
+
+  // Object pool: pre-allocate all particles, reuse via active flag
+  const pool = useMemo(() => {
+    const arr: TrailParticle[] = [];
+    for (let i = 0; i < maxParticles; i++) {
+      arr.push({
+        position: new THREE.Vector3(0, -100, 0),
+        velocity: new THREE.Vector3(),
+        life: 0,
+        maxLife: 1,
+        size: 0.04,
+        active: false,
+      });
+    }
+    return arr;
+  }, [maxParticles]);
+
+  // Active particle count tracker
+  const activeCount = useRef(0);
 
   // Particle positions buffer (pre-allocated)
   const positions = useMemo(() => new Float32Array(maxParticles * 3), [maxParticles]);
@@ -73,92 +95,70 @@ export default function CivetTrail({ civetRef, quality }: CivetTrailProps) {
     if (!pointsRef.current) return;
 
     const dt = Math.min(delta, 0.05);
-    const particles = particlesRef.current;
 
     // Null-check the civet ref — skip spawning if ref not yet assigned
     const civetObj = civetRef.current;
-    if (!civetObj) {
-      // Still update existing particles even if civet is null
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life += dt;
-        if (p.life >= p.maxLife) {
-          particles.splice(i, 1);
-          continue;
-        }
-        p.position.x += p.velocity.x * dt;
-        p.position.y += p.velocity.y * dt;
-        p.position.z += p.velocity.z * dt;
-        p.velocity.multiplyScalar(0.95);
-      }
-
-      // Update buffer
-      const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < maxParticles; i++) {
-        if (i < particles.length) {
-          const p = particles[i];
-          positions[i * 3] = p.position.x;
-          positions[i * 3 + 1] = p.position.y;
-          positions[i * 3 + 2] = p.position.z;
-        } else {
-          positions[i * 3] = 0;
-          positions[i * 3 + 1] = -100;
-          positions[i * 3 + 2] = 0;
-          sizes[i] = 0;
-        }
-      }
-      posAttr.needsUpdate = true;
-      return;
-    }
-
-    // Get civet world position (reusing pre-allocated vector)
-    civetObj.getWorldPosition(_tempWorldPos);
-
-    // Estimate civet speed from position delta
     let civetSpeed = 0;
-    if (lastCivetPos.current) {
-      civetSpeed = _tempWorldPos.distanceTo(lastCivetPos.current) / Math.max(dt, 0.001);
-      // Update last position in-place
-      lastCivetPos.current.copy(_tempWorldPos);
-    } else {
-      lastCivetPos.current = _tempWorldPos.clone();
+
+    if (civetObj) {
+      // Get civet world position (reusing pre-allocated vector)
+      civetObj.getWorldPosition(_tempWorldPos);
+
+      // Estimate civet speed from position delta
+      if (lastCivetPos.current) {
+        civetSpeed = _tempWorldPos.distanceTo(lastCivetPos.current) / Math.max(dt, 0.001);
+        lastCivetPos.current.copy(_tempWorldPos);
+      } else {
+        lastCivetPos.current = _tempWorldPos.clone();
+      }
+
+      // Spawn new particles based on speed
+      spawnTimer.current += dt;
+      const spawnInterval = civetSpeed > 0.5 ? 0.02 : 0.08;
+
+      if (spawnTimer.current > spawnInterval && activeCount.current < maxParticles) {
+        spawnTimer.current = 0;
+
+        // Spawn at tail position (reusing pre-allocated vector)
+        _tailOffset.set(-0.8, 0.5, 0);
+        _tailOffset.applyQuaternion(civetObj.quaternion);
+
+        // Find a free particle from the pool
+        for (let i = 0; i < maxParticles; i++) {
+          if (!pool[i].active) {
+            const p = pool[i];
+            p.active = true;
+            p.position.set(
+              _tempWorldPos.x + _tailOffset.x + (Math.random() - 0.5) * 0.3,
+              _tempWorldPos.y + _tailOffset.y + Math.random() * 0.2,
+              _tempWorldPos.z + _tailOffset.z + (Math.random() - 0.5) * 0.3
+            );
+            p.velocity.set(
+              (Math.random() - 0.5) * 0.2,
+              Math.random() * 0.3 + 0.1,
+              (Math.random() - 0.5) * 0.2
+            );
+            p.life = 0;
+            p.maxLife = 1.0 + Math.random() * 0.5;
+            p.size = 0.04 + Math.random() * 0.06;
+            activeCount.current++;
+            break;
+          }
+        }
+      }
     }
 
-    // Spawn new particles based on speed
-    spawnTimer.current += dt;
-    const spawnInterval = civetSpeed > 0.5 ? 0.02 : 0.08;
+    // Update all active particles — no splice, just deactivate dead ones
+    let writeIdx = 0;
+    for (let i = 0; i < maxParticles; i++) {
+      const p = pool[i];
+      if (!p.active) continue;
 
-    if (spawnTimer.current > spawnInterval && particles.length < maxParticles) {
-      spawnTimer.current = 0;
-
-      // Spawn at tail position (reusing pre-allocated vector)
-      _tailOffset.set(-0.8, 0.5, 0);
-      _tailOffset.applyQuaternion(civetObj.quaternion);
-
-      particles.push({
-        position: new THREE.Vector3(
-          _tempWorldPos.x + _tailOffset.x + (Math.random() - 0.5) * 0.3,
-          _tempWorldPos.y + _tailOffset.y + Math.random() * 0.2,
-          _tempWorldPos.z + _tailOffset.z + (Math.random() - 0.5) * 0.3
-        ),
-        velocity: new THREE.Vector3(
-          (Math.random() - 0.5) * 0.2,
-          Math.random() * 0.3 + 0.1,
-          (Math.random() - 0.5) * 0.2
-        ),
-        life: 0,
-        maxLife: 1.0 + Math.random() * 0.5,
-        size: 0.04 + Math.random() * 0.06,
-      });
-    }
-
-    // Update particles
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
       p.life += dt;
-
       if (p.life >= p.maxLife) {
-        particles.splice(i, 1);
+        p.active = false;
+        p.position.set(0, -100, 0);
+        activeCount.current--;
         continue;
       }
 
@@ -169,36 +169,34 @@ export default function CivetTrail({ civetRef, quality }: CivetTrailProps) {
 
       // Slow down
       p.velocity.multiplyScalar(0.95);
+
+      // Write to buffer
+      positions[writeIdx * 3] = p.position.x;
+      positions[writeIdx * 3 + 1] = p.position.y;
+      positions[writeIdx * 3 + 2] = p.position.z;
+
+      const lifeRatio = p.life / p.maxLife;
+      sizes[writeIdx] = p.size * (1 - lifeRatio * 0.5);
+      writeIdx++;
     }
 
-    // Update buffer geometry
+    // Hide unused slots
+    for (let i = writeIdx; i < maxParticles; i++) {
+      positions[i * 3] = 0;
+      positions[i * 3 + 1] = -100;
+      positions[i * 3 + 2] = 0;
+      sizes[i] = 0;
+    }
+
     const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
     const sizeAttr = pointsRef.current.geometry.attributes.size as THREE.BufferAttribute;
-
-    for (let i = 0; i < maxParticles; i++) {
-      if (i < particles.length) {
-        const p = particles[i];
-        positions[i * 3] = p.position.x;
-        positions[i * 3 + 1] = p.position.y;
-        positions[i * 3 + 2] = p.position.z;
-
-        const lifeRatio = p.life / p.maxLife;
-        sizes[i] = p.size * (1 - lifeRatio * 0.5);
-      } else {
-        // Hide unused particles
-        positions[i * 3] = 0;
-        positions[i * 3 + 1] = -100; // Below scene
-        positions[i * 3 + 2] = 0;
-        sizes[i] = 0;
-      }
-    }
 
     posAttr.needsUpdate = true;
     sizeAttr.needsUpdate = true;
 
     // Dynamic opacity based on particle count
     (pointsRef.current.material as THREE.PointsMaterial).opacity =
-      Math.min(0.5, particles.length * 0.008);
+      Math.min(0.5, activeCount.current * 0.008);
   });
 
   return <points ref={pointsRef} material={material} geometry={geometry} />;

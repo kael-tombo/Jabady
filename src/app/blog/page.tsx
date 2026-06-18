@@ -437,6 +437,7 @@ export default function BlogPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search articles by title, content, or tag..."
+                  aria-label="Search articles"
                   className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E5E7EB] bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all duration-300"
                 />
                 {searchQuery && (

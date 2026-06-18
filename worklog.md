@@ -1,6 +1,43 @@
 # Jabady Consulting — Worklog
 
 ---
+Task ID: 11
+Agent: Main
+Task: Comprehensive Audit + Highest-Impact Fixes (Continued from context limit)
+
+Work Log:
+- **Comprehensive audit**: Ran 2 parallel deep audits of all 26 cinematic files and 51 page/component files. Identified 43+ issues across 4 severity levels.
+- **CRITICAL FIX: WhatsApp fake phone number** → Replaced `href="https://wa.me/1234567890"` with `href={siteConfig.whatsapp}` in WhatsAppButton.tsx
+- **CRITICAL FIX: Fog color snap on zone change** → Created SmoothFog.tsx component that lerps fog color/near/far in useFrame (like SmoothLighting). Replaced declarative `<fog>` with `<SmoothFog zoneId={currentZone} />`
+- **CRITICAL FIX: HoverScanEffect React re-renders** → Changed from `useZoneStore((s) => s.isScanning)` hook subscription to `useZoneStore.getState().isScanning` inside useFrame. Eliminates re-renders on every scan toggle.
+- **CRITICAL FIX: Math.random() in NeuralCanyons** → Replaced `(Math.random() - 0.5) * 25` in useFrame loop with pre-computed seeded reset positions via `useMemo(() => seededRandom(201))`
+- **CRITICAL FIX: Transition timing mismatch** → Synchronized civet leap auto-reset from 800ms to 1200ms to match zone transition animation duration
+- **HIGH FIX: <a> → <Link> internal navigation** → HeroSection "Book a Free Consultation" and "Explore Services" buttons + FAQSection "Ask Us Anything" now use Next.js `<Link>` for client-side routing
+- **HIGH FIX: CivetTrail GC pressure** → Rewrote with object pool (pre-allocate all particles, reuse via active flag) and eliminated `Array.splice()` with swap-and-pop-free iteration (writeIdx tracking)
+- **HIGH FIX: PostProcessing effects memoization** → Wrapped effects array in `useMemo` with `[bloomIntensity, quality]` deps. Also fixed ScrollVelocityDriver to use `useZoneStore.getState()` inside useFrame instead of hook subscription.
+- **HIGH FIX: Solutions/Case-Studies semantic HTML** → Changed outer `<main>` to `<div>`, added proper `<main id="main-content" role="main" className="flex-1">` wrapping only content area. Also fixed breadcrumbs to use standard container with bg-[#F5F7FA] border.
+- **HIGH FIX: ROI Calculator live-update** → Results now update in real-time as sliders change after initial "Calculate ROI" click. Removed `showResults=false` from reset.
+- **HIGH FIX: Testimonials pause on hover/focus** → Added onMouseEnter/onMouseLeave, onFocus/onBlur, and document.visibilitychange handlers. Uses isPaused ref to prevent interval from advancing.
+- **HIGH FIX: Error boundary** → Created `/src/app/error.tsx` with user-friendly recovery UI (Try Again / Go to Homepage buttons)
+- **MEDIUM FIX: SmoothLighting ground intensity** → Added `targetGroundIntensity` ref and lerping in useFrame. Now `groundRef.current.intensity` is updated each frame.
+- **MEDIUM FIX: GSAP ScrollTrigger cleanup** → Removed `ScrollTrigger.getAll().forEach(t => t.kill())` which was killing ALL triggers including section reveals. Now only kills triggers in `triggersRef.current`.
+- **MEDIUM FIX: Loading setTimeout cleanup** → Added `doneTimer` ref and cleanup in return function to prevent state update on unmounted component
+- **MEDIUM FIX: Search input aria-labels** → Added `aria-label="Search articles"` and `aria-label="Search resources"` to blog/resources search inputs
+- **MEDIUM FIX: ROI Calculator label htmlFor** → Added `id` attributes to all 5 range inputs and matching `htmlFor` on labels
+- **MEDIUM FIX: Footer legal links** → Changed `href="#"` to `/legal/privacy`, `/legal/terms`, `/legal/cookies`. Created 3 full legal pages with proper content.
+- **MEDIUM FIX: Contact form autocomplete** → Added `autoComplete="name"`, `autoComplete="email"`, `autoComplete="tel"`, `autoComplete="organization"` to contact page inputs
+- **Build validation**: `npx tsc --noEmit` = 0 errors, `npx next build` = clean compile, 18 routes (was 15, +3 legal pages)
+
+Stage Summary:
+- 5 critical bugs fixed (WhatsApp, fog snap, re-renders, Math.random, timing)
+- 8 high-impact fixes (Link navigation, object pool, memoization, semantic HTML, ROI, testimonials, error boundary, ground intensity)
+- 7 medium-impact fixes (GSAP cleanup, setTimeout cleanup, aria-labels, htmlFor, legal links, autocomplete, unused imports)
+- 3 new legal pages created (Privacy Policy, Terms of Service, Cookie Policy)
+- 1 new SmoothFog component created
+- Build passes cleanly with zero TypeScript errors
+- All 18 routes generated successfully
+
+---
 Task ID: 1-3
 Agent: Main
 Task: Build + Fix + Next Steps (GSAP, GLB Loader, Page Transitions, Environment)

@@ -173,9 +173,9 @@ export function useScrollTracker() {
         });
 
         gsapCleanup = () => {
+          // Only kill triggers created by this hook (stored in triggersRef)
           triggersRef.current.forEach(t => t.kill());
           triggersRef.current = [];
-          ScrollTrigger.getAll().forEach(t => t.kill());
         };
       } catch (e) {
         console.warn('GSAP ScrollTrigger not available, using basic scroll tracking');
