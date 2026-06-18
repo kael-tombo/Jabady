@@ -1,0 +1,679 @@
+     1→'use client';
+     2→
+     3→import Header from '@/components/jabady/Header';
+     4→import Footer from '@/components/jabady/Footer';
+     5→import PageHero from '@/components/jabady/PageHero';
+     6→import Breadcrumbs from '@/components/jabady/Breadcrumbs';
+     7→import ConversionCTA from '@/components/jabady/ConversionCTA';
+     8→import {
+     9→  AnimatedSection,
+    10→  StaggerContainer,
+    11→  StaggerItem,
+    12→  SectionLabel,
+    13→} from '@/components/jabady/AnimatedSection';
+    14→import { teamMembers, siteConfig } from '@/data/content';
+    15→
+    16→import {
+    17→  Lightbulb,
+    18→  Award,
+    19→  Handshake,
+    20→  Shield,
+    21→  Target,
+    22→  Minimize2,
+    23→  Rocket,
+    24→  Cpu,
+    25→  Zap,
+    26→  CheckCircle2,
+    27→  Users,
+    28→  Bot,
+    29→  Wrench,
+    30→  Linkedin,
+    31→  Building2,
+    32→  TrendingUp,
+    33→  Globe2,
+    34→  BarChart3,
+    35→} from 'lucide-react';
+    36→
+    37→/* ------------------------------------------------------------------ */
+    38→/*  Data                                                               */
+    39→/* ------------------------------------------------------------------ */
+    40→
+    41→const missionPillars = [
+    42→  {
+    43→    icon: Rocket,
+    44→    title: 'Strategy',
+    45→    color: '#00B8FF',
+    46→    description:
+    47→      'We start every engagement by deeply understanding your business landscape, competitive pressures, and growth ambitions. Our strategic frameworks identify the highest-impact opportunities for transformation, ensuring that every dollar and hour invested delivers measurable returns. Strategy is not a phase we check off — it is the foundation that guides every decision, every technology choice, and every workflow we design.',
+    48→  },
+    49→  {
+    50→    icon: Cpu,
+    51→    title: 'Technology',
+    52→    color: '#0B1F3B',
+    53→    description:
+    54→      'Technology is the engine of transformation, and we choose it with surgical precision. From AI and machine learning platforms to cloud-native architectures and modern SaaS ecosystems, we select and implement the right tools for each unique challenge. We never force-fit a single vendor or platform — instead, we curate best-of-breed solutions that integrate seamlessly and scale effortlessly as your business grows.',
+    55→  },
+    56→  {
+    57→    icon: Zap,
+    58→    title: 'Automation',
+    59→    color: '#10B981',
+    60→    description:
+    61→      'Automation is where strategy meets execution at scale. We design intelligent workflows that eliminate repetitive tasks, reduce human error, and free your team to focus on high-value work. Whether it is end-to-end lead nurturing, automated reporting pipelines, or AI-powered customer service, our automation solutions deliver dramatic efficiency gains — often reducing manual work by 70% or more within the first quarter.',
+    62→  },
+    63→  {
+    64→    icon: CheckCircle2,
+    65→    title: 'Execution',
+    66→    color: '#F59E0B',
+    67→    description:
+    68→      'Ideas without execution are just wishes. Our team brings relentless focus on delivery — on time, on budget, and on impact. We use agile methodologies, transparent project management, and continuous stakeholder alignment to ensure every initiative crosses the finish line. Our 95% client retention rate is proof: we do not just start projects, we finish them with results that speak for themselves.',
+    69→  },
+    70→];
+    71→
+    72→const differentiators = [
+    73→  {
+    74→    icon: Building2,
+    75→    label: 'Not an Agency',
+    76→    description:
+    77→      'Traditional agencies sell hours and headcount. They measure success by billable time, not business outcomes. We fundamentally reject that model. Jabady Consulting operates as a strategic transformation partner — we are invested in your results, not our timesheet. Every engagement is structured around measurable KPIs, and our compensation models are aligned with the value we create. When you win, we win. That alignment changes everything about how we approach problems, design solutions, and deliver outcomes. We do not pad projects with unnecessary work or recommend solutions that create dependency on our team. Our goal is always to build systems that your team can own and operate independently.',
+    78→  },
+    79→  {
+    80→    icon: Users,
+    81→    label: 'Not Freelancers',
+    82→    description:
+    83→      'Freelancers bring individual expertise but lack the depth, coordination, and accountability of a full-service team. A single specialist cannot architect your cloud infrastructure, design your data pipelines, build your AI models, automate your workflows, and ensure everything integrates seamlessly — but our team can. Jabady Consulting brings cross-functional teams of specialists who collaborate under a single strategic vision. Project management, quality assurance, knowledge transfer, and ongoing support are built into every engagement, not bolted on as afterthoughts. You get the agility of a specialist with the reliability and depth of an enterprise consultancy.',
+    84→  },
+    85→  {
+    86→    icon: Wrench,
+    87→    label: 'We Are Transformation Partners',
+    88→    description:
+    89→      'We do not just deliver projects and disappear. Jabady Consulting partners with businesses through their entire transformation journey — from initial strategy and discovery through implementation, optimization, and long-term evolution. We embed ourselves in your operations, understand your culture, and build solutions that your team will actually adopt and sustain. Our client success team ensures continuous improvement long after launch, tracking KPIs, identifying new optimization opportunities, and keeping your systems at peak performance. This partnership model is why 95% of our clients stay with us year after year, and why many of our engagements expand from a single automation project to company-wide digital transformation.',
+    90→  },
+    91→];
+    92→
+    93→const coreValues = [
+    94→  {
+    95→    icon: Lightbulb,
+    96→    title: 'Innovation',
+    97→    description:
+    98→      'We relentlessly pursue better ways to solve problems, combining cutting-edge technology with creative thinking to deliver solutions that redefine what is possible for our clients.',
+    99→  },
+   100→  {
+   101→    icon: Award,
+   102→    title: 'Excellence',
+   103→    description:
+   104→      'We hold ourselves to the highest standards in every deliverable, every line of code, and every client interaction — because mediocrity is not in our vocabulary and good enough never is.',
+   105→  },
+   106→  {
+   107→    icon: Handshake,
+   108→    title: 'Partnership',
+   109→    description:
+   110→      'We succeed only when our clients succeed. Every engagement is a true partnership built on shared goals, transparent communication, and mutual accountability for outcomes.',
+   111→  },
+   112→  {
+   113→    icon: Shield,
+   114→    title: 'Integrity',
+   115→    description:
+   116→      'We give honest counsel, even when it is not what a client wants to hear. Trust is the foundation of every relationship we build, and we protect it with radical transparency and ethical practice.',
+   117→  },
+   118→  {
+   119→    icon: Target,
+   120→    title: 'Impact',
+   121→    description:
+   122→      'We measure our work by the tangible results it produces — cost savings, revenue growth, efficiency gains — not by hours billed or features shipped, but by real-world business impact.',
+   123→  },
+   124→  {
+   125→    icon: Minimize2,
+   126→    title: 'Simplicity',
+   127→    description:
+   128→      'We believe the best solutions are the simplest ones. We cut through complexity to build elegant systems that are easy to understand, maintain, and scale without constant expert intervention.',
+   129→  },
+   130→];
+   131→
+   132→const stats = [
+   133→  {
+   134→    icon: Building2,
+   135→    value: siteConfig.stats.businessesServed,
+   136→    suffix: '+',
+   137→    label: 'Businesses Served',
+   138→    description: 'Companies across every major industry vertical trust us to drive their digital transformation.',
+   139→  },
+   140→  {
+   141→    icon: Bot,
+   142→    value: siteConfig.stats.automationsDeployed,
+   143→    suffix: '+',
+   144→    label: 'Automations Deployed',
+   145→    description: 'Production-grade automated workflows eliminating millions of manual hours annually.',
+   146→  },
+   147→  {
+   148→    icon: TrendingUp,
+   149→    value: siteConfig.stats.costReduction,
+   150→    suffix: '%',
+   151→    label: 'Avg. Cost Reduction',
+   152→    description: 'Our clients see dramatic cost savings within the first quarter of implementation.',
+   153→  },
+   154→  {
+   155→    icon: BarChart3,
+   156→    value: siteConfig.stats.projectsDelivered,
+   157→    suffix: '+',
+   158→    label: 'Projects Delivered',
+   159→    description: 'End-to-end transformation projects completed on time, on budget, and on impact.',
+   160→  },
+   161→  {
+   162→    icon: Users,
+   163→    value: siteConfig.stats.teamMembers,
+   164→    suffix: '+',
+   165→    label: 'Team Members',
+   166→    description: 'Cross-functional specialists in AI, automation, data, cloud, and software engineering.',
+   167→  },
+   168→  {
+   169→    icon: Globe2,
+   170→    value: siteConfig.stats.countriesServed,
+   171→    suffix: '+',
+   172→    label: 'Countries Served',
+   173→    description: 'Global reach with local expertise — serving clients across Africa, Europe, and the Americas.',
+   174→  },
+   175→];
+   176→
+   177→/* ------------------------------------------------------------------ */
+   178→/*  Counter Animation Hook                                             */
+   179→/* ------------------------------------------------------------------ */
+   180→
+   181→import { useEffect, useRef, useState } from 'react';
+   182→
+   183→function useCountUp(end: number, duration = 2000) {
+   184→  const [count, setCount] = useState(0);
+   185→  const ref = useRef<HTMLDivElement>(null);
+   186→  const started = useRef(false);
+   187→
+   188→  useEffect(() => {
+   189→    const observer = new IntersectionObserver(
+   190→      ([entry]) => {
+   191→        if (entry.isIntersecting && !started.current) {
+   192→          started.current = true;
+   193→          const startTime = performance.now();
+   194→          const step = (currentTime: number) => {
+   195→            const elapsed = currentTime - startTime;
+   196→            const progress = Math.min(elapsed / duration, 1);
+   197→            const eased = 1 - Math.pow(1 - progress, 3);
+   198→            setCount(Math.round(eased * end));
+   199→            if (progress < 1) requestAnimationFrame(step);
+   200→          };
+   201→          requestAnimationFrame(step);
+   202→        }
+   203→      },
+   204→      { threshold: 0.3 }
+   205→    );
+   206→
+   207→    if (ref.current) observer.observe(ref.current);
+   208→    return () => observer.disconnect();
+   209→  }, [end, duration]);
+   210→
+   211→  return { count, ref };
+   212→}
+   213→
+   214→/* ------------------------------------------------------------------ */
+   215→/*  Stat Card — separate component so hook is at top level             */
+   216→/* ------------------------------------------------------------------ */
+   217→
+   218→function StatCard({
+   219→  icon: Icon,
+   220→  value,
+   221→  suffix,
+   222→  label,
+   223→  description,
+   224→}: {
+   225→  icon: React.ComponentType<{ className?: string }>;
+   226→  value: number;
+   227→  suffix: string;
+   228→  label: string;
+   229→  description: string;
+   230→}) {
+   231→  const { count, ref } = useCountUp(value);
+   232→
+   233→  return (
+   234→    <StaggerItem>
+   235→      <div
+   236→        ref={ref}
+   237→        className="bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 lg:p-8 border border-white/[0.06] text-center group hover:bg-white/[0.08] transition-all duration-300"
+   238→      >
+   239→        <div className="w-12 h-12 rounded-xl bg-[#00B8FF]/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-[#00B8FF]/20 transition-colors">
+   240→          <Icon className="w-6 h-6 text-[#00B8FF]" />
+   241→        </div>
+   242→        <p className="text-4xl lg:text-5xl font-bold text-white stat-counter mb-2">
+   243→          {count}
+   244→          <span className="text-[#00B8FF]">{suffix}</span>
+   245→        </p>
+   246→        <p className="text-sm font-semibold text-white/70 mb-2">{label}</p>
+   247→        <p className="text-xs text-white/35 leading-relaxed">{description}</p>
+   248→      </div>
+   249→    </StaggerItem>
+   250→  );
+   251→}
+   252→
+   253→/* ------------------------------------------------------------------ */
+   254→/*  Page Component                                                     */
+   255→/* ------------------------------------------------------------------ */
+   256→
+   257→export default function AboutPage() {
+   258→  return (
+   259→    <>
+   260→      <Header />
+   261→
+   262→      <main id="main-content" className="min-h-screen">
+   263→        {/* ── Hero ── */}
+   264→        <PageHero
+   265→          label="About Us"
+   266→          title="We Build **Smarter** Businesses"
+   267→          subtitle="Jabady Consulting is a team of AI specialists, automation architects, and software engineers dedicated to helping companies transform operations, eliminate manual work, and scale without limits."
+   268→          description="Founded in Nairobi with a global reach, we combine strategic thinking with technical excellence to deliver transformation that sticks — measurable, sustainable, and built for the long haul."
+   269→          variant="light"
+   270→          primaryCta={{ label: 'Meet Our Team', href: '#team' }}
+   271→          secondaryCta={{ label: 'See Our Work', href: '/case-studies' }}
+   272→        />
+   273→
+   274→        {/* ── Breadcrumbs ── */}
+   275→        <div className="bg-white border-b border-gray-100">
+   276→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   277→            <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
+   278→          </div>
+   279→        </div>
+   280→
+   281→        {/* ══════════════════════════════════════════════════════════════
+   282→            OUR STORY
+   283→            ══════════════════════════════════════════════════════════════ */}
+   284→        <section className="py-20 lg:py-28 bg-white" aria-labelledby="story-heading">
+   285→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   286→            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+   287→              {/* Text */}
+   288→              <AnimatedSection variant="fadeLeft">
+   289→                <SectionLabel>Our Story</SectionLabel>
+   290→                <h2
+   291→                  id="story-heading"
+   292→                  className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+   293→                >
+   294→                  From a Single Vision to{' '}
+   295→                  <span className="text-gradient">Global Impact</span>
+   296→                </h2>
+   297→                <div className="space-y-5 text-[#6B7280] leading-relaxed">
+   298→                  <p>
+   299→                    Jabady Consulting was born from a simple but powerful observation: too many
+   300→                    businesses — especially small and mid-sized enterprises — were being left behind
+   301→                    in the digital revolution. They knew they needed AI, automation, and modern
+   302→                    systems, but the consulting world was built for enterprises with enterprise
+   303→                    budgets. The gap between knowing you need transformation and actually achieving
+   304→                    it was enormous.
+   305→                  </p>
+   306→                  <p>
+   307→                    Our founder, Ahmed Jabady, experienced this gap firsthand while working with
+   308→                    businesses across East Africa. He saw brilliant entrepreneurs drowning in manual
+   309→                    processes, losing competitive ground to larger companies that could afford
+   310→                    dedicated technology teams, and missing growth opportunities simply because their
+   311→                    systems could not keep up with their ambition. The tools existed — the AI
+   312→                    platforms, the automation engines, the cloud infrastructure — but nobody was
+   313→                    making them accessible, practical, and results-driven for growing businesses.
+   314→                  </p>
+   315→                  <p>
+   316→                    That is why Jabady Consulting was founded: to bridge the gap between
+   317→                    enterprise-grade digital transformation and the businesses that need it most. We
+   318→                    built a model that is strategy-first, outcome-oriented, and relentlessly
+   319→                    practical. Every solution we design must answer three questions: Does it solve a
+   320→                    real problem? Can we measure the impact? Will the client be able to sustain and
+   321→                    build on it independently?
+   322→                  </p>
+   323→                  <p>
+   324→                    Today, we serve businesses across 12+ countries, from ambitious startups to
+   325→                    established enterprises. Our team of 25+ specialists has delivered over 200
+   326→                    automations, 120+ projects, and an average cost reduction of 65% for our
+   327→                    clients. But the number we are most proud of is our 95% client retention rate —
+   328→                    because it means the transformation we deliver is not just impressive on paper.
+   329→                    It is real, it is lasting, and it keeps growing.
+   330→                  </p>
+   331→                </div>
+   332→              </AnimatedSection>
+   333→
+   334→              {/* Visual */}
+   335→              <AnimatedSection variant="fadeRight">
+   336→                <div className="relative">
+   337→                  {/* Decorative background */}
+   338→                  <div className="absolute -inset-4 bg-gradient-to-br from-[#00B8FF]/5 to-[#0B1F3B]/5 rounded-2xl" />
+   339→                  <div className="relative bg-[#F5F7FA] rounded-2xl p-8 lg:p-10">
+   340→                    {/* Mission & Vision cards */}
+   341→                    <div className="space-y-6">
+   342→                      <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+   343→                        <div className="flex items-center gap-3 mb-3">
+   344→                          <div className="w-10 h-10 rounded-lg bg-[#0B1F3B] flex items-center justify-center">
+   345→                            <Target className="w-5 h-5 text-[#00B8FF]" />
+   346→                          </div>
+   347→                          <h3 className="text-lg font-bold text-[#0B1F3B]">Our Mission</h3>
+   348→                        </div>
+   349→                        <p className="text-[#6B7280] leading-relaxed text-sm">
+   350→                          To democratize access to enterprise-grade AI, automation, and digital
+   351→                          transformation — making it possible for every business, regardless of size
+   352→                          or budget, to build intelligent systems that eliminate manual work, reduce
+   353→                          costs dramatically, and unlock sustainable growth.
+   354→                        </p>
+   355→                      </div>
+   356→                      <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+   357→                        <div className="flex items-center gap-3 mb-3">
+   358→                          <div className="w-10 h-10 rounded-lg bg-[#00B8FF]/10 flex items-center justify-center">
+   359→                            <Lightbulb className="w-5 h-5 text-[#00B8FF]" />
+   360→                          </div>
+   361→                          <h3 className="text-lg font-bold text-[#0B1F3B]">Our Vision</h3>
+   362→                        </div>
+   363→                        <p className="text-[#6B7280] leading-relaxed text-sm">
+   364→                          A world where every business operates as an intelligent system — where
+   365→                          data drives decisions, automation handles the routine, AI amplifies human
+   366→                          capability, and people focus on the creative, strategic work that only
+   367→                          humans can do. We envision a future where technology serves business, not
+   368→                          the other way around.
+   369→                        </p>
+   370→                      </div>
+   371→                      {/* Quick stats */}
+   372→                      <div className="grid grid-cols-2 gap-4">
+   373→                        <div className="bg-[#0B1F3B] rounded-xl p-5 text-center">
+   374→                          <p className="text-2xl font-bold text-[#00B8FF] stat-counter">95%</p>
+   375→                          <p className="text-xs text-white/50 mt-1">Client Retention</p>
+   376→                        </div>
+   377→                        <div className="bg-[#0B1F3B] rounded-xl p-5 text-center">
+   378→                          <p className="text-2xl font-bold text-[#00B8FF] stat-counter">12+</p>
+   379→                          <p className="text-xs text-white/50 mt-1">Countries</p>
+   380→                        </div>
+   381→                      </div>
+   382→                    </div>
+   383→                  </div>
+   384→                </div>
+   385→              </AnimatedSection>
+   386→            </div>
+   387→          </div>
+   388→        </section>
+   389→
+   390→        {/* ══════════════════════════════════════════════════════════════
+   391→            OUR MISSION — 4 PILLARS
+   392→            ══════════════════════════════════════════════════════════════ */}
+   393→        <section className="py-20 lg:py-28 bg-[#F5F7FA]" aria-labelledby="mission-heading">
+   394→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   395→            <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
+   396→              <SectionLabel>Our Mission</SectionLabel>
+   397→              <h2
+   398→                id="mission-heading"
+   399→                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+   400→              >
+   401→                Four Pillars of{' '}
+   402→                <span className="text-gradient">Transformation</span>
+   403→              </h2>
+   404→              <p className="text-lg text-[#6B7280] leading-relaxed">
+   405→                Every transformation we deliver is built on four interlocking pillars. Together,
+   406→                they form a framework that ensures our solutions are strategically sound,
+   407→                technologically advanced, operationally automated, and relentlessly executed. Remove
+   408→                any one pillar, and the transformation collapses. With all four, it is unbreakable.
+   409→              </p>
+   410→            </AnimatedSection>
+   411→
+   412→            <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+   413→              {missionPillars.map((pillar, i) => {
+   414→                const Icon = pillar.icon;
+   415→                return (
+   416→                  <StaggerItem key={pillar.title}>
+   417→                    <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-gray-100 card-hover gradient-border group">
+   418→                      {/* Icon */}
+   419→                      <div
+   420→                        className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+   421→                        style={{ backgroundColor: `${pillar.color}10` }}
+   422→                      >
+   423→                        <Icon
+   424→                          className="w-7 h-7 transition-colors duration-300"
+   425→                          style={{ color: pillar.color }}
+   426→                        />
+   427→                      </div>
+   428→
+   429→                      {/* Number */}
+   430→                      <span
+   431→                        className="text-5xl font-black stat-counter block mb-3"
+   432→                        style={{ color: `${pillar.color}15` }}
+   433→                      >
+   434→                        0{i + 1}
+   435→                      </span>
+   436→
+   437→                      <h3 className="text-xl font-bold text-[#0B1F3B] mb-3">{pillar.title}</h3>
+   438→                      <p className="text-sm text-[#6B7280] leading-relaxed">
+   439→                        {pillar.description}
+   440→                      </p>
+   441→                    </div>
+   442→                  </StaggerItem>
+   443→                );
+   444→              })}
+   445→            </StaggerContainer>
+   446→          </div>
+   447→        </section>
+   448→
+   449→        {/* ══════════════════════════════════════════════════════════════
+   450→            WHY WE'RE DIFFERENT
+   451→            ══════════════════════════════════════════════════════════════ */}
+   452→        <section className="py-20 lg:py-28 bg-white" aria-labelledby="different-heading">
+   453→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   454→            <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
+   455→              <SectionLabel>Why We're Different</SectionLabel>
+   456→              <h2
+   457→                id="different-heading"
+   458→                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+   459→              >
+   460→                Not an Agency. Not Freelancers.{' '}
+   461→                <span className="text-gradient">Transformation Partners.</span>
+   462→              </h2>
+   463→              <p className="text-lg text-[#6B7280] leading-relaxed">
+   464→                The consulting landscape is crowded with agencies that sell hours and freelancers
+   465→                who lack depth. We occupy a different space entirely — one defined by strategic
+   466→                partnership, shared accountability, and relentless focus on measurable business
+   467→                outcomes. Here is what sets us apart.
+   468→              </p>
+   469→            </AnimatedSection>
+   470→
+   471→            <StaggerContainer className="space-y-8 lg:space-y-10">
+   472→              {differentiators.map((diff, i) => {
+   473→                const Icon = diff.icon;
+   474→                return (
+   475→                  <StaggerItem key={diff.label}>
+   476→                    <div className="bg-[#F5F7FA] rounded-2xl p-6 sm:p-8 lg:p-10 group card-hover">
+   477→                      <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
+   478→                        {/* Icon */}
+   479→                        <div className="flex-shrink-0">
+   480→                          <div className="w-16 h-16 rounded-2xl bg-[#0B1F3B] flex items-center justify-center group-hover:bg-[#00B8FF] transition-colors duration-300">
+   481→                            <Icon className="w-8 h-8 text-white" />
+   482→                          </div>
+   483→                        </div>
+   484→
+   485→                        {/* Content */}
+   486→                        <div className="flex-1">
+   487→                          <div className="flex items-center gap-3 mb-4">
+   488→                            <span className="text-xs font-bold tracking-widest uppercase text-[#00B8FF]">
+   489→                              {String(i + 1).padStart(2, '0')}
+   490→                            </span>
+   491→                            <h3 className="text-2xl font-bold text-[#0B1F3B]">{diff.label}</h3>
+   492→                          </div>
+   493→                          <p className="text-[#6B7280] leading-relaxed">{diff.description}</p>
+   494→                        </div>
+   495→                      </div>
+   496→                    </div>
+   497→                  </StaggerItem>
+   498→                );
+   499→              })}
+   500→            </StaggerContainer>
+   501→          </div>
+   502→        </section>
+   503→
+   504→        {/* ══════════════════════════════════════════════════════════════
+   505→            OUR VALUES
+   506→            ══════════════════════════════════════════════════════════════ */}
+   507→        <section className="py-20 lg:py-28 bg-[#F5F7FA]" aria-labelledby="values-heading">
+   508→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   509→            <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
+   510→              <SectionLabel>Our Values</SectionLabel>
+   511→              <h2
+   512→                id="values-heading"
+   513→                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+   514→              >
+   515→                The Principles That{' '}
+   516→                <span className="text-gradient">Drive Everything</span>
+   517→              </h2>
+   518→              <p className="text-lg text-[#6B7280] leading-relaxed">
+   519→                Our values are not decorative statements on a wall. They are decision-making
+   520→                frameworks that guide every project we take on, every hire we make, and every
+   521→                recommendation we give. When faced with tough choices, these six principles show us
+   522→                the way. They are the reason our clients trust us, our team members stay with us,
+   523→                and our work speaks for itself.
+   524→              </p>
+   525→            </AnimatedSection>
+   526→
+   527→            <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+   528→              {coreValues.map((value) => {
+   529→                const Icon = value.icon;
+   530→                return (
+   531→                  <StaggerItem key={value.title}>
+   532→                    <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-gray-100 card-hover gradient-border group">
+   533→                      <div className="w-12 h-12 rounded-xl bg-[#0B1F3B]/[0.04] flex items-center justify-center mb-5 group-hover:bg-[#00B8FF]/10 transition-colors duration-300">
+   534→                        <Icon className="w-6 h-6 text-[#00B8FF]" />
+   535→                      </div>
+   536→                      <h3 className="text-xl font-bold text-[#0B1F3B] mb-3 group-hover:text-[#00B8FF] transition-colors duration-300">
+   537→                        {value.title}
+   538→                      </h3>
+   539→                      <p className="text-sm text-[#6B7280] leading-relaxed">
+   540→                        {value.description}
+   541→                      </p>
+   542→                    </div>
+   543→                  </StaggerItem>
+   544→                );
+   545→              })}
+   546→            </StaggerContainer>
+   547→          </div>
+   548→        </section>
+   549→
+   550→        {/* ══════════════════════════════════════════════════════════════
+   551→            TEAM SECTION
+   552→            ══════════════════════════════════════════════════════════════ */}
+   553→        <section className="py-20 lg:py-28 bg-white" id="team" aria-labelledby="team-heading">
+   554→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   555→            <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
+   556→              <SectionLabel>Our Team</SectionLabel>
+   557→              <h2
+   558→                id="team-heading"
+   559→                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+   560→              >
+   561→                The People Behind{' '}
+   562→                <span className="text-gradient">Your Transformation</span>
+   563→              </h2>
+   564→              <p className="text-lg text-[#6B7280] leading-relaxed">
+   565→                Transformation is a team sport, and ours is world-class. Every member of the Jabady
+   566→                Consulting team brings deep domain expertise, cross-functional collaboration skills,
+   567→                and an unwavering commitment to client outcomes. From AI research to cloud
+   568→                architecture, from process engineering to client success, our specialists work as a
+   569→                unified force to deliver results that exceed expectations.
+   570→              </p>
+   571→            </AnimatedSection>
+   572→
+   573→            <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+   574→              {teamMembers.map((member) => (
+   575→                <StaggerItem key={member.name}>
+   576→                  <div className="bg-[#F5F7FA] rounded-2xl p-6 lg:p-8 h-full card-hover gradient-border group">
+   577→                    {/* Avatar placeholder */}
+   578→                    <div className="flex items-start gap-4 mb-5">
+   579→                      <div className="w-16 h-16 rounded-xl bg-[#0B1F3B] flex items-center justify-center flex-shrink-0 group-hover:bg-[#00B8FF] transition-colors duration-300">
+   580→                        <span className="text-xl font-bold text-white">
+   581→                          {member.name
+   582→                            .split(' ')
+   583→                            .map((n) => n[0])
+   584→                            .join('')}
+   585→                        </span>
+   586→                      </div>
+   587→                      <div className="min-w-0">
+   588→                        <h3 className="text-lg font-bold text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors duration-300 truncate">
+   589→                          {member.name}
+   590→                        </h3>
+   591→                        <p className="text-sm font-medium text-[#00B8FF]">{member.role}</p>
+   592→                      </div>
+   593→                    </div>
+   594→
+   595→                    {/* Bio */}
+   596→                    <p className="text-sm text-[#6B7280] leading-relaxed mb-5">{member.bio}</p>
+   597→
+   598→                    {/* Specialties */}
+   599→                    <div className="flex flex-wrap gap-2 mb-4">
+   600→                      {member.specialties.map((specialty) => (
+   601→                        <span
+   602→                          key={specialty}
+   603→                          className="inline-block px-2.5 py-1 text-xs font-medium bg-white rounded-md text-[#0B1F3B] border border-gray-100"
+   604→                        >
+   605→                          {specialty}
+   606→                        </span>
+   607→                      ))}
+   608→                    </div>
+   609→
+   610→                    {/* LinkedIn */}
+   611→                    {member.linkedin && (
+   612→                      <a
+   613→                        href={member.linkedin}
+   614→                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7280] hover:text-[#00B8FF] transition-colors"
+   615→                        aria-label={`${member.name} on LinkedIn`}
+   616→                      >
+   617→                        <Linkedin className="w-3.5 h-3.5" />
+   618→                        LinkedIn
+   619→                      </a>
+   620→                    )}
+   621→                  </div>
+   622→                </StaggerItem>
+   623→              ))}
+   624→            </StaggerContainer>
+   625→          </div>
+   626→        </section>
+   627→
+   628→        {/* ══════════════════════════════════════════════════════════════
+   629→            STATS
+   630→            ══════════════════════════════════════════════════════════════ */}
+   631→        <section className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden" aria-labelledby="stats-heading">
+   632→          {/* Background effects */}
+   633→          <div className="absolute inset-0 grid-pattern opacity-40" />
+   634→          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00B8FF]/5 rounded-full blur-3xl" />
+   635→          <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-[#00B8FF]/5 rounded-full blur-3xl" />
+   636→
+   637→          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   638→            <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
+   639→              <SectionLabel>By the Numbers</SectionLabel>
+   640→              <h2
+   641→                id="stats-heading"
+   642→                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.15] mb-6"
+   643→              >
+   644→                Results That{' '}
+   645→                <span className="text-[#00B8FF]">Speak for Themselves</span>
+   646→              </h2>
+   647→              <p className="text-lg text-white/50 leading-relaxed">
+   648→                Numbers do not lie. Our track record of delivering transformation is backed by
+   649→                hard data — businesses transformed, automations deployed, costs reduced, and
+   650→                projects delivered across the globe. These are not projections or estimates. They
+   651→                are verified outcomes from real engagements with real clients.
+   652→              </p>
+   653→            </AnimatedSection>
+   654→
+   655→            <StaggerContainer className="grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+   656→              {stats.map((stat) => (
+   657→                <StatCard key={stat.label} {...stat} />
+   658→              ))}
+   659→            </StaggerContainer>
+   660→          </div>
+   661→        </section>
+   662→
+   663→        {/* ══════════════════════════════════════════════════════════════
+   664→            CTA
+   665→            ══════════════════════════════════════════════════════════════ */}
+   666→        <ConversionCTA
+   667→          headline="Ready to Start Your Transformation?"
+   668→          subtext="Join 50+ businesses that have reduced costs by 65%, eliminated manual workflows, and unlocked sustainable growth with Jabady Consulting. Your free consultation is one click away."
+   669→          primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
+   670→          secondaryCta={{ label: 'Explore Our Services', href: '/services' }}
+   671→          variant="navy"
+   672→        />
+   673→      </main>
+   674→
+   675→      <Footer />
+   676→    </>
+   677→  );
+   678→}
+   679→

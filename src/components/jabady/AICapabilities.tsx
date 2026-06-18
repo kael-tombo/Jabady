@@ -39,7 +39,7 @@ const capabilities = [
 
 export default function AICapabilities() {
   return (
-    <section id="ai" className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden">
+    <section id="ai-capabilities" className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-40" />
       <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-[#00B8FF]/[0.04] rounded-full blur-[150px]" />
