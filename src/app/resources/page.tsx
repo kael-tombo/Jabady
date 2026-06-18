@@ -25,6 +25,7 @@ import {
   Sparkles,
   ChevronDown,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
@@ -42,7 +43,7 @@ import { resources } from '@/data/content';
 /*  Icon Map                                                           */
 /* ------------------------------------------------------------------ */
 
-const iconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, LucideIcon> = {
   CheckSquare,
   Calculator,
   Brain,

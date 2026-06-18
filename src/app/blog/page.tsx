@@ -39,7 +39,9 @@ import { blogPosts } from '@/data/content';
 /*  Category config                                                    */
 /* ------------------------------------------------------------------ */
 
-const categoryConfig: Record<string, { icon: React.ElementType; color: string; bg: string; text: string; border: string }> = {
+import type { LucideIcon } from 'lucide-react';
+
+const categoryConfig: Record<string, { icon: LucideIcon; color: string; bg: string; text: string; border: string }> = {
   'AI & Automation': { icon: Bot, color: '#3B82F6', bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
   'Automation': { icon: Workflow, color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
   'Generative AI': { icon: Sparkles, color: '#8B5CF6', bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },

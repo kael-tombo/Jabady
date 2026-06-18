@@ -4,6 +4,7 @@ import { useRef, useMemo } from 'react';
 import type { ScrollState } from './useScrollTracker';
 import type { CursorState } from './useCursorTracker';
 import type { TransitionState } from './usePageTransition';
+import type { ZoneId } from './ZoneStore';
 
 /**
  * SceneDataContext — Shared ref-based data bridge for the 3D scene
@@ -39,6 +40,8 @@ export interface SceneData {
   transition: TransitionState;
   /** Scroll velocity for velocity-reactive effects */
   scrollVelocity: number;
+  /** Previous zone ID during transitions (for visibility logic) */
+  previousZone: ZoneId | null;
 }
 
 export function useSceneData(): React.MutableRefObject<SceneData> {
@@ -57,5 +60,6 @@ export function useSceneData(): React.MutableRefObject<SceneData> {
       direction: 'forward',
     },
     scrollVelocity: 0,
+    previousZone: null,
   });
 }

@@ -8,6 +8,7 @@ import {
   ArrowRight, ChevronDown, ChevronUp, Filter, X,
   Clock, TrendingUp, Award, Zap, Target, BarChart3,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
@@ -19,7 +20,7 @@ import {
 import { caseStudies } from '@/data/content';
 
 // Icon mapping
-const iconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, LucideIcon> = {
   Building2, Users, Bot, Share2, Database, Code2,
 };
 

@@ -16,7 +16,7 @@ import SmoothLighting from './SmoothLighting';
 import { useScrollTracker, type ScrollState } from './useScrollTracker';
 import { useCursorTracker, type CursorState } from './useCursorTracker';
 import { useAdaptiveQuality } from './useAdaptiveQuality';
-import { getMoodForPath, useEnvironmentMood } from './EnvironmentMood';
+import { getMoodForPath, useEnvironmentMood, type PageMood } from './EnvironmentMood';
 import { useSectionReveals } from './useSectionReveals';
 import { usePageTransition } from './usePageTransition';
 import { useSceneData } from './SceneData';
@@ -71,7 +71,7 @@ function Scene() {
   cursorRef.current = cursorState.current;
 
   // Page-specific mood — updated via usePageTransition callback
-  const [currentMood, setCurrentMood] = useState<string>('home');
+  const [currentMood, setCurrentMood] = useState<PageMood>('home');
 
   // usePageTransition is the SINGLE source of truth for route change detection
   // It handles pushState monkey-patching and triggers civet leap + mood/zone updates
@@ -86,7 +86,15 @@ function Scene() {
 
   // Zone transition animation
   useEffect(() => {
-    if (!isTransitioning) return;
+    if (!isTransitioning) {
+      // Clear previous zone when transition completes
+      sceneData.current.previousZone = null;
+      return;
+    }
+
+    // Store previous zone for visibility logic in ZoneEnvironments
+    const previousZone = useZoneStore.getState().previousZone;
+    sceneData.current.previousZone = previousZone;
 
     const duration = 1200; // ms
     const startTime = performance.now();
@@ -131,7 +139,7 @@ function Scene() {
     setZone(zone);
   }, [setZone]);
 
-  const mood = useEnvironmentMood(currentMood as any);
+  const mood = useEnvironmentMood(currentMood);
 
   // Get current zone atmosphere
   const zoneConfig = ZONES[currentZone];
@@ -156,7 +164,7 @@ function Scene() {
       />
 
       {/* ─── Mood + Zone-Adaptive Light Rig (smooth transitions) ─── */}
-      <SmoothLighting mood={currentMood as any} zoneId={currentZone} />
+      <SmoothLighting mood={currentMood} zoneId={currentZone} />
 
       <directionalLight
         position={[5, 12, 8]}
