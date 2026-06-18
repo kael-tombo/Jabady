@@ -267,8 +267,8 @@
 }
 
 @keyframes text-reveal-up {
-  0% { opacity: 0; transform: translateY(30px); filter: blur(6px); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 /* Magnetic snap for cards */
@@ -292,8 +292,8 @@
 
 /* Data etch — for case study metrics */
 @keyframes data-etch {
-  0% { clip-path: inset(0 100% 0 0); }
-  100% { clip-path: inset(0 0 0 0); }
+  0% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
 }
 
 .animate-float { animation: float 6s ease-in-out infinite; }
@@ -368,13 +368,22 @@
   box-shadow: 0 20px 40px rgba(11, 31, 59, 0.08), 0 0 0 1px rgba(0, 184, 255, 0.1);
 }
 
+@media (hover: hover) {
+  .card-magnetic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(11, 31, 59, 0.06), 0 0 0 1px rgba(0, 184, 255, 0.08);
+  }
+}
+
+@media (hover: none) {
+  .card-magnetic {
+    transform: none !important;
+  }
+}
+
 .card-magnetic {
   transition: transform 0.35s var(--ease-snap), box-shadow 0.35s var(--ease-jabady);
   will-change: transform;
-}
-.card-magnetic:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(11, 31, 59, 0.06), 0 0 0 1px rgba(0, 184, 255, 0.08);
 }
 
 .card-glow:hover {
@@ -400,6 +409,8 @@
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+  will-change: opacity;
+  transform: translate3d(0,0,0);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s var(--ease-jabady);
@@ -634,7 +645,36 @@
   border-bottom: 1px solid rgba(0, 184, 255, 0.08);
 }
 
-/* Electric Blue glow accent line */
+/* Mobile: disable expensive backdrop-filters */
+@media (max-width: 768px) {
+  .glass-section,
+  .glass-section-hero,
+  .glass-card,
+  .glass-nav {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .glass-section { background: rgba(2, 8, 16, 0.92); }
+  .glass-section-hero { background: rgba(2, 8, 16, 0.88); }
+  .glass-card { background: rgba(5, 12, 23, 0.85); }
+  .glass-nav { background: rgba(2, 8, 16, 0.95); }
+  .section-3d-bleed {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .section-3d-dark {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(2, 8, 16, 0.92);
+  }
+}
+
+/* Noscript fallback for animated content */
+@media (scripting: none) {
+  [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+}
+
 .glass-glow-line {
   position: relative;
 }

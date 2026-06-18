@@ -17,7 +17,7 @@ const industries = [
 export default function IndustriesServed() {
   return (
     <section id="industries" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px] translate-x-1/2 translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-x-1/2 translate-y-1/2" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -30,12 +30,12 @@ export default function IndustriesServed() {
           </p>
         </AnimatedSection>
 
-        <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5" staggerDelay={0.07}>
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" staggerDelay={0.07}>
           {industries.map((item, i) => {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <a href="/industries" className="block group relative flex flex-col items-center text-center p-7 rounded-2xl border border-gray-100 bg-white card-hover h-full">
+                <a href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-gray-100 bg-white card-hover h-full">
                   <div className="w-14 h-14 rounded-2xl bg-[#F5F7FA] flex items-center justify-center mb-4 group-hover:bg-[#0B1F3B] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#00B8FF]/10">
                     <Icon className="w-6 h-6 text-[#0B1F3B]/60 group-hover:text-[#00B8FF] transition-colors duration-300" />
                   </div>

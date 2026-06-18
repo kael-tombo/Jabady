@@ -66,7 +66,7 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'glass-nav shadow-[0_1px_3px_rgba(0,0,0,0.05)]'
-            : 'bg-white/80 backdrop-blur-md'
+            : 'bg-white/95 backdrop-blur-sm'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -96,8 +96,8 @@ export default function Header() {
                       href={link.href}
                       className={`relative px-3 py-2 text-sm font-medium rounded-md transition-colors duration-300 flex items-center gap-1 ${
                         active
-                          ? 'text-[#0B1F3B]'
-                          : 'text-[#111827]/60 hover:text-[#0B1F3B]'
+                          ? scrolled ? 'text-white' : 'text-[#0B1F3B]'
+                          : scrolled ? 'text-white/70 hover:text-white' : 'text-[#111827]/60 hover:text-[#0B1F3B]'
                       }`}
                     >
                       {link.label}
@@ -107,7 +107,7 @@ export default function Header() {
                       {active && (
                         <motion.div
                           layoutId="activeNav"
-                          className="absolute inset-0 bg-[#F5F7FA] rounded-md -z-10"
+                          className={`absolute inset-0 rounded-md -z-10 ${scrolled ? 'bg-white/10' : 'bg-[#F5F7FA]'}`}
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -177,11 +177,11 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href={siteConfig.phoneHref}
-                className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium hover:text-[#0B1F3B] transition-colors"
                 aria-label={`Call us at ${siteConfig.phone}`}
               >
-                <Phone className="w-4 h-4" />
-                <span className="hidden xl:inline">{siteConfig.phone}</span>
+                <Phone className={`w-4 h-4 ${scrolled ? 'text-white/70' : 'text-[#6B7280]'}`} />
+                <span className={`hidden xl:inline ${scrolled ? 'text-white/70' : ''}`}>{siteConfig.phone}</span>
               </a>
               <Link
                 href="/book-consultation"

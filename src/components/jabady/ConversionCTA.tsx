@@ -36,7 +36,7 @@ export default function ConversionCTA({
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <AnimatedSection variant="fadeUp">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 mb-6">
-            <Sparkles className="w-4 h-4 text-[#00B8FF]" />
+            <Sparkles className={`w-4 h-4 ${isElectric ? 'text-white' : 'text-[#00B8FF]'}`} />
             <span className={`text-xs font-semibold tracking-wide uppercase ${
               isNavy ? 'text-[#00B8FF]' : isElectric ? 'text-white' : 'text-[#0B1F3B]'
             }`}>

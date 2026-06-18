@@ -43,8 +43,8 @@ export default function WhatsAppButton() {
         aria-label="Chat on WhatsApp"
       >
         <MessageSquare className="w-6 h-6 text-white" />
-        {/* Pulse ring */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping" />
+        {/* Pulse ring — subtle 3-burst then stop */}
+        <span className="absolute inset-0 rounded-full bg-[#25D366]/40" style={{ animation: 'ping 1s cubic-bezier(0, 0, 0.2, 1) 3' }} />
       </motion.a>
     </div>
   );

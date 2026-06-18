@@ -98,7 +98,7 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
 export default function BusinessImpact() {
   return (
     <section id="impact" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)" }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">

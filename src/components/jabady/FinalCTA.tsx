@@ -9,7 +9,7 @@ export default function FinalCTA() {
     <section className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-20" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#00B8FF]/[0.04] rounded-full blur-[150px]" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.06) 0%, transparent 70%)" }} />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3B] via-transparent to-[#0B1F3B]" />
 
       {/* Floating particles */}
