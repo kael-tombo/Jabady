@@ -8,6 +8,7 @@ import {
   ArrowRight, CheckCircle2, ChevronRight, Search, Wrench, Scale,
   Building2, Globe, Layers, Sparkles,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
@@ -19,7 +20,7 @@ import {
 import { solutions } from '@/data/content';
 
 // Icon mapping
-const iconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, LucideIcon> = {
   Zap, Bot, BarChart3, Rocket, Share2, TrendingUp,
 };
 

@@ -476,16 +476,13 @@ export default function ZoneEnvironments({ quality, sceneData, currentZone, tran
   // Derive previous zone from sceneData for seamless transitions
   // Only current + previous zone are visible during transitions
   // After transition completes, only the current zone renders
-  const previousZone = sceneData.current.transition.isTransitioning
-    ? (sceneData.current as any)._previousZone as ZoneId | null
-    : null;
+  const previousZone = sceneData.current.previousZone;
 
   const isZoneVisible = (zoneId: ZoneId) => {
     if (zoneId === currentZone) return true;
     if (previousZone && zoneId === previousZone) return true;
-    // During transition, show both source and destination
+    // During transition, show adjacent zones that overlap with camera path
     if (transitionProgress > 0 && transitionProgress < 1) {
-      // Show adjacent zones that overlap with camera path
       const zoneOrder: ZoneId[] = ['neon-canopy', 'neural-canyons', 'holographic-archive', 'apex-summit'];
       const currentIdx = zoneOrder.indexOf(currentZone);
       const zoneIdx = zoneOrder.indexOf(zoneId);
