@@ -29,6 +29,12 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
   const pulseRef = useRef<THREE.Mesh>(null);
   const gridRef = useRef<THREE.Group>(null);
 
+  // Pre-allocated vectors to avoid per-frame GC pressure
+  const _eyePos = useMemo(() => new THREE.Vector3(), []);
+  const _targetPos = useMemo(() => new THREE.Vector3(), []);
+  const _midPoint = useMemo(() => new THREE.Vector3(), []);
+  const _pulsePos = useMemo(() => new THREE.Vector3(), []);
+
   const beamMat = useMemo(() => new THREE.MeshBasicMaterial({
     color: 0x00B8FF,
     transparent: true,
@@ -67,26 +73,26 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
     const time = state.clock.elapsedTime;
     const civetPos = data.civetWorldPos;
 
-    // Beam from civet eye to forward direction
-    const eyePos = new THREE.Vector3(civetPos.x + 0.5, civetPos.y + 1.3, civetPos.z);
-    const targetPos = new THREE.Vector3(
+    // Beam from civet eye to forward direction (using pre-allocated vectors)
+    _eyePos.set(civetPos.x + 0.5, civetPos.y + 1.3, civetPos.z);
+    _targetPos.set(
       civetPos.x + (data.cursor.x - 0.5) * 8,
       civetPos.y + 0.5,
       civetPos.z - 3
     );
 
     // Position and orient beam
-    const midPoint = eyePos.clone().lerp(targetPos, 0.5);
-    beamRef.current.position.copy(midPoint);
-    beamRef.current.lookAt(targetPos);
+    _midPoint.copy(_eyePos).lerp(_targetPos, 0.5);
+    beamRef.current.position.copy(_midPoint);
+    beamRef.current.lookAt(_targetPos);
 
-    const beamLength = eyePos.distanceTo(targetPos);
+    const beamLength = _eyePos.distanceTo(_targetPos);
     beamRef.current.scale.set(0.01, 0.01, beamLength);
 
     // Pulse effect travels along beam
     const pulseProgress = (time * 2) % 1;
-    const pulsePos = eyePos.clone().lerp(targetPos, pulseProgress);
-    pulseRef.current.position.copy(pulsePos);
+    _pulsePos.copy(_eyePos).lerp(_targetPos, pulseProgress);
+    pulseRef.current.position.copy(_pulsePos);
     pulseRef.current.scale.setScalar(0.05 + Math.sin(time * 8) * 0.02);
 
     // Fade in

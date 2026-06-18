@@ -260,27 +260,27 @@ export default function Home() {
     <div className="min-h-screen flex flex-col">
       <JsonLd />
       <Header />
-      <main id="main-content" className="flex-1" role="main">
-        <HeroSection />
-        <TrustStrip />
-        <ProblemStatement />
-        <ValueProposition />
+      <main id="main-content" className="flex-1 relative z-10" role="main">
+        <div id="hero"><HeroSection /></div>
+        <div id="trust"><TrustStrip /></div>
+        <div id="problem"><ProblemStatement /></div>
+        <div id="value"><ValueProposition /></div>
         <ServicesGrid />
         <AutomationShowcase />
         <AICapabilities />
-        <SolutionsPreview />
-        <Testimonials />
+        <div id="solutions"><SolutionsPreview /></div>
+        <div id="testimonials"><Testimonials /></div>
         <IndustriesServed />
         <ProcessSection />
         <BusinessImpact />
         <WhyJabady />
-        <CaseStudies />
+        <div id="case-studies"><CaseStudies /></div>
         <ROICalculator />
         <AutomationScanner />
         <MaturityAssessment />
         <FAQSection />
         <ExploreMore />
-        <ConversionCTA />
+        <div id="conversion"><ConversionCTA /></div>
       </main>
       <Footer />
       <WhatsAppButton />

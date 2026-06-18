@@ -10,13 +10,12 @@ import { useEffect, useRef } from 'react';
  * 2. Sub-elements stagger in with 0.1s delay each (0.4s)
  * 3. A brief Electric Blue accent line draws under the heading (0.3s)
  *
- * All animations respect prefers-reduced-motion.
- * The system auto-detects all section elements and creates triggers.
+ * CONFLICT RESOLUTION: This hook skips elements that are already
+ * managed by Framer Motion's `AnimatedSection` component. Elements
+ * inside `[data-framer-motion]` or `.animated-section` containers
+ * are excluded to prevent double-animation (both systems setting opacity).
  *
- * CSS classes applied:
- * - .section-reveal — Initial hidden state (opacity: 0, translateY: 30px)
- * - .section-revealed — Revealed state (opacity: 1, translateY: 0)
- * - .accent-line — Electric Blue underline that draws in
+ * All animations respect prefers-reduced-motion.
  */
 export function useSectionReveals() {
   const initialized = useRef(false);
@@ -39,19 +38,36 @@ export function useSectionReveals() {
         const sections = document.querySelectorAll('section[id]');
 
         sections.forEach((section) => {
-          // Find revealable elements within each section
-          const headings = section.querySelectorAll('h1, h2, h3');
-          const paragraphs = section.querySelectorAll('p');
-          const cards = section.querySelectorAll('.card-hover, .card-magnetic, .card-glow');
-          const buttons = section.querySelectorAll('a[href], button');
-          const images = section.querySelectorAll('img');
+          // Find revealable elements — but SKIP those already managed by Framer Motion
+          const allHeadings = section.querySelectorAll('h1, h2, h3');
+          const allParagraphs = section.querySelectorAll('p');
+          const allCards = section.querySelectorAll('.card-hover, .card-magnetic, .card-glow');
+          const allButtons = section.querySelectorAll('a[href], button');
+          const allImages = section.querySelectorAll('img');
 
-          // Set initial hidden states
-          gsap.set(headings, { opacity: 0, y: 30, filter: 'blur(6px)' });
-          gsap.set(paragraphs, { opacity: 0, y: 20 });
-          gsap.set(cards, { opacity: 0, y: 25, scale: 0.97 });
-          gsap.set(buttons, { opacity: 0, y: 15 });
-          gsap.set(images, { opacity: 0, scale: 1.05 });
+          // Filter out elements managed by Framer Motion AnimatedSection
+          const isFramerManaged = (el: Element) => {
+            // Skip if inside an AnimatedSection wrapper (has data-framer-motion or .animated-section)
+            return !!el.closest('[data-framer-motion]') ||
+                   !!el.closest('.animated-section') ||
+                   !!el.closest('[data-animated]');
+          };
+
+          const headings = Array.from(allHeadings).filter(el => !isFramerManaged(el));
+          const paragraphs = Array.from(allParagraphs).filter(el => !isFramerManaged(el));
+          const cards = Array.from(allCards).filter(el => !isFramerManaged(el));
+          const buttons = Array.from(allButtons).filter(el => !isFramerManaged(el));
+          const images = Array.from(allImages).filter(el => !isFramerManaged(el));
+
+          // Skip this section entirely if all elements are framer-managed
+          if (headings.length + paragraphs.length + cards.length + buttons.length + images.length === 0) return;
+
+          // Set initial hidden states (only for non-framer elements)
+          if (headings.length > 0) gsap.set(headings, { opacity: 0, y: 30, filter: 'blur(6px)' });
+          if (paragraphs.length > 0) gsap.set(paragraphs, { opacity: 0, y: 20 });
+          if (cards.length > 0) gsap.set(cards, { opacity: 0, y: 25, scale: 0.97 });
+          if (buttons.length > 0) gsap.set(buttons, { opacity: 0, y: 15 });
+          if (images.length > 0) gsap.set(images, { opacity: 0, scale: 1.05 });
 
           // Create reveal timeline
           const tl = gsap.timeline({

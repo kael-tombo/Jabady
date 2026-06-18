@@ -47,6 +47,7 @@ function Scene() {
   const currentZone = useZoneStore((s) => s.currentZone);
   const setZone = useZoneStore((s) => s.setZone);
   const isTransitioning = useZoneStore((s) => s.isTransitioning);
+  const transitionProgress = useZoneStore((s) => s.transitionProgress);
   const setTransitionProgress = useZoneStore((s) => s.setTransitionProgress);
   const completeTransition = useZoneStore((s) => s.completeTransition);
   const setScrollVelocity = useZoneStore((s) => s.setScrollVelocity);
@@ -108,6 +109,7 @@ function Scene() {
     };
     updateMood();
     window.addEventListener('popstate', updateMood);
+    // Single pushState monkey-patch (combines mood + zone detection)
     const originalPushState = history.pushState;
     history.pushState = function (...args) {
       originalPushState.apply(this, args);
@@ -184,7 +186,7 @@ function Scene() {
         quality={quality.tier}
         sceneData={sceneData}
         currentZone={currentZone}
-        transitionProgress={1}
+        transitionProgress={transitionProgress}
       />
 
       {/* ─── Civet — Player Character / Guide ──────────────────── */}

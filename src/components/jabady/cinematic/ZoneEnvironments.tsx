@@ -447,11 +447,12 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
 // ─── Main Zone Environments Component ────────────────────────────────
 export default function ZoneEnvironments({ quality, sceneData, currentZone, transitionProgress }: ZoneProps) {
   // All zones are always mounted (for seamless transitions)
-  // Visibility is controlled by opacity/scale based on proximity
-  const isNeonCanopy = currentZone === 'neon-canopy' || transitionProgress < 1;
-  const isNeuralCanyons = currentZone === 'neural-canyons' || transitionProgress < 1;
-  const isHolographicArchive = currentZone === 'holographic-archive' || transitionProgress < 1;
-  const isApexSummit = currentZone === 'apex-summit' || transitionProgress < 1;
+  // During a transition, both previous and current zone are visible
+  // After transition completes (progress=1), only the current zone renders
+  const isNeonCanopy = currentZone === 'neon-canopy' || (transitionProgress < 1);
+  const isNeuralCanyons = currentZone === 'neural-canyons' || (transitionProgress < 1);
+  const isHolographicArchive = currentZone === 'holographic-archive' || (transitionProgress < 1);
+  const isApexSummit = currentZone === 'apex-summit' || (transitionProgress < 1);
 
   return (
     <group>

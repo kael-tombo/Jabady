@@ -65,7 +65,7 @@ export default function Header() {
         transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-white/90 backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-gray-100/50'
+            ? 'glass-nav shadow-[0_1px_3px_rgba(0,0,0,0.05)]'
             : 'bg-white/80 backdrop-blur-md'
         }`}
       >
@@ -185,6 +185,7 @@ export default function Header() {
               </a>
               <Link
                 href="/book-consultation"
+                data-cursor="pointer"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1F3B] text-white text-sm font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0B1F3B]/10"
               >
                 Book Consultation
