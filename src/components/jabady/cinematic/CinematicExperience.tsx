@@ -170,15 +170,16 @@ function Scene() {
         position={[5, 12, 8]}
         intensity={0.4}
         color={0x6699cc}
-        castShadow={quality.tier === 'high'}
-        shadow-mapSize-width={512}
-        shadow-mapSize-height={512}
+        castShadow={quality.tier !== 'low'}
+        shadow-mapSize-width={quality.tier === 'high' ? 1024 : 512}
+        shadow-mapSize-height={quality.tier === 'high' ? 1024 : 512}
         shadow-camera-near={0.5}
         shadow-camera-far={50}
         shadow-camera-left={-15}
         shadow-camera-right={15}
         shadow-camera-top={15}
         shadow-camera-bottom={-15}
+        shadow-bias={-0.001}
       />
 
       {/* Fill */}

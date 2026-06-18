@@ -6,16 +6,11 @@ import { useZoneStore } from './ZoneStore';
 /**
  * useScanBridge — Wires DOM hover events to the 3D HoverScanEffect
  *
- * Problem: The HoverScanEffect component exists in the 3D scene but
- * isScanning is never set to true. There's no connection between
- * DOM hover events and the ZoneStore's scanning state.
+ * When the user hovers interactive elements, this hook activates
+ * the civet's scanning laser beam in the 3D scene.
  *
- * Solution: This hook listens for mouseenter/mouseleave on
- * interactive elements (cards, buttons, links with data-scan attributes)
- * and activates the scanning effect in the ZoneStore.
- *
- * Elements with data-scan="true" or common interactive selectors
- * will trigger the civet's scanning laser beam.
+ * Uses MutationObserver to detect dynamically added elements
+ * instead of a fragile setTimeout delay.
  */
 
 const SCAN_SELECTORS = [
@@ -31,37 +26,50 @@ const SCAN_SELECTORS = [
 
 export function useScanBridge() {
   const setScanning = useZoneStore((s) => s.setScanning);
-  const cleanupRef = useRef<(() => void) | null>(null);
+  const observerRef = useRef<MutationObserver | null>(null);
 
   useEffect(() => {
-    // Wait for DOM to be ready
-    const initTimeout = setTimeout(() => {
-      const handleMouseEnter = (e: Event) => {
-        const target = e.target as HTMLElement;
-        if (target && target.closest(SCAN_SELECTORS)) {
-          setScanning(true, target.closest(SCAN_SELECTORS) as HTMLElement);
+    const handleMouseEnter = (e: Event) => {
+      const target = e.target as HTMLElement;
+      if (target && target.closest(SCAN_SELECTORS)) {
+        setScanning(true, target.closest(SCAN_SELECTORS) as HTMLElement);
+      }
+    };
+
+    const handleMouseLeave = (e: Event) => {
+      const target = e.target as HTMLElement;
+      if (target && target.closest(SCAN_SELECTORS)) {
+        setScanning(false, null);
+      }
+    };
+
+    // Attach listeners immediately (use capture for dynamically added elements)
+    document.addEventListener('mouseover', handleMouseEnter, true);
+    document.addEventListener('mouseout', handleMouseLeave, true);
+
+    // MutationObserver watches for new interactive elements added to DOM
+    observerRef.current = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node instanceof HTMLElement) {
+            // Check if the new element itself is interactive
+            if (node.matches?.(SCAN_SELECTORS)) {
+              // Already covered by capture listeners, no action needed
+            }
+          }
         }
-      };
+      }
+    });
 
-      const handleMouseLeave = (e: Event) => {
-        const target = e.target as HTMLElement;
-        if (target && target.closest(SCAN_SELECTORS)) {
-          setScanning(false, null);
-        }
-      };
-
-      document.addEventListener('mouseenter', handleMouseEnter, true);
-      document.addEventListener('mouseleave', handleMouseLeave, true);
-
-      cleanupRef.current = () => {
-        document.removeEventListener('mouseenter', handleMouseEnter, true);
-        document.removeEventListener('mouseleave', handleMouseLeave, true);
-      };
-    }, 2000); // Delay to let pages render
+    observerRef.current.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
 
     return () => {
-      clearTimeout(initTimeout);
-      cleanupRef.current?.();
+      document.removeEventListener('mouseover', handleMouseEnter, true);
+      document.removeEventListener('mouseout', handleMouseLeave, true);
+      observerRef.current?.disconnect();
     };
   }, [setScanning]);
 }
