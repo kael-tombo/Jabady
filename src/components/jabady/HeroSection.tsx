@@ -12,7 +12,7 @@ function SystemDiagram() {
       <svg viewBox="0 0 620 520" className="w-full h-full max-w-[620px]" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="heroGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,184,255,0.04)" strokeWidth="0.5"/>
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(245,166,35,0.04)" strokeWidth="0.5"/>
           </pattern>
           <filter id="heroGlow"><feGaussianBlur stdDeviation="4" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           <filter id="heroSoftGlow"><feGaussianBlur stdDeviation="6" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -27,8 +27,8 @@ function SystemDiagram() {
         <line x1="470" y1="260" x2="410" y2="380" stroke="url(#lineGrad)" strokeWidth="1" className="animate-flow-dash"/>
         <line x1="210" y1="380" x2="410" y2="380" stroke="url(#lineGrad)" strokeWidth="1" className="animate-flow-dash"/>
         {/* Orbital rings */}
-        <ellipse cx="310" cy="140" rx="70" ry="30" fill="none" stroke="rgba(0,184,255,0.06)" strokeWidth="0.5" transform="rotate(-15 310 140)"/>
-        <ellipse cx="310" cy="140" rx="110" ry="45" fill="none" stroke="rgba(0,184,255,0.04)" strokeWidth="0.5" transform="rotate(-15 310 140)"/>
+        <ellipse cx="310" cy="140" rx="70" ry="30" fill="none" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5" transform="rotate(-15 310 140)"/>
+        <ellipse cx="310" cy="140" rx="110" ry="45" fill="none" stroke="rgba(245,166,35,0.04)" strokeWidth="0.5" transform="rotate(-15 310 140)"/>
         {/* AI Node */}
         <g filter="url(#heroGlow)">
           <circle cx="310" cy="140" r="44" fill="url(#nodeGrad)"/>
@@ -47,7 +47,7 @@ function SystemDiagram() {
         <text x="470" y="269" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="6.5" fontFamily="Inter, sans-serif" letterSpacing="1">WORKFLOW</text>
         {/* API Node */}
         <circle cx="310" cy="260" r="20" fill="url(#nodeGrad)" opacity="0.8"/>
-        <circle cx="310" cy="260" r="20" fill="none" stroke="rgba(0,184,255,0.25)" strokeWidth="1"/>
+        <circle cx="310" cy="260" r="20" fill="none" stroke="rgba(245,166,35,0.25)" strokeWidth="1"/>
         <text x="310" y="263" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="7" fontWeight="600" fontFamily="Inter, sans-serif">API</text>
         {/* BI Node */}
         <circle cx="210" cy="380" r="28" fill="url(#nodeGrad)" opacity="0.85"/>
@@ -66,20 +66,20 @@ function SystemDiagram() {
         <circle cx="530" cy="400" r="6" fill="#0D3B2E" opacity="0.3"/>
         <circle cx="310" cy="460" r="10" fill="#0D3B2E" opacity="0.4"/>
         {/* Extra connections */}
-        <line x1="80" y1="180" x2="150" y2="260" stroke="rgba(0,184,255,0.06)" strokeWidth="0.5"/>
-        <line x1="540" y1="180" x2="470" y2="260" stroke="rgba(0,184,255,0.06)" strokeWidth="0.5"/>
-        <line x1="310" y1="460" x2="210" y2="380" stroke="rgba(0,184,255,0.05)" strokeWidth="0.5"/>
-        <line x1="310" y1="460" x2="410" y2="380" stroke="rgba(0,184,255,0.05)" strokeWidth="0.5"/>
+        <line x1="80" y1="180" x2="150" y2="260" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5"/>
+        <line x1="540" y1="180" x2="470" y2="260" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5"/>
+        <line x1="310" y1="460" x2="210" y2="380" stroke="rgba(245,166,35,0.05)" strokeWidth="0.5"/>
+        <line x1="310" y1="460" x2="410" y2="380" stroke="rgba(245,166,35,0.05)" strokeWidth="0.5"/>
         {/* Dashboard frame */}
-        <rect x="440" y="55" width="150" height="95" rx="8" fill="rgba(11,31,59,0.03)" stroke="rgba(0,184,255,0.08)" strokeWidth="0.5"/>
-        <text x="515" y="75" textAnchor="middle" fill="rgba(0,184,255,0.2)" fontSize="7" fontFamily="Inter, sans-serif" letterSpacing="1">DASHBOARD</text>
-        <rect x="452" y="85" width="42" height="24" rx="4" fill="rgba(0,184,255,0.04)" stroke="rgba(0,184,255,0.06)" strokeWidth="0.5"/>
-        <rect x="502" y="85" width="42" height="24" rx="4" fill="rgba(0,184,255,0.04)" stroke="rgba(0,184,255,0.06)" strokeWidth="0.5"/>
-        <rect x="460" y="122" width="8" height="18" rx="2" fill="rgba(0,184,255,0.1)"/>
-        <rect x="472" y="115" width="8" height="25" rx="2" fill="rgba(0,184,255,0.15)"/>
-        <rect x="484" y="128" width="8" height="12" rx="2" fill="rgba(0,184,255,0.08)"/>
-        <rect x="496" y="110" width="8" height="30" rx="2" fill="rgba(0,184,255,0.18)"/>
-        <rect x="508" y="120" width="8" height="20" rx="2" fill="rgba(0,184,255,0.12)"/>
+        <rect x="440" y="55" width="150" height="95" rx="8" fill="rgba(13,59,46,0.03)" stroke="rgba(245,166,35,0.08)" strokeWidth="0.5"/>
+        <text x="515" y="75" textAnchor="middle" fill="rgba(245,166,35,0.2)" fontSize="7" fontFamily="Inter, sans-serif" letterSpacing="1">DASHBOARD</text>
+        <rect x="452" y="85" width="42" height="24" rx="4" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5"/>
+        <rect x="502" y="85" width="42" height="24" rx="4" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5"/>
+        <rect x="460" y="122" width="8" height="18" rx="2" fill="rgba(245,166,35,0.1)"/>
+        <rect x="472" y="115" width="8" height="25" rx="2" fill="rgba(245,166,35,0.15)"/>
+        <rect x="484" y="128" width="8" height="12" rx="2" fill="rgba(245,166,35,0.08)"/>
+        <rect x="496" y="110" width="8" height="30" rx="2" fill="rgba(245,166,35,0.18)"/>
+        <rect x="508" y="120" width="8" height="20" rx="2" fill="rgba(245,166,35,0.12)"/>
       </svg>
     </div>
   );
@@ -94,9 +94,9 @@ function MobileHeroVisual() {
           <radialGradient id="mobileNodeGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#0D3B2E" stopOpacity="0.95"/><stop offset="100%" stopColor="#081510" stopOpacity="0.98"/></radialGradient>
         </defs>
         {/* Connection lines */}
-        <line x1="160" y1="50" x2="70" y2="120" stroke="rgba(0,184,255,0.2)" strokeWidth="1.5" strokeDasharray="6 3"/>
-        <line x1="160" y1="50" x2="250" y2="120" stroke="rgba(0,184,255,0.2)" strokeWidth="1.5" strokeDasharray="6 3"/>
-        <line x1="70" y1="120" x2="250" y2="120" stroke="rgba(0,184,255,0.1)" strokeWidth="1" strokeDasharray="4 2"/>
+        <line x1="160" y1="50" x2="70" y2="120" stroke="rgba(245,166,35,0.2)" strokeWidth="1.5" strokeDasharray="6 3"/>
+        <line x1="160" y1="50" x2="250" y2="120" stroke="rgba(245,166,35,0.2)" strokeWidth="1.5" strokeDasharray="6 3"/>
+        <line x1="70" y1="120" x2="250" y2="120" stroke="rgba(245,166,35,0.1)" strokeWidth="1" strokeDasharray="4 2"/>
         {/* AI Node */}
         <circle cx="160" cy="50" r="28" fill="url(#mobileNodeGrad)"/>
         <circle cx="160" cy="50" r="28" fill="none" stroke="#F5A623" strokeWidth="1.5" opacity="0.5"/>
@@ -131,8 +131,8 @@ export default function HeroSection() {
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden" aria-labelledby="hero-heading">
       {/* Background layers — 3D Canvas handles background, CSS adds subtle glow */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute top-10 right-0 w-[600px] h-[600px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)' }} />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px]" style={{ background: 'radial-gradient(circle, rgba(11,31,59,0.03) 0%, transparent 70%)' }} />
+      <div className="absolute top-10 right-0 w-[600px] h-[600px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px]" style={{ background: 'radial-gradient(circle, rgba(13,59,46,0.03) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">

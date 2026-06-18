@@ -43,12 +43,12 @@ export default function ROICalculator() {
     errorRatePercent: 10,
   });
 
-  const [showResults, setShowResults] = useState(false);
+  const [resultsExpanded, setResultsExpanded] = useState(false);
 
   const results = useMemo(() => calculateROI(inputs), [inputs]);
 
   const handleCalculate = () => {
-    setShowResults(true);
+    setResultsExpanded(true);
   };
 
   const handleReset = () => {
@@ -59,10 +59,10 @@ export default function ROICalculator() {
       currentToolCosts: 2000,
       errorRatePercent: 10,
     });
+    setResultsExpanded(false);
   };
 
-  // Once results are shown, keep them visible and update in real-time as inputs change
-  const displayResults = showResults ? results : null;
+  // Show results immediately — preview mode shows compact, expanded shows full
 
   return (
     <section id="roi-calculator" className="py-20 bg-white relative overflow-hidden">
@@ -229,18 +229,18 @@ export default function ROICalculator() {
                   <h3 className="text-lg font-bold text-white">Your Projected Results</h3>
                 </div>
 
-                {displayResults ? (
+                {resultsExpanded ? (
                   <div className="space-y-4">
                     {/* Annual Savings - Hero Metric */}
                     <div className="bg-gradient-to-br from-[#F5A623]/20 to-[#F5A623]/5 rounded-xl p-6 border border-[#F5A623]/20">
                       <div className="flex items-center gap-2 mb-2">
                         <DollarSign className="w-4 h-4 text-[#F5A623]" />
-                        <span className="text-sm font-medium text-white/60">Annual Savings</span>
+                        <span className="text-sm font-medium text-white/70">Annual Savings</span>
                       </div>
                       <div className="text-4xl font-bold text-[#F5A623]">
-                        {formatCurrency(displayResults.annualSavings)}
+                      {formatCurrency(results.annualSavings)}
                       </div>
-                      <p className="text-sm text-white/40 mt-1">per year in operational cost reduction</p>
+                      <p className="text-sm text-white/70 mt-1">per year in operational cost reduction</p>
                     </div>
 
                     {/* Other metrics */}
@@ -248,40 +248,40 @@ export default function ROICalculator() {
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
                         <div className="flex items-center gap-2 mb-2">
                           <Clock className="w-4 h-4 text-[#F5A623]" />
-                          <span className="text-xs text-white/40">Hours Recovered</span>
+                          <span className="text-xs text-white/70">Hours Recovered</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{displayResults.hoursRecovered.toLocaleString()}</div>
-                        <p className="text-xs text-white/30 mt-0.5">hours/year back to your team</p>
+                        <div className="text-2xl font-bold text-white">{results.hoursRecovered.toLocaleString()}</div>
+                        <p className="text-xs text-white/70 mt-0.5">hours/year back to your team</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
                         <div className="flex items-center gap-2 mb-2">
                           <Zap className="w-4 h-4 text-[#F5A623]" />
-                          <span className="text-xs text-white/40">Productivity Gain</span>
+                          <span className="text-xs text-white/70">Productivity Gain</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{displayResults.productivityGain}x</div>
-                        <p className="text-xs text-white/30 mt-0.5">team output multiplier</p>
+                        <div className="text-2xl font-bold text-white">{results.productivityGain}x</div>
+                        <p className="text-xs text-white/70 mt-0.5">team output multiplier</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
                         <div className="flex items-center gap-2 mb-2">
                           <BarChart3 className="w-4 h-4 text-[#F5A623]" />
-                          <span className="text-xs text-white/40">3-Year ROI</span>
+                          <span className="text-xs text-white/70">3-Year ROI</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{displayResults.threeYearROI}%</div>
-                        <p className="text-xs text-white/30 mt-0.5">return on investment</p>
+                        <div className="text-2xl font-bold text-white">{results.threeYearROI}%</div>
+                        <p className="text-xs text-white/70 mt-0.5">return on investment</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
                         <div className="flex items-center gap-2 mb-2">
                           <TrendingUp className="w-4 h-4 text-[#F5A623]" />
-                          <span className="text-xs text-white/40">Payback Period</span>
+                          <span className="text-xs text-white/70">Payback Period</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{displayResults.paybackMonths} mo</div>
-                        <p className="text-xs text-white/30 mt-0.5">to break even</p>
+                        <div className="text-2xl font-bold text-white">{results.paybackMonths} mo</div>
+                        <p className="text-xs text-white/70 mt-0.5">to break even</p>
                       </div>
                     </div>
 
                     {/* CTA */}
                     <div className="mt-6 pt-4 border-t border-white/10">
-                      <p className="text-sm text-white/50 mb-4">Want a detailed analysis tailored to your business? Our experts will create a custom ROI projection.</p>
+                      <p className="text-sm text-white/70 mb-4">Want a detailed analysis tailored to your business? Our experts will create a custom ROI projection.</p>
                       <Link
                         href="/book-consultation"
                         className="group inline-flex items-center gap-2 px-6 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300"
@@ -292,11 +292,41 @@ export default function ROICalculator() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center py-16 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-white/[0.06] flex items-center justify-center mb-4">
-                      <Calculator className="w-8 h-8 text-[#F5A623]" />
+                  <div className="space-y-5">
+                    {/* Preview — Hero Metric always visible */}
+                    <div className="bg-gradient-to-br from-[#F5A623]/20 to-[#F5A623]/5 rounded-xl p-6 border border-[#F5A623]/20">
+                      <div className="flex items-center gap-2 mb-2">
+                        <DollarSign className="w-4 h-4 text-[#F5A623]" />
+                        <span className="text-sm font-medium text-white/70">Estimated Annual Savings</span>
+                      </div>
+                      <div className="text-4xl font-bold text-[#F5A623]">
+                        {formatCurrency(results.annualSavings)}
+                      </div>
+                      <p className="text-sm text-white/70 mt-1">per year in operational cost reduction</p>
                     </div>
-                    <p className="text-white/40 text-sm">Enter your business parameters and click &quot;Calculate ROI&quot; to see your projected results</p>
+
+                    {/* Quick summary */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
+                        <span className="text-xs text-white/70">Productivity</span>
+                        <div className="text-xl font-bold text-white mt-1">{results.productivityGain}x</div>
+                      </div>
+                      <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
+                        <span className="text-xs text-white/70">3-Year ROI</span>
+                        <div className="text-xl font-bold text-white mt-1">{results.threeYearROI}%</div>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-white/10 text-center">
+                      <p className="text-sm text-white/70 mb-3">Click &quot;Calculate ROI&quot; for the full breakdown</p>
+                      <button
+                        onClick={handleCalculate}
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300"
+                      >
+                        <TrendingUp className="w-4 h-4" />
+                        View Full Results
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

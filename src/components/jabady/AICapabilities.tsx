@@ -42,8 +42,8 @@ export default function AICapabilities() {
     <section id="ai-capabilities" className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-40" />
-      <div className="absolute top-0 right-0 w-[600px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.06) 0%, transparent 70%)' }} />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.04) 0%, transparent 70%)' }} />
+      <div className="absolute top-0 right-0 w-[600px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -70,7 +70,7 @@ export default function AICapabilities() {
                       <Icon className="w-6 h-6 text-[#F5A623]" />
                     </div>
                     <h3 className="font-semibold text-white mb-3 text-lg">{item.title}</h3>
-                    <p className="text-sm text-white/60 leading-relaxed group-hover:text-white/75 transition-colors duration-300">{item.desc}</p>
+                    <p className="text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors duration-300">{item.desc}</p>
                   </div>
                 </div>
               </StaggerItem>

@@ -8,36 +8,36 @@ const painPoints = [
     icon: AlertTriangle,
     title: 'Too many repetitive tasks',
     desc: 'Your team spends countless hours on manual data entry, approvals, reporting, and follow-ups that should be running on autopilot. This drains productivity and morale across every department.',
-    accent: 'bg-red-50',
-    iconColor: 'text-red-500',
+    accent: 'bg-[#F5A623]/[0.08]',
+    iconColor: 'text-[#F5A623]',
   },
   {
     icon: Unplug,
     title: 'Disconnected tools & systems',
     desc: 'Your CRM, email, analytics, accounting, and project management tools operate in complete isolation — no data flows between them, creating information silos and manual transfer work.',
-    accent: 'bg-orange-50',
-    iconColor: 'text-orange-500',
+    accent: 'bg-[#F5A623]/[0.08]',
+    iconColor: 'text-[#F5A623]',
   },
   {
     icon: Timer,
     title: 'Slow decision-making',
     desc: 'Without real-time data and automated reporting, leadership decisions rely on outdated spreadsheets and guesswork instead of live intelligence — costing time and competitive advantage.',
-    accent: 'bg-amber-50',
-    iconColor: 'text-amber-500',
+    accent: 'bg-[#F5A623]/[0.08]',
+    iconColor: 'text-[#F5A623]',
   },
   {
     icon: Bot,
     title: 'Lack of automation',
     desc: 'Every workflow — from lead capture to customer onboarding to invoice processing — requires manual human intervention. Nothing runs automatically, creating bottlenecks at every stage.',
-    accent: 'bg-purple-50',
-    iconColor: 'text-purple-500',
+    accent: 'bg-[#F5A623]/[0.08]',
+    iconColor: 'text-[#F5A623]',
   },
   {
     icon: Eye,
     title: 'No centralized data visibility',
     desc: 'Business data is scattered across dozens of spreadsheets, inboxes, and tools with no single source of truth. Leaders can not see the full picture, leading to blind spots and missed opportunities.',
-    accent: 'bg-blue-50',
-    iconColor: 'text-blue-500',
+    accent: 'bg-[#F5A623]/[0.08]',
+    iconColor: 'text-[#F5A623]',
   },
 ];
 
@@ -45,7 +45,7 @@ export default function ProblemStatement() {
   return (
     <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
       {/* Subtle background accent */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] -translate-y-1/2 translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(254,226,226,0.15) 0%, transparent 70%)" }} />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] -translate-y-1/2 translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%)" }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">

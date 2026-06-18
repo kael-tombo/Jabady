@@ -92,7 +92,7 @@ export default function ConversionCTA({
               <span
                 key={text}
                 className={`flex items-center gap-1.5 ${
-                  isNavy || isElectric ? 'text-white/40' : 'text-[#5C6B64]/60'
+                  isNavy || isElectric ? 'text-white/60' : 'text-[#5C6B64]/60'
                 }`}
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${

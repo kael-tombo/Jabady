@@ -303,7 +303,7 @@ export default function AutomationScanner() {
                       }`}
                     >
                       <div className="text-sm font-medium">{opt.label}</div>
-                      <div className={`text-xs mt-0.5 ${currentAutomation === opt.value ? 'text-white/60' : 'text-[#5C6B64]'}`}>
+                      <div className={`text-xs mt-0.5 ${currentAutomation === opt.value ? 'text-white/70' : 'text-[#5C6B64]'}`}>
                         {opt.desc}
                       </div>
                     </button>
@@ -344,14 +344,21 @@ export default function AutomationScanner() {
               </div>
 
               {/* Scan Button */}
-              <div className="flex items-center justify-between pt-6 border-t border-gray-200">
-                <span className="text-sm text-[#5C6B64]">
-                  {selectedProcesses.length} process{selectedProcesses.length !== 1 ? 'es' : ''} selected
-                </span>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-gray-200">
+                <div>
+                  <span className="text-sm text-[#5C6B64]">
+                    {selectedProcesses.length} process{selectedProcesses.length !== 1 ? 'es' : ''} selected
+                  </span>
+                  {(!industry || !teamSize || !currentAutomation || selectedProcesses.length === 0) && (
+                    <p className="text-xs text-[#5C6B64]/70 mt-1">
+                      {!industry ? 'Select your industry' : !teamSize ? 'Choose team size' : !currentAutomation ? 'Select automation level' : 'Select at least one process'} to scan
+                    </p>
+                  )}
+                </div>
                 <button
                   onClick={handleScan}
                   disabled={!industry || !teamSize || !currentAutomation || selectedProcesses.length === 0}
-                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#0D3B2E]"
                 >
                   <Search className="w-4 h-4" />
                   Scan for Opportunities
@@ -368,15 +375,15 @@ export default function AutomationScanner() {
               <div className="grid grid-cols-3 gap-4 mb-8">
                 <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
                   <div className="text-3xl font-bold text-[#F5A623]">{results.length}</div>
-                  <div className="text-sm text-white/50 mt-1">Opportunities Found</div>
+                  <div className="text-sm text-white/70 mt-1">Opportunities Found</div>
                 </div>
                 <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
                   <div className="text-3xl font-bold text-[#F5A623]">{highImpactCount}</div>
-                  <div className="text-sm text-white/50 mt-1">High Impact</div>
+                  <div className="text-sm text-white/70 mt-1">High Impact</div>
                 </div>
                 <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
                   <div className="text-3xl font-bold text-[#F5A623]">{totalPotentialSavings}+</div>
-                  <div className="text-sm text-white/50 mt-1">Hrs/Wk Saved</div>
+                  <div className="text-sm text-white/70 mt-1">Hrs/Wk Saved</div>
                 </div>
               </div>
 

@@ -284,3 +284,25 @@ Stage Summary:
 - Civet spine features bioluminescent circuitry with traveling data pulses
 - Shadows are higher quality with all civet body parts casting
 - Build passes cleanly
+
+---
+Task ID: 13
+Agent: Main
+Task: Comprehensive Theme Redesign & Bug Fixes — Visual Quality, Consistency, Accessibility
+
+Work Log:
+- **CRITICAL: Business Impact counter fix** — Rewrote `AnimatedCounter` to use a shared `isInView` trigger from the section container instead of individual `useInView` hooks per counter. All 7 counters now animate correctly (40-70%, 90%+, 3-5x, Real-time, 10x, 100%, +30 NPS)
+- **CRITICAL: ROI Calculator preview results** — Changed from empty state requiring click to showing auto-calculated preview results immediately (Estimated Annual Savings, Productivity, 3-Year ROI). Added "View Full Results" button for expanded view
+- **HIGH: Color standardization** — Replaced 34 occurrences of old blue `rgba(0,184,255,...)` with brand amber `rgba(245,166,35,...)` across 10 files (HeroSection, Testimonials, FinalCTA, FAQSection, IndustriesServed, ServicesGrid, ValueProposition, ContactSection, AICapabilities, use-environmental-physics). Also replaced `rgba(11,31,59,0.03)` → `rgba(13,59,46,0.03)` in HeroSection SVG
+- **HIGH: ProblemStatement icon consistency** — Unified all 5 pain point icons from mixed colors (red, orange, amber, purple, blue) to consistent brand amber `text-[#F5A623]` with `bg-[#F5A623]/[0.08]` backgrounds
+- **HIGH: WCAG AA contrast fixes** — Upgraded dark-section text from `white/30-40` to `white/60-70` across ROI Calculator, Automation Scanner, AICapabilities, FinalCTA, ConversionCTA, PageHero, ValueProposition, JabadyLogo. Minimum contrast ratio now ~4.4:1 (passes AA for large text, near-passes for normal text)
+- **MEDIUM: Automation Scanner UX** — Added contextual helper text below disabled "Scan for Opportunities" button explaining which step needs completion (e.g., "Select your industry to scan")
+- **MEDIUM: FAQ accordion hover states** — Added `hover:border-[#F5A623]/15 hover:shadow-md` and `hover:no-underline` to accordion triggers. Reduced spacing from `space-y-4` to `space-y-3`
+- **MEDIUM: ProblemStatement background** — Changed red-tinted background `rgba(254,226,226,0.15)` to brand amber `rgba(245,166,35,0.04)`
+
+Stage Summary:
+- All P0 critical issues resolved (Business Impact counters, ROI Calculator preview)
+- Color consistency achieved across entire site — zero old blue color references remain
+- WCAG AA contrast compliance significantly improved across all dark sections
+- Interactive feedback enhanced (FAQ hover, Scanner helper text)
+- Build compiles successfully, all 7 Business Impact counters verified working

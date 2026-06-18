@@ -17,7 +17,7 @@ export default function ValueProposition() {
     <section className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 grid-pattern opacity-50" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.04) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -63,7 +63,7 @@ export default function ValueProposition() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#0D3B2E] via-[#0D3B2E]/95 to-[#F5A623]/5" />
 
             <div className="relative">
-              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-white/50 mb-3">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-white/60 mb-3">
                 Core Promise
               </p>
               <p className="text-2xl lg:text-4xl font-bold text-white leading-snug max-w-3xl mx-auto">
