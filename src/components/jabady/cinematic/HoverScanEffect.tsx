@@ -100,7 +100,7 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
     pulseMat.opacity += (0.4 - pulseMat.opacity) * 0.1;
 
     // Grid scanning effect at target
-    gridRef.current.position.copy(targetPos);
+    gridRef.current.position.copy(_targetPos);
     gridRef.current.rotation.x = -Math.PI / 2;
     gridRef.current.children.forEach((child, i) => {
       if ((child as THREE.Mesh).material) {

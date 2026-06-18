@@ -135,6 +135,12 @@ export default function InstancedTrees({ trees, quality }: InstancedTreesProps) 
     }
   }, [trunkMatrices, canopyMatrices, canopyWireMatrices, glowMatrices]);
 
+  // Pre-allocated vectors for canopy sway — avoid per-frame allocations
+  const _swayMatrix = useMemo(() => new THREE.Matrix4(), []);
+  const _swayPos = useMemo(() => new THREE.Vector3(), []);
+  const _swayQuat = useMemo(() => new THREE.Quaternion(), []);
+  const _swayScale = useMemo(() => new THREE.Vector3(), []);
+
   // Gentle canopy sway on high quality
   useFrame((state) => {
     if (quality !== 'high') return;
@@ -149,25 +155,20 @@ export default function InstancedTrees({ trees, quality }: InstancedTreesProps) 
         const sway = 1 + Math.sin(time * 0.5 + tree.position[0] * 0.5) * 0.02;
         const canopySize = tree.variant === 'sentinel' ? 0.9 : tree.variant === 'bush' ? 0.45 : 0.7;
 
-        const tempMatrix = new THREE.Matrix4();
-        const pos = new THREE.Vector3(
-          tree.position[0],
-          tree.position[1] + tree.height * 0.5,
-          tree.position[2]
-        );
-        const quat = new THREE.Quaternion();
-        const scale = new THREE.Vector3(canopySize * sway, canopySize, canopySize * sway);
-        tempMatrix.compose(pos, quat, scale);
+        _swayPos.set(tree.position[0], tree.position[1] + tree.height * 0.5, tree.position[2]);
+        _swayQuat.identity();
 
-        canopyRef.current!.setMatrixAt(i, tempMatrix);
+        _swayScale.set(canopySize * sway, canopySize, canopySize * sway);
+        _swayMatrix.compose(_swayPos, _swayQuat, _swayScale);
+        canopyRef.current!.setMatrixAt(i, _swayMatrix);
 
-        const wireScale = new THREE.Vector3(canopySize * 1.05 * sway, canopySize * 1.05, canopySize * 1.05 * sway);
-        tempMatrix.compose(pos, quat, wireScale);
-        canopyWireRef.current!.setMatrixAt(i, tempMatrix);
+        _swayScale.set(canopySize * 1.05 * sway, canopySize * 1.05, canopySize * 1.05 * sway);
+        _swayMatrix.compose(_swayPos, _swayQuat, _swayScale);
+        canopyWireRef.current!.setMatrixAt(i, _swayMatrix);
 
-        const glowScale = new THREE.Vector3(canopySize * 1.15 * sway, canopySize * 1.15, canopySize * 1.15 * sway);
-        tempMatrix.compose(pos, quat, glowScale);
-        glowRef.current!.setMatrixAt(i, tempMatrix);
+        _swayScale.set(canopySize * 1.15 * sway, canopySize * 1.15, canopySize * 1.15 * sway);
+        _swayMatrix.compose(_swayPos, _swayQuat, _swayScale);
+        glowRef.current!.setMatrixAt(i, _swayMatrix);
       });
 
       canopyRef.current.instanceMatrix.needsUpdate = true;

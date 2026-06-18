@@ -2,9 +2,14 @@
 
 import { useEffect, useRef, useCallback } from 'react';
 import * as THREE from 'three';
+import { getZoneForRoute } from './ZoneStore';
+import { getMoodForPath } from './EnvironmentMood';
 
 /**
  * usePageTransition — Detects route changes and triggers civet leap
+ *
+ * SINGLE SOURCE OF TRUTH for history.pushState monkey-patching.
+ * Also triggers mood/zone updates on route change.
  *
  * When the user navigates between pages (via Next.js router),
  * this hook fires a transition event that the 3D scene can react to.
@@ -25,7 +30,11 @@ export interface TransitionState {
   direction: 'forward' | 'back';
 }
 
-export function usePageTransition() {
+export interface RouteChangeCallbacks {
+  onRouteChange?: (pathname: string) => void;
+}
+
+export function usePageTransition(callbacks?: RouteChangeCallbacks) {
   const transitionRef = useRef<TransitionState>({
     isTransitioning: false,
     phase: 'idle',
@@ -33,6 +42,9 @@ export function usePageTransition() {
     startTime: 0,
     direction: 'forward',
   });
+
+  const callbacksRef = useRef(callbacks);
+  callbacksRef.current = callbacks;
 
   const triggerTransition = useCallback((direction: 'forward' | 'back' = 'forward') => {
     transitionRef.current = {
@@ -52,28 +64,33 @@ export function usePageTransition() {
   }, []);
 
   useEffect(() => {
-    // Listen for Next.js route changes
+    // Handle route change — triggers civet leap + notifies callbacks
     const handleRouteChange = () => {
       triggerTransition('forward');
+      const pathname = window.location.pathname;
+      callbacksRef.current?.onRouteChange?.(pathname);
     };
 
     // Next.js App Router fires popstate on back/forward
     const handlePopState = () => {
       triggerTransition('back');
+      const pathname = window.location.pathname;
+      callbacksRef.current?.onRouteChange?.(pathname);
     };
 
-    // Monkey-patch history.pushState and replaceState to detect navigations
+    // SINGLE monkey-patch for history.pushState (no duplicates!)
     const originalPushState = history.pushState;
     const originalReplaceState = history.replaceState;
 
     history.pushState = function (...args) {
       originalPushState.apply(this, args);
-      handleRouteChange();
+      // Use setTimeout to let Next.js finish its internal state update
+      setTimeout(handleRouteChange, 50);
     };
 
     history.replaceState = function (...args) {
       originalReplaceState.apply(this, args);
-      // Don't trigger for replaceState (same page)
+      // Don't trigger full transition for replaceState (same page)
     };
 
     window.addEventListener('popstate', handlePopState);

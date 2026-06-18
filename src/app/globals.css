@@ -514,6 +514,49 @@
 }
 
 /* ==========================================
+   JABADY 3D BLEED-THROUGH SECTIONS
+   These classes allow the 3D canvas background
+   to be visible through page content sections.
+   ========================================== */
+
+/* Semi-transparent section that lets 3D bleed through */
+.section-3d-bleed {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px) saturate(1.1);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+}
+
+/* Dark section that lets 3D bleed through */
+.section-3d-dark {
+  background: rgba(2, 8, 16, 0.75);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  color: #FFFFFF;
+}
+
+/* Subtle Electric Blue glow at section edges where 3D bleeds through */
+.section-3d-edge {
+  position: relative;
+}
+.section-3d-edge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 184, 255, 0.15), rgba(0, 184, 255, 0.25), rgba(0, 184, 255, 0.15), transparent);
+  pointer-events: none;
+}
+
+/* Section spacer that fully reveals the 3D background between sections */
+.section-3d-spacer {
+  height: 80px;
+  background: transparent;
+  position: relative;
+}
+
+/* ==========================================
    JABADY GLASSMORPHISM — 3D Bleeds Through HTML
    Content sections with backdrop blur that let
    the cinematic 3D background bleed through
