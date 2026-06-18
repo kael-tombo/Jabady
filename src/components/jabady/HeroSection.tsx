@@ -131,8 +131,8 @@ export default function HeroSection() {
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden" aria-labelledby="hero-heading">
       {/* Background layers — 3D Canvas handles background, CSS adds subtle glow */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute top-10 right-0 w-[600px] h-[600px] bg-[#00B8FF]/[0.03] rounded-full blur-[120px]" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0B1F3B]/[0.03] rounded-full blur-[100px]" />
+      <div className="absolute top-10 right-0 w-[600px] h-[600px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px]" style={{ background: 'radial-gradient(circle, rgba(11,31,59,0.03) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">

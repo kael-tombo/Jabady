@@ -8,7 +8,7 @@ import Link from 'next/link';
 export default function FAQSection() {
   return (
     <section id="faq" className="py-20 lg:py-28 bg-white relative overflow-hidden" aria-labelledby="faq-heading">
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#00B8FF]/[0.015] rounded-full blur-[150px] -translate-x-1/2 translate-y-1/2" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] -translate-x-1/2 translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)" }} />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="text-center mb-14">

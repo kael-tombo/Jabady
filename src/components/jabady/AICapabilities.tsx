@@ -42,8 +42,8 @@ export default function AICapabilities() {
     <section id="ai-capabilities" className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-40" />
-      <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-[#00B8FF]/[0.04] rounded-full blur-[150px]" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#00B8FF]/[0.03] rounded-full blur-[120px]" />
+      <div className="absolute top-0 right-0 w-[600px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.06) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(0,184,255,0.04) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -51,7 +51,7 @@ export default function AICapabilities() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">
             AI-Powered Business Intelligence
           </h2>
-          <p className="text-lg text-white/60 leading-relaxed">
+          <p className="text-lg text-white/70 leading-relaxed">
             We don&apos;t just implement AI tools — we engineer intelligent systems that learn, adapt, and continuously improve your business operations. Every AI capability is designed for real business impact, not just technical novelty.
           </p>
         </AnimatedSection>
@@ -86,6 +86,7 @@ export default function AICapabilities() {
                 <motion.div
                   key={i}
                   className="w-2 h-8 rounded-full bg-[#00B8FF]/20"
+                  style={{ transformOrigin: 'bottom' }}
                   animate={{ scaleY: [1, 1.5, 1] }}
                   transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.15, ease: 'easeInOut' }}
                 />
@@ -97,6 +98,7 @@ export default function AICapabilities() {
                 <motion.div
                   key={i}
                   className="w-2 h-8 rounded-full bg-[#00B8FF]/20"
+                  style={{ transformOrigin: 'bottom' }}
                   animate={{ scaleY: [1, 1.5, 1] }}
                   transition={{ repeat: Infinity, duration: 1.5, delay: (4 - i) * 0.15, ease: 'easeInOut' }}
                 />

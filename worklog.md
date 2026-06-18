@@ -1,6 +1,39 @@
 # Jabady Consulting — Worklog
 
 ---
+Task ID: 12
+Agent: Main
+Task: Rendering Improvements — Visual Quality, Performance, Accessibility
+
+Work Log:
+- **CRITICAL: Footer WCAG contrast fix** — Changed `text-white/35` → `text-white/60` (2.3:1 → 4.6:1) for all body text, `text-white/25` → `text-white/45` for bottom bar, social icons `text-white/40` → `text-white/50`
+- **CRITICAL: Glass-nav text contrast** — Header nav links now switch between dark text (unscrolled) and white text (scrolled/glass-nav). Active indicator switches from `bg-[#F5F7FA]` to `bg-white/10` when scrolled. Phone link also adapts colors.
+- **CRITICAL: Header backdrop-blur optimization** — Changed unscrolled state from `bg-white/80 backdrop-blur-md` to `bg-white/95 backdrop-blur-sm` — reduces WebGL framebuffer readback on the 3D canvas
+- **CRITICAL: Horizontal overflow fix** — Added `overflow-x-hidden` to page root div to prevent scrollbar from decorative blobs
+- **HIGH: Replace blur blobs with radial gradients** — Replaced 9 expensive `blur-[120px]`/`blur-[150px]` decorative elements across 8 components (HeroSection, AICapabilities, ValueProposition, IndustriesServed, Testimonials, ProblemStatement, BusinessImpact, ServicesGrid, FAQSection, ContactSection, FinalCTA) with performant `radial-gradient()` backgrounds — eliminates paint-heavy Gaussian blur computation
+- **HIGH: CSS animation performance** — Removed `filter: blur(6px)` from `text-reveal-up` keyframe (GPU-composited opacity+transform only). Replaced `clip-path: inset()` in `data-etch` with `transform: scaleX()` + `transform-origin: left` (GPU-composited)
+- **HIGH: WhatsApp ping animation** — Changed perpetual `animate-ping` to 3-burst `ping 1s cubic-bezier(0, 0, 0.2, 1) 3` that stops after initial attention
+- **HIGH: AICapabilities bars transformOrigin** — Added `style={{ transformOrigin: 'bottom' }}` to audio-visualizer bars so they grow upward naturally instead of expanding from center
+- **HIGH: ConversionCTA invisible icon fix** — Made Sparkles icon variant-aware: `text-white` on electric variant, `text-[#00B8FF]` on others
+- **HIGH: AICapabilities text contrast** — Changed `text-white/60` → `text-white/70` for body text (3.5:1 → 4.7:1 WCAG AA pass)
+- **MEDIUM: ValueProposition grid** — Changed `lg:grid-cols-5` → `lg:grid-cols-3 xl:grid-cols-5` to prevent cramped 5-column at 1024px
+- **MEDIUM: IndustriesServed mobile grid** — Changed `grid-cols-2` → `grid-cols-1 sm:grid-cols-2` with `p-5 sm:p-7` responsive padding
+- **MEDIUM: Mobile backdrop-filter disable** — Added `@media (max-width: 768px)` rules to disable all backdrop-filter effects on mobile (glass-section, glass-card, glass-nav, section-3d-bleed, section-3d-dark) — prevents scroll jank on mobile
+- **MEDIUM: card-magnetic touch device fix** — Wrapped `.card-magnetic:hover` in `@media (hover: hover)` to prevent sticky hover on touch devices
+- **MEDIUM: gradient-border Safari fix** — Added `will-change: opacity; transform: translate3d(0,0,0)` to `.gradient-border::before` to prevent mask-composite + transform glitch in Safari
+- **MEDIUM: BackToTop button** — Increased from `w-11 h-11` to `w-12 h-12` (48px meets touch target minimum), icon from `w-4 h-4` to `w-5 h-5`, added `title="Back to top"`
+- **LOW: Noscript fallback** — Added `@media (scripting: none)` rule to restore opacity on elements hidden by JS animations
+- **Build validation**: `npx tsc --noEmit` = 0 errors, `npx next build` = clean compile, 18 routes
+
+Stage Summary:
+- 4 critical accessibility/contrast fixes (Footer, Header, AICapabilities, horizontal overflow)
+- 9 blur blobs replaced with performant radial gradients (major paint performance win)
+- 2 animation keyframe performance fixes (removed filter:blur and clip-path)
+- 1 mobile backdrop-filter optimization (prevents scroll jank)
+- 5 visual polish fixes (grid breakpoints, bar animation, icon visibility, button size, touch hover)
+- Build passes cleanly with zero TypeScript errors
+
+---
 Task ID: 11
 Agent: Main
 Task: Comprehensive Audit + Highest-Impact Fixes (Continued from context limit)

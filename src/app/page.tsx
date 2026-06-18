@@ -257,7 +257,7 @@ function ExploreMore() {
 export default function Home() {
   usePageEnvironment('home');
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-hidden">
       <JsonLd />
       <Header />
       <main id="main-content" className="flex-1 relative z-10" role="main">
