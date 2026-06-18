@@ -25,7 +25,7 @@ export default function ConversionCTA({
 
   return (
     <section className={`relative py-20 overflow-hidden ${
-      isNavy ? 'bg-[#0B1F3B]' : isElectric ? 'bg-[#00B8FF]' : 'bg-[#F5F7FA]'
+      isNavy ? 'bg-[#0D3B2E]' : isElectric ? 'bg-[#F5A623]' : 'bg-[#F8F6F1]'
     }`}>
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-5">
@@ -36,22 +36,22 @@ export default function ConversionCTA({
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <AnimatedSection variant="fadeUp">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 mb-6">
-            <Sparkles className={`w-4 h-4 ${isElectric ? 'text-white' : 'text-[#00B8FF]'}`} />
+            <Sparkles className={`w-4 h-4 ${isElectric ? 'text-white' : 'text-[#F5A623]'}`} />
             <span className={`text-xs font-semibold tracking-wide uppercase ${
-              isNavy ? 'text-[#00B8FF]' : isElectric ? 'text-white' : 'text-[#0B1F3B]'
+              isNavy ? 'text-[#F5A623]' : isElectric ? 'text-white' : 'text-[#0D3B2E]'
             }`}>
               Start Your Transformation
             </span>
           </div>
 
           <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 ${
-            isNavy || isElectric ? 'text-white' : 'text-[#0B1F3B]'
+            isNavy || isElectric ? 'text-white' : 'text-[#0D3B2E]'
           }`}>
             {headline}
           </h2>
 
           <p className={`text-lg leading-relaxed mb-10 max-w-2xl mx-auto ${
-            isNavy || isElectric ? 'text-white/60' : 'text-[#6B7280]'
+            isNavy || isElectric ? 'text-white/60' : 'text-[#5C6B64]'
           }`}>
             {subtext}
           </p>
@@ -61,8 +61,8 @@ export default function ConversionCTA({
               href={primaryCta.href}
               className={`group inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl ${
                 isNavy || isElectric
-                  ? 'bg-white text-[#0B1F3B] hover:bg-white/90'
-                  : 'bg-[#0B1F3B] text-white hover:bg-[#0B1F3B]/90'
+                  ? 'bg-white text-[#0D3B2E] hover:bg-white/90'
+                  : 'bg-[#0D3B2E] text-white hover:bg-[#0D3B2E]/90'
               }`}
             >
               {primaryCta.label}
@@ -74,7 +74,7 @@ export default function ConversionCTA({
                 className={`inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold rounded-lg border transition-all duration-300 ${
                   isNavy || isElectric
                     ? 'border-white/20 text-white hover:bg-white/10'
-                    : 'border-[#0B1F3B]/20 text-[#0B1F3B] hover:bg-white'
+                    : 'border-[#0D3B2E]/20 text-[#0D3B2E] hover:bg-white'
                 }`}
               >
                 {secondaryCta.label}
@@ -92,11 +92,11 @@ export default function ConversionCTA({
               <span
                 key={text}
                 className={`flex items-center gap-1.5 ${
-                  isNavy || isElectric ? 'text-white/40' : 'text-[#6B7280]/60'
+                  isNavy || isElectric ? 'text-white/40' : 'text-[#5C6B64]/60'
                 }`}
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${
-                  isNavy || isElectric ? 'bg-[#00B8FF]' : 'bg-[#0B1F3B]'
+                  isNavy || isElectric ? 'bg-[#F5A623]' : 'bg-[#0D3B2E]'
                 }`} />
                 {text}
               </span>

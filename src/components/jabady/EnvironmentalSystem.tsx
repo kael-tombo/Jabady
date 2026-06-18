@@ -9,7 +9,7 @@ const CinematicExperience = dynamic(() => import('./cinematic/CinematicExperienc
   loading: () => (
     <div
       className="fixed inset-0 pointer-events-none"
-      style={{ zIndex: -1, background: 'radial-gradient(ellipse at 30% 50%, rgba(0, 184, 255, 0.02) 0%, transparent 60%)' }}
+      style={{ zIndex: -1, background: 'radial-gradient(ellipse at 30% 50%, rgba(245, 166, 35, 0.02) 0%, transparent 60%)' }}
       aria-hidden="true"
     />
   ),

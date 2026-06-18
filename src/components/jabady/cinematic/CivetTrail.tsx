@@ -74,7 +74,7 @@ export default function CivetTrail({ civetRef, quality }: CivetTrailProps) {
 
   const material = useMemo(() => {
     return new THREE.PointsMaterial({
-      color: 0x00B8FF,
+      color: 0xF5A623,
       size: 0.08,
       transparent: true,
       opacity: 0.4,

@@ -127,7 +127,7 @@ function NeonCanopy({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
   }, [positions]);
 
   const particleMat = useMemo(() => new THREE.PointsMaterial({
-    color: 0x00B8FF, size: 0.05, transparent: true, opacity: 0.3,
+    color: 0xF5A623, size: 0.05, transparent: true, opacity: 0.3,
     sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false,
   }), []);
 
@@ -152,7 +152,7 @@ function NeonCanopy({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
       {/* Ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, -10]} receiveShadow>
         <planeGeometry args={[40, 30, 20, 15]} />
-        <meshStandardMaterial color={0x060d18} roughness={0.1} metalness={0.95} transparent opacity={0.7} />
+        <meshStandardMaterial color={0x061510} roughness={0.1} metalness={0.95} transparent opacity={0.7} />
       </mesh>
 
       {/* Instanced trees */}
@@ -160,17 +160,17 @@ function NeonCanopy({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
         <group key={i} position={tree.pos}>
           <mesh position={[0, tree.height * 0.5, 0]}>
             <cylinderGeometry args={[0.1, 0.18, tree.height, 6]} />
-            <meshStandardMaterial color={0x0a1628} roughness={0.25} metalness={0.7} transparent opacity={0.5} />
+            <meshStandardMaterial color={0x0A1F17} roughness={0.25} metalness={0.7} transparent opacity={0.5} />
           </mesh>
           <mesh position={[0, tree.height, 0]}>
             <icosahedronGeometry args={[tree.variant === 'sentinel' ? 0.9 : 0.6, 1]} />
-            <meshStandardMaterial color={0x0B1F3B} roughness={0.15} metalness={0.85} transparent opacity={0.35} />
+            <meshStandardMaterial color={0x0D3B2E} roughness={0.15} metalness={0.85} transparent opacity={0.35} />
           </mesh>
           <mesh position={[0, tree.height, 0]} scale={1.05}>
             <icosahedronGeometry args={[tree.variant === 'sentinel' ? 0.9 : 0.6, 1]} />
-            <meshBasicMaterial color={0x00B8FF} wireframe transparent opacity={0.15} />
+            <meshBasicMaterial color={0xF5A623} wireframe transparent opacity={0.15} />
           </mesh>
-          {i < 4 && <pointLight position={[0, 0.5, 0]} color={0x00B8FF} intensity={0.15} distance={5} />}
+          {i < 4 && <pointLight position={[0, 0.5, 0]} color={0xF5A623} intensity={0.15} distance={5} />}
         </group>
       ))}
 
@@ -183,14 +183,14 @@ function NeonCanopy({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
         return Array.from({ length: 4 }).map((_, i) => (
           <mesh key={`pool-${i}`} position={[(poolRng() - 0.5) * 12, -0.1, -i * 6 - 2]} rotation={[-Math.PI / 2, 0, 0]}>
             <circleGeometry args={[1.5, 16]} />
-            <meshBasicMaterial color={0x00B8FF} transparent opacity={0.03} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+            <meshBasicMaterial color={0xF5A623} transparent opacity={0.03} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
           </mesh>
         ));
       })()}
 
       {/* Reduced accent lights — only 2 zone-level lights instead of per-tree */}
-      <pointLight position={[-5, 3, -5]} color={0x00B8FF} intensity={0.4} distance={18} />
-      <pointLight position={[5, 2, -10]} color={0x00B8FF} intensity={0.2} distance={15} />
+      <pointLight position={[-5, 3, -5]} color={0xF5A623} intensity={0.4} distance={18} />
+      <pointLight position={[5, 2, -10]} color={0xF5A623} intensity={0.2} distance={15} />
     </group>
   );
 }
@@ -223,7 +223,7 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
   }, [streamPos]);
 
   const streamMat = useMemo(() => new THREE.PointsMaterial({
-    color: 0x00B8FF, size: 0.04, transparent: true, opacity: 0.4,
+    color: 0xF5A623, size: 0.04, transparent: true, opacity: 0.4,
     sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false,
   }), []);
 
@@ -255,7 +255,7 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
       {/* Canyon ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, 0]} receiveShadow>
         <planeGeometry args={[40, 25, 20, 15]} />
-        <meshStandardMaterial color={0x040812} roughness={0.05} metalness={0.98} transparent opacity={0.8} />
+        <meshStandardMaterial color={0x040E0A} roughness={0.05} metalness={0.98} transparent opacity={0.8} />
       </mesh>
 
       {/* Glass monoliths — seeded positions */}
@@ -272,15 +272,15 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
               {/* Solid monolith */}
               <mesh position={[0, height * 0.5, 0]}>
                 <boxGeometry args={[width, height, width * 0.5]} />
-                <meshStandardMaterial color={0x0a1628} roughness={0.05} metalness={0.95} transparent opacity={0.6} />
+                <meshStandardMaterial color={0x0A1F17} roughness={0.05} metalness={0.95} transparent opacity={0.6} />
               </mesh>
               {/* Wireframe overlay */}
               <mesh position={[0, height * 0.5, 0]} scale={1.02}>
                 <boxGeometry args={[width, height, width * 0.5]} />
-                <meshBasicMaterial color={0x00B8FF} wireframe transparent opacity={0.12} />
+                <meshBasicMaterial color={0xF5A623} wireframe transparent opacity={0.12} />
               </mesh>
               {/* Reduced data pulse lights — only first 3 */}
-              {i < 3 && <pointLight position={[0, height * 0.3, 0]} color={0x00B8FF} intensity={0.2} distance={6} />}
+              {i < 3 && <pointLight position={[0, height * 0.3, 0]} color={0xF5A623} intensity={0.2} distance={6} />}
             </group>
           );
         });
@@ -292,7 +292,7 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
         return Array.from({ length: quality === 'high' ? 4 : 2 }).map((_, i) => (
           <mesh key={`stream-${i}`} position={[(streamRng() - 0.5) * 10, 2 + streamRng() * 4, -8 + streamRng() * 16]} rotation={[0, streamRng() * 0.5, 0]}>
             <planeGeometry args={[12, 0.02]} />
-            <meshBasicMaterial color={0x00B8FF} transparent opacity={0.1 + streamRng() * 0.1} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+            <meshBasicMaterial color={0xF5A623} transparent opacity={0.1 + streamRng() * 0.1} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
           </mesh>
         ));
       })()}
@@ -301,7 +301,7 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
       <points ref={streamRef} geometry={streamGeo} material={streamMat} />
 
       {/* Chasm glow lines */}
-      <pointLight position={[0, 1, -5]} color={0x00B8FF} intensity={0.5} distance={20} />
+      <pointLight position={[0, 1, -5]} color={0xF5A623} intensity={0.5} distance={20} />
       <pointLight position={[-4, 3, -10]} color={0x0044aa} intensity={0.3} distance={15} />
     </group>
   );
@@ -341,7 +341,7 @@ function HolographicArchive({ quality, visible }: { quality: 'high' | 'medium' |
       {/* Reflective obsidian floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, 0]} receiveShadow>
         <planeGeometry args={[50, 25, 30, 15]} />
-        <meshStandardMaterial color={0x020408} roughness={0.02} metalness={0.99} transparent opacity={0.85} envMapIntensity={1.5} />
+        <meshStandardMaterial color={0x030806} roughness={0.02} metalness={0.99} transparent opacity={0.85} envMapIntensity={1.5} />
       </mesh>
 
       {/* Floating holographic displays — seeded positions */}
@@ -350,31 +350,31 @@ function HolographicArchive({ quality, visible }: { quality: 'high' | 'medium' |
             {/* Holographic screen */}
             <mesh>
               <planeGeometry args={[2.5, 1.5]} />
-              <meshBasicMaterial color={0x00B8FF} transparent opacity={0.06} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+              <meshBasicMaterial color={0xF5A623} transparent opacity={0.06} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
             </mesh>
             {/* Screen border frame */}
             <mesh>
               <planeGeometry args={[2.6, 1.6]} />
-              <meshBasicMaterial color={0x00B8FF} transparent opacity={0.12} wireframe side={THREE.DoubleSide} depthWrite={false} />
+              <meshBasicMaterial color={0xF5A623} transparent opacity={0.12} wireframe side={THREE.DoubleSide} depthWrite={false} />
             </mesh>
             {/* Data lines inside */}
             {Array.from({ length: 3 }).map((_, j) => (
               <mesh key={j} position={[0, 0.3 - j * 0.3, 0.01]}>
                 <planeGeometry args={[2, 0.05]} />
-                <meshBasicMaterial color={0x00B8FF} transparent opacity={0.15 + j * 0.05} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+                <meshBasicMaterial color={0xF5A623} transparent opacity={0.15 + j * 0.05} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
               </mesh>
             ))}
             {/* Only first 2 displays get a light */}
-            {i < 2 && <pointLight position={[0, 0, 0.5]} color={0x00B8FF} intensity={0.15} distance={4} />}
+            {i < 2 && <pointLight position={[0, 0, 0.5]} color={0xF5A623} intensity={0.15} distance={4} />}
           </group>
         ))}
 
       {/* Central column of light */}
       <mesh position={[0, 4, -5]}>
         <cylinderGeometry args={[0.02, 0.02, 8, 6]} />
-        <meshBasicMaterial color={0x00B8FF} transparent opacity={0.15} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial color={0xF5A623} transparent opacity={0.15} blending={THREE.AdditiveBlending} />
       </mesh>
-      <pointLight position={[0, 4, -5]} color={0x00B8FF} intensity={0.3} distance={12} />
+      <pointLight position={[0, 4, -5]} color={0xF5A623} intensity={0.3} distance={12} />
 
       {/* Soft ambient lighting */}
       <pointLight position={[0, 2, 0]} color={0x3355aa} intensity={0.2} distance={20} />
@@ -411,7 +411,7 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
   }, [nodePositions]);
 
   const nodeMat = useMemo(() => new THREE.PointsMaterial({
-    color: 0x00B8FF, size: 0.15, transparent: true, opacity: 0.5,
+    color: 0xF5A623, size: 0.15, transparent: true, opacity: 0.5,
     sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false,
   }), []);
 
@@ -438,7 +438,7 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
       const pos = new Float32Array([...line.from, ...line.to]);
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       const mat = new THREE.LineBasicMaterial({
-        color: 0x00B8FF, transparent: true, opacity: 0.06,
+        color: 0xF5A623, transparent: true, opacity: 0.06,
         blending: THREE.AdditiveBlending, depthWrite: false,
       });
       return new THREE.Line(geo, mat);
@@ -453,12 +453,12 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
       {/* Mountain peak platform */}
       <mesh position={[0, -0.5, -105]} receiveShadow>
         <coneGeometry args={[8, 4, 6]} />
-        <meshStandardMaterial color={0x040810} roughness={0.1} metalness={0.9} transparent opacity={0.7} />
+        <meshStandardMaterial color={0x050E0A} roughness={0.1} metalness={0.9} transparent opacity={0.7} />
       </mesh>
       {/* Flat top */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, -105]}>
         <circleGeometry args={[4, 8]} />
-        <meshStandardMaterial color={0x020408} roughness={0.02} metalness={0.99} transparent opacity={0.85} />
+        <meshStandardMaterial color={0x030806} roughness={0.02} metalness={0.99} transparent opacity={0.85} />
       </mesh>
 
       {/* Cityscape nodes */}
@@ -470,7 +470,7 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
       ))}
 
       {/* Horizon glow */}
-      <pointLight position={[0, 3, -105]} color={0x00B8FF} intensity={0.5} distance={25} />
+      <pointLight position={[0, 3, -105]} color={0xF5A623} intensity={0.5} distance={25} />
       <pointLight position={[8, 1, -110]} color={0x0044aa} intensity={0.2} distance={18} />
       <pointLight position={[-8, 1, -100]} color={0x003388} intensity={0.15} distance={15} />
     </group>

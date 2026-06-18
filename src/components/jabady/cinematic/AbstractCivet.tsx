@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef, useMemo, useState, useEffect, useCallback } from 'react';
+import { useRef, useMemo, useCallback } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ScrollState } from './useScrollTracker';
 import type { CursorState } from './useCursorTracker';
@@ -25,15 +24,15 @@ import type { SceneData } from './SceneData';
  */
 
 // ─── Color Constants ─────────────────────────────────────────────
-const NAVY = 0x0B1F3B;
-const NAVY_MID = 0x102847;
-const NAVY_LIGHT = 0x1a3a5c;
-const CHARCOAL = 0x1a1a2e;
-const FUR_DARK = 0x0d1f35;
-const FUR_MID = 0x142d4f;
-const ELECTRIC = 0x00B8FF;
-const ELECTRIC_DIM = 0x006699;
-const ELECTRIC_BRIGHT = 0x33ccff;
+const NAVY = 0x0D3B2E;
+const NAVY_MID = 0x0F4D3A;
+const NAVY_LIGHT = 0x1A6B52;
+const CHARCOAL = 0x121E1A;
+const FUR_DARK = 0x0A1F17;
+const FUR_MID = 0x0F2E23;
+const ELECTRIC = 0xF5A623;
+const ELECTRIC_DIM = 0xC4841A;
+const ELECTRIC_BRIGHT = 0xFFD166;
 
 type LocomotionState = 'idle' | 'prowl' | 'gallop' | 'observe' | 'focus';
 
@@ -98,7 +97,7 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
     eye: new THREE.MeshStandardMaterial({ color: ELECTRIC_BRIGHT, emissive: new THREE.Color(ELECTRIC_BRIGHT), emissiveIntensity: 6.0, roughness: 0.05, metalness: 0.95, transparent: true, opacity: 1.0 }),
     eyeClosed: new THREE.MeshStandardMaterial({ color: NAVY, emissive: new THREE.Color(ELECTRIC_DIM), emissiveIntensity: 0.3, roughness: 0.8, metalness: 0.2, transparent: true, opacity: 0.7 }),
     tailRing: new THREE.MeshStandardMaterial({ color: ELECTRIC_DIM, emissive: new THREE.Color(ELECTRIC), emissiveIntensity: 2.0, roughness: 0.25, metalness: 0.7, transparent: true, opacity: 0.85 }),
-    nose: new THREE.MeshStandardMaterial({ color: 0x0a0a15, roughness: 0.3, metalness: 0.5, transparent: true, opacity: 0.95 }),
+    nose: new THREE.MeshStandardMaterial({ color: 0x080C0A, roughness: 0.3, metalness: 0.5, transparent: true, opacity: 0.95 }),
   }), []);
 
   const s = quality === 'high' ? 1 : quality === 'medium' ? 0.7 : 0.4;

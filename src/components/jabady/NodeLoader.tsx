@@ -29,7 +29,7 @@ export default function NodeLoader({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' 
             y1={d.height / 2}
             x2={startX + (i + 1) * (d.dotSize + d.gap)}
             y2={d.height / 2}
-            stroke="#00B8FF"
+            stroke="#F5A623"
             strokeWidth="1"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
@@ -48,7 +48,7 @@ export default function NodeLoader({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' 
             cx={startX + i * (d.dotSize + d.gap) + d.dotSize / 2}
             cy={d.height / 2}
             r={d.dotSize / 2}
-            fill="#00B8FF"
+            fill="#F5A623"
             initial={{ scale: 0, opacity: 0 }}
             animate={{
               scale: [0, 1.2, 1],

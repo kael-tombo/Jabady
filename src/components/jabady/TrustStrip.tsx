@@ -17,14 +17,14 @@ const marqueeItems = [...trustItems, ...trustItems];
 
 export default function TrustStrip() {
   return (
-    <section className="relative bg-[#0B1F3B] py-5 overflow-hidden">
+    <section className="relative bg-[#0D3B2E] py-5 overflow-hidden">
       {/* Edge fade gradients */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0B1F3B] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0B1F3B] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0D3B2E] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0D3B2E] to-transparent z-10 pointer-events-none" />
 
       {/* Subtle top/bottom line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00B8FF]/20 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00B8FF]/20 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#F5A623]/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#F5A623]/20 to-transparent" />
 
       <div className="animate-marquee flex items-center gap-12 whitespace-nowrap">
         {marqueeItems.map((item, i) => {
@@ -35,10 +35,10 @@ export default function TrustStrip() {
               className="flex items-center gap-3 text-white/70 shrink-0"
             >
               <div className="w-8 h-8 rounded-lg bg-white/[0.06] flex items-center justify-center">
-                <Icon className="w-4 h-4 text-[#00B8FF]" />
+                <Icon className="w-4 h-4 text-[#F5A623]" />
               </div>
               <span className="text-sm font-medium tracking-wide">{item.label}</span>
-              <div className="w-1 h-1 rounded-full bg-[#00B8FF]/30 ml-4" />
+              <div className="w-1 h-1 rounded-full bg-[#F5A623]/30 ml-4" />
             </div>
           );
         })}

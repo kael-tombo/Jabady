@@ -51,10 +51,10 @@ export default function ContactSection() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Contact Us</SectionLabel>
-          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Start Your Transformation
           </h2>
-          <p className="text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Ready to automate, optimize, and scale? Reach out and our team will respond within 24 hours with a tailored approach for your business.
           </p>
         </AnimatedSection>
@@ -65,26 +65,26 @@ export default function ContactSection() {
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#111827] mb-2">Full Name <span className="text-red-500">*</span></label>
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#1A2E26] mb-2">Full Name <span className="text-red-500">*</span></label>
                   <Input
                     id="contact-name"
                     placeholder="John Smith"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
+                    className="h-12 border-gray-200 focus:border-[#F5A623] focus:ring-[#F5A623]/20 rounded-xl bg-[#F8F6F1]/50"
                     required
                     aria-required="true"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#111827] mb-2">Email Address <span className="text-red-500">*</span></label>
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#1A2E26] mb-2">Email Address <span className="text-red-500">*</span></label>
                   <Input
                     id="contact-email"
                     type="email"
                     placeholder="john@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
+                    className="h-12 border-gray-200 focus:border-[#F5A623] focus:ring-[#F5A623]/20 rounded-xl bg-[#F8F6F1]/50"
                     required
                     aria-required="true"
                   />
@@ -92,29 +92,29 @@ export default function ContactSection() {
               </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="contact-company" className="block text-sm font-medium text-[#111827] mb-2">Company</label>
+                  <label htmlFor="contact-company" className="block text-sm font-medium text-[#1A2E26] mb-2">Company</label>
                   <Input
                     id="contact-company"
                     placeholder="Your Company"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
+                    className="h-12 border-gray-200 focus:border-[#F5A623] focus:ring-[#F5A623]/20 rounded-xl bg-[#F8F6F1]/50"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-phone" className="block text-sm font-medium text-[#111827] mb-2">Phone</label>
+                  <label htmlFor="contact-phone" className="block text-sm font-medium text-[#1A2E26] mb-2">Phone</label>
                   <Input
                     id="contact-phone"
                     type="tel"
                     placeholder="+1 (555) 000-0000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="h-12 border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 rounded-xl bg-[#F5F7FA]/50"
+                    className="h-12 border-gray-200 focus:border-[#F5A623] focus:ring-[#F5A623]/20 rounded-xl bg-[#F8F6F1]/50"
                   />
                 </div>
               </div>
               <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-[#111827] mb-2">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-[#1A2E26] mb-2">
                   How can we help? <span className="text-red-500">*</span>
                 </label>
                 <Textarea
@@ -123,7 +123,7 @@ export default function ContactSection() {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="border-gray-200 focus:border-[#00B8FF] focus:ring-[#00B8FF]/20 resize-none rounded-xl bg-[#F5F7FA]/50"
+                  className="border-gray-200 focus:border-[#F5A623] focus:ring-[#F5A623]/20 resize-none rounded-xl bg-[#F8F6F1]/50"
                   required
                   aria-required="true"
                 />
@@ -140,7 +140,7 @@ export default function ContactSection() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full h-13 py-4 bg-[#0B1F3B] hover:bg-[#0B1F3B]/90 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl text-base shadow-lg shadow-[#0B1F3B]/10 hover:shadow-[#0B1F3B]/20 transition-all duration-300"
+                className="w-full h-13 py-4 bg-[#0D3B2E] hover:bg-[#0D3B2E]/90 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl text-base shadow-lg shadow-[#0D3B2E]/10 hover:shadow-[#0D3B2E]/20 transition-all duration-300"
               >
                 <AnimatePresence mode="wait">
                   {submitted ? (
@@ -173,8 +173,8 @@ export default function ContactSection() {
 
           {/* Contact Info */}
           <AnimatedSection variant="fadeLeft" delay={0.2} className="lg:col-span-2 space-y-6">
-            <div className="p-6 rounded-2xl bg-[#F5F7FA] border border-gray-100/80">
-              <h3 className="font-semibold text-[#111827] mb-5">Quick Contact</h3>
+            <div className="p-6 rounded-2xl bg-[#F8F6F1] border border-gray-100/80">
+              <h3 className="font-semibold text-[#1A2E26] mb-5">Quick Contact</h3>
               <div className="space-y-5">
                 {[
                   { icon: MessageSquare, label: 'WhatsApp', sublabel: 'Chat with us instantly', href: siteConfig.whatsapp, bg: 'bg-green-50', color: 'text-green-600' },
@@ -188,14 +188,14 @@ export default function ContactSection() {
                       href={item.href}
                       target={item.href.startsWith('http') ? '_blank' : undefined}
                       rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="flex items-center gap-4 text-[#111827] hover:text-[#00B8FF] transition-colors group"
+                      className="flex items-center gap-4 text-[#1A2E26] hover:text-[#F5A623] transition-colors group"
                     >
                       <div className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center transition-colors`}>
                         <Icon className={`w-5 h-5 ${item.color}`} />
                       </div>
                       <div>
                         <p className="text-sm font-semibold">{item.label}</p>
-                        <p className="text-xs text-[#6B7280]">{item.sublabel}</p>
+                        <p className="text-xs text-[#5C6B64]">{item.sublabel}</p>
                       </div>
                     </a>
                   );
@@ -203,8 +203,8 @@ export default function ContactSection() {
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#0B1F3B] text-white overflow-hidden relative noise-overlay">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#00B8FF]/5 rounded-full blur-3xl" />
+            <div className="p-6 rounded-2xl bg-[#0D3B2E] text-white overflow-hidden relative noise-overlay">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#F5A623]/5 rounded-full blur-3xl" />
               <h3 className="font-semibold mb-4 relative">Follow Us</h3>
               <div className="flex gap-2.5 relative">
                 {[
@@ -217,7 +217,7 @@ export default function ContactSection() {
                     <a
                       key={i}
                       href={social.href}
-                      className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center hover:bg-[#00B8FF]/20 transition-all duration-300"
+                      className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center hover:bg-[#F5A623]/20 transition-all duration-300"
                       aria-label={social.label}
                     >
                       <Icon className="w-4 h-4 text-white/60" />
@@ -238,7 +238,7 @@ export default function ContactSection() {
             {/* Book Consultation CTA */}
             <a
               href="/book-consultation"
-              className="group flex items-center justify-center gap-2 w-full p-4 rounded-2xl bg-[#00B8FF] text-white font-semibold hover:bg-[#00B8FF]/90 transition-all duration-300"
+              className="group flex items-center justify-center gap-2 w-full p-4 rounded-2xl bg-[#F5A623] text-white font-semibold hover:bg-[#F5A623]/90 transition-all duration-300"
             >
               Book a Free 30-Min Consultation
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

@@ -22,10 +22,10 @@ export default function IndustriesServed() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Industries</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Built for Every Industry
           </h2>
-          <p className="text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Our solutions are industry-aware. We understand the unique challenges, regulations, and opportunities in each sector — and tailor our systems to deliver maximum impact where it matters most.
           </p>
         </AnimatedSection>
@@ -36,11 +36,11 @@ export default function IndustriesServed() {
             return (
               <StaggerItem key={i}>
                 <a href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-gray-100 bg-white card-hover h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-[#F5F7FA] flex items-center justify-center mb-4 group-hover:bg-[#0B1F3B] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#00B8FF]/10">
-                    <Icon className="w-6 h-6 text-[#0B1F3B]/60 group-hover:text-[#00B8FF] transition-colors duration-300" />
+                  <div className="w-14 h-14 rounded-2xl bg-[#F8F6F1] flex items-center justify-center mb-4 group-hover:bg-[#0D3B2E] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
+                    <Icon className="w-6 h-6 text-[#0D3B2E]/60 group-hover:text-[#F5A623] transition-colors duration-300" />
                   </div>
-                  <h3 className="font-semibold text-[#111827] mb-1.5">{item.label}</h3>
-                  <p className="text-xs text-[#6B7280] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-[#1A2E26] mb-1.5">{item.label}</h3>
+                  <p className="text-xs text-[#5C6B64] leading-relaxed">{item.desc}</p>
                 </a>
               </StaggerItem>
             );

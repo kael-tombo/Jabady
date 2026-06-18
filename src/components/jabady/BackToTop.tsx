@@ -28,7 +28,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full bg-[#0B1F3B]/80 backdrop-blur-sm border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-[#0B1F3B] transition-all duration-300 shadow-lg"
+          className="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full bg-[#0D3B2E]/80 backdrop-blur-sm border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-[#0D3B2E] transition-all duration-300 shadow-lg"
           aria-label="Back to top"
           title="Back to top"
         >

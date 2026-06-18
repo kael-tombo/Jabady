@@ -42,18 +42,18 @@ function SolutionCard({ solution }: { solution: typeof solutions[0] }) {
   return (
     <StaggerItem>
       <motion.div
-        className="group relative bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden card-hover gradient-border"
+        className="group relative bg-white rounded-2xl border border-[#DDD8CE] overflow-hidden card-hover gradient-border"
         whileHover={{ y: -4 }}
         transition={{ duration: 0.3 }}
       >
         {/* Top accent bar */}
-        <div className="h-1 bg-gradient-to-r from-[#0B1F3B] to-[#00B8FF]" />
+        <div className="h-1 bg-gradient-to-r from-[#0D3B2E] to-[#F5A623]" />
 
         <div className="p-6 lg:p-8">
           {/* Header: icon + category badge */}
           <div className="flex items-start justify-between mb-5">
-            <div className="w-12 h-12 rounded-xl bg-[#F5F7FA] flex items-center justify-center group-hover:bg-[#00B8FF]/10 transition-colors duration-300">
-              <Icon className="w-6 h-6 text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors duration-300" />
+            <div className="w-12 h-12 rounded-xl bg-[#F8F6F1] flex items-center justify-center group-hover:bg-[#F5A623]/10 transition-colors duration-300">
+              <Icon className="w-6 h-6 text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300" />
             </div>
             <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${colors.bg} ${colors.text} border ${colors.border}`}>
               {solution.category}
@@ -61,22 +61,22 @@ function SolutionCard({ solution }: { solution: typeof solutions[0] }) {
           </div>
 
           {/* Title + Description */}
-          <h3 className="text-xl font-bold text-[#0B1F3B] mb-3 group-hover:text-[#00B8FF] transition-colors duration-300">
+          <h3 className="text-xl font-bold text-[#0D3B2E] mb-3 group-hover:text-[#F5A623] transition-colors duration-300">
             {solution.title}
           </h3>
-          <p className="text-[#6B7280] leading-relaxed mb-6">
+          <p className="text-[#5C6B64] leading-relaxed mb-6">
             {solution.desc}
           </p>
 
           {/* Features */}
           <div className="mb-6">
-            <h4 className="text-sm font-semibold text-[#0B1F3B] mb-3 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#00B8FF]" />
+            <h4 className="text-sm font-semibold text-[#0D3B2E] mb-3 flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#F5A623]" />
               Key Features
             </h4>
             <ul className="space-y-2">
               {solution.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-2 text-sm text-[#6B7280]">
+                <li key={feature} className="flex items-start gap-2 text-sm text-[#5C6B64]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
                   <span>{feature}</span>
                 </li>
@@ -86,17 +86,17 @@ function SolutionCard({ solution }: { solution: typeof solutions[0] }) {
 
           {/* Outcomes */}
           <div className="mb-6">
-            <h4 className="text-sm font-semibold text-[#0B1F3B] mb-3 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#00B8FF]" />
+            <h4 className="text-sm font-semibold text-[#0D3B2E] mb-3 flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#F5A623]" />
               Expected Outcomes
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {solution.outcomes.map((outcome) => (
                 <div
                   key={outcome}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F5F7FA] text-sm text-[#0B1F3B] font-medium"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F8F6F1] text-sm text-[#0D3B2E] font-medium"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#00B8FF] flex-shrink-0" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#F5A623] flex-shrink-0" />
                   <span>{outcome}</span>
                 </div>
               ))}
@@ -105,13 +105,13 @@ function SolutionCard({ solution }: { solution: typeof solutions[0] }) {
 
           {/* Related Services */}
           <div className="mb-6">
-            <h4 className="text-sm font-semibold text-[#0B1F3B] mb-3">Related Services</h4>
+            <h4 className="text-sm font-semibold text-[#0D3B2E] mb-3">Related Services</h4>
             <div className="flex flex-wrap gap-2">
               {solution.relatedServices.map((service) => (
                 <Link
                   key={service}
                   href={`/services#${service}`}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0B1F3B]/5 text-[#0B1F3B] hover:bg-[#00B8FF]/10 hover:text-[#00B8FF] transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0D3B2E]/5 text-[#0D3B2E] hover:bg-[#F5A623]/10 hover:text-[#F5A623] transition-colors"
                 >
                   {service.replace(/-/g, ' ')}
                   <ChevronRight className="w-3 h-3" />
@@ -123,7 +123,7 @@ function SolutionCard({ solution }: { solution: typeof solutions[0] }) {
           {/* CTA */}
           <Link
             href="/book-consultation"
-            className="group/btn inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 bg-[#0B1F3B] text-white font-semibold rounded-xl hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-sm hover:shadow-md"
+            className="group/btn inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md"
           >
             Get Started
             <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
@@ -197,7 +197,7 @@ export default function SolutionsPage() {
       />
 
       {/* Breadcrumbs */}
-      <div className="bg-[#F5F7FA] border-b border-[#E5E7EB]">
+      <div className="bg-[#F8F6F1] border-b border-[#DDD8CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <Breadcrumbs items={[{ label: 'Solutions', href: '/solutions' }]} />
         </div>
@@ -206,14 +206,14 @@ export default function SolutionsPage() {
       <main id="main-content" role="main" className="flex-1">
 
       {/* ─── Solutions Grid ──────────────────────────────── */}
-      <section className="py-16 lg:py-24 bg-[#F5F7FA]">
+      <section className="py-16 lg:py-24 bg-[#F8F6F1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <SectionLabel>Our Solutions</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3B] mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] mb-4">
               Six Powerful Solutions. One Unified Vision.
             </h2>
-            <p className="text-lg text-[#6B7280] max-w-3xl mb-12 leading-relaxed">
+            <p className="text-lg text-[#5C6B64] max-w-3xl mb-12 leading-relaxed">
               Each solution is designed as a comprehensive system — not a point tool — that integrates
               seamlessly with your existing operations while delivering transformative results. Whether
               you need to automate workflows, harness AI, unify your data, or build custom software,
@@ -235,10 +235,10 @@ export default function SolutionsPage() {
           <AnimatedSection>
             <div className="text-center mb-16">
               <SectionLabel>How It Works</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3B] mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] mb-4">
                 From Assessment to Scale — A Proven Path
               </h2>
-              <p className="text-lg text-[#6B7280] max-w-3xl mx-auto leading-relaxed">
+              <p className="text-lg text-[#5C6B64] max-w-3xl mx-auto leading-relaxed">
                 Our three-phase approach ensures every transformation initiative is grounded in deep
                 understanding, built with precision, and scaled for lasting impact. We don&apos;t just
                 deliver projects — we build capabilities that compound over time, creating a
@@ -249,7 +249,7 @@ export default function SolutionsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
             {/* Connecting line (desktop) */}
-            <div className="hidden lg:block absolute top-16 left-[16.67%] right-[16.67%] h-px bg-gradient-to-r from-[#0B1F3B]/20 via-[#00B8FF]/40 to-[#0B1F3B]/20" />
+            <div className="hidden lg:block absolute top-16 left-[16.67%] right-[16.67%] h-px bg-gradient-to-r from-[#0D3B2E]/20 via-[#F5A623]/40 to-[#0D3B2E]/20" />
 
             {howItWorksSteps.map((step, i) => {
               const StepIcon = step.icon;
@@ -266,13 +266,13 @@ export default function SolutionsPage() {
                     {/* Step number circle */}
                     <div className="relative inline-flex items-center justify-center mb-6">
                       <motion.div
-                        className="w-20 h-20 rounded-2xl bg-[#0B1F3B] flex items-center justify-center"
+                        className="w-20 h-20 rounded-2xl bg-[#0D3B2E] flex items-center justify-center"
                         animate={isHovered ? { scale: 1.05, rotate: 2 } : { scale: 1, rotate: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <StepIcon className="w-8 h-8 text-[#00B8FF]" />
+                        <StepIcon className="w-8 h-8 text-[#F5A623]" />
                       </motion.div>
-                      <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[#00B8FF] text-white text-xs font-bold flex items-center justify-center shadow-lg">
+                      <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[#F5A623] text-white text-xs font-bold flex items-center justify-center shadow-lg">
                         {step.step}
                       </span>
                     </div>
@@ -280,12 +280,12 @@ export default function SolutionsPage() {
                     {/* Arrow between steps (desktop) */}
                     {i < 2 && (
                       <div className="hidden lg:flex absolute top-10 -right-4 translate-x-1/2 z-10">
-                        <ArrowRight className="w-6 h-6 text-[#00B8FF]/50" />
+                        <ArrowRight className="w-6 h-6 text-[#F5A623]/50" />
                       </div>
                     )}
 
-                    <h3 className="text-2xl font-bold text-[#0B1F3B] mb-4">{step.title}</h3>
-                    <p className="text-[#6B7280] leading-relaxed max-w-sm mx-auto">
+                    <h3 className="text-2xl font-bold text-[#0D3B2E] mb-4">{step.title}</h3>
+                    <p className="text-[#5C6B64] leading-relaxed max-w-sm mx-auto">
                       {step.desc}
                     </p>
                   </motion.div>
@@ -297,10 +297,10 @@ export default function SolutionsPage() {
       </section>
 
       {/* ─── Solution Comparison ──────────────────────────── */}
-      <section className="py-16 lg:py-24 bg-[#0B1F3B] relative overflow-hidden">
+      <section className="py-16 lg:py-24 bg-[#0D3B2E] relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-30" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#00B8FF]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#00B8FF]/3 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#F5A623]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#F5A623]/3 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
@@ -332,8 +332,8 @@ export default function SolutionsPage() {
                   <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 lg:p-8 hover:bg-white/[0.08] transition-colors duration-300">
                     {/* Row header */}
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#00B8FF]/10 flex items-center justify-center">
-                        <SizeIcon className="w-6 h-6 text-[#00B8FF]" />
+                      <div className="w-12 h-12 rounded-xl bg-[#F5A623]/10 flex items-center justify-center">
+                        <SizeIcon className="w-6 h-6 text-[#F5A623]" />
                       </div>
                       <div>
                         <h3 className="text-xl font-bold text-white">{row.size}</h3>
@@ -348,9 +348,9 @@ export default function SolutionsPage() {
                         return (
                           <div
                             key={sol.id}
-                            className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/5 hover:border-[#00B8FF]/30 transition-colors"
+                            className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/5 hover:border-[#F5A623]/30 transition-colors"
                           >
-                            <SolIcon className="w-5 h-5 text-[#00B8FF] flex-shrink-0" />
+                            <SolIcon className="w-5 h-5 text-[#F5A623] flex-shrink-0" />
                             <span className="text-white font-medium text-sm">{sol.title}</span>
                           </div>
                         );

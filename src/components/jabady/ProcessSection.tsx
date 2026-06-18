@@ -39,16 +39,16 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="py-20 lg:py-28 bg-[#F5F7FA] relative overflow-hidden">
+    <section id="process" className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Our Process</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             How We Work
           </h2>
-          <p className="text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             A proven, structured methodology that transforms your operations from discovery to deployment — with continuous optimization built in from day one.
           </p>
         </AnimatedSection>
@@ -56,7 +56,7 @@ export default function ProcessSection() {
         {/* Desktop: Horizontal timeline */}
         <div className="hidden lg:block relative">
           {/* Connecting line */}
-          <div className="absolute top-[52px] left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-[#00B8FF]/20 to-transparent" />
+          <div className="absolute top-[52px] left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-[#F5A623]/20 to-transparent" />
 
           <StaggerContainer className="grid lg:grid-cols-5 gap-6" staggerDelay={0.1}>
             {steps.map((item, i) => {
@@ -66,16 +66,16 @@ export default function ProcessSection() {
                   <div className="group relative text-center">
                     {/* Step number circle */}
                     <div className="relative mx-auto mb-6">
-                      <div className="w-[84px] h-[84px] rounded-2xl bg-white border-2 border-gray-100 group-hover:border-[#00B8FF]/30 flex items-center justify-center mx-auto transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#00B8FF]/10">
-                        <Icon className="w-7 h-7 text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors duration-300" />
+                      <div className="w-[84px] h-[84px] rounded-2xl bg-white border-2 border-gray-100 group-hover:border-[#F5A623]/30 flex items-center justify-center mx-auto transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
+                        <Icon className="w-7 h-7 text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300" />
                       </div>
-                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#0B1F3B] text-[#00B8FF] text-xs font-bold flex items-center justify-center shadow-sm">
+                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#0D3B2E] text-[#F5A623] text-xs font-bold flex items-center justify-center shadow-sm">
                         {item.step}
                       </span>
                     </div>
 
-                    <h3 className="font-semibold text-[#111827] mb-2">{item.title}</h3>
-                    <p className="text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
+                    <h3 className="font-semibold text-[#1A2E26] mb-2">{item.title}</h3>
+                    <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
                   </div>
                 </StaggerItem>
               );
@@ -92,16 +92,16 @@ export default function ProcessSection() {
                 <div className="flex gap-5">
                   <div className="flex flex-col items-center">
                     <div className="w-12 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center shrink-0 shadow-sm">
-                      <Icon className="w-5 h-5 text-[#0B1F3B]" />
+                      <Icon className="w-5 h-5 text-[#0D3B2E]" />
                     </div>
                     {i < steps.length - 1 && (
-                      <div className="w-px flex-1 bg-gradient-to-b from-[#00B8FF]/20 to-transparent mt-3" />
+                      <div className="w-px flex-1 bg-gradient-to-b from-[#F5A623]/20 to-transparent mt-3" />
                     )}
                   </div>
                   <div className="pb-6">
-                    <span className="text-xs font-bold text-[#00B8FF] tracking-wider mb-1 block">STEP {item.step}</span>
-                    <h3 className="font-semibold text-[#111827] mb-1.5">{item.title}</h3>
-                    <p className="text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
+                    <span className="text-xs font-bold text-[#F5A623] tracking-wider mb-1 block">STEP {item.step}</span>
+                    <h3 className="font-semibold text-[#1A2E26] mb-1.5">{item.title}</h3>
+                    <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </AnimatedSection>

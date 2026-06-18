@@ -136,13 +136,13 @@ function IndustryCard({
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="w-12 h-12 rounded-xl bg-[#F5F7FA] flex items-center justify-center mb-4 group-hover:bg-[#0B1F3B] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#00B8FF]/10">
-        <Icon className="w-5 h-5 text-[#0B1F3B]/60 group-hover:text-[#00B8FF] transition-colors duration-300" />
+      <div className="w-12 h-12 rounded-xl bg-[#F8F6F1] flex items-center justify-center mb-4 group-hover:bg-[#0D3B2E] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
+        <Icon className="w-5 h-5 text-[#0D3B2E]/60 group-hover:text-[#F5A623] transition-colors duration-300" />
       </div>
-      <h3 className="font-semibold text-[#111827] mb-1.5 group-hover:text-[#0B1F3B] transition-colors">
+      <h3 className="font-semibold text-[#1A2E26] mb-1.5 group-hover:text-[#0D3B2E] transition-colors">
         {industry.label}
       </h3>
-      <p className="text-sm text-[#6B7280] leading-relaxed mb-4 line-clamp-2">
+      <p className="text-sm text-[#5C6B64] leading-relaxed mb-4 line-clamp-2">
         {industry.desc}
       </p>
       {industry.stats && industry.stats.length > 0 && (
@@ -150,15 +150,15 @@ function IndustryCard({
           {industry.stats.slice(0, 2).map((stat) => (
             <span
               key={stat.label}
-              className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#00B8FF]/5 rounded-md text-xs font-medium text-[#0B1F3B]"
+              className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F5A623]/5 rounded-md text-xs font-medium text-[#0D3B2E]"
             >
-              <span className="text-[#00B8FF] font-bold">{stat.value}</span>
+              <span className="text-[#F5A623] font-bold">{stat.value}</span>
               {stat.label}
             </span>
           ))}
         </div>
       )}
-      <ArrowRight className="w-4 h-4 text-[#00B8FF] absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <ArrowRight className="w-4 h-4 text-[#F5A623] absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     </motion.button>
   );
 }
@@ -179,7 +179,7 @@ function IndustryDetailPanel({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F3B]/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D3B2E]/50 backdrop-blur-sm"
       onClick={onClose}
     >
       <motion.div
@@ -193,22 +193,22 @@ function IndustryDetailPanel({
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 sm:px-8 py-5 flex items-start justify-between gap-4 rounded-t-2xl">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#0B1F3B] flex items-center justify-center shadow-lg shadow-[#00B8FF]/10">
-              <Icon className="w-5 h-5 text-[#00B8FF]" />
+            <div className="w-12 h-12 rounded-xl bg-[#0D3B2E] flex items-center justify-center shadow-lg shadow-[#F5A623]/10">
+              <Icon className="w-5 h-5 text-[#F5A623]" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-[#0B1F3B]">
+              <h3 className="text-xl font-bold text-[#0D3B2E]">
                 {industry.label}
               </h3>
-              <p className="text-sm text-[#6B7280] mt-0.5">{industry.desc}</p>
+              <p className="text-sm text-[#5C6B64] mt-0.5">{industry.desc}</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-lg bg-[#F5F7FA] flex items-center justify-center hover:bg-gray-200 transition-colors flex-shrink-0"
+            className="w-9 h-9 rounded-lg bg-[#F8F6F1] flex items-center justify-center hover:bg-gray-200 transition-colors flex-shrink-0"
             aria-label="Close detail panel"
           >
-            <X className="w-4 h-4 text-[#6B7280]" />
+            <X className="w-4 h-4 text-[#5C6B64]" />
           </button>
         </div>
 
@@ -219,12 +219,12 @@ function IndustryDetailPanel({
               {industry.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-[#F5F7FA] rounded-xl"
+                  className="flex items-center gap-2 px-4 py-2.5 bg-[#F8F6F1] rounded-xl"
                 >
-                  <span className="text-lg font-bold text-[#00B8FF]">
+                  <span className="text-lg font-bold text-[#F5A623]">
                     {stat.value}
                   </span>
-                  <span className="text-sm text-[#6B7280]">{stat.label}</span>
+                  <span className="text-sm text-[#5C6B64]">{stat.label}</span>
                 </div>
               ))}
             </div>
@@ -236,7 +236,7 @@ function IndustryDetailPanel({
           {/* Challenges */}
           {industry.challenges && industry.challenges.length > 0 && (
             <div>
-              <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0B1F3B] mb-4">
+              <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0D3B2E] mb-4">
                 <AlertTriangle className="w-4 h-4 text-amber-500" />
                 Key Challenges
               </h4>
@@ -247,7 +247,7 @@ function IndustryDetailPanel({
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    className="flex items-start gap-2.5 text-sm text-[#6B7280]"
+                    className="flex items-start gap-2.5 text-sm text-[#5C6B64]"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 flex-shrink-0" />
                     {challenge}
@@ -260,7 +260,7 @@ function IndustryDetailPanel({
           {/* Solutions */}
           {industry.solutions && industry.solutions.length > 0 && (
             <div>
-              <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0B1F3B] mb-4">
+              <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0D3B2E] mb-4">
                 <CheckCircle className="w-4 h-4 text-emerald-500" />
                 Our Solutions
               </h4>
@@ -271,7 +271,7 @@ function IndustryDetailPanel({
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    className="flex items-start gap-2.5 text-sm text-[#6B7280]"
+                    className="flex items-start gap-2.5 text-sm text-[#5C6B64]"
                   >
                     <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
                     {solution}
@@ -286,7 +286,7 @@ function IndustryDetailPanel({
         <div className="px-6 sm:px-8 pb-8">
           <Link
             href="/book-consultation"
-            className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto"
+            className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto"
           >
             Get Started — {industry.label}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -346,17 +346,17 @@ export default function IndustriesPage() {
         </div>
 
         {/* ─── Industry Solution Finder ─────────────────────── */}
-        <section id="solution-finder" className="py-16 lg:py-24 bg-[#F5F7FA] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#00B8FF]/[0.02] rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#0B1F3B]/[0.02] rounded-full blur-[120px] -translate-x-1/2 translate-y-1/2" />
+        <section id="solution-finder" className="py-16 lg:py-24 bg-[#F8F6F1] relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#F5A623]/[0.02] rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2" />
+          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#0D3B2E]/[0.02] rounded-full blur-[120px] -translate-x-1/2 translate-y-1/2" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-12">
               <SectionLabel>Solution Finder</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
                 Find Your Industry
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Search or filter to discover how we transform operations in your specific sector — with real challenges, real solutions, and real results.
               </p>
             </AnimatedSection>
@@ -366,19 +366,19 @@ export default function IndustriesPage() {
               <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
                 {/* Search Input */}
                 <div className="relative w-full sm:w-80">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5C6B64]" />
                   <input
                     type="text"
                     placeholder="Search industries, challenges..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0B1F3B] placeholder:text-[#6B7280]/60 focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF]/50 transition-all"
+                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0D3B2E] placeholder:text-[#5C6B64]/60 focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623]/50 transition-all"
                     aria-label="Search industries"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
                       aria-label="Clear search"
                     >
                       <X className="w-4 h-4" />
@@ -390,7 +390,7 @@ export default function IndustriesPage() {
                 <div className="sm:hidden w-full">
                   <button
                     onClick={() => setShowAllFilters(!showAllFilters)}
-                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0B1F3B] font-medium hover:bg-gray-50 transition-colors"
+                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0D3B2E] font-medium hover:bg-gray-50 transition-colors"
                   >
                     <Filter className="w-4 h-4" />
                     {categories.find((c) => c.id === activeCategory)?.label}
@@ -414,8 +414,8 @@ export default function IndustriesPage() {
                               }}
                               className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                                 activeCategory === cat.id
-                                  ? 'bg-[#0B1F3B] text-white'
-                                  : 'text-[#6B7280] hover:bg-[#F5F7FA]'
+                                  ? 'bg-[#0D3B2E] text-white'
+                                  : 'text-[#5C6B64] hover:bg-[#F8F6F1]'
                               }`}
                             >
                               {cat.label}
@@ -436,8 +436,8 @@ export default function IndustriesPage() {
                     onClick={() => setActiveCategory(cat.id)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                       activeCategory === cat.id
-                        ? 'bg-[#0B1F3B] text-white shadow-md shadow-[#0B1F3B]/10'
-                        : 'bg-white text-[#6B7280] border border-gray-200 hover:border-[#00B8FF]/30 hover:text-[#0B1F3B]'
+                        ? 'bg-[#0D3B2E] text-white shadow-md shadow-[#0D3B2E]/10'
+                        : 'bg-white text-[#5C6B64] border border-gray-200 hover:border-[#F5A623]/30 hover:text-[#0D3B2E]'
                     }`}
                   >
                     {cat.label}
@@ -472,12 +472,12 @@ export default function IndustriesPage() {
                   className="text-center py-16"
                 >
                   <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 flex items-center justify-center mx-auto mb-4">
-                    <Search className="w-6 h-6 text-[#6B7280]" />
+                    <Search className="w-6 h-6 text-[#5C6B64]" />
                   </div>
-                  <h3 className="text-lg font-semibold text-[#0B1F3B] mb-2">
+                  <h3 className="text-lg font-semibold text-[#0D3B2E] mb-2">
                     No industries found
                   </h3>
-                  <p className="text-sm text-[#6B7280] mb-4">
+                  <p className="text-sm text-[#5C6B64] mb-4">
                     Try adjusting your search or filter criteria
                   </p>
                   <button
@@ -485,7 +485,7 @@ export default function IndustriesPage() {
                       setSearchQuery('');
                       setActiveCategory('all');
                     }}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#00B8FF] hover:text-[#0B1F3B] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#F5A623] hover:text-[#0D3B2E] transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
                     Clear filters
@@ -496,7 +496,7 @@ export default function IndustriesPage() {
 
             {/* Results count */}
             {filteredIndustries.length > 0 && (
-              <p className="text-center text-sm text-[#6B7280] mt-8">
+              <p className="text-center text-sm text-[#5C6B64] mt-8">
                 Showing {filteredIndustries.length} of {industries.length} industries
               </p>
             )}
@@ -510,10 +510,10 @@ export default function IndustriesPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
               <SectionLabel>By Industry</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
                 Deep-Dive Into Your Sector
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Each industry has its own language, regulations, and operational DNA. We don&apos;t just understand it — we engineer solutions that fit seamlessly.
               </p>
             </AnimatedSection>
@@ -531,27 +531,27 @@ export default function IndustriesPage() {
                   >
                     <div
                       id={industry.id}
-                      className="scroll-mt-24 group relative rounded-2xl border border-gray-100 bg-white overflow-hidden hover:border-[#00B8FF]/20 transition-all duration-500"
+                      className="scroll-mt-24 group relative rounded-2xl border border-gray-100 bg-white overflow-hidden hover:border-[#F5A623]/20 transition-all duration-500"
                     >
                       {/* Accent line */}
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0B1F3B] to-[#00B8FF] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0D3B2E] to-[#F5A623] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                       <div className="p-6 sm:p-8 lg:p-10">
                         <div className="grid lg:grid-cols-3 gap-8">
                           {/* Left column: Icon, Label, Desc, Stats */}
                           <div className="lg:col-span-1">
                             <div className="flex items-center gap-3 mb-4">
-                              <div className="w-11 h-11 rounded-xl bg-[#0B1F3B] flex items-center justify-center shadow-md shadow-[#00B8FF]/10">
-                                <Icon className="w-5 h-5 text-[#00B8FF]" />
+                              <div className="w-11 h-11 rounded-xl bg-[#0D3B2E] flex items-center justify-center shadow-md shadow-[#F5A623]/10">
+                                <Icon className="w-5 h-5 text-[#F5A623]" />
                               </div>
                               <div>
-                                <h3 className="text-xl font-bold text-[#0B1F3B]">
+                                <h3 className="text-xl font-bold text-[#0D3B2E]">
                                   {industry.label}
                                 </h3>
                               </div>
                             </div>
 
-                            <p className="text-sm text-[#6B7280] leading-relaxed mb-5">
+                            <p className="text-sm text-[#5C6B64] leading-relaxed mb-5">
                               {industry.desc}
                             </p>
 
@@ -561,12 +561,12 @@ export default function IndustriesPage() {
                                 {industry.stats.map((stat) => (
                                   <span
                                     key={stat.label}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#00B8FF]/5 border border-[#00B8FF]/10 rounded-lg text-xs font-medium"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F5A623]/5 border border-[#F5A623]/10 rounded-lg text-xs font-medium"
                                   >
-                                    <span className="text-[#00B8FF] font-bold text-sm">
+                                    <span className="text-[#F5A623] font-bold text-sm">
                                       {stat.value}
                                     </span>
-                                    <span className="text-[#6B7280]">
+                                    <span className="text-[#5C6B64]">
                                       {stat.label}
                                     </span>
                                   </span>
@@ -576,7 +576,7 @@ export default function IndustriesPage() {
 
                             <Link
                               href="/book-consultation"
-                              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1F3B] text-white text-sm font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-sm hover:shadow-md"
+                              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md"
                             >
                               Get Started
                               <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
@@ -596,7 +596,7 @@ export default function IndustriesPage() {
                                   {industry.challenges.map((challenge, i) => (
                                     <li
                                       key={i}
-                                      className="flex items-start gap-2 text-sm text-[#6B7280]"
+                                      className="flex items-start gap-2 text-sm text-[#5C6B64]"
                                     >
                                       <span className="w-1 h-1 rounded-full bg-amber-400 mt-2 flex-shrink-0" />
                                       {challenge}
@@ -617,7 +617,7 @@ export default function IndustriesPage() {
                                   {industry.solutions.map((solution, i) => (
                                     <li
                                       key={i}
-                                      className="flex items-start gap-2 text-sm text-[#6B7280]"
+                                      className="flex items-start gap-2 text-sm text-[#5C6B64]"
                                     >
                                       <CheckCircle className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
                                       {solution}
@@ -638,10 +638,10 @@ export default function IndustriesPage() {
         </section>
 
         {/* ─── Cross-Industry Capabilities ──────────────────── */}
-        <section className="py-16 lg:py-24 bg-[#0B1F3B] relative overflow-hidden noise-overlay">
+        <section className="py-16 lg:py-24 bg-[#0D3B2E] relative overflow-hidden noise-overlay">
           <div className="absolute inset-0 grid-pattern opacity-50" />
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00B8FF]/[0.03] rounded-full blur-[150px] translate-x-1/3 -translate-y-1/3" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#00B8FF]/[0.02] rounded-full blur-[120px] -translate-x-1/3 translate-y-1/3" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F5A623]/[0.03] rounded-full blur-[150px] translate-x-1/3 -translate-y-1/3" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F5A623]/[0.02] rounded-full blur-[120px] -translate-x-1/3 translate-y-1/3" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -663,8 +663,8 @@ export default function IndustriesPage() {
                 return (
                   <StaggerItem key={cap.title}>
                     <div className="group relative flex flex-col p-6 rounded-2xl border border-white/[0.06] bg-white/[0.03] hover:bg-white/[0.06] transition-all duration-500 h-full">
-                      <div className="w-11 h-11 rounded-xl bg-[#00B8FF]/10 flex items-center justify-center mb-4 group-hover:bg-[#00B8FF]/20 transition-colors duration-300">
-                        <Icon className="w-5 h-5 text-[#00B8FF]" />
+                      <div className="w-11 h-11 rounded-xl bg-[#F5A623]/10 flex items-center justify-center mb-4 group-hover:bg-[#F5A623]/20 transition-colors duration-300">
+                        <Icon className="w-5 h-5 text-[#F5A623]" />
                       </div>
                       <h3 className="text-lg font-semibold text-white mb-2">
                         {cap.title}
@@ -682,7 +682,7 @@ export default function IndustriesPage() {
             <AnimatedSection className="text-center mt-14">
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-[#00B8FF] text-white font-semibold rounded-lg hover:bg-[#00B8FF]/90 transition-all duration-300 shadow-lg shadow-[#00B8FF]/20 hover:shadow-xl hover:shadow-[#00B8FF]/30"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300 shadow-lg shadow-[#F5A623]/20 hover:shadow-xl hover:shadow-[#F5A623]/30"
               >
                 Explore All Services
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

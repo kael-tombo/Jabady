@@ -73,9 +73,9 @@ export default function Header() {
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group" aria-label={`${siteConfig.companyName} — Home`}>
-              <div className="relative overflow-hidden rounded-lg group-hover:shadow-lg group-hover:shadow-[#00B8FF]/20 transition-all duration-300">
+              <div className="relative overflow-hidden rounded-lg group-hover:shadow-lg group-hover:shadow-[#F5A623]/20 transition-all duration-300">
                 <JabadyLogoFull />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#00B8FF]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#F5A623]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg" />
               </div>
             </Link>
 
@@ -96,8 +96,8 @@ export default function Header() {
                       href={link.href}
                       className={`relative px-3 py-2 text-sm font-medium rounded-md transition-colors duration-300 flex items-center gap-1 ${
                         active
-                          ? scrolled ? 'text-white' : 'text-[#0B1F3B]'
-                          : scrolled ? 'text-white/70 hover:text-white' : 'text-[#111827]/60 hover:text-[#0B1F3B]'
+                          ? scrolled ? 'text-white' : 'text-[#0D3B2E]'
+                          : scrolled ? 'text-white/70 hover:text-white' : 'text-[#1A2E26]/60 hover:text-[#0D3B2E]'
                       }`}
                     >
                       {link.label}
@@ -107,7 +107,7 @@ export default function Header() {
                       {active && (
                         <motion.div
                           layoutId="activeNav"
-                          className={`absolute inset-0 rounded-md -z-10 ${scrolled ? 'bg-white/10' : 'bg-[#F5F7FA]'}`}
+                          className={`absolute inset-0 rounded-md -z-10 ${scrolled ? 'bg-white/10' : 'bg-[#F8F6F1]'}`}
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -133,19 +133,19 @@ export default function Header() {
                                   <Link
                                     key={child.href}
                                     href={child.href}
-                                    className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F5F7FA] transition-colors duration-200 group/item"
+                                    className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-200 group/item"
                                   >
-                                    <div className="w-8 h-8 rounded-md bg-[#0B1F3B]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#00B8FF]/10 transition-colors">
-                                      <span className="text-[#00B8FF] text-xs font-bold">
+                                    <div className="w-8 h-8 rounded-md bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
+                                      <span className="text-[#F5A623] text-xs font-bold">
                                         {child.tag || child.icon?.[0] || ''}
                                       </span>
                                     </div>
                                     <div className="min-w-0">
-                                      <div className="text-sm font-semibold text-[#0B1F3B] group-hover/item:text-[#00B8FF] transition-colors">
+                                      <div className="text-sm font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors">
                                         {child.label}
                                       </div>
                                       {child.desc && (
-                                        <div className="text-xs text-[#6B7280] mt-0.5 line-clamp-2 leading-relaxed">
+                                        <div className="text-xs text-[#5C6B64] mt-0.5 line-clamp-2 leading-relaxed">
                                           {child.desc}
                                         </div>
                                       )}
@@ -155,10 +155,10 @@ export default function Header() {
                               </div>
                             </div>
                             {/* Mega Menu Footer */}
-                            <div className="border-t border-gray-100 px-4 py-3 bg-[#F5F7FA]/50">
+                            <div className="border-t border-gray-100 px-4 py-3 bg-[#F8F6F1]/50">
                               <Link
                                 href={link.href}
-                                className="flex items-center gap-1.5 text-xs font-semibold text-[#00B8FF] hover:text-[#0B1F3B] transition-colors"
+                                className="flex items-center gap-1.5 text-xs font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors"
                               >
                                 View all {link.label.toLowerCase()}
                                 <ArrowRight className="w-3 h-3" />
@@ -177,16 +177,16 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href={siteConfig.phoneHref}
-                className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium hover:text-[#0B1F3B] transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium hover:text-[#0D3B2E] transition-colors"
                 aria-label={`Call us at ${siteConfig.phone}`}
               >
-                <Phone className={`w-4 h-4 ${scrolled ? 'text-white/70' : 'text-[#6B7280]'}`} />
+                <Phone className={`w-4 h-4 ${scrolled ? 'text-white/70' : 'text-[#5C6B64]'}`} />
                 <span className={`hidden xl:inline ${scrolled ? 'text-white/70' : ''}`}>{siteConfig.phone}</span>
               </a>
               <Link
                 href="/book-consultation"
                 data-cursor="pointer"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1F3B] text-white text-sm font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0B1F3B]/10"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0D3B2E]/10"
               >
                 Book Consultation
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -197,7 +197,7 @@ export default function Header() {
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild className="lg:hidden">
                 <Button variant="ghost" size="icon" className="h-10 w-10" aria-label="Open navigation menu">
-                  <Menu className="h-5 w-5 text-[#0B1F3B]" />
+                  <Menu className="h-5 w-5 text-[#0D3B2E]" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-80 bg-white p-0 overflow-y-auto">
@@ -225,18 +225,18 @@ export default function Header() {
                               onClick={() => !hasChildren && setMobileOpen(false)}
                               className={`flex items-center gap-3 px-6 py-3.5 font-medium transition-colors ${
                                 isActive(link.href)
-                                  ? 'text-[#0B1F3B] bg-[#F5F7FA]'
-                                  : 'text-[#111827] hover:bg-[#F5F7FA] hover:text-[#0B1F3B]'
+                                  ? 'text-[#0D3B2E] bg-[#F8F6F1]'
+                                  : 'text-[#1A2E26] hover:bg-[#F8F6F1] hover:text-[#0D3B2E]'
                               }`}
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#00B8FF] opacity-60" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] opacity-60" />
                               {link.label}
                             </Link>
                             </motion.div>
                             {hasChildren && (
                               <button
                                 onClick={() => setMobileSubmenuOpen(isSubmenuOpen ? null : link.label)}
-                                className="px-4 py-3.5 text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+                                className="px-4 py-3.5 text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
                                 aria-label={`Toggle ${link.label} submenu`}
                               >
                                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isSubmenuOpen ? 'rotate-180' : ''}`} />
@@ -252,16 +252,16 @@ export default function Header() {
                                   animate={{ height: 'auto', opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
                                   transition={{ duration: 0.2 }}
-                                  className="overflow-hidden bg-[#F5F7FA]/50"
+                                  className="overflow-hidden bg-[#F8F6F1]/50"
                                 >
                                   {link.children!.map((child) => (
                                     <Link
                                       key={child.href}
                                       href={child.href}
                                       onClick={() => setMobileOpen(false)}
-                                      className="flex items-center gap-2 px-10 py-2.5 text-sm text-[#111827]/70 hover:text-[#0B1F3B] hover:bg-[#F5F7FA] transition-colors"
+                                      className="flex items-center gap-2 px-10 py-2.5 text-sm text-[#1A2E26]/70 hover:text-[#0D3B2E] hover:bg-[#F8F6F1] transition-colors"
                                     >
-                                      <ChevronRight className="w-3 h-3 text-[#00B8FF]" />
+                                      <ChevronRight className="w-3 h-3 text-[#F5A623]" />
                                       {child.label}
                                     </Link>
                                   ))}
@@ -277,14 +277,14 @@ export default function Header() {
                     <Link
                       href="/book-consultation"
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-colors"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors"
                     >
                       Book Consultation
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     <a
                       href={siteConfig.phoneHref}
-                      className="flex items-center justify-center gap-2 w-full px-5 py-3 border border-gray-200 text-[#0B1F3B] font-medium rounded-lg hover:bg-[#F5F7FA] transition-colors text-sm"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 border border-gray-200 text-[#0D3B2E] font-medium rounded-lg hover:bg-[#F8F6F1] transition-colors text-sm"
                     >
                       <Phone className="w-4 h-4" />
                       {siteConfig.phone}

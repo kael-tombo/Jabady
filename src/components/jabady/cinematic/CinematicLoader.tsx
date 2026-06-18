@@ -36,13 +36,13 @@ export default function CinematicLoader({ progress }: CinematicLoaderProps) {
 
   // Shared materials
   const dotMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: 0x00B8FF,
+    color: 0xF5A623,
     transparent: true,
     opacity: 0,
   }), []);
 
   const lineMat = useMemo(() => new THREE.LineBasicMaterial({
-    color: 0x00B8FF,
+    color: 0xF5A623,
     transparent: true,
     opacity: 0,
   }), []);
@@ -149,7 +149,7 @@ export default function CinematicLoader({ progress }: CinematicLoaderProps) {
       <primitive ref={line3Ref} object={new THREE.Line(line3Geo, lineMat.clone())} />
 
       {/* Ambient glow */}
-      <pointLight position={[0, 0, 1]} color={0x00B8FF} intensity={0.5} distance={3} />
+      <pointLight position={[0, 0, 1]} color={0xF5A623} intensity={0.5} distance={3} />
     </group>
   );
 }

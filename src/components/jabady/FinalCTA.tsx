@@ -6,18 +6,18 @@ import { AnimatedSection, SectionLabel } from './AnimatedSection';
 
 export default function FinalCTA() {
   return (
-    <section className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-20" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.06) 0%, transparent 70%)" }} />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3B] via-transparent to-[#0B1F3B]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0D3B2E] via-transparent to-[#0D3B2E]" />
 
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 rounded-full bg-[#00B8FF]/30"
+            className="absolute w-1 h-1 rounded-full bg-[#F5A623]/30"
             style={{
               left: `${15 + i * 15}%`,
               top: `${20 + (i % 3) * 25}%`,
@@ -38,9 +38,9 @@ export default function FinalCTA() {
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <AnimatedSection>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B8FF]/10 border border-[#00B8FF]/20 mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#00B8FF]" />
-            <span className="text-xs font-semibold text-[#00B8FF] tracking-wider uppercase">Get Started</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5A623]/10 border border-[#F5A623]/20 mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-[#F5A623]" />
+            <span className="text-xs font-semibold text-[#F5A623] tracking-wider uppercase">Get Started</span>
           </div>
         </AnimatedSection>
 
@@ -60,7 +60,7 @@ export default function FinalCTA() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="/book-consultation"
-              className="group inline-flex items-center gap-2 px-8 py-4 bg-[#00B8FF] text-[#0B1F3B] font-bold rounded-xl hover:bg-[#00B8FF]/90 transition-all duration-300 shadow-xl shadow-[#00B8FF]/20 hover:shadow-[#00B8FF]/30 text-base hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 px-8 py-4 bg-[#F5A623] text-[#0D3B2E] font-bold rounded-xl hover:bg-[#F5A623]/90 transition-all duration-300 shadow-xl shadow-[#F5A623]/20 hover:shadow-[#F5A623]/30 text-base hover:-translate-y-0.5"
             >
               Get Started
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

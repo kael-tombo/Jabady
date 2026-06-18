@@ -246,18 +246,18 @@ export default function ServicesPage() {
         </div>
 
         {/* ── Interactive Service Explorer ───────────────────────── */}
-        <section className="py-20 lg:py-28 bg-[#F5F7FA] relative overflow-hidden">
+        <section className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
           {/* Background decorations */}
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00B8FF]/[0.02] rounded-full blur-[120px]" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F5A623]/[0.02] rounded-full blur-[120px]" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-500/[0.02] rounded-full blur-[100px]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mb-12">
               <SectionLabel>Service Explorer</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-4">
                 Find the Right Service for Your Challenge
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Browse our 11 service categories or search for a specific capability. Click any category to explore its sub-services in detail.
               </p>
             </AnimatedSection>
@@ -265,19 +265,19 @@ export default function ServicesPage() {
             {/* Search bar */}
             <AnimatedSection delay={0.1} className="mb-10">
               <div className="relative max-w-xl">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6B7280]" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#5C6B64]" />
                 <input
                   type="text"
                   placeholder="Search services — e.g. AI assistants, data pipelines, automation..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all shadow-sm"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all shadow-sm"
                   aria-label="Search services"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
                     aria-label="Clear search"
                   >
                     &times;
@@ -285,7 +285,7 @@ export default function ServicesPage() {
                 )}
               </div>
               {searchQuery && (
-                <p className="mt-3 text-sm text-[#6B7280]">
+                <p className="mt-3 text-sm text-[#5C6B64]">
                   {filteredCategories.length} categor{filteredCategories.length === 1 ? 'y' : 'ies'} found
                   {filteredCategories.length === 0 && ' — try a different search term'}
                 </p>
@@ -309,7 +309,7 @@ export default function ServicesPage() {
                       }
                       className={`w-full text-left relative p-6 rounded-2xl border bg-white transition-all duration-300 group h-full flex flex-col ${
                         isSelected
-                          ? 'border-[#00B8FF] shadow-lg shadow-[#00B8FF]/10 ring-1 ring-[#00B8FF]/20'
+                          ? 'border-[#F5A623] shadow-lg shadow-[#F5A623]/10 ring-1 ring-[#F5A623]/20'
                           : 'border-gray-100 hover:border-gray-200 hover:shadow-md card-hover'
                       }`}
                       aria-pressed={isSelected}
@@ -330,12 +330,12 @@ export default function ServicesPage() {
                       </div>
 
                       {/* Title */}
-                      <h3 className="font-semibold text-[#0B1F3B] text-[15px] mb-1.5 group-hover:text-[#00B8FF] transition-colors">
+                      <h3 className="font-semibold text-[#0D3B2E] text-[15px] mb-1.5 group-hover:text-[#F5A623] transition-colors">
                         {cat.title}
                       </h3>
 
                       {/* Tagline */}
-                      <p className="text-sm text-[#6B7280] leading-relaxed flex-1">
+                      <p className="text-sm text-[#5C6B64] leading-relaxed flex-1">
                         {cat.tagline}
                       </p>
 
@@ -421,10 +421,10 @@ export default function ServicesPage() {
                                   <SvcIcon className="w-5 h-5 text-white" />
                                 </div>
                                 <div className="min-w-0">
-                                  <h4 className="font-semibold text-[#0B1F3B] text-sm mb-1">
+                                  <h4 className="font-semibold text-[#0D3B2E] text-sm mb-1">
                                     {service.title}
                                   </h4>
-                                  <p className="text-xs text-[#6B7280] leading-relaxed">
+                                  <p className="text-xs text-[#5C6B64] leading-relaxed">
                                     {service.desc}
                                   </p>
                                 </div>
@@ -438,14 +438,14 @@ export default function ServicesPage() {
                       <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 pt-6 border-t border-gray-100">
                         <Link
                           href={`/book-consultation`}
-                          className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all shadow-sm hover:shadow-md"
+                          className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all shadow-sm hover:shadow-md"
                         >
                           Discuss {selectedCat.title}
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                         </Link>
                         <Link
                           href={`#${selectedCat.id}`}
-                          className="text-sm font-medium text-[#00B8FF] hover:text-[#0B1F3B] transition-colors inline-flex items-center gap-1"
+                          className="text-sm font-medium text-[#F5A623] hover:text-[#0D3B2E] transition-colors inline-flex items-center gap-1"
                         >
                           View full details below
                           <ChevronDown className="w-3.5 h-3.5" />
@@ -464,10 +464,10 @@ export default function ServicesPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-20">
               <SectionLabel>Service Categories</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
                 Deep Dive into Every Capability
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Each category is a complete practice area with specialized tools, frameworks, and delivery methodologies. Explore the services within each to understand the full scope of what we can build together.
               </p>
             </AnimatedSection>
@@ -503,24 +503,24 @@ export default function ServicesPage() {
                                 <CatIcon className="w-7 h-7 text-white" />
                               </div>
                               <div>
-                                <span className="text-xs font-semibold tracking-wider uppercase text-[#00B8FF] mb-1 block">
+                                <span className="text-xs font-semibold tracking-wider uppercase text-[#F5A623] mb-1 block">
                                   Category {String(catIdx + 1).padStart(2, '0')}
                                 </span>
-                                <h3 className="text-2xl sm:text-3xl font-bold text-[#0B1F3B]">
+                                <h3 className="text-2xl sm:text-3xl font-bold text-[#0D3B2E]">
                                   {cat.title}
                                 </h3>
                               </div>
                             </div>
-                            <p className="text-[#00B8FF] font-medium mb-4 text-lg">
+                            <p className="text-[#F5A623] font-medium mb-4 text-lg">
                               {cat.tagline}
                             </p>
-                            <p className="text-[#6B7280] leading-relaxed mb-6">
+                            <p className="text-[#5C6B64] leading-relaxed mb-6">
                               {cat.desc}
                             </p>
                             <div className="flex flex-wrap gap-3">
                               <Link
                                 href="/book-consultation"
-                                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1F3B] text-white text-sm font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all shadow-sm"
+                                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all shadow-sm"
                               >
                                 Book Consultation
                                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -531,8 +531,8 @@ export default function ServicesPage() {
                                 }
                                 className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg border transition-all ${
                                   isExpanded
-                                    ? 'border-[#00B8FF] text-[#00B8FF] bg-[#00B8FF]/5'
-                                    : 'border-gray-200 text-[#0B1F3B] hover:bg-[#F5F7FA]'
+                                    ? 'border-[#F5A623] text-[#F5A623] bg-[#F5A623]/5'
+                                    : 'border-gray-200 text-[#0D3B2E] hover:bg-[#F8F6F1]'
                                 }`}
                                 aria-expanded={isExpanded}
                                 aria-controls={`services-${cat.id}`}
@@ -575,10 +575,10 @@ export default function ServicesPage() {
                                         <SvcIcon className="w-4 h-4 text-white" />
                                       </div>
                                       <div className="min-w-0">
-                                        <h4 className="font-semibold text-[#0B1F3B] text-sm mb-0.5">
+                                        <h4 className="font-semibold text-[#0D3B2E] text-sm mb-0.5">
                                           {service.title}
                                         </h4>
-                                        <p className="text-xs text-[#6B7280] leading-relaxed line-clamp-2">
+                                        <p className="text-xs text-[#5C6B64] leading-relaxed line-clamp-2">
                                           {service.desc}
                                         </p>
                                       </div>
@@ -590,7 +590,7 @@ export default function ServicesPage() {
                             {!isExpanded && cat.services.length > 4 && (
                               <button
                                 onClick={() => setExpandedCategory(cat.id)}
-                                className="mt-4 text-sm font-medium text-[#00B8FF] hover:text-[#0B1F3B] transition-colors inline-flex items-center gap-1"
+                                className="mt-4 text-sm font-medium text-[#F5A623] hover:text-[#0D3B2E] transition-colors inline-flex items-center gap-1"
                               >
                                 +{cat.services.length - 4} more services
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -608,10 +608,10 @@ export default function ServicesPage() {
         </section>
 
         {/* ── Process Overview ───────────────────────────────────── */}
-        <section id="process" className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden">
+        <section id="process" className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden">
           {/* Background decorations */}
           <div className="absolute inset-0 grid-pattern opacity-20" />
-          <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#00B8FF]/[0.03] rounded-full blur-[120px]" />
+          <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#F5A623]/[0.03] rounded-full blur-[120px]" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-500/[0.03] rounded-full blur-[100px]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -627,7 +627,7 @@ export default function ServicesPage() {
 
             <StaggerContainer className="relative" staggerDelay={0.1}>
               {/* Connecting line (desktop) */}
-              <div className="hidden lg:block absolute top-[52px] left-[calc(10%+24px)] right-[calc(10%+24px)] h-0.5 bg-gradient-to-r from-[#00B8FF]/20 via-[#00B8FF]/40 to-[#00B8FF]/20" />
+              <div className="hidden lg:block absolute top-[52px] left-[calc(10%+24px)] right-[calc(10%+24px)] h-0.5 bg-gradient-to-r from-[#F5A623]/20 via-[#F5A623]/40 to-[#F5A623]/20" />
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4">
                 {processSteps.map((step, i) => {
@@ -637,10 +637,10 @@ export default function ServicesPage() {
                       <div className="relative text-center group">
                         {/* Step number circle */}
                         <div className="relative mx-auto mb-6">
-                          <div className="w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-[#00B8FF]/20 to-[#00B8FF]/5 border border-[#00B8FF]/20 flex items-center justify-center mx-auto group-hover:border-[#00B8FF]/50 group-hover:from-[#00B8FF]/30 transition-all duration-300">
-                            <StepIcon className="w-7 h-7 text-[#00B8FF]" />
+                          <div className="w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-[#F5A623]/20 to-[#F5A623]/5 border border-[#F5A623]/20 flex items-center justify-center mx-auto group-hover:border-[#F5A623]/50 group-hover:from-[#F5A623]/30 transition-all duration-300">
+                            <StepIcon className="w-7 h-7 text-[#F5A623]" />
                           </div>
-                          <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#00B8FF] flex items-center justify-center text-[10px] font-bold text-white shadow-lg shadow-[#00B8FF]/30">
+                          <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#F5A623] flex items-center justify-center text-[10px] font-bold text-white shadow-lg shadow-[#F5A623]/30">
                             {step.step}
                           </div>
                         </div>
@@ -655,7 +655,7 @@ export default function ServicesPage() {
                         {/* Arrow between steps (mobile) */}
                         {i < processSteps.length - 1 && (
                           <div className="lg:hidden flex justify-center my-3">
-                            <ChevronDown className="w-5 h-5 text-[#00B8FF]/30" />
+                            <ChevronDown className="w-5 h-5 text-[#F5A623]/30" />
                           </div>
                         )}
                       </div>
@@ -668,17 +668,17 @@ export default function ServicesPage() {
         </section>
 
         {/* ── Why Choose Us ──────────────────────────────────────── */}
-        <section className="py-20 lg:py-28 bg-[#F5F7FA] relative overflow-hidden">
+        <section className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
           <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-emerald-500/[0.02] rounded-full blur-[120px]" />
           <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-amber-500/[0.02] rounded-full blur-[100px]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
               <SectionLabel>Why Jabady</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
                 What Sets Us Apart
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Not all consulting firms are built the same. Here&apos;s why businesses choose Jabady as their transformation partner — and stay.
               </p>
             </AnimatedSection>
@@ -696,11 +696,11 @@ export default function ServicesPage() {
                         <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${diff.accent} flex items-center justify-center flex-shrink-0 shadow-md`}>
                           <DiffIcon className="w-6 h-6 text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-[#0B1F3B] pt-2">
+                        <h3 className="text-xl font-bold text-[#0D3B2E] pt-2">
                           {diff.title}
                         </h3>
                       </div>
-                      <p className="text-[#6B7280] leading-relaxed pl-0 sm:pl-16">
+                      <p className="text-[#5C6B64] leading-relaxed pl-0 sm:pl-16">
                         {diff.desc}
                       </p>
                     </div>
