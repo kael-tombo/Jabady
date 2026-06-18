@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { EffectComposer, Bloom, Vignette, DepthOfField, ChromaticAberration } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
@@ -36,41 +36,45 @@ export default function CinematicPostProcessing({ enabled, quality, focusDistanc
   // Chromatic aberration offset — will be updated by ScrollVelocityDriver
   const chromaOffset = useRef(new THREE.Vector2(0.0006, 0.0006));
 
-  // Build effects array conditionally to avoid TS issues
-  const effects = [
-    <ChromaticAberration
-      key="chromatic"
-      offset={chromaOffset.current}
-      radialModulation={true}
-      modulationOffset={0.5}
-      blendFunction={BlendFunction.NORMAL}
-    />,
-    <Bloom
-      key="bloom"
-      intensity={bloomIntensity}
-      luminanceThreshold={0.4}
-      luminanceSmoothing={0.8}
-      mipmapBlur
-      radius={0.8}
-    />,
-    <Vignette
-      key="vignette"
-      offset={0.25}
-      darkness={0.6}
-      blendFunction={BlendFunction.NORMAL}
-    />,
-  ];
+  // Memoize effects array to avoid recreating JSX elements every render
+  const effects = useMemo(() => {
+    const arr = [
+      <ChromaticAberration
+        key="chromatic"
+        offset={chromaOffset.current}
+        radialModulation={true}
+        modulationOffset={0.5}
+        blendFunction={BlendFunction.NORMAL}
+      />,
+      <Bloom
+        key="bloom"
+        intensity={bloomIntensity}
+        luminanceThreshold={0.4}
+        luminanceSmoothing={0.8}
+        mipmapBlur
+        radius={0.8}
+      />,
+      <Vignette
+        key="vignette"
+        offset={0.25}
+        darkness={0.6}
+        blendFunction={BlendFunction.NORMAL}
+      />,
+    ];
 
-  if (quality === 'high') {
-    effects.unshift(
-      <DepthOfField
-        key="dof"
-        focusDistance={0.01}
-        focalLength={0.05}
-        bokehScale={3}
-      />
-    );
-  }
+    if (quality === 'high') {
+      arr.unshift(
+        <DepthOfField
+          key="dof"
+          focusDistance={0.01}
+          focalLength={0.05}
+          bokehScale={3}
+        />
+      );
+    }
+
+    return arr;
+  }, [bloomIntensity, quality]);
 
   return (
     <>
@@ -89,11 +93,14 @@ export default function CinematicPostProcessing({ enabled, quality, focusDistanc
  *
  * At rest: very subtle CA (0.0004) — barely perceptible
  * Fast scroll: stronger CA (0.003) — visible speed fringing
+ *
+ * v2: Reads from Zustand inside useFrame to avoid React re-renders.
  */
 function ScrollVelocityDriver({ chromaOffset }: { chromaOffset: React.MutableRefObject<THREE.Vector2> }) {
-  const scrollVelocity = useZoneStore((s) => s.scrollVelocity);
-
   useFrame(() => {
+    // Read velocity from Zustand store inside useFrame (no re-render subscription)
+    const scrollVelocity = useZoneStore.getState().scrollVelocity;
+
     // Base aberration + velocity-scaled boost
     const baseOffset = 0.0004;
     const maxOffset = 0.003;

@@ -3,6 +3,7 @@
 import { AnimatedSection, SectionLabel } from './AnimatedSection';
 import { faqs } from '@/data/content';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Link from 'next/link';
 
 export default function FAQSection() {
   return (
@@ -41,12 +42,12 @@ export default function FAQSection() {
 
         <AnimatedSection delay={0.3} className="mt-10 text-center">
           <p className="text-[#6B7280] mb-4">Still have questions?</p>
-          <a
+          <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-xl hover:bg-[#0B1F3B]/90 transition-all duration-300 text-sm"
           >
             Ask Us Anything
-          </a>
+          </Link>
         </AnimatedSection>
       </div>
     </section>

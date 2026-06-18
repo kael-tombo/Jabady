@@ -149,9 +149,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-xs text-white/25">
-            <a href="#" className="hover:text-white/50 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white/50 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white/50 transition-colors">Cookie Policy</a>
+            <a href="/legal/privacy" className="hover:text-white/50 transition-colors">Privacy Policy</a>
+            <a href="/legal/terms" className="hover:text-white/50 transition-colors">Terms of Service</a>
+            <a href="/legal/cookies" className="hover:text-white/50 transition-colors">Cookie Policy</a>
           </div>
         </div>
       </div>

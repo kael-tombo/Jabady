@@ -174,19 +174,19 @@ export default function HeroSection() {
 
             <AnimatedSection variant="fadeUp" delay={0.4}>
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
-                <a
+                <Link
                   href="/contact"
                   className="group inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#0B1F3B] text-white font-semibold rounded-xl hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-xl shadow-[#0B1F3B]/15 hover:shadow-[#0B1F3B]/25 hover:-translate-y-0.5 text-sm"
                 >
                   Book a Free Consultation
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/services"
                   className="inline-flex items-center justify-center gap-2 px-7 py-4 border-2 border-[#0B1F3B]/10 text-[#0B1F3B] font-semibold rounded-xl hover:border-[#0B1F3B]/20 hover:bg-[#F5F7FA] transition-all duration-300 text-sm"
                 >
                   Explore Services
-                </a>
+                </Link>
               </div>
             </AnimatedSection>
 

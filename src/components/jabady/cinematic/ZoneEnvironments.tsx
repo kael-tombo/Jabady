@@ -227,6 +227,12 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
     sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false,
   }), []);
 
+  // Pre-compute seeded reset positions for deterministic particle recycling
+  const resetX = useMemo(() => {
+    const rng = seededRandom(201);
+    return new Float32Array(streamCount).map(() => (rng() - 0.5) * 25);
+  }, [streamCount]);
+
   useFrame((state, delta) => {
     if (!streamRef.current) return;
     const dt = Math.min(delta, 0.05);
@@ -236,7 +242,7 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
       posAttr.array[idx + 1] -= streamVel[i] * dt;
       if (posAttr.array[idx + 1] < -1) {
         posAttr.array[idx + 1] = 12;
-        posAttr.array[idx] = (Math.random() - 0.5) * 25;
+        posAttr.array[idx] = resetX[i]; // Use seeded position instead of Math.random()
       }
     }
     posAttr.needsUpdate = true;

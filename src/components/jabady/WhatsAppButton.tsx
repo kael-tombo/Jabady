@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X } from 'lucide-react';
 import { useState } from 'react';
+import { siteConfig } from '@/data/content';
 
 export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(true);
@@ -33,7 +34,7 @@ export default function WhatsAppButton() {
 
       {/* Button */}
       <motion.a
-        href="https://wa.me/1234567890"
+        href={siteConfig.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         className="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:shadow-[#25D366]/40 transition-shadow duration-300 relative"

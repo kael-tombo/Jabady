@@ -52,7 +52,6 @@ export default function ROICalculator() {
   };
 
   const handleReset = () => {
-    setShowResults(false);
     setInputs({
       employees: 25,
       avgSalary: 50000,
@@ -61,6 +60,9 @@ export default function ROICalculator() {
       errorRatePercent: 10,
     });
   };
+
+  // Once results are shown, keep them visible and update in real-time as inputs change
+  const displayResults = showResults ? results : null;
 
   return (
     <section id="roi-calculator" className="py-20 bg-white relative overflow-hidden">
@@ -92,11 +94,12 @@ export default function ROICalculator() {
               <div className="space-y-5">
                 {/* Employees */}
                 <div>
-                  <label className="flex items-center justify-between mb-2">
+                  <label htmlFor="roi-employees" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#111827]">Number of Employees</span>
                     <span className="text-sm font-bold text-[#0B1F3B]">{inputs.employees}</span>
                   </label>
                   <input
+                    id="roi-employees"
                     type="range"
                     min="5"
                     max="500"
@@ -112,11 +115,12 @@ export default function ROICalculator() {
 
                 {/* Average Salary */}
                 <div>
-                  <label className="flex items-center justify-between mb-2">
+                  <label htmlFor="roi-salary" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#111827]">Average Annual Salary (USD)</span>
                     <span className="text-sm font-bold text-[#0B1F3B]">${inputs.avgSalary.toLocaleString()}</span>
                   </label>
                   <input
+                    id="roi-salary"
                     type="range"
                     min="20000"
                     max="200000"
@@ -132,11 +136,12 @@ export default function ROICalculator() {
 
                 {/* Manual Hours */}
                 <div>
-                  <label className="flex items-center justify-between mb-2">
+                  <label htmlFor="roi-hours" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#111827]">Manual Hours Per Employee / Week</span>
                     <span className="text-sm font-bold text-[#0B1F3B]">{inputs.manualHoursPerWeek} hrs</span>
                   </label>
                   <input
+                    id="roi-hours"
                     type="range"
                     min="2"
                     max="40"
@@ -152,11 +157,12 @@ export default function ROICalculator() {
 
                 {/* Tool Costs */}
                 <div>
-                  <label className="flex items-center justify-between mb-2">
+                  <label htmlFor="roi-toolcosts" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#111827]">Current Monthly Tool Costs (USD)</span>
                     <span className="text-sm font-bold text-[#0B1F3B]">${inputs.currentToolCosts.toLocaleString()}</span>
                   </label>
                   <input
+                    id="roi-toolcosts"
                     type="range"
                     min="0"
                     max="20000"
@@ -172,11 +178,12 @@ export default function ROICalculator() {
 
                 {/* Error Rate */}
                 <div>
-                  <label className="flex items-center justify-between mb-2">
+                  <label htmlFor="roi-errorrate" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#111827]">Current Error Rate (%)</span>
                     <span className="text-sm font-bold text-[#0B1F3B]">{inputs.errorRatePercent}%</span>
                   </label>
                   <input
+                    id="roi-errorrate"
                     type="range"
                     min="1"
                     max="30"
@@ -222,7 +229,7 @@ export default function ROICalculator() {
                   <h3 className="text-lg font-bold text-white">Your Projected Results</h3>
                 </div>
 
-                {showResults ? (
+                {displayResults ? (
                   <div className="space-y-4">
                     {/* Annual Savings - Hero Metric */}
                     <div className="bg-gradient-to-br from-[#00B8FF]/20 to-[#00B8FF]/5 rounded-xl p-6 border border-[#00B8FF]/20">
@@ -231,7 +238,7 @@ export default function ROICalculator() {
                         <span className="text-sm font-medium text-white/60">Annual Savings</span>
                       </div>
                       <div className="text-4xl font-bold text-[#00B8FF]">
-                        {formatCurrency(results.annualSavings)}
+                        {formatCurrency(displayResults.annualSavings)}
                       </div>
                       <p className="text-sm text-white/40 mt-1">per year in operational cost reduction</p>
                     </div>
@@ -243,7 +250,7 @@ export default function ROICalculator() {
                           <Clock className="w-4 h-4 text-[#00B8FF]" />
                           <span className="text-xs text-white/40">Hours Recovered</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{results.hoursRecovered.toLocaleString()}</div>
+                        <div className="text-2xl font-bold text-white">{displayResults.hoursRecovered.toLocaleString()}</div>
                         <p className="text-xs text-white/30 mt-0.5">hours/year back to your team</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
@@ -251,7 +258,7 @@ export default function ROICalculator() {
                           <Zap className="w-4 h-4 text-[#00B8FF]" />
                           <span className="text-xs text-white/40">Productivity Gain</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{results.productivityGain}x</div>
+                        <div className="text-2xl font-bold text-white">{displayResults.productivityGain}x</div>
                         <p className="text-xs text-white/30 mt-0.5">team output multiplier</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
@@ -259,7 +266,7 @@ export default function ROICalculator() {
                           <BarChart3 className="w-4 h-4 text-[#00B8FF]" />
                           <span className="text-xs text-white/40">3-Year ROI</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{results.threeYearROI}%</div>
+                        <div className="text-2xl font-bold text-white">{displayResults.threeYearROI}%</div>
                         <p className="text-xs text-white/30 mt-0.5">return on investment</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
@@ -267,7 +274,7 @@ export default function ROICalculator() {
                           <TrendingUp className="w-4 h-4 text-[#00B8FF]" />
                           <span className="text-xs text-white/40">Payback Period</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{results.paybackMonths} mo</div>
+                        <div className="text-2xl font-bold text-white">{displayResults.paybackMonths} mo</div>
                         <p className="text-xs text-white/30 mt-0.5">to break even</p>
                       </div>
                     </div>

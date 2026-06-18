@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Quote, Star } from 'lucide-react';
 import { AnimatedSection, SectionLabel } from './AnimatedSection';
@@ -39,20 +39,38 @@ const testimonials = [
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const isPaused = useRef(false);
+
+  const startInterval = useCallback(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      if (!isPaused.current) {
+        setCurrent((prev) => (prev + 1) % testimonials.length);
+      }
+    }, 6000);
+  }, []);
 
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+    startInterval();
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+  }, [startInterval]);
+
+  // Pause on hover/focus, resume on leave/blur
+  const handlePause = useCallback(() => { isPaused.current = true; }, []);
+  const handleResume = useCallback(() => { isPaused.current = false; }, []);
+
+  // Pause when tab is not visible
+  useEffect(() => {
+    const handleVisibility = () => {
+      isPaused.current = document.hidden;
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, []);
 
   const goTo = (index: number) => {
     setCurrent(index);
-    if (intervalRef.current) clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+    startInterval();
   };
 
   return (
@@ -71,7 +89,12 @@ export default function Testimonials() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto"
+            onMouseEnter={handlePause}
+            onMouseLeave={handleResume}
+            onFocus={handlePause}
+            onBlur={handleResume}
+          >
             <div className="relative p-8 lg:p-12 rounded-2xl bg-[#F5F7FA] border border-gray-100">
               <Quote className="absolute top-6 left-8 w-10 h-10 text-[#00B8FF]/10" />
 
