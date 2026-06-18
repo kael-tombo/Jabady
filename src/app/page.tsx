@@ -207,7 +207,7 @@ function WhyJabady() {
 function ExploreMore() {
   const pages = [
     { label: 'About Us', desc: 'Our story, team & values', href: '/about', icon: Users },
-    { label: 'Services', desc: '11 service categories', href: '/services', icon: Brain },
+    { label: 'Services', desc: '12 service categories', href: '/services', icon: Brain },
     { label: 'Industries', desc: '10 industry verticals', href: '/industries', icon: Globe },
     { label: 'Solutions', desc: '6 transformation solutions', href: '/solutions', icon: Zap },
     { label: 'Case Studies', desc: 'Real results & impact', href: '/case-studies', icon: TrendingUp },
