@@ -1,18 +1,24 @@
 'use client';
 
-import { EffectComposer, Bloom, Vignette, DepthOfField } from '@react-three/postprocessing';
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { EffectComposer, Bloom, Vignette, DepthOfField, ChromaticAberration } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
+import * as THREE from 'three';
+import { useZoneStore } from './ZoneStore';
 
 /**
- * CinematicPostProcessing — Full cinematic pipeline
+ * CinematicPostProcessing — Full cinematic pipeline v2
  *
  * Effects (in order):
  * 1. Depth of Field — Cinematic bokeh blur (high quality only)
- * 2. Bloom — Electric Blue accent glow
- * 3. Vignette — Dark edges for cinematic framing
+ * 2. Chromatic Aberration — Subtle color fringing, intensifies with speed
+ * 3. Bloom — Electric Blue accent glow
+ * 4. Vignette — Dark edges for cinematic framing
  *
- * DoF focuses on the civet (at z ≈ scroll-driven position)
- * while blurring foreground and far background for depth.
+ * NEW: Chromatic Aberration intensifies with scroll velocity,
+ * creating a cinematic "speed feel" during fast scrolling.
+ * The faster you scroll, the more color fringing appears.
  */
 
 interface PostProcessingProps {
@@ -27,8 +33,18 @@ export default function CinematicPostProcessing({ enabled, quality, focusDistanc
 
   const bloomIntensity = quality === 'high' ? 1.5 : quality === 'medium' ? 1.0 : 0.6;
 
-  // Build effects array conditionally to avoid TS issues with && in JSX children
+  // Chromatic aberration offset — will be updated by ScrollVelocityDriver
+  const chromaOffset = useRef(new THREE.Vector2(0.0006, 0.0006));
+
+  // Build effects array conditionally to avoid TS issues
   const effects = [
+    <ChromaticAberration
+      key="chromatic"
+      offset={chromaOffset.current}
+      radialModulation={true}
+      modulationOffset={0.5}
+      blendFunction={BlendFunction.NORMAL}
+    />,
     <Bloom
       key="bloom"
       intensity={bloomIntensity}
@@ -57,8 +73,40 @@ export default function CinematicPostProcessing({ enabled, quality, focusDistanc
   }
 
   return (
-    <EffectComposer multisampling={quality === 'high' ? 4 : 0}>
-      {effects}
-    </EffectComposer>
+    <>
+      {/* Scroll-velocity driver updates chromatic aberration offset per frame */}
+      <ScrollVelocityDriver chromaOffset={chromaOffset} />
+      <EffectComposer multisampling={quality === 'high' ? 4 : 0}>
+        {effects}
+      </EffectComposer>
+    </>
   );
+}
+
+/**
+ * ScrollVelocityDriver — Reads scroll velocity from ZoneStore
+ * and drives chromatic aberration intensity.
+ *
+ * At rest: very subtle CA (0.0004) — barely perceptible
+ * Fast scroll: stronger CA (0.003) — visible speed fringing
+ */
+function ScrollVelocityDriver({ chromaOffset }: { chromaOffset: React.MutableRefObject<THREE.Vector2> }) {
+  const scrollVelocity = useZoneStore((s) => s.scrollVelocity);
+
+  useFrame(() => {
+    // Base aberration + velocity-scaled boost
+    const baseOffset = 0.0004;
+    const maxOffset = 0.003;
+    const targetOffset = baseOffset + scrollVelocity * (maxOffset - baseOffset);
+
+    // Smooth interpolation
+    const currentX = chromaOffset.current.x;
+    const currentY = chromaOffset.current.y;
+    chromaOffset.current.set(
+      currentX + (targetOffset - currentX) * 0.08,
+      currentY + (targetOffset - currentY) * 0.08,
+    );
+  });
+
+  return null;
 }

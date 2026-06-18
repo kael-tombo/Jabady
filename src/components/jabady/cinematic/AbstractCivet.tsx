@@ -347,13 +347,8 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
           <sphereGeometry args={[0.24, Math.round(10 * s), Math.round(8 * s)]} />
         </mesh>
 
-        {/* Spine glow */}
-        <mesh ref={spineGlowRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={materials.glow}>
-          <capsuleGeometry args={[0.018, 0.85, Math.round(4 * s), Math.round(8 * s)]} />
-        </mesh>
-        <mesh position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={materials.glowBright}>
-          <capsuleGeometry args={[0.008, 0.8, Math.round(3 * s), Math.round(6 * s)]} />
-        </mesh>
+        {/* Spine circuitry — bioluminescent pattern with data pulses */}
+        <SpineCircuitry spineGlowRef={spineGlowRef} glowMat={materials.glow} glowBrightMat={materials.glowBright} scale={s} />
 
         {/* Head */}
         <group ref={headRef} position={[0.6, 0.08, 0]}>
@@ -412,24 +407,24 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
 
         {/* Front Legs */}
         <group ref={leftFrontLegRef} position={[0.32, -0.18, 0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]}><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
+          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
           <mesh material={materials.furMid} position={[0, -0.26, 0]}><cylinderGeometry args={[0.038, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
           <mesh material={materials.charcoal} position={[0, -0.36, 0]}><sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
         </group>
         <group ref={rightFrontLegRef} position={[0.32, -0.18, -0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]}><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
+          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
           <mesh material={materials.furMid} position={[0, -0.26, 0]}><cylinderGeometry args={[0.038, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
           <mesh material={materials.charcoal} position={[0, -0.36, 0]}><sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
         </group>
 
         {/* Rear Legs */}
         <group ref={leftRearLegRef} position={[-0.3, -0.18, 0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]}><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
+          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
           <mesh material={materials.furMid} position={[0, -0.28, 0]}><cylinderGeometry args={[0.042, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
           <mesh material={materials.charcoal} position={[0, -0.38, 0]}><sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
         </group>
         <group ref={rightRearLegRef} position={[-0.3, -0.18, -0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]}><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
+          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
           <mesh material={materials.furMid} position={[0, -0.28, 0]}><cylinderGeometry args={[0.042, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
           <mesh material={materials.charcoal} position={[0, -0.38, 0]}><sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
         </group>
@@ -458,6 +453,114 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
           );
         })}
       </group>
+    </group>
+  );
+}
+
+// ─── Spine Circuitry Component ─────────────────────────────────
+/**
+ * SpineCircuitry — Bioluminescent circuitry pattern with traveling data pulses
+ *
+ * Instead of a simple glow rod, the spine now features:
+ * - Main spine line (the original glow rod, pulsing)
+ * - Branch nodes at intervals (small glowing spheres along the spine)
+ * - Lateral branches (short lines branching off at each node)
+ * - Traveling data pulse (a bright sphere that moves along the spine)
+ */
+function SpineCircuitry({
+  spineGlowRef,
+  glowMat,
+  glowBrightMat,
+  scale,
+}: {
+  spineGlowRef: React.RefObject<THREE.Mesh | null>;
+  glowMat: THREE.MeshStandardMaterial;
+  glowBrightMat: THREE.MeshStandardMaterial;
+  scale: number;
+}) {
+  const pulseRef = useRef<THREE.Mesh>(null);
+  const nodeRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const branchRefs = useRef<(THREE.Mesh | null)[]>([]);
+
+  // Node positions along the spine (5 nodes from neck to tail)
+  const nodes = useMemo(() => [
+    { x: 0.35, y: 0.35, z: 0 },     // Near neck
+    { x: 0.15, y: 0.38, z: 0.04 },  // Upper spine L
+    { x: -0.05, y: 0.38, z: -0.04 },// Mid spine R
+    { x: -0.25, y: 0.35, z: 0.04 }, // Lower spine L
+    { x: -0.42, y: 0.32, z: -0.04 },// Near tail R
+  ], []);
+
+  // Data pulse animation — travels along the spine
+  useFrame((state) => {
+    const time = state.clock.elapsedTime;
+
+    // Animate data pulse along spine
+    if (pulseRef.current) {
+      const t = ((time * 0.8) % 1); // 0-1 cycle
+      const eased = t < 0.5 ? t * 2 : 2 - t * 2; // Bounce back
+      const startNode = nodes[0];
+      const endNode = nodes[nodes.length - 1];
+      pulseRef.current.position.x = startNode.x + (endNode.x - startNode.x) * eased;
+      pulseRef.current.position.y = startNode.y + (endNode.y - startNode.y) * eased;
+      pulseRef.current.position.z = startNode.z + (endNode.z - startNode.z) * eased;
+      (pulseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
+        4 + Math.sin(time * 6) * 2;
+    }
+
+    // Pulse node glow in sequence
+    nodeRefs.current.forEach((node, i) => {
+      if (node) {
+        const phase = time * 2 + i * 1.2;
+        (node.material as THREE.MeshStandardMaterial).emissiveIntensity =
+          2 + Math.sin(phase) * 1.5;
+      }
+    });
+  });
+
+  return (
+    <group position={[0, 0, 0]}>
+      {/* Main spine glow line */}
+      <mesh ref={spineGlowRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowMat}>
+        <capsuleGeometry args={[0.018, 0.85, Math.round(4 * scale), Math.round(8 * scale)]} />
+      </mesh>
+      {/* Inner bright core */}
+      <mesh position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowBrightMat}>
+        <capsuleGeometry args={[0.008, 0.8, Math.round(3 * scale), Math.round(6 * scale)]} />
+      </mesh>
+
+      {/* Circuitry nodes along spine */}
+      {nodes.map((pos, i) => (
+        <mesh
+          key={`node-${i}`}
+          ref={(el) => { nodeRefs.current[i] = el; }}
+          position={[pos.x, pos.y, pos.z]}
+          material={glowBrightMat}
+        >
+          <sphereGeometry args={[0.02 + (i === 0 || i === nodes.length - 1 ? 0.005 : 0), Math.round(6 * scale), Math.round(4 * scale)]} />
+        </mesh>
+      ))}
+
+      {/* Lateral branches from each node */}
+      {nodes.map((pos, i) => {
+        const side = i % 2 === 0 ? 1 : -1;
+        return (
+          <mesh
+            key={`branch-${i}`}
+            ref={(el) => { branchRefs.current[i] = el; }}
+            position={[pos.x - 0.02 * side, pos.y + 0.02, pos.z + side * 0.06]}
+            rotation={[side * 0.5, 0, side * 0.3]}
+            material={glowMat}
+          >
+            <capsuleGeometry args={[0.006, 0.08, Math.round(3 * scale), Math.round(4 * scale)]} />
+          </mesh>
+        );
+      })}
+
+      {/* Traveling data pulse */}
+      <mesh ref={pulseRef} position={[nodes[0].x, nodes[0].y, nodes[0].z]} material={glowBrightMat}>
+        <sphereGeometry args={[0.025, Math.round(6 * scale), Math.round(4 * scale)]} />
+      </mesh>
     </group>
   );
 }

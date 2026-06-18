@@ -49,8 +49,10 @@ export default function SmoothLighting({ mood, zoneId }: SmoothLightingProps) {
   const currentSecondaryRimIntensity = useRef(targetMood.secondaryRimIntensity);
   const currentGroundIntensity = useRef(0.3);
 
-  useFrame(() => {
-    const lerpSpeed = 0.03; // Smooth ~1s transition
+  useFrame((_, delta) => {
+    // Delta-time independent lerping: speed * dt * 60 normalizes to ~1s at 60fps
+    const dt = Math.min(delta, 0.05);
+    const lerpSpeed = 0.03 * dt * 60;
 
     // Lerp colors
     currentAmbientColor.lerp(targetAmbientColor, lerpSpeed);

@@ -1,9 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useCallback } from 'react';
+import Lenis from 'lenis';
 
 /**
- * useScrollTracker — Enhanced with GSAP ScrollTrigger integration
+ * useScrollTracker — Lenis-powered inertia scroll + GSAP ScrollTrigger
+ *
+ * Integrates Lenis for buttery-smooth, inertia-based scrolling
+ * with deceleration that makes the 3D experience feel cinematic.
  *
  * Provides real-time scroll state for the 3D scene:
  * - progress: 0-1 normalized page scroll
@@ -12,9 +16,7 @@ import { useEffect, useRef, useCallback } from 'react';
  * - velocity: normalized velocity (-1 to 1)
  * - section: which content section is currently dominant
  * - sectionProgress: 0-1 progress within the current section
- *
- * GSAP ScrollTrigger maps section boundaries to animation triggers,
- * giving the civet precise per-section behavior without manual offsets.
+ * - sectionTriggers: GSAP ScrollTrigger progress values
  */
 export interface ScrollState {
   progress: number;
@@ -23,28 +25,15 @@ export interface ScrollState {
   velocity: number;
   section: string;
   sectionProgress: number;
-  /** Raw GSAP scroll trigger progress values per section */
   sectionTriggers: Record<string, number>;
 }
 
 /** Named sections matching the homepage layout */
 const SECTION_IDS = [
-  'hero',
-  'trust',
-  'problem',
-  'value',
-  'services',
-  'automation',
-  'ai-capabilities',
-  'solutions',
-  'testimonials',
-  'industries',
-  'process',
-  'impact',
-  'case-studies',
-  'roi-calculator',
-  'faq',
-  'conversion',
+  'hero', 'trust', 'problem', 'value', 'services',
+  'automation', 'ai-capabilities', 'solutions', 'testimonials',
+  'industries', 'process', 'impact', 'case-studies',
+  'roi-calculator', 'faq', 'conversion',
 ];
 
 export function useScrollTracker() {
@@ -62,6 +51,7 @@ export function useScrollTracker() {
   const smoothedSpeed = useRef(0);
   const gsapRef = useRef<any>(null);
   const triggersRef = useRef<any[]>([]);
+  const lenisRef = useRef<Lenis | null>(null);
 
   const update = useCallback(() => {
     const scrollY = window.scrollY;
@@ -91,13 +81,11 @@ export function useScrollTracker() {
       const sectionHeight = rect.height;
       const viewportHeight = window.innerHeight;
 
-      // Section is "active" when its top is near the viewport top
       const triggerProgress = Math.max(0, Math.min(1,
         (viewportHeight - sectionTop) / (sectionHeight + viewportHeight * 0.5)
       ));
       sectionTriggers[id] = triggerProgress;
 
-      // The dominant section is the one whose top is closest to 30% viewport
       if (sectionTop < viewportHeight * 0.4 && sectionTop + sectionHeight > viewportHeight * 0.2) {
         currentSection = id;
         sectionProgress = Math.max(0, Math.min(1,
@@ -124,10 +112,24 @@ export function useScrollTracker() {
   }, []);
 
   useEffect(() => {
+    // ─── Initialize Lenis smooth scroll ────────────────────────
+    const lenis = new Lenis({
+      duration: 1.2,           // Duration of the scroll animation
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Expo ease-out
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+    lenisRef.current = lenis;
+
+    // Lenis rAF loop — drives both Lenis and our scroll state
     let rafId = 0;
 
-    const tick = () => {
-      // Skip expensive DOM queries when tab is not visible
+    const tick = (time: number) => {
+      lenis.raf(time);
       if (!document.hidden) {
         update();
       }
@@ -136,7 +138,7 @@ export function useScrollTracker() {
 
     rafId = requestAnimationFrame(tick);
 
-    // Initialize GSAP ScrollTrigger for section-based animations
+    // Sync GSAP ScrollTrigger with Lenis
     let gsapCleanup: (() => void) | null = null;
 
     const initGSAP = async () => {
@@ -149,8 +151,10 @@ export function useScrollTracker() {
         gsap.registerPlugin(ScrollTrigger);
         gsapRef.current = gsap;
 
+        // Tell GSAP ScrollTrigger to use Lenis as the scroller
+        lenis.on('scroll', ScrollTrigger.update);
+
         // Create ScrollTrigger instances for each section
-        // These provide smooth, interpolated progress values
         SECTION_IDS.forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
@@ -160,7 +164,6 @@ export function useScrollTracker() {
             start: 'top bottom',
             end: 'bottom top',
             onUpdate: (self) => {
-              // GSAP provides smooth progress values we can use
               if (stateRef.current.sectionTriggers[id] !== undefined) {
                 stateRef.current.sectionTriggers[id] = self.progress;
               }
@@ -175,7 +178,6 @@ export function useScrollTracker() {
           ScrollTrigger.getAll().forEach(t => t.kill());
         };
       } catch (e) {
-        // GSAP not available — fall back to basic scroll tracking
         console.warn('GSAP ScrollTrigger not available, using basic scroll tracking');
       }
     };
@@ -184,6 +186,8 @@ export function useScrollTracker() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
       if (gsapCleanup) gsapCleanup();
     };
   }, [update]);

@@ -1,0 +1,782 @@
+     1→'use client';
+     2→
+     3→import { useRef, useMemo } from 'react';
+     4→import { useFrame, useThree } from '@react-three/fiber';
+     5→import * as THREE from 'three';
+     6→import InstancedTrees from './InstancedTrees';
+     7→import type { SceneData } from './SceneData';
+     8→
+     9→/**
+    10→ * ForestEnvironment — Enhanced abstract Madagascar night forest
+    11→ *
+    12→ * v5 Architecture:
+    13→ * - Reads live data from SceneData ref (updated at 60fps by SceneDataBridge)
+    14→ * - No more stale prop snapshots — terrain shader, cursor, ripples all live
+    15→ * - Reflective obsidian terrain with CubeCamera
+    16→ * - Volumetric god rays through forest canopy
+    17→ * - Cursor-ground interaction (Electric Blue glow pool)
+    18→ * - Falling leaf particles
+    19→ * - Terrain ripple system (civet footstep impact)
+    20→ * - Sky dome with GLSL shader (gradient, stars, aurora)
+    21→ * - Firefly particles with pulse and drift
+    22→ * - InstancedMesh trees for performance
+    23→ * - Scroll-velocity reactive depth fog
+    24→ */
+    25→
+    26→interface ForestProps {
+    27→  quality: 'high' | 'medium' | 'low';
+    28→  /** Shared scene data ref — updated every frame by SceneDataBridge */
+    29→  sceneData: React.MutableRefObject<SceneData>;
+    30→}
+    31→
+    32→// ─── Reflective Obsidian Terrain ────────────────────────────────────
+    33→function ObsidianTerrain({ quality, sceneData }: {
+    34→  quality: 'high' | 'medium' | 'low';
+    35→  sceneData: React.MutableRefObject<SceneData>;
+    36→}) {
+    37→  const meshRef = useRef<THREE.Mesh>(null);
+    38→  const { gl, scene } = useThree();
+    39→
+    40→  // Create CubeCamera imperatively for reflections
+    41→  const cubeCamera = useMemo(() => {
+    42→    if (quality !== 'high') return null;
+    43→    const renderTarget = new THREE.WebGLCubeRenderTarget(128, {
+    44→      generateMipmaps: true,
+    45→      minFilter: THREE.LinearMipmapLinearFilter,
+    46→    });
+    47→    const camera = new THREE.CubeCamera(0.1, 100, renderTarget);
+    48→    camera.position.set(0, 0.5, -15);
+    49→    return camera;
+    50→  }, [quality]);
+    51→
+    52→  // Ripple tracking state
+    53→  const rippleState = useRef({
+    54→    centers: [new THREE.Vector3(0, 0, -10), new THREE.Vector3(2, 0, -5)],
+    55→    times: [0, 0],
+    56→    lastCivetZ: 0,
+    57→    spawnTimer: 0,
+    58→  });
+    59→
+    60→  // Custom terrain shader with obsidian reflection + ripples
+    61→  const terrainMat = useMemo(() => new THREE.ShaderMaterial({
+    62→    uniforms: {
+    63→      uTime: { value: 0 },
+    64→      uScrollProgress: { value: 0 },
+    65→      uBaseColor: { value: new THREE.Color(0x060d18) },
+    66→      uReflectColor: { value: new THREE.Color(0x00B8FF) },
+    67→      uReflectIntensity: { value: 0.3 },
+    68→      uRippleCenter1: { value: new THREE.Vector3(0, 0, 0) },
+    69→      uRippleCenter2: { value: new THREE.Vector3(2, 0, -5) },
+    70→      uRippleTime1: { value: 0 },
+    71→      uRippleTime2: { value: 0 },
+    72→      uCursorPos: { value: new THREE.Vector2(0.5, 0.5) },
+    73→      uHasCursor: { value: 0 },
+    74→      uScrollVelocity: { value: 0 },
+    75→    },
+    76→    vertexShader: `
+    77→      uniform float uTime;
+    78→      uniform float uScrollProgress;
+    79→      uniform vec3 uRippleCenter1;
+    80→      uniform vec3 uRippleCenter2;
+    81→      uniform float uRippleTime1;
+    82→      uniform float uRippleTime2;
+    83→
+    84→      varying vec3 vWorldPos;
+    85→      varying vec3 vNormal;
+    86→      varying vec2 vUv;
+    87→
+    88→      void main() {
+    89→        vec3 pos = position;
+    90→
+    91→        // Subtle terrain undulation
+    92→        float wave = sin(pos.x * 0.3 + uTime * 0.2) * cos(pos.y * 0.2 + uTime * 0.15) * 0.15;
+    93→        pos.z += wave;
+    94→
+    95→        // Ripple effect from civet footsteps
+    96→        float dist1 = distance(pos.xz, uRippleCenter1.xz);
+    97→        float dist2 = distance(pos.xz, uRippleCenter2.xz);
+    98→
+    99→        if (uRippleTime1 > 0.0) {
+   100→          float rippleRadius = uRippleTime1 * 3.0;
+   101→          float rippleWidth = 0.5;
+   102→          float ripple1 = exp(-pow(dist1 - rippleRadius, 2.0) / rippleWidth) *
+   103→                         sin(dist1 * 8.0 - uRippleTime1 * 12.0) *
+   104→                         exp(-uRippleTime1 * 2.0);
+   105→          pos.z += ripple1 * 0.08;
+   106→        }
+   107→        if (uRippleTime2 > 0.0) {
+   108→          float rippleRadius2 = uRippleTime2 * 3.0;
+   109→          float rippleWidth2 = 0.5;
+   110→          float ripple2 = exp(-pow(dist2 - rippleRadius2, 2.0) / rippleWidth2) *
+   111→                         sin(dist2 * 8.0 - uRippleTime2 * 12.0) *
+   112→                         exp(-uRippleTime2 * 2.0);
+   113→          pos.z += ripple2 * 0.08;
+   114→        }
+   115→
+   116→        vWorldPos = (modelMatrix * vec4(pos, 1.0)).xyz;
+   117→        vNormal = normalize(normalMatrix * normal);
+   118→        vUv = uv;
+   119→
+   120→        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+   121→      }
+   122→    `,
+   123→    fragmentShader: `
+   124→      uniform float uTime;
+   125→      uniform vec3 uBaseColor;
+   126→      uniform vec3 uReflectColor;
+   127→      uniform float uReflectIntensity;
+   128→      uniform vec2 uCursorPos;
+   129→      uniform float uHasCursor;
+   130→      uniform float uScrollVelocity;
+   131→
+   132→      varying vec3 vWorldPos;
+   133→      varying vec3 vNormal;
+   134→      varying vec2 vUv;
+   135→
+   136→      void main() {
+   137→        // Base obsidian color with subtle variation
+   138→        vec3 color = uBaseColor;
+   139→        color += vec3(0.01, 0.02, 0.04) * sin(vWorldPos.x * 0.5 + uTime * 0.1);
+   140→
+   141→        // Fresnel-like reflection at glancing angles
+   142→        vec3 viewDir = normalize(cameraPosition - vWorldPos);
+   143→        float fresnel = pow(1.0 - max(dot(viewDir, vNormal), 0.0), 3.0);
+   144→        color += uReflectColor * fresnel * uReflectIntensity;
+   145→
+   146→        // Electric Blue reflection pools scattered on the terrain
+   147→        float pool1 = exp(-pow(vWorldPos.x + 3.0, 2.0) * 0.1) * exp(-pow(vWorldPos.z + 10.0, 2.0) * 0.05);
+   148→        float pool2 = exp(-pow(vWorldPos.x - 5.0, 2.0) * 0.08) * exp(-pow(vWorldPos.z + 20.0, 2.0) * 0.04);
+   149→        float pool3 = exp(-pow(vWorldPos.x + 1.0, 2.0) * 0.12) * exp(-pow(vWorldPos.z + 35.0, 2.0) * 0.06);
+   150→        float pools = (pool1 + pool2 + pool3) * (0.6 + 0.4 * sin(uTime * 0.8));
+   151→        color += uReflectColor * pools * 0.15;
+   152→
+   153→        // Cursor-ground interaction — Electric Blue glow follows the cursor
+   154→        if (uHasCursor > 0.5) {
+   155→          float cursorWorldX = (uCursorPos.x - 0.5) * 20.0;
+   156→          float cursorWorldZ = -uCursorPos.y * 40.0 - 5.0;
+   157→          float cursorDist = distance(vWorldPos.xz, vec2(cursorWorldX, cursorWorldZ));
+   158→          float cursorGlow = exp(-cursorDist * cursorDist * 0.3) * 0.25;
+   159→          color += uReflectColor * cursorGlow;
+   160→        }
+   161→
+   162→        // Scroll velocity intensifies the blue — faster scroll = more energy
+   163→        float velocityGlow = abs(uScrollVelocity) * 0.08;
+   164→        color += uReflectColor * velocityGlow * fresnel;
+   165→
+   166→        // Pulsing env map intensity
+   167→        float pulse = 0.6 + sin(uTime * 0.5) * 0.15;
+   168→
+   169→        gl_FragColor = vec4(color * pulse, 0.75);
+   170→      }
+   171→    `,
+   172→    transparent: true,
+   173→    side: THREE.DoubleSide,
+   174→  }), []);
+   175→
+   176→  useFrame((state, delta) => {
+   177→    const data = sceneData.current;
+   178→    const dt = Math.min(delta, 0.05);
+   179→
+   180→    // Update shader uniforms from live data
+   181→    terrainMat.uniforms.uTime.value = state.clock.elapsedTime;
+   182→    terrainMat.uniforms.uScrollProgress.value = data.scrollProgress;
+   183→    terrainMat.uniforms.uCursorPos.value.set(data.cursor.x, data.cursor.y);
+   184→    terrainMat.uniforms.uHasCursor.value = data.hasCursor ? 1.0 : 0.0;
+   185→    terrainMat.uniforms.uScrollVelocity.value = data.scrollVelocity;
+   186→
+   187→    // Terrain ripple logic — spawn ripples when civet moves
+   188→    const ripples = rippleState.current;
+   189→    ripples.times[0] = Math.max(0, ripples.times[0] - dt);
+   190→    ripples.times[1] = Math.max(0, ripples.times[1] - dt);
+   191→
+   192→    const civetZ = data.civetWorldPos.z;
+   193→    const civetMoved = Math.abs(civetZ - ripples.lastCivetZ);
+   194→    ripples.spawnTimer += dt;
+   195→
+   196→    if (civetMoved > 1.5 && ripples.spawnTimer > 0.4) {
+   197→      ripples.spawnTimer = 0;
+   198→      // Replace the oldest ripple
+   199→      if (ripples.times[0] <= 0) {
+   200→        ripples.centers[0].set(data.civetWorldPos.x, 0, civetZ);
+   201→        ripples.times[0] = 1.5;
+   202→      } else if (ripples.times[1] <= 0) {
+   203→        ripples.centers[1].set(data.civetWorldPos.x, 0, civetZ);
+   204→        ripples.times[1] = 1.5;
+   205→      }
+   206→      ripples.lastCivetZ = civetZ;
+   207→    }
+   208→
+   209→    // Write ripple data to shader
+   210→    terrainMat.uniforms.uRippleCenter1.value.copy(ripples.centers[0]);
+   211→    terrainMat.uniforms.uRippleCenter2.value.copy(ripples.centers[1]);
+   212→    terrainMat.uniforms.uRippleTime1.value = ripples.times[0] > 0 ? 1.5 - ripples.times[0] : 0;
+   213→    terrainMat.uniforms.uRippleTime2.value = ripples.times[1] > 0 ? 1.5 - ripples.times[1] : 0;
+   214→
+   215→    // Update CubeCamera for reflections every 4th frame on high quality
+   216→    if (cubeCamera && Math.floor(state.clock.elapsedTime * 15) % 4 === 0) {
+   217→      if (meshRef.current) meshRef.current.visible = false;
+   218→      cubeCamera.update(gl, scene);
+   219→      if (meshRef.current) meshRef.current.visible = true;
+   220→    }
+   221→  });
+   222→
+   223→  const terrainResolution = quality === 'high' ? 1 : quality === 'medium' ? 0.5 : 0.3;
+   224→
+   225→  return (
+   226→    <>
+   227→      {cubeCamera && <primitive object={cubeCamera} />}
+   228→      <mesh
+   229→        ref={meshRef}
+   230→        rotation={[-Math.PI / 2, 0, 0]}
+   231→        position={[0, -0.15, -15]}
+   232→        receiveShadow
+   233→        material={terrainMat}
+   234→      >
+   235→        <planeGeometry args={[
+   236→          50, 70,
+   237→          Math.round(30 * terrainResolution),
+   238→          Math.round(40 * terrainResolution)
+   239→        ]} />
+   240→      </mesh>
+   241→    </>
+   242→  );
+   243→}
+   244→
+   245→// ─── Volumetric God Rays ────────────────────────────────────────────
+   246→function GodRays({ quality }: { quality: 'high' | 'medium' | 'low' }) {
+   247→  const groupRef = useRef<THREE.Group>(null);
+   248→  const rayCount = quality === 'high' ? 6 : quality === 'medium' ? 3 : 0;
+   249→
+   250→  const rayData = useMemo(() => {
+   251→    if (rayCount === 0) return [];
+   252→    const rays: { position: [number, number, number]; rotation: [number, number, number]; scale: [number, number, number]; opacity: number }[] = [];
+   253→    for (let i = 0; i < rayCount; i++) {
+   254→      const x = (Math.random() - 0.5) * 16;
+   255→      const z = -Math.random() * 30 - 3;
+   256→      const angle = -0.15 + Math.random() * 0.3;
+   257→      rays.push({
+   258→        position: [x, 6, z],
+   259→        rotation: [0, 0, angle],
+   260→        scale: [0.5 + Math.random() * 0.8, 8 + Math.random() * 4, 1],
+   261→        opacity: 0.015 + Math.random() * 0.02,
+   262→      });
+   263→    }
+   264→    return rays;
+   265→  }, [rayCount]);
+   266→
+   267→  const rayMat = useMemo(() => new THREE.MeshBasicMaterial({
+   268→    color: 0x00B8FF,
+   269→    transparent: true,
+   270→    opacity: 0.02,
+   271→    side: THREE.DoubleSide,
+   272→    depthWrite: false,
+   273→    blending: THREE.AdditiveBlending,
+   274→  }), []);
+   275→
+   276→  useFrame((state) => {
+   277→    if (!groupRef.current) return;
+   278→    const time = state.clock.elapsedTime;
+   279→
+   280→    // Gentle sway of god rays
+   281→    groupRef.current.children.forEach((child, i) => {
+   282→      child.position.x += Math.sin(time * 0.1 + i * 1.5) * 0.002;
+   283→    });
+   284→
+   285→    // Pulse opacity
+   286→    (rayMat as THREE.MeshBasicMaterial).opacity = 0.015 + Math.sin(time * 0.3) * 0.008;
+   287→  });
+   288→
+   289→  if (rayCount === 0) return null;
+   290→
+   291→  return (
+   292→    <group ref={groupRef}>
+   293→      {rayData.map((ray, i) => (
+   294→        <mesh key={i} position={ray.position} rotation={ray.rotation} scale={ray.scale} material={rayMat}>
+   295→          <planeGeometry args={[1, 1]} />
+   296→        </mesh>
+   297→      ))}
+   298→    </group>
+   299→  );
+   300→}
+   301→
+   302→// ─── Cursor Ground Interaction ──────────────────────────────────────
+   303→function CursorGroundLight({ sceneData }: { sceneData: React.MutableRefObject<SceneData> }) {
+   304→  const lightRef = useRef<THREE.PointLight>(null);
+   305→  const poolRef = useRef<THREE.Mesh>(null);
+   306→  const poolMat = useMemo(() => new THREE.MeshBasicMaterial({
+   307→    color: 0x00B8FF,
+   308→    transparent: true,
+   309→    opacity: 0.06,
+   310→    side: THREE.DoubleSide,
+   311→    depthWrite: false,
+   312→    blending: THREE.AdditiveBlending,
+   313→  }), []);
+   314→
+   315→  useFrame(() => {
+   316→    const data = sceneData.current;
+   317→    if (!data.hasCursor || !lightRef.current || !poolRef.current) return;
+   318→
+   319→    // Map normalized cursor to world coordinates
+   320→    const worldX = (data.cursor.x - 0.5) * 20;
+   321→    const worldZ = -data.cursor.y * 40 - 5;
+   322→
+   323→    // Smooth follow
+   324→    lightRef.current.position.x += (worldX - lightRef.current.position.x) * 0.05;
+   325→    lightRef.current.position.z += (worldZ - lightRef.current.position.z) * 0.05;
+   326→
+   327→    poolRef.current.position.x += (worldX - poolRef.current.position.x) * 0.05;
+   328→    poolRef.current.position.z += (worldZ - poolRef.current.position.z) * 0.05;
+   329→
+   330→    // Pulse
+   331→    const pulse = 0.04 + Math.sin(performance.now() * 0.003) * 0.02;
+   332→    (poolRef.current.material as THREE.MeshBasicMaterial).opacity = pulse;
+   333→  });
+   334→
+   335→  return (
+   336→    <>
+   337→      <pointLight
+   338→        ref={lightRef}
+   339→        position={[0, 0.3, -10]}
+   340→        color={0x00B8FF}
+   341→        intensity={0.4}
+   342→        distance={8}
+   343→      />
+   344→      <mesh
+   345→        ref={poolRef}
+   346→        position={[0, -0.12, -10]}
+   347→        rotation={[-Math.PI / 2, 0, 0]}
+   348→        material={poolMat}
+   349→      >
+   350→        <circleGeometry args={[1.5, 24]} />
+   351→      </mesh>
+   352→    </>
+   353→  );
+   354→}
+   355→
+   356→// ─── Falling Leaf Particles ─────────────────────────────────────────
+   357→function FallingLeaves({ quality }: { quality: 'high' | 'medium' | 'low' }) {
+   358→  const pointsRef = useRef<THREE.Points>(null);
+   359→  const count = quality === 'high' ? 40 : quality === 'medium' ? 20 : 0;
+   360→
+   361→  const [positions, velocities, phases] = useMemo(() => {
+   362→    if (count === 0) return [new Float32Array(0), new Float32Array(0), new Float32Array(0)];
+   363→
+   364→    const pos = new Float32Array(count * 3);
+   365→    const vel = new Float32Array(count * 3);
+   366→    const ph = new Float32Array(count);
+   367→
+   368→    for (let i = 0; i < count; i++) {
+   369→      pos[i * 3] = (Math.random() - 0.5) * 30;
+   370→      pos[i * 3 + 1] = Math.random() * 15;
+   371→      pos[i * 3 + 2] = (Math.random() - 0.5) * 50 - 5;
+   372→
+   373→      vel[i * 3] = (Math.random() - 0.5) * 0.3;
+   374→      vel[i * 3 + 1] = -(0.2 + Math.random() * 0.3);
+   375→      vel[i * 3 + 2] = (Math.random() - 0.5) * 0.1;
+   376→
+   377→      ph[i] = Math.random() * Math.PI * 2;
+   378→    }
+   379→    return [pos, vel, ph];
+   380→  }, [count]);
+   381→
+   382→  const geometry = useMemo(() => {
+   383→    if (count === 0) return null;
+   384→    const geo = new THREE.BufferGeometry();
+   385→    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+   386→    return geo;
+   387→  }, [positions, count]);
+   388→
+   389→  const material = useMemo(() => {
+   390→    if (count === 0) return null;
+   391→    return new THREE.PointsMaterial({
+   392→      color: 0x0B1F3B,
+   393→      size: 0.08,
+   394→      transparent: true,
+   395→      opacity: 0.35,
+   396→      sizeAttenuation: true,
+   397→      blending: THREE.AdditiveBlending,
+   398→      depthWrite: false,
+   399→    });
+   400→  }, [count]);
+   401→
+   402→  useFrame((state, delta) => {
+   403→    if (!pointsRef.current || !geometry || count === 0) return;
+   404→    const dt = Math.min(delta, 0.05);
+   405→    const time = state.clock.elapsedTime;
+   406→    const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
+   407→
+   408→    for (let i = 0; i < count; i++) {
+   409→      const idx = i * 3;
+   410→
+   411→      // Apply velocity with sway
+   412→      posAttr.array[idx] += (velocities[idx] + Math.sin(time * 0.5 + phases[i]) * 0.1) * dt;
+   413→      posAttr.array[idx + 1] += velocities[idx + 1] * dt;
+   414→      posAttr.array[idx + 2] += velocities[idx + 2] * dt;
+   415→
+   416→      // Reset when leaf hits ground
+   417→      if (posAttr.array[idx + 1] < -0.2) {
+   418→        posAttr.array[idx] = (Math.random() - 0.5) * 30;
+   419→        posAttr.array[idx + 1] = 12 + Math.random() * 5;
+   420→        posAttr.array[idx + 2] = (Math.random() - 0.5) * 50 - 5;
+   421→      }
+   422→    }
+   423→    posAttr.needsUpdate = true;
+   424→
+   425→    (pointsRef.current.material as THREE.PointsMaterial).opacity =
+   426→      0.25 + Math.sin(time * 0.6) * 0.1;
+   427→  });
+   428→
+   429→  if (count === 0 || !geometry || !material) return null;
+   430→
+   431→  return <points ref={pointsRef} geometry={geometry} material={material} />;
+   432→}
+   433→
+   434→// ─── Firefly Particles (enhanced dust with pulsing) ──────────────
+   435→function FireflyParticles({ quality, sceneData }: { quality: 'high' | 'medium' | 'low'; sceneData: React.MutableRefObject<SceneData> }) {
+   436→  const particlesRef = useRef<THREE.Points>(null);
+   437→  const count = quality === 'high' ? 300 : quality === 'medium' ? 150 : 60;
+   438→
+   439→  const [positions, phases] = useMemo(() => {
+   440→    const pos = new Float32Array(count * 3);
+   441→    const ph = new Float32Array(count);
+   442→    for (let i = 0; i < count; i++) {
+   443→      pos[i * 3] = (Math.random() - 0.5) * 40;
+   444→      pos[i * 3 + 1] = Math.random() * 12;
+   445→      pos[i * 3 + 2] = (Math.random() - 0.5) * 55;
+   446→      ph[i] = Math.random() * Math.PI * 2;
+   447→    }
+   448→    return [pos, ph];
+   449→  }, [count]);
+   450→
+   451→  const particleMat = useMemo(() => new THREE.PointsMaterial({
+   452→    color: 0x00B8FF,
+   453→    size: quality === 'high' ? 0.06 : 0.04,
+   454→    transparent: true,
+   455→    opacity: 0.3,
+   456→    sizeAttenuation: true,
+   457→    blending: THREE.AdditiveBlending,
+   458→    depthWrite: false,
+   459→  }), [quality]);
+   460→
+   461→  const geometry = useMemo(() => {
+   462→    const geo = new THREE.BufferGeometry();
+   463→    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+   464→    return geo;
+   465→  }, [positions]);
+   466→
+   467→  useFrame((state) => {
+   468→    if (!particlesRef.current) return;
+   469→    const time = state.clock.elapsedTime;
+   470→    const data = sceneData.current;
+   471→    const posAttr = particlesRef.current.geometry.attributes.position;
+   472→
+   473→    // Fireflies glow brighter near the civet
+   474→    const civetProximityBoost = data.civetSpeed > 0.5 ? 0.1 : 0;
+   475→
+   476→    for (let i = 0; i < count; i++) {
+   477→      const idx = i * 3;
+   478→      posAttr.array[idx] += Math.sin(time * 0.2 + phases[i]) * 0.001;
+   479→      posAttr.array[idx + 1] += Math.sin(time * 0.3 + phases[i] * 2) * 0.0008;
+   480→      posAttr.array[idx + 2] += Math.cos(time * 0.15 + phases[i]) * 0.0005;
+   481→
+   482→      if (posAttr.array[idx + 1] > 12) posAttr.array[idx + 1] = 0;
+   483→      if (posAttr.array[idx + 1] < 0) posAttr.array[idx + 1] = 12;
+   484→    }
+   485→    posAttr.needsUpdate = true;
+   486→
+   487→    (particlesRef.current.material as THREE.PointsMaterial).opacity =
+   488→      0.2 + Math.sin(time * 0.8) * 0.1 + civetProximityBoost;
+   489→  });
+   490→
+   491→  return <points ref={particlesRef} material={particleMat} geometry={geometry} />;
+   492→}
+   493→
+   494→// ─── Sky Dome (shader-based for reliability + cinematic quality) ──
+   495→function SkyDome() {
+   496→  const skyMat = useMemo(() => new THREE.ShaderMaterial({
+   497→    side: THREE.BackSide,
+   498→    transparent: true,
+   499→    depthWrite: false,
+   500→    uniforms: {
+   501→      uTime: { value: 0 },
+   502→    },
+   503→    vertexShader: `
+   504→      varying vec3 vWorldPosition;
+   505→      void main() {
+   506→        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+   507→        vWorldPosition = worldPos.xyz;
+   508→        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+   509→      }
+   510→    `,
+   511→    fragmentShader: `
+   512→      uniform float uTime;
+   513→      varying vec3 vWorldPosition;
+   514→
+   515→      void main() {
+   516→        float height = normalize(vWorldPosition).y;
+   517→        float t = max(0.0, height);
+   518→
+   519→        vec3 zenith = vec3(0.008, 0.03, 0.06);
+   520→        vec3 horizon = vec3(0.04, 0.12, 0.24);
+   521→        vec3 groundColor = vec3(0.02, 0.05, 0.09);
+   522→
+   523→        vec3 color;
+   524→        if (t > 0.0) {
+   525→          color = mix(horizon, zenith, pow(t, 0.6));
+   526→        } else {
+   527→          color = mix(horizon, groundColor, pow(-t, 0.4));
+   528→        }
+   529→
+   530→        float horizonDist = abs(height);
+   531→        float horizonGlow = exp(-horizonDist * 8.0) * 0.15;
+   532→        color += vec3(0.0, 0.72, 1.0) * horizonGlow;
+   533→
+   534→        float aurora = sin(vWorldPosition.x * 0.1 + uTime * 0.15) *
+   535→                       sin(vWorldPosition.z * 0.08 + uTime * 0.1) *
+   536→                       exp(-abs(height - 0.3) * 4.0) * 0.03;
+   537→        color += vec3(0.0, 0.4, 0.8) * max(0.0, aurora);
+   538→
+   539→        float starField = step(0.998, fract(sin(dot(vWorldPosition.xz, vec2(12.9898, 78.233))) * 43758.5453));
+   540→        starField *= pow(t, 2.0) * 0.5;
+   541→        color += vec3(1.0) * starField;
+   542→
+   543→        float starField2 = step(0.997, fract(sin(dot(vWorldPosition.xz, vec2(93.989, 67.345))) * 23421.631));
+   544→        starField2 *= pow(t, 1.5) * 0.25;
+   545→        color += vec3(0.7, 0.85, 1.0) * starField2;
+   546→
+   547→        gl_FragColor = vec4(color, 0.9);
+   548→      }
+   549→    `,
+   550→  }), []);
+   551→
+   552→  useFrame((state) => {
+   553→    if (skyMat.uniforms.uTime) {
+   554→      skyMat.uniforms.uTime.value = state.clock.elapsedTime;
+   555→    }
+   556→  });
+   557→
+   558→  return (
+   559→    <mesh material={skyMat}>
+   560→      <sphereGeometry args={[48, 24, 24]} />
+   561→    </mesh>
+   562→  );
+   563→}
+   564→
+   565→// ─── Ground Light Pool ───────────────────────────────────────────
+   566→function GroundLightPool({ position }: { position: [number, number, number] }) {
+   567→  const mat = useMemo(() => new THREE.MeshBasicMaterial({
+   568→    color: 0x00B8FF,
+   569→    transparent: true,
+   570→    opacity: 0.03,
+   571→    side: THREE.DoubleSide,
+   572→    depthWrite: false,
+   573→    blending: THREE.AdditiveBlending,
+   574→  }), []);
+   575→
+   576→  return (
+   577→    <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} material={mat}>
+   578→      <circleGeometry args={[2, 16]} />
+   579→    </mesh>
+   580→  );
+   581→}
+   582→
+   583→// ─── Terrain Ripple System (Ring geometry) ──────────────────────────
+   584→function TerrainRipples({ sceneData }: { sceneData: React.MutableRefObject<SceneData> }) {
+   585→  const ripplesRef = useRef<{ center: THREE.Vector3; time: number; active: boolean }[]>([]);
+   586→  const lastCivetPos = useRef(new THREE.Vector3());
+   587→  const rippleTimer = useRef(0);
+   588→  const meshRefs = useRef<THREE.Mesh[]>([]);
+   589→
+   590→  const MAX_RIPPLES = 4;
+   591→
+   592→  const rippleMat = useMemo(() => new THREE.MeshBasicMaterial({
+   593→    color: 0x00B8FF,
+   594→    transparent: true,
+   595→    opacity: 0.15,
+   596→    side: THREE.DoubleSide,
+   597→    depthWrite: false,
+   598→    blending: THREE.AdditiveBlending,
+   599→  }), []);
+   600→
+   601→  useFrame((state, delta) => {
+   602→    const data = sceneData.current;
+   603→    const dt = Math.min(delta, 0.05);
+   604→
+   605→    const civetPos = new THREE.Vector3(data.civetWorldPos.x, data.civetWorldPos.y, data.civetWorldPos.z);
+   606→    const dist = civetPos.distanceTo(lastCivetPos.current);
+   607→
+   608→    if (dist > 1.5 && rippleTimer.current > 0.4) {
+   609→      rippleTimer.current = 0;
+   610→      let slot = ripplesRef.current.findIndex(r => !r.active);
+   611→      if (slot === -1) slot = 0;
+   612→
+   613→      ripplesRef.current[slot] = {
+   614→        center: civetPos.clone(),
+   615→        time: 0,
+   616→        active: true,
+   617→      };
+   618→      lastCivetPos.current.copy(civetPos);
+   619→    }
+   620→
+   621→    rippleTimer.current += dt;
+   622→
+   623→    ripplesRef.current.forEach((ripple, i) => {
+   624→      if (!ripple.active) return;
+   625→      ripple.time += dt;
+   626→
+   627→      const mesh = meshRefs.current[i];
+   628→      if (!mesh) return;
+   629→
+   630→      const progress = ripple.time / 1.5;
+   631→      if (progress >= 1) {
+   632→        ripple.active = false;
+   633→        mesh.position.y = -100;
+   634→        return;
+   635→      }
+   636→
+   637→      const radius = 0.5 + progress * 3;
+   638→      mesh.position.set(ripple.center.x, -0.1, ripple.center.z);
+   639→      mesh.scale.set(radius, radius, 1);
+   640→      (mesh.material as THREE.MeshBasicMaterial).opacity = 0.12 * (1 - progress);
+   641→    });
+   642→  });
+   643→
+   644→  return (
+   645→    <>
+   646→      {Array.from({ length: MAX_RIPPLES }).map((_, i) => (
+   647→        <mesh
+   648→          key={i}
+   649→          ref={(el) => { if (el) meshRefs.current[i] = el; }}
+   650→          position={[0, -100, 0]}
+   651→          rotation={[-Math.PI / 2, 0, 0]}
+   652→          material={rippleMat.clone()}
+   653→        >
+   654→          <ringGeometry args={[0.8, 1, 24]} />
+   655→        </mesh>
+   656→      ))}
+   657→    </>
+   658→  );
+   659→}
+   660→
+   661→// ─── Scroll-Velocity Reactive Depth Fog ─────────────────────────────
+   662→function DepthFogLayers({ quality, sceneData }: { quality: 'high' | 'medium' | 'low'; sceneData: React.MutableRefObject<SceneData> }) {
+   663→  const groupRef = useRef<THREE.Group>(null);
+   664→  const fogCount = quality === 'high' ? 6 : quality === 'medium' ? 3 : 1;
+   665→
+   666→  const fogPlanes = useMemo(() => {
+   667→    const planes: { pos: [number, number, number] }[] = [];
+   668→    for (let i = 0; i < fogCount; i++) {
+   669→      planes.push({
+   670→        pos: [0, 0.4 + Math.random() * 0.5, -i * 8 - 4],
+   671→      });
+   672→    }
+   673→    return planes;
+   674→  }, [fogCount]);
+   675→
+   676→  const fogMat = useMemo(() => new THREE.MeshBasicMaterial({
+   677→    color: 0x0B1F3B, transparent: true, opacity: 0.04,
+   678→    side: THREE.DoubleSide, depthWrite: false,
+   679→  }), []);
+   680→
+   681→  useFrame((state) => {
+   682→    if (!groupRef.current) return;
+   683→    const time = state.clock.elapsedTime;
+   684→    const data = sceneData.current;
+   685→
+   686→    // Fog drifts more when scrolling fast
+   687→    const velocityFactor = 1 + Math.abs(data.scrollVelocity) * 3;
+   688→
+   689→    groupRef.current.children.forEach((plane, i) => {
+   690→      plane.position.x = Math.sin(time * 0.1 * velocityFactor + i) * 2;
+   691→    });
+   692→  });
+   693→
+   694→  return (
+   695→    <group ref={groupRef}>
+   696→      {fogPlanes.map((plane, i) => (
+   697→        <mesh key={i} position={plane.pos} rotation={[-Math.PI / 2, 0, 0]} material={fogMat}>
+   698→          <planeGeometry args={[35, 14]} />
+   699→        </mesh>
+   700→      ))}
+   701→    </group>
+   702→  );
+   703→}
+   704→
+   705→// ─── Main Forest Component ───────────────────────────────────────
+   706→export default function ForestEnvironment({ quality, sceneData }: ForestProps) {
+   707→  // Tree positions — varied types along the civet's path
+   708→  const trees = useMemo(() => {
+   709→    const positions: { position: [number, number, number]; height: number; variant: 'sentinel' | 'bush' | 'standard' }[] = [];
+   710→    const count = quality === 'high' ? 28 : quality === 'medium' ? 16 : 8;
+   711→    for (let i = 0; i < count; i++) {
+   712→      const side = i % 2 === 0 ? -1 : 1;
+   713→      const x = side * (2 + Math.random() * 7);
+   714→      const z = -i * 2.8 - 1;
+   715→      const variantRoll = Math.random();
+   716→      const variant: 'sentinel' | 'bush' | 'standard' =
+   717→        variantRoll < 0.15 ? 'sentinel' : variantRoll < 0.3 ? 'bush' : 'standard';
+   718→      const height = variant === 'sentinel' ? 3 + Math.random() * 2
+   719→        : variant === 'bush' ? 0.8 + Math.random() * 0.5
+   720→        : 1.8 + Math.random() * 2.5;
+   721→      positions.push({ position: [x, height * 0.5, z], height, variant });
+   722→    }
+   723→    return positions;
+   724→  }, [quality]);
+   725→
+   726→  // Ground light pools — scattered Electric Blue puddles
+   727→  const lightPools = useMemo(() => {
+   728→    const pools: [number, number, number][] = [];
+   729→    const count = quality === 'high' ? 8 : quality === 'medium' ? 4 : 2;
+   730→    for (let i = 0; i < count; i++) {
+   731→      pools.push([
+   732→        (Math.random() - 0.5) * 15,
+   733→        -0.1,
+   734→        -i * 7 - 3,
+   735→      ]);
+   736→    }
+   737→    return pools;
+   738→  }, [quality]);
+   739→
+   740→  return (
+   741→    <group>
+   742→      {/* ─── Sky Dome ─────────────────────────────────────── */}
+   743→      {quality !== 'low' && <SkyDome />}
+   744→
+   745→      {/* ─── Reflective Obsidian Terrain ────────────────────── */}
+   746→      <ObsidianTerrain quality={quality} sceneData={sceneData} />
+   747→
+   748→      {/* ─── Ground Light Pools ──────────────────────────── */}
+   749→      {lightPools.map((pos, i) => (
+   750→        <GroundLightPool key={i} position={pos} />
+   751→      ))}
+   752→
+   753→      {/* ─── Trees (Instanced for performance) ────────────── */}
+   754→      <InstancedTrees trees={trees} quality={quality} />
+   755→
+   756→      {/* ─── Volumetric God Rays ──────────────────────────── */}
+   757→      <GodRays quality={quality} />
+   758→
+   759→      {/* ─── Cursor Ground Interaction ────────────────────── */}
+   760→      <CursorGroundLight sceneData={sceneData} />
+   761→
+   762→      {/* ─── Terrain Ripples (civet footstep impact) ──────── */}
+   763→      <TerrainRipples sceneData={sceneData} />
+   764→
+   765→      {/* ─── Velocity-Reactive Depth Fog ──────────────────── */}
+   766→      <DepthFogLayers quality={quality} sceneData={sceneData} />
+   767→
+   768→      {/* ─── Firefly Particles ───────────────────────────── */}
+   769→      <FireflyParticles quality={quality} sceneData={sceneData} />
+   770→
+   771→      {/* ─── Falling Leaf Particles ───────────────────────── */}
+   772→      <FallingLeaves quality={quality} />
+   773→
+   774→      {/* ─── Accent Lights ───────────────────────────────── */}
+   775→      <pointLight position={[-5, 3, -5]} color={0x00B8FF} intensity={0.4} distance={18} />
+   776→      <pointLight position={[5, 2, -10]} color={0x00B8FF} intensity={0.2} distance={15} />
+   777→      <pointLight position={[0, 4, -20]} color={0x0044aa} intensity={0.15} distance={25} />
+   778→      <directionalLight position={[2, 10, -5]} color={0x4488cc} intensity={0.15} />
+   779→    </group>
+   780→  );
+   781→}
+   782→
