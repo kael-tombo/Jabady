@@ -13,10 +13,10 @@ export default function FAQSection() {
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="text-center mb-14">
           <SectionLabel>FAQ</SectionLabel>
-          <h2 id="faq-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 id="faq-heading" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Everything you need to know about working with Jabady Consulting. Can&apos;t find what you&apos;re looking for? Book a free consultation and ask us directly.
           </p>
         </AnimatedSection>
@@ -27,12 +27,12 @@ export default function FAQSection() {
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="bg-white border border-gray-100 rounded-2xl px-6 lg:px-8 data-[state=open]:border-[#00B8FF]/20 data-[state=open]:shadow-lg data-[state=open]:shadow-[#00B8FF]/5 transition-all duration-300"
+                className="bg-white border border-gray-100 rounded-2xl px-6 lg:px-8 data-[state=open]:border-[#F5A623]/20 data-[state=open]:shadow-lg data-[state=open]:shadow-[#F5A623]/5 transition-all duration-300"
               >
-                <AccordionTrigger className="text-left text-[15px] lg:text-base font-semibold text-[#0B1F3B] hover:text-[#00B8FF] py-5 lg:py-6 transition-colors [&>svg]:text-[#00B8FF]">
+                <AccordionTrigger className="text-left text-[15px] lg:text-base font-semibold text-[#0D3B2E] hover:text-[#F5A623] py-5 lg:py-6 transition-colors [&>svg]:text-[#F5A623]">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-[#6B7280] leading-relaxed pb-6 text-sm lg:text-base">
+                <AccordionContent className="text-[#5C6B64] leading-relaxed pb-6 text-sm lg:text-base">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -41,10 +41,10 @@ export default function FAQSection() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.3} className="mt-10 text-center">
-          <p className="text-[#6B7280] mb-4">Still have questions?</p>
+          <p className="text-[#5C6B64] mb-4">Still have questions?</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-xl hover:bg-[#0B1F3B]/90 transition-all duration-300 text-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300 text-sm"
           >
             Ask Us Anything
           </Link>

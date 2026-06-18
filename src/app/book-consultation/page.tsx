@@ -335,17 +335,17 @@ export default function BookConsultationPage() {
                     <CheckCircle2 className="w-10 h-10 text-green-600" />
                   </div>
 
-                  <h2 className="text-3xl lg:text-4xl font-bold text-[#0B1F3B] mb-4">
+                  <h2 className="text-3xl lg:text-4xl font-bold text-[#0D3B2E] mb-4">
                     Consultation Booked!
                   </h2>
-                  <p className="text-lg text-[#6B7280] mb-10 max-w-lg mx-auto">
+                  <p className="text-lg text-[#5C6B64] mb-10 max-w-lg mx-auto">
                     Thank you, {form.name.split(' ')[0]}! We&apos;ve received your consultation
                     request and will confirm your session within 24 hours.
                   </p>
 
                   {/* What to expect next */}
                   <div className="text-left max-w-md mx-auto space-y-4 mb-10">
-                    <h3 className="text-lg font-bold text-[#0B1F3B]">What to expect next</h3>
+                    <h3 className="text-lg font-bold text-[#0D3B2E]">What to expect next</h3>
                     {[
                       {
                         step: '1',
@@ -365,31 +365,31 @@ export default function BookConsultationPage() {
                     ].map((item) => (
                       <div
                         key={item.step}
-                        className="flex items-start gap-4 p-4 rounded-xl border border-gray-100 bg-[#F5F7FA]/50"
+                        className="flex items-start gap-4 p-4 rounded-xl border border-gray-100 bg-[#F8F6F1]/50"
                       >
-                        <div className="w-8 h-8 rounded-full bg-[#00B8FF]/10 flex items-center justify-center flex-shrink-0">
-                          <span className="text-sm font-bold text-[#00B8FF]">{item.step}</span>
+                        <div className="w-8 h-8 rounded-full bg-[#F5A623]/10 flex items-center justify-center flex-shrink-0">
+                          <span className="text-sm font-bold text-[#F5A623]">{item.step}</span>
                         </div>
                         <div>
-                          <p className="font-semibold text-[#0B1F3B] text-sm">{item.title}</p>
-                          <p className="text-sm text-[#6B7280]">{item.desc}</p>
+                          <p className="font-semibold text-[#0D3B2E] text-sm">{item.title}</p>
+                          <p className="text-sm text-[#5C6B64]">{item.desc}</p>
                         </div>
                       </div>
                     ))}
                   </div>
 
                   {/* Calendar placeholder */}
-                  <div className="rounded-2xl border border-gray-100 bg-[#F5F7FA] p-8 mb-8">
+                  <div className="rounded-2xl border border-gray-100 bg-[#F8F6F1] p-8 mb-8">
                     <div className="flex flex-col items-center">
-                      <Calendar className="w-10 h-10 text-[#00B8FF] mb-3" />
-                      <h4 className="text-lg font-bold text-[#0B1F3B] mb-1">
+                      <Calendar className="w-10 h-10 text-[#F5A623] mb-3" />
+                      <h4 className="text-lg font-bold text-[#0D3B2E] mb-1">
                         Calendar Invitation
                       </h4>
-                      <p className="text-sm text-[#6B7280] mb-4 max-w-sm">
+                      <p className="text-sm text-[#5C6B64] mb-4 max-w-sm">
                         You&apos;ll receive a calendar invite at <strong>{form.email}</strong> once
                         we confirm your session.
                       </p>
-                      <div className="flex items-center gap-2 text-sm text-[#6B7280]">
+                      <div className="flex items-center gap-2 text-sm text-[#5C6B64]">
                         <Clock className="w-4 h-4" />
                         <span>30-minute video call</span>
                       </div>
@@ -398,7 +398,7 @@ export default function BookConsultationPage() {
 
                   <Link
                     href="/"
-                    className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all"
+                    className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all"
                   >
                     <Home className="w-4 h-4" />
                     Back to Home
@@ -425,9 +425,9 @@ export default function BookConsultationPage() {
                             <div
                               className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                                 i < currentStep
-                                  ? 'bg-[#00B8FF] text-white'
+                                  ? 'bg-[#F5A623] text-white'
                                   : i === currentStep
-                                  ? 'bg-[#0B1F3B] text-white'
+                                  ? 'bg-[#0D3B2E] text-white'
                                   : 'bg-gray-100 text-[#9CA3AF]'
                               }`}
                             >
@@ -439,7 +439,7 @@ export default function BookConsultationPage() {
                             </div>
                             <span
                               className={`hidden sm:inline text-xs font-semibold transition-colors ${
-                                i <= currentStep ? 'text-[#0B1F3B]' : 'text-[#9CA3AF]'
+                                i <= currentStep ? 'text-[#0D3B2E]' : 'text-[#9CA3AF]'
                               }`}
                             >
                               {step.title}
@@ -447,7 +447,7 @@ export default function BookConsultationPage() {
                             {i < STEPS.length - 1 && (
                               <div
                                 className={`hidden sm:block w-8 h-0.5 rounded transition-colors ${
-                                  i < currentStep ? 'bg-[#00B8FF]' : 'bg-gray-200'
+                                  i < currentStep ? 'bg-[#F5A623]' : 'bg-gray-200'
                                 }`}
                               />
                             )}
@@ -455,13 +455,13 @@ export default function BookConsultationPage() {
                         ))}
                       </div>
                       {/* Mobile progress text */}
-                      <p className="sm:hidden text-xs text-[#6B7280]">
+                      <p className="sm:hidden text-xs text-[#5C6B64]">
                         Step {currentStep + 1} of {STEPS.length}: {STEPS[currentStep].title}
                       </p>
                       {/* Progress bar */}
                       <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-3">
                         <motion.div
-                          className="h-full bg-gradient-to-r from-[#0B1F3B] to-[#00B8FF] rounded-full"
+                          className="h-full bg-gradient-to-r from-[#0D3B2E] to-[#F5A623] rounded-full"
                           initial={false}
                           animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }}
                           transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -485,15 +485,15 @@ export default function BookConsultationPage() {
                           {currentStep === 0 && (
                             <div className="space-y-6">
                               <div>
-                                <h2 className="text-2xl font-bold text-[#0B1F3B] mb-1">
+                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
                                   {STEPS[0].title}
                                 </h2>
-                                <p className="text-[#6B7280]">{STEPS[0].desc}</p>
+                                <p className="text-[#5C6B64]">{STEPS[0].desc}</p>
                               </div>
 
                               <div className="grid sm:grid-cols-2 gap-6">
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Full Name <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -503,7 +503,7 @@ export default function BookConsultationPage() {
                                       value={form.name}
                                       onChange={(e) => updateField('name', e.target.value)}
                                       placeholder="John Doe"
-                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all ${
+                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
                                         errors.name ? 'border-red-400' : 'border-gray-200'
                                       }`}
                                     />
@@ -517,7 +517,7 @@ export default function BookConsultationPage() {
                                 </div>
 
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Email Address <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -527,7 +527,7 @@ export default function BookConsultationPage() {
                                       value={form.email}
                                       onChange={(e) => updateField('email', e.target.value)}
                                       placeholder="john@company.com"
-                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all ${
+                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
                                         errors.email ? 'border-red-400' : 'border-gray-200'
                                       }`}
                                     />
@@ -543,7 +543,7 @@ export default function BookConsultationPage() {
 
                               <div className="grid sm:grid-cols-2 gap-6">
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Company <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -553,7 +553,7 @@ export default function BookConsultationPage() {
                                       value={form.company}
                                       onChange={(e) => updateField('company', e.target.value)}
                                       placeholder="Acme Inc."
-                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all ${
+                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
                                         errors.company ? 'border-red-400' : 'border-gray-200'
                                       }`}
                                     />
@@ -567,7 +567,7 @@ export default function BookConsultationPage() {
                                 </div>
 
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Phone Number
                                   </label>
                                   <div className="relative">
@@ -577,14 +577,14 @@ export default function BookConsultationPage() {
                                       value={form.phone}
                                       onChange={(e) => updateField('phone', e.target.value)}
                                       placeholder="+1 (234) 567-890"
-                                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all"
+                                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
                                     />
                                   </div>
                                 </div>
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                   Industry
                                 </label>
                                 <div className="relative">
@@ -592,7 +592,7 @@ export default function BookConsultationPage() {
                                   <select
                                     value={form.industry}
                                     onChange={(e) => updateField('industry', e.target.value)}
-                                    className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none"
+                                    className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none"
                                   >
                                     <option value="">Select your industry</option>
                                     {industryOptions.map((ind) => (
@@ -611,14 +611,14 @@ export default function BookConsultationPage() {
                           {currentStep === 1 && (
                             <div className="space-y-6">
                               <div>
-                                <h2 className="text-2xl font-bold text-[#0B1F3B] mb-1">
+                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
                                   {STEPS[1].title}
                                 </h2>
-                                <p className="text-[#6B7280]">{STEPS[1].desc}</p>
+                                <p className="text-[#5C6B64]">{STEPS[1].desc}</p>
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                   Team Size <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relative">
@@ -626,7 +626,7 @@ export default function BookConsultationPage() {
                                   <select
                                     value={form.teamSize}
                                     onChange={(e) => updateField('teamSize', e.target.value)}
-                                    className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none ${
+                                    className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
                                       errors.teamSize ? 'border-red-400' : 'border-gray-200'
                                     }`}
                                   >
@@ -648,7 +648,7 @@ export default function BookConsultationPage() {
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                   Current Tools & Systems
                                 </label>
                                 <div className="relative">
@@ -658,13 +658,13 @@ export default function BookConsultationPage() {
                                     value={form.currentTools}
                                     onChange={(e) => updateField('currentTools', e.target.value)}
                                     placeholder="e.g., Salesforce, HubSpot, Google Workspace, custom ERP..."
-                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all"
+                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
                                   />
                                 </div>
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                   Biggest Challenge <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relative">
@@ -676,7 +676,7 @@ export default function BookConsultationPage() {
                                       updateField('biggestChallenge', e.target.value)
                                     }
                                     placeholder="What's the single biggest challenge your business faces right now?"
-                                    className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all resize-none ${
+                                    className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none ${
                                       errors.biggestChallenge
                                         ? 'border-red-400'
                                         : 'border-gray-200'
@@ -692,7 +692,7 @@ export default function BookConsultationPage() {
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                   Automation Level <span className="text-red-500">*</span>
                                 </label>
                                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
@@ -703,8 +703,8 @@ export default function BookConsultationPage() {
                                       onClick={() => updateField('automationLevel', level.value)}
                                       className={`p-3 rounded-lg border text-center transition-all duration-200 ${
                                         form.automationLevel === level.value
-                                          ? 'border-[#00B8FF] bg-[#00B8FF]/5 text-[#0B1F3B]'
-                                          : 'border-gray-200 bg-white text-[#6B7280] hover:border-gray-300 hover:bg-[#F5F7FA]/50'
+                                          ? 'border-[#F5A623] bg-[#F5A623]/5 text-[#0D3B2E]'
+                                          : 'border-gray-200 bg-white text-[#5C6B64] hover:border-gray-300 hover:bg-[#F8F6F1]/50'
                                       }`}
                                     >
                                       <span className="text-lg font-bold block">
@@ -730,14 +730,14 @@ export default function BookConsultationPage() {
                           {currentStep === 2 && (
                             <div className="space-y-6">
                               <div>
-                                <h2 className="text-2xl font-bold text-[#0B1F3B] mb-1">
+                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
                                   {STEPS[2].title}
                                 </h2>
-                                <p className="text-[#6B7280]">{STEPS[2].desc}</p>
+                                <p className="text-[#5C6B64]">{STEPS[2].desc}</p>
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-3">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-3">
                                   Desired Outcomes <span className="text-red-500">*</span>{' '}
                                   <span className="text-[#9CA3AF] font-normal">
                                     (select all that apply)
@@ -753,14 +753,14 @@ export default function BookConsultationPage() {
                                         onClick={() => toggleOutcome(outcome)}
                                         className={`flex items-center gap-3 px-4 py-3 rounded-lg border text-left transition-all duration-200 ${
                                           isSelected
-                                            ? 'border-[#00B8FF] bg-[#00B8FF]/5 text-[#0B1F3B]'
-                                            : 'border-gray-200 bg-white text-[#6B7280] hover:border-gray-300 hover:bg-[#F5F7FA]/50'
+                                            ? 'border-[#F5A623] bg-[#F5A623]/5 text-[#0D3B2E]'
+                                            : 'border-gray-200 bg-white text-[#5C6B64] hover:border-gray-300 hover:bg-[#F8F6F1]/50'
                                         }`}
                                       >
                                         <div
                                           className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
                                             isSelected
-                                              ? 'border-[#00B8FF] bg-[#00B8FF]'
+                                              ? 'border-[#F5A623] bg-[#F5A623]'
                                               : 'border-gray-300'
                                           }`}
                                         >
@@ -783,7 +783,7 @@ export default function BookConsultationPage() {
 
                               <div className="grid sm:grid-cols-2 gap-6">
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Timeline <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -791,7 +791,7 @@ export default function BookConsultationPage() {
                                     <select
                                       value={form.timeline}
                                       onChange={(e) => updateField('timeline', e.target.value)}
-                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none ${
+                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
                                         errors.timeline ? 'border-red-400' : 'border-gray-200'
                                       }`}
                                     >
@@ -813,7 +813,7 @@ export default function BookConsultationPage() {
                                 </div>
 
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Budget Range <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -821,7 +821,7 @@ export default function BookConsultationPage() {
                                     <select
                                       value={form.budget}
                                       onChange={(e) => updateField('budget', e.target.value)}
-                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none ${
+                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
                                         errors.budget ? 'border-red-400' : 'border-gray-200'
                                       }`}
                                     >
@@ -849,15 +849,15 @@ export default function BookConsultationPage() {
                           {currentStep === 3 && (
                             <div className="space-y-6">
                               <div>
-                                <h2 className="text-2xl font-bold text-[#0B1F3B] mb-1">
+                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
                                   {STEPS[3].title}
                                 </h2>
-                                <p className="text-[#6B7280]">{STEPS[3].desc}</p>
+                                <p className="text-[#5C6B64]">{STEPS[3].desc}</p>
                               </div>
 
                               <div className="grid sm:grid-cols-2 gap-6">
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Preferred Date <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -869,7 +869,7 @@ export default function BookConsultationPage() {
                                         updateField('preferredDate', e.target.value)
                                       }
                                       min={new Date().toISOString().split('T')[0]}
-                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all ${
+                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
                                         errors.preferredDate
                                           ? 'border-red-400'
                                           : 'border-gray-200'
@@ -885,7 +885,7 @@ export default function BookConsultationPage() {
                                 </div>
 
                                 <div>
-                                  <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                     Preferred Time <span className="text-red-500">*</span>
                                   </label>
                                   <div className="relative">
@@ -895,7 +895,7 @@ export default function BookConsultationPage() {
                                       onChange={(e) =>
                                         updateField('preferredTime', e.target.value)
                                       }
-                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none ${
+                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
                                         errors.preferredTime
                                           ? 'border-red-400'
                                           : 'border-gray-200'
@@ -920,7 +920,7 @@ export default function BookConsultationPage() {
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-[#0B1F3B] mb-2">
+                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
                                   Additional Notes
                                 </label>
                                 <div className="relative">
@@ -932,7 +932,7 @@ export default function BookConsultationPage() {
                                       updateField('additionalNotes', e.target.value)
                                     }
                                     placeholder="Anything else you'd like us to know before the session?"
-                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all resize-none"
+                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none"
                                   />
                                 </div>
                               </div>
@@ -959,7 +959,7 @@ export default function BookConsultationPage() {
                         className={`inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold transition-all ${
                           currentStep === 0
                             ? 'opacity-0 pointer-events-none'
-                            : 'text-[#0B1F3B] border border-gray-200 hover:bg-[#F5F7FA]'
+                            : 'text-[#0D3B2E] border border-gray-200 hover:bg-[#F8F6F1]'
                         }`}
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -970,7 +970,7 @@ export default function BookConsultationPage() {
                         <button
                           type="button"
                           onClick={goNext}
-                          className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all shadow-sm hover:shadow-md"
+                          className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all shadow-sm hover:shadow-md"
                         >
                           Next
                           <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -980,7 +980,7 @@ export default function BookConsultationPage() {
                           type="button"
                           onClick={handleSubmit}
                           disabled={submitting}
-                          className="group inline-flex items-center gap-2 px-8 py-3 bg-[#00B8FF] text-white font-semibold rounded-lg hover:bg-[#00B8FF]/90 transition-all shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                          className="group inline-flex items-center gap-2 px-8 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                           {submitting ? (
                             <>
@@ -1013,8 +1013,8 @@ export default function BookConsultationPage() {
                           {
                             icon: Clock,
                             label: '30-Minute Session',
-                            color: 'text-[#00B8FF]',
-                            bg: 'bg-[#00B8FF]/5',
+                            color: 'text-[#F5A623]',
+                            bg: 'bg-[#F5A623]/5',
                           },
                           {
                             icon: MessageSquare,
@@ -1034,7 +1034,7 @@ export default function BookConsultationPage() {
                               >
                                 <Icon className={`w-5 h-5 ${badge.color}`} />
                               </div>
-                              <span className="text-sm font-semibold text-[#0B1F3B]">
+                              <span className="text-sm font-semibold text-[#0D3B2E]">
                                 {badge.label}
                               </span>
                             </div>
@@ -1044,21 +1044,21 @@ export default function BookConsultationPage() {
 
                       {/* Testimonials */}
                       <div>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-[#6B7280] mb-4">
+                        <h3 className="text-sm font-bold uppercase tracking-wider text-[#5C6B64] mb-4">
                           What Clients Say
                         </h3>
                         <div className="space-y-4">
                           {pickedTestimonials.map((t, i) => (
                             <div
                               key={i}
-                              className="rounded-xl border border-gray-100 bg-[#F5F7FA]/50 p-5"
+                              className="rounded-xl border border-gray-100 bg-[#F8F6F1]/50 p-5"
                             >
-                              <Quote className="w-5 h-5 text-[#00B8FF]/30 mb-2" />
-                              <p className="text-sm text-[#0B1F3B] leading-relaxed mb-3 line-clamp-3">
+                              <Quote className="w-5 h-5 text-[#F5A623]/30 mb-2" />
+                              <p className="text-sm text-[#0D3B2E] leading-relaxed mb-3 line-clamp-3">
                                 &ldquo;{t.quote}&rdquo;
                               </p>
                               <div className="flex items-center gap-2">
-                                <div className="w-8 h-8 rounded-full bg-[#0B1F3B] flex items-center justify-center flex-shrink-0">
+                                <div className="w-8 h-8 rounded-full bg-[#0D3B2E] flex items-center justify-center flex-shrink-0">
                                   <span className="text-xs font-bold text-white">
                                     {t.name
                                       .split(' ')
@@ -1067,10 +1067,10 @@ export default function BookConsultationPage() {
                                   </span>
                                 </div>
                                 <div>
-                                  <p className="text-xs font-semibold text-[#0B1F3B]">
+                                  <p className="text-xs font-semibold text-[#0D3B2E]">
                                     {t.name}
                                   </p>
-                                  <p className="text-[10px] text-[#6B7280]">
+                                  <p className="text-[10px] text-[#5C6B64]">
                                     {t.title}, {t.company || t.industry}
                                   </p>
                                 </div>
@@ -1089,11 +1089,11 @@ export default function BookConsultationPage() {
                       </div>
 
                       {/* Contact link */}
-                      <div className="rounded-xl bg-[#0B1F3B] p-5 text-white">
+                      <div className="rounded-xl bg-[#0D3B2E] p-5 text-white">
                         <p className="text-sm text-white/60 mb-2">Prefer to talk now?</p>
                         <a
                           href={`mailto:${siteConfig.email}`}
-                          className="inline-flex items-center gap-2 text-[#00B8FF] font-semibold text-sm hover:text-[#00B8FF]/80 transition-colors"
+                          className="inline-flex items-center gap-2 text-[#F5A623] font-semibold text-sm hover:text-[#F5A623]/80 transition-colors"
                         >
                           <Mail className="w-4 h-4" />
                           {siteConfig.email}

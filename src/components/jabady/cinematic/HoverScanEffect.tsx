@@ -33,7 +33,7 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
   const _pulsePos = useMemo(() => new THREE.Vector3(), []);
 
   const beamMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: 0x00B8FF,
+    color: 0xF5A623,
     transparent: true,
     opacity: 0,
     blending: THREE.AdditiveBlending,
@@ -41,7 +41,7 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
   }), []);
 
   const pulseMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: 0x00B8FF,
+    color: 0xF5A623,
     transparent: true,
     opacity: 0,
     blending: THREE.AdditiveBlending,
@@ -126,7 +126,7 @@ export default function HoverScanEffect({ sceneData }: ScanEffectProps) {
         {Array.from({ length: 3 }).map((_, i) => (
           <mesh key={i} position={[0, 0, 0]} rotation={[0, 0, (i * Math.PI) / 6]} scale={[1 + i * 0.3, 1 + i * 0.3, 1]}>
             <ringGeometry args={[0.8, 0.82, 16]} />
-            <meshBasicMaterial color={0x00B8FF} transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+            <meshBasicMaterial color={0xF5A623} transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
           </mesh>
         ))}
       </group>

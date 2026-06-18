@@ -130,8 +130,8 @@ export function StaggerItem({
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 mb-4">
-      <span className="w-8 h-px bg-[#00B8FF]" />
-      <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#00B8FF]">
+      <span className="w-8 h-px bg-[#F5A623]" />
+      <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F5A623]">
         {children}
       </span>
     </span>

@@ -103,10 +103,10 @@ export default function BusinessImpact() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Business Impact</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Measurable Results That Matter
           </h2>
-          <p className="text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Our transformations deliver tangible, quantifiable business outcomes. Every system we build is measured against real-world impact metrics — not just technical performance, but bottom-line results.
           </p>
         </AnimatedSection>
@@ -118,15 +118,15 @@ export default function BusinessImpact() {
               <StaggerItem key={i}>
                 <div className="group p-7 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#00B8FF]/[0.08] flex items-center justify-center group-hover:bg-[#00B8FF]/15 transition-colors duration-300">
-                      <Icon className="w-5 h-5 text-[#00B8FF]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F5A623]/[0.08] flex items-center justify-center group-hover:bg-[#F5A623]/15 transition-colors duration-300">
+                      <Icon className="w-5 h-5 text-[#F5A623]" />
                     </div>
-                    <span className="text-3xl font-bold text-[#0B1F3B] tracking-tight">
+                    <span className="text-3xl font-bold text-[#0D3B2E] tracking-tight">
                       <AnimatedCounter value={item.endValue} suffix={item.suffix} />
                     </span>
                   </div>
-                  <h3 className="font-semibold text-[#111827] mb-2">{item.title}</h3>
-                  <p className="text-sm text-[#6B7280] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-[#1A2E26] mb-2">{item.title}</h3>
+                  <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
                 </div>
               </StaggerItem>
             );

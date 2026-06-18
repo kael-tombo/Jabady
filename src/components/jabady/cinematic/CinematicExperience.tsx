@@ -170,7 +170,7 @@ function Scene() {
       <directionalLight
         position={[5, 12, 8]}
         intensity={0.4}
-        color={0x6699cc}
+        color={0x88BBAA}
         castShadow={quality.tier !== 'low'}
         shadow-mapSize-width={quality.tier === 'high' ? 1024 : 512}
         shadow-mapSize-height={quality.tier === 'high' ? 1024 : 512}
@@ -184,10 +184,10 @@ function Scene() {
       />
 
       {/* Fill */}
-      <pointLight position={[4, 2, 3]} intensity={0.15} color={0x2244aa} distance={20} />
+      <pointLight position={[4, 2, 3]} intensity={0.15} color={0x8B6914} distance={20} />
 
       {/* Hemisphere */}
-      <hemisphereLight color={0x0B1F3B} groundColor={0x000508} intensity={0.1} />
+      <hemisphereLight color={0x0D3B2E} groundColor={0x020806} intensity={0.1} />
 
       {/* Fog — smooth zone transitions */}
       <SmoothFog zoneId={currentZone} />
@@ -281,10 +281,10 @@ function MobileFallback() {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse at 25% 40%, rgba(0, 184, 255, 0.08) 0%, transparent 55%),
-            radial-gradient(ellipse at 75% 70%, rgba(11, 31, 59, 0.1) 0%, transparent 50%),
+            radial-gradient(ellipse at 25% 40%, rgba(245, 166, 35, 0.08) 0%, transparent 55%),
+            radial-gradient(ellipse at 75% 70%, rgba(13, 59, 46, 0.1) 0%, transparent 50%),
             radial-gradient(ellipse at 50% 20%, rgba(0, 100, 170, 0.05) 0%, transparent 60%),
-            linear-gradient(180deg, #020810 0%, #050c17 30%, #081525 60%, #0B1F3B 100%)
+            linear-gradient(180deg, #030A07 0%, #050F0A 30%, #0A1F17 60%, #0D3B2E 100%)
           `,
           animation: 'gradient-shift 20s ease infinite',
           backgroundSize: '200% 200%',
@@ -298,12 +298,12 @@ function MobileFallback() {
             style={{
               width: `${p.size}px`,
               height: `${p.size}px`,
-              backgroundColor: `rgba(0, 184, 255, ${p.opacity})`,
+              backgroundColor: `rgba(245, 166, 35, ${p.opacity})`,
               left: `${p.x}%`,
               top: `${p.y}%`,
               animation: `float ${p.duration}s ease-in-out infinite`,
               animationDelay: `${p.delay}s`,
-              boxShadow: `0 0 ${p.size * 2}px rgba(0, 184, 255, ${p.opacity * 0.5})`,
+              boxShadow: `0 0 ${p.size * 2}px rgba(245, 166, 35, ${p.opacity * 0.5})`,
             }}
           />
         ))}
@@ -311,7 +311,7 @@ function MobileFallback() {
       {/* Optional: load 3D experience on capable mobile devices */}
       <button
         onClick={() => setWants3D(true)}
-        className="absolute bottom-4 right-4 pointer-events-auto px-3 py-1.5 text-[10px] font-medium text-[#00B8FF]/60 border border-[#00B8FF]/20 rounded-md bg-[#0B1F3B]/50 backdrop-blur-sm hover:text-[#00B8FF] hover:border-[#00B8FF]/40 transition-colors"
+        className="absolute bottom-4 right-4 pointer-events-auto px-3 py-1.5 text-[10px] font-medium text-[#F5A623]/60 border border-[#F5A623]/20 rounded-md bg-[#0D3B2E]/50 backdrop-blur-sm hover:text-[#F5A623] hover:border-[#F5A623]/40 transition-colors"
         aria-label="Load full 3D experience"
       >
         Load 3D
@@ -330,8 +330,8 @@ function ReducedMotionFallback() {
       style={{
         zIndex: -1,
         background: `
-          radial-gradient(ellipse at 30% 50%, rgba(0, 184, 255, 0.03) 0%, transparent 60%),
-          radial-gradient(ellipse at 70% 80%, rgba(11, 31, 59, 0.05) 0%, transparent 50%)
+          radial-gradient(ellipse at 30% 50%, rgba(245, 166, 35, 0.03) 0%, transparent 60%),
+          radial-gradient(ellipse at 70% 80%, rgba(13, 59, 46, 0.05) 0%, transparent 50%)
         `,
       }}
       aria-hidden="true"
@@ -403,7 +403,7 @@ export default function CinematicExperience() {
           className="absolute inset-0 flex flex-col items-center justify-center gap-4"
           style={{
             zIndex: 2,
-            background: 'linear-gradient(135deg, #020810 0%, #050c17 50%, #0B1F3B 100%)',
+            background: 'linear-gradient(135deg, #030A07 0%, #050F0A 50%, #0D3B2E 100%)',
             transition: 'opacity 0.8s ease',
             opacity: loadProgress >= 1 ? 0 : 1,
           }}
@@ -415,7 +415,7 @@ export default function CinematicExperience() {
                 key={i}
                 className="w-2 h-2 rounded-full"
                 style={{
-                  backgroundColor: '#00B8FF',
+                  backgroundColor: '#F5A623',
                   animation: `node-pulse 1.5s var(--ease-jabady) infinite`,
                   animationDelay: `${i * 0.2}s`,
                 }}
@@ -425,7 +425,7 @@ export default function CinematicExperience() {
           {/* Progress bar */}
           <div className="w-32 h-0.5 bg-white/5 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#00B8FF] rounded-full transition-all duration-200"
+              className="h-full bg-[#F5A623] rounded-full transition-all duration-200"
               style={{ width: `${Math.round(loadProgress * 100)}%` }}
             />
           </div>

@@ -155,10 +155,10 @@ export default function ContactPage() {
               <div className="lg:col-span-2">
                 <AnimatedSection variant="fadeUp">
                   <SectionLabel>Send Us a Message</SectionLabel>
-                  <h2 className="text-3xl font-bold text-[#0B1F3B] mb-2">
+                  <h2 className="text-3xl font-bold text-[#0D3B2E] mb-2">
                     Tell Us About Your Project
                   </h2>
-                  <p className="text-[#6B7280] mb-8 max-w-xl">
+                  <p className="text-[#5C6B64] mb-8 max-w-xl">
                     Fill out the form below and our team will get back to you within 24 hours with a
                     personalized response.
                   </p>
@@ -178,10 +178,10 @@ export default function ContactPage() {
                       <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 className="w-8 h-8 text-green-600" />
                       </div>
-                      <h3 className="text-2xl font-bold text-[#0B1F3B] mb-3">
+                      <h3 className="text-2xl font-bold text-[#0D3B2E] mb-3">
                         Message Sent Successfully!
                       </h3>
-                      <p className="text-[#6B7280] mb-6 max-w-md mx-auto">
+                      <p className="text-[#5C6B64] mb-6 max-w-md mx-auto">
                         Thank you for reaching out. Our team will review your message and respond
                         within 24 hours.
                       </p>
@@ -199,13 +199,13 @@ export default function ContactPage() {
                               message: '',
                             });
                           }}
-                          className="px-6 py-3 border border-[#0B1F3B]/20 text-[#0B1F3B] font-semibold rounded-lg hover:bg-[#F5F7FA] transition-colors"
+                          className="px-6 py-3 border border-[#0D3B2E]/20 text-[#0D3B2E] font-semibold rounded-lg hover:bg-[#F8F6F1] transition-colors"
                         >
                           Send Another Message
                         </button>
                         <Link
                           href="/"
-                          className="px-6 py-3 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-colors text-center"
+                          className="px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors text-center"
                         >
                           Back to Home
                         </Link>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                         <div>
                           <label
                             htmlFor="contact-name"
-                            className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                           >
                             Full Name <span className="text-red-500">*</span>
                           </label>
@@ -239,7 +239,7 @@ export default function ContactPage() {
                               value={form.name}
                               onChange={(e) => updateField('name', e.target.value)}
                               placeholder="John Doe"
-                              className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all ${
+                              className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
                                 errors.name ? 'border-red-400' : 'border-gray-200'
                               }`}
                             />
@@ -254,7 +254,7 @@ export default function ContactPage() {
                         <div>
                           <label
                             htmlFor="contact-email"
-                            className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                           >
                             Email Address <span className="text-red-500">*</span>
                           </label>
@@ -267,7 +267,7 @@ export default function ContactPage() {
                               value={form.email}
                               onChange={(e) => updateField('email', e.target.value)}
                               placeholder="john@company.com"
-                              className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all ${
+                              className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
                                 errors.email ? 'border-red-400' : 'border-gray-200'
                               }`}
                             />
@@ -286,7 +286,7 @@ export default function ContactPage() {
                         <div>
                           <label
                             htmlFor="contact-company"
-                            className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                           >
                             Company
                           </label>
@@ -299,14 +299,14 @@ export default function ContactPage() {
                               value={form.company}
                               onChange={(e) => updateField('company', e.target.value)}
                               placeholder="Acme Inc."
-                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all"
+                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
                             />
                           </div>
                         </div>
                         <div>
                           <label
                             htmlFor="contact-phone"
-                            className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                           >
                             Phone Number
                           </label>
@@ -319,7 +319,7 @@ export default function ContactPage() {
                               value={form.phone}
                               onChange={(e) => updateField('phone', e.target.value)}
                               placeholder="+1 (234) 567-890"
-                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all"
+                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
                             />
                           </div>
                         </div>
@@ -330,7 +330,7 @@ export default function ContactPage() {
                         <div>
                           <label
                             htmlFor="contact-service"
-                            className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                           >
                             Service Interest
                           </label>
@@ -340,7 +340,7 @@ export default function ContactPage() {
                               id="contact-service"
                               value={form.service_interest}
                               onChange={(e) => updateField('service_interest', e.target.value)}
-                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none"
+                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none"
                             >
                               <option value="">Select a service</option>
                               {serviceCategories.map((cat) => (
@@ -355,7 +355,7 @@ export default function ContactPage() {
                         <div>
                           <label
                             htmlFor="contact-budget"
-                            className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                           >
                             Budget Range
                           </label>
@@ -365,7 +365,7 @@ export default function ContactPage() {
                               id="contact-budget"
                               value={form.budget_range}
                               onChange={(e) => updateField('budget_range', e.target.value)}
-                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0B1F3B] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all appearance-none"
+                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none"
                             >
                               <option value="">Select budget range</option>
                               {budgetOptions.map((b) => (
@@ -383,7 +383,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="contact-message"
-                          className="block text-sm font-semibold text-[#0B1F3B] mb-2"
+                          className="block text-sm font-semibold text-[#0D3B2E] mb-2"
                         >
                           Your Message <span className="text-red-500">*</span>
                         </label>
@@ -393,7 +393,7 @@ export default function ContactPage() {
                           value={form.message}
                           onChange={(e) => updateField('message', e.target.value)}
                           placeholder="Tell us about your project, challenges, and goals..."
-                          className={`w-full px-4 py-3 rounded-lg border bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all resize-none ${
+                          className={`w-full px-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none ${
                             errors.message ? 'border-red-400' : 'border-gray-200'
                           }`}
                         />
@@ -417,7 +417,7 @@ export default function ContactPage() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#0B1F3B] text-white font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {submitting ? (
                           <>
@@ -441,20 +441,20 @@ export default function ContactPage() {
                 <AnimatedSection variant="fadeRight" delay={0.2}>
                   <div className="sticky top-28 space-y-6">
                     {/* Quick Contact Card */}
-                    <div className="rounded-2xl border border-gray-100 bg-[#F5F7FA]/50 p-6 space-y-5">
-                      <h3 className="text-lg font-bold text-[#0B1F3B]">Quick Contact</h3>
+                    <div className="rounded-2xl border border-gray-100 bg-[#F8F6F1]/50 p-6 space-y-5">
+                      <h3 className="text-lg font-bold text-[#0D3B2E]">Quick Contact</h3>
 
                       {/* Email */}
                       <a
                         href={`mailto:${siteConfig.email}`}
                         className="flex items-start gap-3 group"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-[#0B1F3B]/[0.04] flex items-center justify-center flex-shrink-0 group-hover:bg-[#00B8FF]/10 transition-colors">
-                          <Mail className="w-4 h-4 text-[#00B8FF]" />
+                        <div className="w-10 h-10 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/10 transition-colors">
+                          <Mail className="w-4 h-4 text-[#F5A623]" />
                         </div>
                         <div>
-                          <p className="text-xs text-[#6B7280] mb-0.5">Email</p>
-                          <p className="text-sm font-semibold text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors">
+                          <p className="text-xs text-[#5C6B64] mb-0.5">Email</p>
+                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
                             {siteConfig.email}
                           </p>
                         </div>
@@ -465,12 +465,12 @@ export default function ContactPage() {
                         href={siteConfig.phoneHref}
                         className="flex items-start gap-3 group"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-[#0B1F3B]/[0.04] flex items-center justify-center flex-shrink-0 group-hover:bg-[#00B8FF]/10 transition-colors">
-                          <Phone className="w-4 h-4 text-[#00B8FF]" />
+                        <div className="w-10 h-10 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/10 transition-colors">
+                          <Phone className="w-4 h-4 text-[#F5A623]" />
                         </div>
                         <div>
-                          <p className="text-xs text-[#6B7280] mb-0.5">Phone</p>
-                          <p className="text-sm font-semibold text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors">
+                          <p className="text-xs text-[#5C6B64] mb-0.5">Phone</p>
+                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
                             {siteConfig.phone}
                           </p>
                         </div>
@@ -487,8 +487,8 @@ export default function ContactPage() {
                           <MessageCircle className="w-4 h-4 text-green-600" />
                         </div>
                         <div>
-                          <p className="text-xs text-[#6B7280] mb-0.5">WhatsApp</p>
-                          <p className="text-sm font-semibold text-[#0B1F3B] group-hover:text-green-600 transition-colors">
+                          <p className="text-xs text-[#5C6B64] mb-0.5">WhatsApp</p>
+                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-green-600 transition-colors">
                             {siteConfig.whatsappLabel}
                           </p>
                         </div>
@@ -496,12 +496,12 @@ export default function ContactPage() {
 
                       {/* Address */}
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-[#0B1F3B]/[0.04] flex items-center justify-center flex-shrink-0">
-                          <MapPin className="w-4 h-4 text-[#00B8FF]" />
+                        <div className="w-10 h-10 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0">
+                          <MapPin className="w-4 h-4 text-[#F5A623]" />
                         </div>
                         <div>
-                          <p className="text-xs text-[#6B7280] mb-0.5">Office</p>
-                          <p className="text-sm font-semibold text-[#0B1F3B]">
+                          <p className="text-xs text-[#5C6B64] mb-0.5">Office</p>
+                          <p className="text-sm font-semibold text-[#0D3B2E]">
                             {siteConfig.address}
                           </p>
                         </div>
@@ -518,7 +518,7 @@ export default function ContactPage() {
 
                     {/* Social Links Card */}
                     <div className="rounded-2xl border border-gray-100 bg-white p-6">
-                      <h3 className="text-lg font-bold text-[#0B1F3B] mb-4">Follow Us</h3>
+                      <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">Follow Us</h3>
                       <div className="grid grid-cols-2 gap-3">
                         {[
                           { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn' },
@@ -533,7 +533,7 @@ export default function ContactPage() {
                               href={social.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-gray-100 text-[#6B7280] hover:text-[#00B8FF] hover:border-[#00B8FF]/20 hover:bg-[#00B8FF]/5 transition-all duration-300"
+                              className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-gray-100 text-[#5C6B64] hover:text-[#F5A623] hover:border-[#F5A623]/20 hover:bg-[#F5A623]/5 transition-all duration-300"
                             >
                               <Icon className="w-4 h-4" />
                               <span className="text-xs font-medium">{social.label}</span>
@@ -544,7 +544,7 @@ export default function ContactPage() {
                     </div>
 
                     {/* Book Consultation CTA */}
-                    <div className="rounded-2xl bg-[#0B1F3B] p-6 text-white">
+                    <div className="rounded-2xl bg-[#0D3B2E] p-6 text-white">
                       <h3 className="text-lg font-bold mb-2">Prefer a Live Conversation?</h3>
                       <p className="text-sm text-white/60 mb-4">
                         Book a free 30-minute consultation with our team to discuss your project
@@ -552,7 +552,7 @@ export default function ContactPage() {
                       </p>
                       <Link
                         href="/book-consultation"
-                        className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#00B8FF] text-white font-semibold rounded-lg hover:bg-[#00B8FF]/90 transition-all duration-300"
+                        className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300"
                       >
                         Book Free Consultation
                       </Link>
@@ -565,14 +565,14 @@ export default function ContactPage() {
         </section>
 
         {/* ── FAQ Section ── */}
-        <section className="py-16 lg:py-24 bg-[#F5F7FA]">
+        <section className="py-16 lg:py-24 bg-[#F8F6F1]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection variant="fadeUp">
               <SectionLabel>FAQ</SectionLabel>
-              <h2 className="text-3xl font-bold text-[#0B1F3B] mb-2">
+              <h2 className="text-3xl font-bold text-[#0D3B2E] mb-2">
                 Frequently Asked Questions
               </h2>
-              <p className="text-[#6B7280] mb-10 max-w-xl">
+              <p className="text-[#5C6B64] mb-10 max-w-xl">
                 Quick answers to common questions about working with us.
               </p>
             </AnimatedSection>
@@ -585,7 +585,7 @@ export default function ContactPage() {
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}
                       className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
                     >
-                      <span className="text-[#0B1F3B] font-semibold text-sm sm:text-base">
+                      <span className="text-[#0D3B2E] font-semibold text-sm sm:text-base">
                         {faq.question}
                       </span>
                       <motion.div
@@ -593,7 +593,7 @@ export default function ContactPage() {
                         transition={{ duration: 0.2 }}
                         className="flex-shrink-0"
                       >
-                        <ChevronDown className="w-4 h-4 text-[#6B7280]" />
+                        <ChevronDown className="w-4 h-4 text-[#5C6B64]" />
                       </motion.div>
                     </button>
                     <AnimatePresence>
@@ -605,7 +605,7 @@ export default function ContactPage() {
                           transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <div className="px-6 pb-5 text-sm text-[#6B7280] leading-relaxed">
+                          <div className="px-6 pb-5 text-sm text-[#5C6B64] leading-relaxed">
                             {faq.answer}
                           </div>
                         </motion.div>
@@ -623,8 +623,8 @@ export default function ContactPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection variant="fadeUp">
               <SectionLabel>Our Location</SectionLabel>
-              <h2 className="text-3xl font-bold text-[#0B1F3B] mb-2">Visit Our Office</h2>
-              <p className="text-[#6B7280] mb-10 max-w-xl">
+              <h2 className="text-3xl font-bold text-[#0D3B2E] mb-2">Visit Our Office</h2>
+              <p className="text-[#5C6B64] mb-10 max-w-xl">
                 While we serve clients globally, you&apos;re always welcome to visit us in Nairobi.
               </p>
             </AnimatedSection>
@@ -632,23 +632,23 @@ export default function ContactPage() {
             <div className="grid lg:grid-cols-2 gap-8">
               {/* Map Placeholder */}
               <AnimatedSection variant="fadeLeft">
-                <div className="rounded-2xl overflow-hidden border border-gray-100 bg-[#F5F7FA] aspect-[4/3] lg:aspect-auto lg:min-h-[400px] relative">
+                <div className="rounded-2xl overflow-hidden border border-gray-100 bg-[#F8F6F1] aspect-[4/3] lg:aspect-auto lg:min-h-[400px] relative">
                   <div className="absolute inset-0 grid-pattern-dense" />
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                    <div className="w-16 h-16 rounded-full bg-[#00B8FF]/10 flex items-center justify-center mb-4">
-                      <MapPin className="w-7 h-7 text-[#00B8FF]" />
+                    <div className="w-16 h-16 rounded-full bg-[#F5A623]/10 flex items-center justify-center mb-4">
+                      <MapPin className="w-7 h-7 text-[#F5A623]" />
                     </div>
-                    <h3 className="text-lg font-bold text-[#0B1F3B] mb-1">
+                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-1">
                       Jabady Consulting
                     </h3>
-                    <p className="text-sm text-[#6B7280] mb-4 max-w-xs">
+                    <p className="text-sm text-[#5C6B64] mb-4 max-w-xs">
                       Nairobi, Kenya — Serving clients globally
                     </p>
                     <a
                       href="https://maps.google.com/?q=Nairobi,+Kenya"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1F3B] text-white text-sm font-semibold rounded-lg hover:bg-[#0B1F3B]/90 transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors"
                     >
                       <MapPin className="w-4 h-4" />
                       Open in Google Maps
@@ -661,32 +661,32 @@ export default function ContactPage() {
               <AnimatedSection variant="fadeRight" delay={0.15}>
                 <div className="space-y-6">
                   <div className="rounded-2xl border border-gray-100 p-6">
-                    <h3 className="text-lg font-bold text-[#0B1F3B] mb-4">Office Details</h3>
+                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">Office Details</h3>
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
-                        <MapPin className="w-5 h-5 text-[#00B8FF] flex-shrink-0 mt-0.5" />
+                        <MapPin className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-[#0B1F3B]">Address</p>
-                          <p className="text-sm text-[#6B7280]">{siteConfig.address}</p>
+                          <p className="text-sm font-semibold text-[#0D3B2E]">Address</p>
+                          <p className="text-sm text-[#5C6B64]">{siteConfig.address}</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <Clock className="w-5 h-5 text-[#00B8FF] flex-shrink-0 mt-0.5" />
+                        <Clock className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-[#0B1F3B]">Working Hours</p>
-                          <p className="text-sm text-[#6B7280]">
+                          <p className="text-sm font-semibold text-[#0D3B2E]">Working Hours</p>
+                          <p className="text-sm text-[#5C6B64]">
                             Mon – Fri: 8:00 AM – 6:00 PM (EAT)
                           </p>
-                          <p className="text-sm text-[#6B7280]">
+                          <p className="text-sm text-[#5C6B64]">
                             Sat: 9:00 AM – 1:00 PM (EAT)
                           </p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <Globe className="w-5 h-5 text-[#00B8FF] flex-shrink-0 mt-0.5" />
+                        <Globe className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-[#0B1F3B]">Remote Friendly</p>
-                          <p className="text-sm text-[#6B7280]">
+                          <p className="text-sm font-semibold text-[#0D3B2E]">Remote Friendly</p>
+                          <p className="text-sm text-[#5C6B64]">
                             We work with clients across Africa, Europe, North America, and the
                             Middle East via modern collaboration tools.
                           </p>
@@ -696,10 +696,10 @@ export default function ContactPage() {
                   </div>
 
                   {/* Countries served */}
-                  <div className="rounded-2xl bg-[#0B1F3B] p-6">
+                  <div className="rounded-2xl bg-[#0D3B2E] p-6">
                     <p className="text-sm text-white/60 mb-3">Trusted by businesses in</p>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-[#00B8FF]">
+                      <span className="text-4xl font-bold text-[#F5A623]">
                         {siteConfig.stats.countriesServed}
                       </span>
                       <span className="text-sm text-white/60">countries</span>

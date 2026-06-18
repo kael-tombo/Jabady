@@ -72,7 +72,7 @@ const categoryGradients: Record<string, string> = {
 function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
   const config = categoryConfig[post.category] || categoryConfig['AI & Automation'];
   const CatIcon = config.icon;
-  const gradient = categoryGradients[post.category] || 'from-[#0B1F3B] to-[#00B8FF]';
+  const gradient = categoryGradients[post.category] || 'from-[#0D3B2E] to-[#F5A623]';
 
   const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -84,7 +84,7 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
     <StaggerItem>
       <motion.div
         layout
-        className="group bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden card-hover gradient-border h-full flex flex-col"
+        className="group bg-white rounded-2xl border border-[#DDD8CE] overflow-hidden card-hover gradient-border h-full flex flex-col"
       >
         {/* Featured image placeholder */}
         <div className={`relative h-48 bg-gradient-to-br ${gradient} overflow-hidden`}>
@@ -107,12 +107,12 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
 
         <div className="p-6 flex flex-col flex-1">
           {/* Title */}
-          <h3 className="text-lg font-bold text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors duration-300 mb-3 line-clamp-2">
+          <h3 className="text-lg font-bold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300 mb-3 line-clamp-2">
             {post.title}
           </h3>
 
           {/* Excerpt */}
-          <p className="text-sm text-[#6B7280] leading-relaxed mb-4 flex-1 line-clamp-3">
+          <p className="text-sm text-[#5C6B64] leading-relaxed mb-4 flex-1 line-clamp-3">
             {post.excerpt}
           </p>
 
@@ -121,7 +121,7 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#F5F7FA] text-[#0B1F3B] border border-[#E5E7EB]"
+                className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#F8F6F1] text-[#0D3B2E] border border-[#DDD8CE]"
               >
                 {tag}
               </span>
@@ -129,8 +129,8 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
           </div>
 
           {/* Meta row */}
-          <div className="flex items-center justify-between pt-4 border-t border-[#E5E7EB]">
-            <div className="flex items-center gap-4 text-xs text-[#6B7280]">
+          <div className="flex items-center justify-between pt-4 border-t border-[#DDD8CE]">
+            <div className="flex items-center gap-4 text-xs text-[#5C6B64]">
               <span className="flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5" />
                 {post.author}
@@ -150,7 +150,7 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
           <div className="mt-4">
             <Link
               href={`/blog/${post.id}`}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00B8FF] hover:text-[#0B1F3B] transition-colors group/link"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors group/link"
             >
               Read More
               <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
@@ -200,9 +200,9 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
   return (
     <aside className="space-y-8">
       {/* Popular Topics */}
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6">
-        <h3 className="text-lg font-bold text-[#0B1F3B] mb-4 flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-[#00B8FF]" />
+      <div className="bg-white rounded-2xl border border-[#DDD8CE] p-6">
+        <h3 className="text-lg font-bold text-[#0D3B2E] mb-4 flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-[#F5A623]" />
           Popular Topics
         </h3>
         <div className="space-y-1.5">
@@ -210,8 +210,8 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
             onClick={() => onCategoryClick(null)}
             className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
               !activeCategory
-                ? 'bg-[#0B1F3B] text-white'
-                : 'text-[#6B7280] hover:bg-[#F5F7FA] hover:text-[#0B1F3B]'
+                ? 'bg-[#0D3B2E] text-white'
+                : 'text-[#5C6B64] hover:bg-[#F8F6F1] hover:text-[#0D3B2E]'
             }`}
           >
             <span>All Posts</span>
@@ -230,7 +230,7 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? `${config.bg} ${config.text}`
-                    : 'text-[#6B7280] hover:bg-[#F5F7FA] hover:text-[#0B1F3B]'
+                    : 'text-[#5C6B64] hover:bg-[#F8F6F1] hover:text-[#0D3B2E]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -247,16 +247,16 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
       </div>
 
       {/* Popular Tags */}
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6">
-        <h3 className="text-lg font-bold text-[#0B1F3B] mb-4 flex items-center gap-2">
-          <Tag className="w-5 h-5 text-[#00B8FF]" />
+      <div className="bg-white rounded-2xl border border-[#DDD8CE] p-6">
+        <h3 className="text-lg font-bold text-[#0D3B2E] mb-4 flex items-center gap-2">
+          <Tag className="w-5 h-5 text-[#F5A623]" />
           Trending Tags
         </h3>
         <div className="flex flex-wrap gap-2">
           {popularTags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5F7FA] text-[#0B1F3B] border border-[#E5E7EB] hover:border-[#00B8FF]/30 hover:text-[#00B8FF] transition-colors cursor-default"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F8F6F1] text-[#0D3B2E] border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:text-[#F5A623] transition-colors cursor-default"
             >
               {tag}
             </span>
@@ -265,12 +265,12 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
       </div>
 
       {/* Subscribe CTA */}
-      <div className="bg-[#0B1F3B] rounded-2xl p-6 relative overflow-hidden">
+      <div className="bg-[#0D3B2E] rounded-2xl p-6 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-20" />
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#00B8FF]/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#F5A623]/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
         <div className="relative">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#00B8FF]/10 mb-4">
-            <Mail className="w-6 h-6 text-[#00B8FF]" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#F5A623]/10 mb-4">
+            <Mail className="w-6 h-6 text-[#F5A623]" />
           </div>
           <h3 className="text-lg font-bold text-white mb-2">Subscribe to Our Blog</h3>
           <p className="text-white/50 text-sm leading-relaxed mb-4">
@@ -290,11 +290,11 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 required
-                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all duration-300 text-sm"
+                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all duration-300 text-sm"
               />
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#00B8FF] text-white font-semibold rounded-xl hover:bg-[#00B8FF]/90 transition-all duration-300 text-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#F5A623] text-white font-semibold rounded-xl hover:bg-[#F5A623]/90 transition-all duration-300 text-sm"
               >
                 Subscribe
                 <ArrowRight className="w-4 h-4" />
@@ -305,8 +305,8 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
       </div>
 
       {/* Quick links */}
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6">
-        <h3 className="text-lg font-bold text-[#0B1F3B] mb-4">Quick Links</h3>
+      <div className="bg-white rounded-2xl border border-[#DDD8CE] p-6">
+        <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">Quick Links</h3>
         <div className="space-y-2">
           {[
             { label: 'Our Services', href: '/services' },
@@ -317,7 +317,7 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
             <Link
               key={link.href}
               href={link.href}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-[#6B7280] hover:bg-[#F5F7FA] hover:text-[#0B1F3B] transition-all duration-200 group/link"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-[#5C6B64] hover:bg-[#F8F6F1] hover:text-[#0D3B2E] transition-all duration-200 group/link"
             >
               {link.label}
               <ChevronRight className="w-4 h-4 opacity-0 -ml-2 group-hover/link:opacity-100 group-hover/link:ml-0 transition-all duration-200" />
@@ -347,8 +347,8 @@ function MobileCategoryFilter({
           onClick={() => onCategoryClick(null)}
           className={`flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 ${
             !activeCategory
-              ? 'bg-[#0B1F3B] text-white border-[#0B1F3B]'
-              : 'bg-white text-[#6B7280] border-[#E5E7EB] hover:border-[#0B1F3B]/20'
+              ? 'bg-[#0D3B2E] text-white border-[#0D3B2E]'
+              : 'bg-white text-[#5C6B64] border-[#DDD8CE] hover:border-[#0D3B2E]/20'
           }`}
         >
           All
@@ -364,7 +364,7 @@ function MobileCategoryFilter({
               className={`flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 ${
                 isActive
                   ? `${config.bg} ${config.text} ${config.border}`
-                  : 'bg-white text-[#6B7280] border-[#E5E7EB] hover:border-[#0B1F3B]/20'
+                  : 'bg-white text-[#5C6B64] border-[#DDD8CE] hover:border-[#0D3B2E]/20'
               }`}
             >
               <CatIcon className="w-3.5 h-3.5" />
@@ -419,14 +419,14 @@ export default function BlogPage() {
         />
 
         {/* Breadcrumbs */}
-        <div className="bg-[#F5F7FA] border-b border-[#E5E7EB]">
+        <div className="bg-[#F8F6F1] border-b border-[#DDD8CE]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }]} />
           </div>
         </div>
 
         {/* Blog Content */}
-        <section id="blog-grid" className="py-16 bg-[#F5F7FA]">
+        <section id="blog-grid" className="py-16 bg-[#F8F6F1]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Search bar */}
             <AnimatedSection variant="fadeUp" className="mb-8">
@@ -438,12 +438,12 @@ export default function BlogPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search articles by title, content, or tag..."
                   aria-label="Search articles"
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E5E7EB] bg-white text-[#0B1F3B] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#00B8FF]/30 focus:border-[#00B8FF] transition-all duration-300"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all duration-300"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#0B1F3B] transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#0D3B2E] transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -456,18 +456,18 @@ export default function BlogPage() {
 
             {/* Results info */}
             <div className="flex items-center justify-between mt-6 mb-6">
-              <p className="text-sm text-[#6B7280]">
+              <p className="text-sm text-[#5C6B64]">
                 Showing{' '}
-                <span className="font-semibold text-[#0B1F3B]">{filteredPosts.length}</span>{' '}
+                <span className="font-semibold text-[#0D3B2E]">{filteredPosts.length}</span>{' '}
                 of {blogPosts.length} articles
                 {activeCategory && (
-                  <span> in <span className="font-semibold text-[#0B1F3B]">{activeCategory}</span></span>
+                  <span> in <span className="font-semibold text-[#0D3B2E]">{activeCategory}</span></span>
                 )}
               </p>
               {hasFilters && (
                 <button
                   onClick={clearFilters}
-                  className="text-sm font-semibold text-[#00B8FF] hover:text-[#0B1F3B] transition-colors"
+                  className="text-sm font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors"
                 >
                   Clear filters
                 </button>
@@ -495,18 +495,18 @@ export default function BlogPage() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
-                      className="text-center py-16 bg-white rounded-2xl border border-[#E5E7EB]"
+                      className="text-center py-16 bg-white rounded-2xl border border-[#DDD8CE]"
                     >
-                      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#F5F7FA] mb-4">
+                      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#F8F6F1] mb-4">
                         <Search className="w-8 h-8 text-[#9CA3AF]" />
                       </div>
-                      <h3 className="text-xl font-bold text-[#0B1F3B] mb-2">No articles found</h3>
-                      <p className="text-[#6B7280] mb-6 max-w-md mx-auto">
+                      <h3 className="text-xl font-bold text-[#0D3B2E] mb-2">No articles found</h3>
+                      <p className="text-[#5C6B64] mb-6 max-w-md mx-auto">
                         We couldn&apos;t find any articles matching your criteria. Try broadening your search or browsing a different category.
                       </p>
                       <button
                         onClick={clearFilters}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1F3B] text-white font-semibold rounded-xl hover:bg-[#0B1F3B]/90 transition-all duration-300"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300"
                       >
                         Clear all filters
                       </button>
@@ -530,10 +530,10 @@ export default function BlogPage() {
           <section className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <SectionLabel>From Our Experts</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1F3B] mt-4 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] mt-4 mb-4">
                 Deep-Dive Into What Matters
               </h2>
-              <p className="text-[#6B7280] text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+              <p className="text-[#5C6B64] text-lg leading-relaxed max-w-2xl mx-auto mb-10">
                 Our blog goes beyond surface-level tips. Each article draws from real client engagements, providing frameworks, benchmarks, and step-by-step instructions you can implement immediately. Whether you are exploring AI for the first time or optimizing an existing automation stack, our team shares the insights that drive real business outcomes.
               </p>
 
@@ -545,13 +545,13 @@ export default function BlogPage() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="p-6 rounded-2xl border border-[#E5E7EB] bg-white hover:border-[#00B8FF]/30 hover:shadow-md transition-all duration-300"
+                    className="p-6 rounded-2xl border border-[#DDD8CE] bg-white hover:border-[#F5A623]/30 hover:shadow-md transition-all duration-300"
                   >
                     <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${item.bg} mb-4`}>
                       <item.icon className={`w-6 h-6 ${item.color}`} />
                     </div>
-                    <h3 className="text-base font-bold text-[#0B1F3B] mb-1">{item.label}</h3>
-                    <p className="text-sm text-[#6B7280]">{item.count}</p>
+                    <h3 className="text-base font-bold text-[#0D3B2E] mb-1">{item.label}</h3>
+                    <p className="text-sm text-[#5C6B64]">{item.count}</p>
                   </div>
                 ))}
               </div>

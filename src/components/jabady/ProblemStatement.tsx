@@ -50,10 +50,10 @@ export default function ProblemStatement() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>The Problem</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Your Business Is Running Too Manually
           </h2>
-          <p className="text-lg text-[#6B7280] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Most growing businesses operate with fragmented systems, manual workflows, and disconnected data. This creates inefficiency, errors, and missed opportunities at every level of the organization — silently draining revenue and growth potential.
           </p>
         </AnimatedSection>
@@ -65,7 +65,7 @@ export default function ProblemStatement() {
               <StaggerItem key={i}>
                 <div className="group relative p-7 rounded-2xl border border-gray-100 bg-white hover:border-gray-200 card-hover h-full">
                   {/* Hover gradient overlay */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#00B8FF]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F5A623]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                   <div className="relative">
                     <div className="flex items-start gap-4 mb-4">
@@ -73,8 +73,8 @@ export default function ProblemStatement() {
                         <Icon className={`w-5 h-5 ${point.iconColor}`} />
                       </div>
                     </div>
-                    <h3 className="font-semibold text-[#111827] text-lg mb-3">{point.title}</h3>
-                    <p className="text-sm text-[#6B7280] leading-relaxed">{point.desc}</p>
+                    <h3 className="font-semibold text-[#1A2E26] text-lg mb-3">{point.title}</h3>
+                    <p className="text-sm text-[#5C6B64] leading-relaxed">{point.desc}</p>
                   </div>
                 </div>
               </StaggerItem>

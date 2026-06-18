@@ -42,14 +42,14 @@ const missionPillars = [
   {
     icon: Rocket,
     title: 'Strategy',
-    color: '#00B8FF',
+    color: '#F5A623',
     description:
       'We start every engagement by deeply understanding your business landscape, competitive pressures, and growth ambitions. Our strategic frameworks identify the highest-impact opportunities for transformation, ensuring that every dollar and hour invested delivers measurable returns. Strategy is not a phase we check off — it is the foundation that guides every decision, every technology choice, and every workflow we design.',
   },
   {
     icon: Cpu,
     title: 'Technology',
-    color: '#0B1F3B',
+    color: '#0D3B2E',
     description:
       'Technology is the engine of transformation, and we choose it with surgical precision. From AI and machine learning platforms to cloud-native architectures and modern SaaS ecosystems, we select and implement the right tools for each unique challenge. We never force-fit a single vendor or platform — instead, we curate best-of-breed solutions that integrate seamlessly and scale effortlessly as your business grows.',
   },
@@ -236,12 +236,12 @@ function StatCard({
         ref={ref}
         className="bg-white/[0.04] backdrop-blur-sm rounded-2xl p-6 lg:p-8 border border-white/[0.06] text-center group hover:bg-white/[0.08] transition-all duration-300"
       >
-        <div className="w-12 h-12 rounded-xl bg-[#00B8FF]/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-[#00B8FF]/20 transition-colors">
-          <Icon className="w-6 h-6 text-[#00B8FF]" />
+        <div className="w-12 h-12 rounded-xl bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-[#F5A623]/20 transition-colors">
+          <Icon className="w-6 h-6 text-[#F5A623]" />
         </div>
         <p className="text-4xl lg:text-5xl font-bold text-white stat-counter mb-2">
           {count}
-          <span className="text-[#00B8FF]">{suffix}</span>
+          <span className="text-[#F5A623]">{suffix}</span>
         </p>
         <p className="text-sm font-semibold text-white/70 mb-2">{label}</p>
         <p className="text-xs text-white/35 leading-relaxed">{description}</p>
@@ -289,12 +289,12 @@ export default function AboutPage() {
                 <SectionLabel>Our Story</SectionLabel>
                 <h2
                   id="story-heading"
-                  className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+                  className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight leading-[1.15] mb-6"
                 >
                   From a Single Vision to{' '}
                   <span className="text-gradient">Global Impact</span>
                 </h2>
-                <div className="space-y-5 text-[#6B7280] leading-relaxed">
+                <div className="space-y-5 text-[#5C6B64] leading-relaxed">
                   <p>
                     Jabady Consulting was born from a simple but powerful observation: too many
                     businesses — especially small and mid-sized enterprises — were being left behind
@@ -335,18 +335,18 @@ export default function AboutPage() {
               <AnimatedSection variant="fadeRight">
                 <div className="relative">
                   {/* Decorative background */}
-                  <div className="absolute -inset-4 bg-gradient-to-br from-[#00B8FF]/5 to-[#0B1F3B]/5 rounded-2xl" />
-                  <div className="relative bg-[#F5F7FA] rounded-2xl p-8 lg:p-10">
+                  <div className="absolute -inset-4 bg-gradient-to-br from-[#F5A623]/5 to-[#0D3B2E]/5 rounded-2xl" />
+                  <div className="relative bg-[#F8F6F1] rounded-2xl p-8 lg:p-10">
                     {/* Mission & Vision cards */}
                     <div className="space-y-6">
                       <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#0B1F3B] flex items-center justify-center">
-                            <Target className="w-5 h-5 text-[#00B8FF]" />
+                          <div className="w-10 h-10 rounded-lg bg-[#0D3B2E] flex items-center justify-center">
+                            <Target className="w-5 h-5 text-[#F5A623]" />
                           </div>
-                          <h3 className="text-lg font-bold text-[#0B1F3B]">Our Mission</h3>
+                          <h3 className="text-lg font-bold text-[#0D3B2E]">Our Mission</h3>
                         </div>
-                        <p className="text-[#6B7280] leading-relaxed text-sm">
+                        <p className="text-[#5C6B64] leading-relaxed text-sm">
                           To democratize access to enterprise-grade AI, automation, and digital
                           transformation — making it possible for every business, regardless of size
                           or budget, to build intelligent systems that eliminate manual work, reduce
@@ -355,12 +355,12 @@ export default function AboutPage() {
                       </div>
                       <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-10 h-10 rounded-lg bg-[#00B8FF]/10 flex items-center justify-center">
-                            <Lightbulb className="w-5 h-5 text-[#00B8FF]" />
+                          <div className="w-10 h-10 rounded-lg bg-[#F5A623]/10 flex items-center justify-center">
+                            <Lightbulb className="w-5 h-5 text-[#F5A623]" />
                           </div>
-                          <h3 className="text-lg font-bold text-[#0B1F3B]">Our Vision</h3>
+                          <h3 className="text-lg font-bold text-[#0D3B2E]">Our Vision</h3>
                         </div>
-                        <p className="text-[#6B7280] leading-relaxed text-sm">
+                        <p className="text-[#5C6B64] leading-relaxed text-sm">
                           A world where every business operates as an intelligent system — where
                           data drives decisions, automation handles the routine, AI amplifies human
                           capability, and people focus on the creative, strategic work that only
@@ -370,12 +370,12 @@ export default function AboutPage() {
                       </div>
                       {/* Quick stats */}
                       <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-[#0B1F3B] rounded-xl p-5 text-center">
-                          <p className="text-2xl font-bold text-[#00B8FF] stat-counter">95%</p>
+                        <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
+                          <p className="text-2xl font-bold text-[#F5A623] stat-counter">95%</p>
                           <p className="text-xs text-white/50 mt-1">Client Retention</p>
                         </div>
-                        <div className="bg-[#0B1F3B] rounded-xl p-5 text-center">
-                          <p className="text-2xl font-bold text-[#00B8FF] stat-counter">12+</p>
+                        <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
+                          <p className="text-2xl font-bold text-[#F5A623] stat-counter">12+</p>
                           <p className="text-xs text-white/50 mt-1">Countries</p>
                         </div>
                       </div>
@@ -390,18 +390,18 @@ export default function AboutPage() {
         {/* ══════════════════════════════════════════════════════════════
             OUR MISSION — 4 PILLARS
             ══════════════════════════════════════════════════════════════ */}
-        <section className="py-20 lg:py-28 bg-[#F5F7FA]" aria-labelledby="mission-heading">
+        <section className="py-20 lg:py-28 bg-[#F8F6F1]" aria-labelledby="mission-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
               <SectionLabel>Our Mission</SectionLabel>
               <h2
                 id="mission-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight leading-[1.15] mb-6"
               >
                 Four Pillars of{' '}
                 <span className="text-gradient">Transformation</span>
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Every transformation we deliver is built on four interlocking pillars. Together,
                 they form a framework that ensures our solutions are strategically sound,
                 technologically advanced, operationally automated, and relentlessly executed. Remove
@@ -434,8 +434,8 @@ export default function AboutPage() {
                         0{i + 1}
                       </span>
 
-                      <h3 className="text-xl font-bold text-[#0B1F3B] mb-3">{pillar.title}</h3>
-                      <p className="text-sm text-[#6B7280] leading-relaxed">
+                      <h3 className="text-xl font-bold text-[#0D3B2E] mb-3">{pillar.title}</h3>
+                      <p className="text-sm text-[#5C6B64] leading-relaxed">
                         {pillar.description}
                       </p>
                     </div>
@@ -455,12 +455,12 @@ export default function AboutPage() {
               <SectionLabel>Why We're Different</SectionLabel>
               <h2
                 id="different-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight leading-[1.15] mb-6"
               >
                 Not an Agency. Not Freelancers.{' '}
                 <span className="text-gradient">Transformation Partners.</span>
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 The consulting landscape is crowded with agencies that sell hours and freelancers
                 who lack depth. We occupy a different space entirely — one defined by strategic
                 partnership, shared accountability, and relentless focus on measurable business
@@ -473,11 +473,11 @@ export default function AboutPage() {
                 const Icon = diff.icon;
                 return (
                   <StaggerItem key={diff.label}>
-                    <div className="bg-[#F5F7FA] rounded-2xl p-6 sm:p-8 lg:p-10 group card-hover">
+                    <div className="bg-[#F8F6F1] rounded-2xl p-6 sm:p-8 lg:p-10 group card-hover">
                       <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
                         {/* Icon */}
                         <div className="flex-shrink-0">
-                          <div className="w-16 h-16 rounded-2xl bg-[#0B1F3B] flex items-center justify-center group-hover:bg-[#00B8FF] transition-colors duration-300">
+                          <div className="w-16 h-16 rounded-2xl bg-[#0D3B2E] flex items-center justify-center group-hover:bg-[#F5A623] transition-colors duration-300">
                             <Icon className="w-8 h-8 text-white" />
                           </div>
                         </div>
@@ -485,12 +485,12 @@ export default function AboutPage() {
                         {/* Content */}
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-4">
-                            <span className="text-xs font-bold tracking-widest uppercase text-[#00B8FF]">
+                            <span className="text-xs font-bold tracking-widest uppercase text-[#F5A623]">
                               {String(i + 1).padStart(2, '0')}
                             </span>
-                            <h3 className="text-2xl font-bold text-[#0B1F3B]">{diff.label}</h3>
+                            <h3 className="text-2xl font-bold text-[#0D3B2E]">{diff.label}</h3>
                           </div>
-                          <p className="text-[#6B7280] leading-relaxed">{diff.description}</p>
+                          <p className="text-[#5C6B64] leading-relaxed">{diff.description}</p>
                         </div>
                       </div>
                     </div>
@@ -504,18 +504,18 @@ export default function AboutPage() {
         {/* ══════════════════════════════════════════════════════════════
             OUR VALUES
             ══════════════════════════════════════════════════════════════ */}
-        <section className="py-20 lg:py-28 bg-[#F5F7FA]" aria-labelledby="values-heading">
+        <section className="py-20 lg:py-28 bg-[#F8F6F1]" aria-labelledby="values-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
               <SectionLabel>Our Values</SectionLabel>
               <h2
                 id="values-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight leading-[1.15] mb-6"
               >
                 The Principles That{' '}
                 <span className="text-gradient">Drive Everything</span>
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Our values are not decorative statements on a wall. They are decision-making
                 frameworks that guide every project we take on, every hire we make, and every
                 recommendation we give. When faced with tough choices, these six principles show us
@@ -530,13 +530,13 @@ export default function AboutPage() {
                 return (
                   <StaggerItem key={value.title}>
                     <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-gray-100 card-hover gradient-border group">
-                      <div className="w-12 h-12 rounded-xl bg-[#0B1F3B]/[0.04] flex items-center justify-center mb-5 group-hover:bg-[#00B8FF]/10 transition-colors duration-300">
-                        <Icon className="w-6 h-6 text-[#00B8FF]" />
+                      <div className="w-12 h-12 rounded-xl bg-[#0D3B2E]/[0.04] flex items-center justify-center mb-5 group-hover:bg-[#F5A623]/10 transition-colors duration-300">
+                        <Icon className="w-6 h-6 text-[#F5A623]" />
                       </div>
-                      <h3 className="text-xl font-bold text-[#0B1F3B] mb-3 group-hover:text-[#00B8FF] transition-colors duration-300">
+                      <h3 className="text-xl font-bold text-[#0D3B2E] mb-3 group-hover:text-[#F5A623] transition-colors duration-300">
                         {value.title}
                       </h3>
-                      <p className="text-sm text-[#6B7280] leading-relaxed">
+                      <p className="text-sm text-[#5C6B64] leading-relaxed">
                         {value.description}
                       </p>
                     </div>
@@ -556,12 +556,12 @@ export default function AboutPage() {
               <SectionLabel>Our Team</SectionLabel>
               <h2
                 id="team-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B1F3B] tracking-tight leading-[1.15] mb-6"
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight leading-[1.15] mb-6"
               >
                 The People Behind{' '}
                 <span className="text-gradient">Your Transformation</span>
               </h2>
-              <p className="text-lg text-[#6B7280] leading-relaxed">
+              <p className="text-lg text-[#5C6B64] leading-relaxed">
                 Transformation is a team sport, and ours is world-class. Every member of the Jabady
                 Consulting team brings deep domain expertise, cross-functional collaboration skills,
                 and an unwavering commitment to client outcomes. From AI research to cloud
@@ -573,10 +573,10 @@ export default function AboutPage() {
             <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {teamMembers.map((member) => (
                 <StaggerItem key={member.name}>
-                  <div className="bg-[#F5F7FA] rounded-2xl p-6 lg:p-8 h-full card-hover gradient-border group">
+                  <div className="bg-[#F8F6F1] rounded-2xl p-6 lg:p-8 h-full card-hover gradient-border group">
                     {/* Avatar placeholder */}
                     <div className="flex items-start gap-4 mb-5">
-                      <div className="w-16 h-16 rounded-xl bg-[#0B1F3B] flex items-center justify-center flex-shrink-0 group-hover:bg-[#00B8FF] transition-colors duration-300">
+                      <div className="w-16 h-16 rounded-xl bg-[#0D3B2E] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623] transition-colors duration-300">
                         <span className="text-xl font-bold text-white">
                           {member.name
                             .split(' ')
@@ -585,22 +585,22 @@ export default function AboutPage() {
                         </span>
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-lg font-bold text-[#0B1F3B] group-hover:text-[#00B8FF] transition-colors duration-300 truncate">
+                        <h3 className="text-lg font-bold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300 truncate">
                           {member.name}
                         </h3>
-                        <p className="text-sm font-medium text-[#00B8FF]">{member.role}</p>
+                        <p className="text-sm font-medium text-[#F5A623]">{member.role}</p>
                       </div>
                     </div>
 
                     {/* Bio */}
-                    <p className="text-sm text-[#6B7280] leading-relaxed mb-5">{member.bio}</p>
+                    <p className="text-sm text-[#5C6B64] leading-relaxed mb-5">{member.bio}</p>
 
                     {/* Specialties */}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {member.specialties.map((specialty) => (
                         <span
                           key={specialty}
-                          className="inline-block px-2.5 py-1 text-xs font-medium bg-white rounded-md text-[#0B1F3B] border border-gray-100"
+                          className="inline-block px-2.5 py-1 text-xs font-medium bg-white rounded-md text-[#0D3B2E] border border-gray-100"
                         >
                           {specialty}
                         </span>
@@ -611,7 +611,7 @@ export default function AboutPage() {
                     {member.linkedin && (
                       <a
                         href={member.linkedin}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7280] hover:text-[#00B8FF] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C6B64] hover:text-[#F5A623] transition-colors"
                         aria-label={`${member.name} on LinkedIn`}
                       >
                         <Linkedin className="w-3.5 h-3.5" />
@@ -628,11 +628,11 @@ export default function AboutPage() {
         {/* ══════════════════════════════════════════════════════════════
             STATS
             ══════════════════════════════════════════════════════════════ */}
-        <section className="py-20 lg:py-28 bg-[#0B1F3B] relative overflow-hidden" aria-labelledby="stats-heading">
+        <section className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden" aria-labelledby="stats-heading">
           {/* Background effects */}
           <div className="absolute inset-0 grid-pattern opacity-40" />
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00B8FF]/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-[#00B8FF]/5 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#F5A623]/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-[#F5A623]/5 rounded-full blur-3xl" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection variant="fadeUp" className="text-center max-w-3xl mx-auto mb-16">
@@ -642,7 +642,7 @@ export default function AboutPage() {
                 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.15] mb-6"
               >
                 Results That{' '}
-                <span className="text-[#00B8FF]">Speak for Themselves</span>
+                <span className="text-[#F5A623]">Speak for Themselves</span>
               </h2>
               <p className="text-lg text-white/50 leading-relaxed">
                 Numbers do not lie. Our track record of delivering transformation is backed by

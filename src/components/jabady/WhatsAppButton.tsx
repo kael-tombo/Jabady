@@ -19,7 +19,7 @@ export default function WhatsAppButton() {
             exit={{ opacity: 0, x: 10, scale: 0.9 }}
             className="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-white rounded-xl shadow-xl shadow-black/10 border border-gray-100"
           >
-            <p className="text-sm font-medium text-[#0B1F3B] whitespace-nowrap">
+            <p className="text-sm font-medium text-[#0D3B2E] whitespace-nowrap">
               Need help? Chat with us
             </p>
             <button

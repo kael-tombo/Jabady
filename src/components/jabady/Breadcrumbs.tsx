@@ -15,7 +15,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
         <li>
           <Link
             href="/"
-            className="flex items-center gap-1 text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+            className="flex items-center gap-1 text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
           >
             <Home className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Home</span>
@@ -27,13 +27,13 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
             <li key={item.href} className="flex items-center gap-1">
               <ChevronRight className="w-3.5 h-3.5 text-[#D1D5DB]" />
               {isLast ? (
-                <span className="text-[#0B1F3B] font-medium" aria-current="page">
+                <span className="text-[#0D3B2E] font-medium" aria-current="page">
                   {item.label}
                 </span>
               ) : (
                 <Link
                   href={item.href}
-                  className="text-[#6B7280] hover:text-[#0B1F3B] transition-colors"
+                  className="text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
                 >
                   {item.label}
                 </Link>
