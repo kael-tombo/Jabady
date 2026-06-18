@@ -118,7 +118,7 @@ export default function ServicesGrid() {
                     <div className="w-11 h-11 rounded-xl bg-[#0D3B2E]/[0.04] flex items-center justify-center group-hover:bg-[#0D3B2E] transition-all duration-300">
                       <Icon className="w-5 h-5 text-[#0D3B2E]/60 group-hover:text-[#F5A623] transition-colors duration-300" />
                     </div>
-                    <span className="text-[10px] font-bold tracking-wider uppercase text-[#F5A623]/50 bg-[#F5A623]/5 px-2 py-1 rounded-md">
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-[#F5A623]/70 bg-[#F5A623]/8 px-2 py-1 rounded-md">
                       {service.tag}
                     </span>
                   </div>

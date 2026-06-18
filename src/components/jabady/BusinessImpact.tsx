@@ -72,12 +72,14 @@ const impacts = [
 ];
 
 function AnimatedCounter({ metric, value, prefix, suffix, shouldAnimate }: { metric: string; value: number; prefix: string; suffix: string; shouldAnimate: boolean }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState<number | null>(null);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
     if (!shouldAnimate || value === 0 || hasAnimated.current) return;
     hasAnimated.current = true;
+    // Start from 0 after a brief delay so the transition is visible
+    setCount(0);
     let start = 0;
     const duration = 2000;
     const increment = value / (duration / 16);
@@ -96,7 +98,10 @@ function AnimatedCounter({ metric, value, prefix, suffix, shouldAnimate }: { met
   // For "Real-time" metric, show the text directly
   if (value === 0) return <span>{metric}</span>;
 
-  // Show the animated number with prefix/suffix
+  // Before animation starts, show the static metric string
+  if (count === null) return <span>{metric}</span>;
+
+  // During/after animation, show prefix + count + suffix
   return (
     <span>
       {prefix}{count}{suffix}

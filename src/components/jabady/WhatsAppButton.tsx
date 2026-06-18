@@ -9,7 +9,7 @@ export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(true);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
       {/* Tooltip */}
       <AnimatePresence>
         {showTooltip && (

@@ -7,7 +7,7 @@ import { JabadyLogoDark } from './JabadyLogo';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0D3B2E] relative overflow-hidden">
+    <footer className="bg-[#0D3B2E] relative overflow-hidden pb-20 sm:pb-6">
       {/* Top gradient line */}
       <div className="h-px bg-gradient-to-r from-transparent via-[#F5A623]/20 to-transparent" />
 
@@ -16,7 +16,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <JabadyLogoDark className="mb-5" />
-            <p className="text-sm text-white/60 leading-relaxed mb-6 max-w-xs">
+            <p className="text-sm text-white/70 leading-relaxed mb-6 max-w-xs">
               AI, Automation & Digital Transformation Consulting. Turning operations into intelligent systems that scale.
             </p>
             <div className="flex gap-2">
@@ -36,7 +36,7 @@ export default function Footer() {
                     className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center hover:bg-[#F5A623]/20 transition-all duration-300 hover:-translate-y-0.5"
                     aria-label={social.label}
                   >
-                    <Icon className="w-4 h-4 text-white/50" />
+                    <Icon className="w-4 h-4 text-white/65" />
                   </a>
                 );
               })}
@@ -45,7 +45,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/60 mb-5">Services</h4>
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/70 mb-5">Services</h4>
             <ul className="space-y-3">
               {[
                 { label: 'AI & Intelligent Systems', href: '/services#ai-systems' },
@@ -56,7 +56,7 @@ export default function Footer() {
                 { label: 'Software Engineering', href: '/services#software-engineering' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/60 hover:text-[#F5A623] transition-colors duration-300">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#F5A623] transition-colors duration-300">
                     {link.label}
                   </Link>
                 </li>
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Solutions */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/60 mb-5">Solutions</h4>
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/70 mb-5">Solutions</h4>
             <ul className="space-y-3">
               {[
                 { label: 'Intelligent Automation', href: '/solutions#intelligent-automation' },
@@ -77,7 +77,7 @@ export default function Footer() {
                 { label: 'Predictive Business Engine', href: '/solutions#predictive-business-engine' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/60 hover:text-[#F5A623] transition-colors duration-300">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#F5A623] transition-colors duration-300">
                     {link.label}
                   </Link>
                 </li>
@@ -87,7 +87,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/60 mb-5">Company</h4>
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/70 mb-5">Company</h4>
             <ul className="space-y-3">
               {[
                 { label: 'About Us', href: '/about' },
@@ -98,7 +98,7 @@ export default function Footer() {
                 { label: 'Contact', href: '/contact' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/60 hover:text-[#F5A623] transition-colors duration-300">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#F5A623] transition-colors duration-300">
                     {link.label}
                   </Link>
                 </li>
@@ -108,22 +108,22 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/60 mb-5">Contact</h4>
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/70 mb-5">Contact</h4>
             <ul className="space-y-3">
               <li>
-                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-sm text-white/60 hover:text-[#F5A623] transition-colors">
+                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-sm text-white/70 hover:text-[#F5A623] transition-colors">
                   <Mail className="w-3.5 h-3.5 flex-shrink-0" />
                   {siteConfig.email}
                 </a>
               </li>
               <li>
-                <a href={siteConfig.phoneHref} className="flex items-center gap-2 text-sm text-white/60 hover:text-[#F5A623] transition-colors">
+                <a href={siteConfig.phoneHref} className="flex items-center gap-2 text-sm text-white/70 hover:text-[#F5A623] transition-colors">
                   <Phone className="w-3.5 h-3.5 flex-shrink-0" />
                   {siteConfig.phone}
                 </a>
               </li>
               <li>
-                <span className="flex items-start gap-2 text-sm text-white/60">
+                <span className="flex items-start gap-2 text-sm text-white/70">
                   <MapPin className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                   {siteConfig.address}
                 </span>
@@ -145,13 +145,13 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/55">
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-xs text-white/45">
-            <a href="/legal/privacy" className="hover:text-white/50 transition-colors">Privacy Policy</a>
-            <a href="/legal/terms" className="hover:text-white/50 transition-colors">Terms of Service</a>
-            <a href="/legal/cookies" className="hover:text-white/50 transition-colors">Cookie Policy</a>
+          <div className="flex items-center gap-6 text-xs text-white/55">
+            <a href="/legal/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
+            <a href="/legal/terms" className="hover:text-white/70 transition-colors">Terms of Service</a>
+            <a href="/legal/cookies" className="hover:text-white/70 transition-colors">Cookie Policy</a>
           </div>
         </div>
       </div>

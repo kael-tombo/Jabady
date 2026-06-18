@@ -35,30 +35,30 @@ function SystemDiagram() {
           <circle cx="310" cy="140" r="44" fill="none" stroke="#F5A623" strokeWidth="2" opacity="0.5"/>
           <circle cx="310" cy="140" r="54" fill="none" stroke="#F5A623" strokeWidth="0.5" opacity="0.15" className="animate-pulse-glow"/>
         </g>
-        <text x="310" y="134" textAnchor="middle" fill="#F5A623" fontSize="13" fontWeight="700" fontFamily="Inter, sans-serif">AI</text>
-        <text x="310" y="150" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="Inter, sans-serif" letterSpacing="1.5">ENGINE</text>
+        <text x="310" y="134" textAnchor="middle" fill="#F5A623" fontSize="13" fontWeight="700" fontFamily="Inter, sans-serif" aria-hidden="true">AI</text>
+        <text x="310" y="150" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="7" fontFamily="Inter, sans-serif" letterSpacing="1.5" aria-hidden="true">ENGINE</text>
         {/* Data Node */}
         <g filter="url(#heroSoftGlow)"><circle cx="150" cy="260" r="34" fill="url(#nodeGrad)"/><circle cx="150" cy="260" r="34" fill="none" stroke="#F5A623" strokeWidth="1.5" opacity="0.35"/></g>
-        <text x="150" y="255" textAnchor="middle" fill="#F5A623" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif">DATA</text>
-        <text x="150" y="269" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="6.5" fontFamily="Inter, sans-serif" letterSpacing="1">PIPELINE</text>
+        <text x="150" y="255" textAnchor="middle" fill="#F5A623" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif" aria-hidden="true">DATA</text>
+        <text x="150" y="269" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="6.5" fontFamily="Inter, sans-serif" letterSpacing="1" aria-hidden="true">PIPELINE</text>
         {/* Automation Node */}
         <g filter="url(#heroSoftGlow)"><circle cx="470" cy="260" r="34" fill="url(#nodeGrad)"/><circle cx="470" cy="260" r="34" fill="none" stroke="#F5A623" strokeWidth="1.5" opacity="0.35"/></g>
-        <text x="470" y="255" textAnchor="middle" fill="#F5A623" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif">AUTO</text>
-        <text x="470" y="269" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="6.5" fontFamily="Inter, sans-serif" letterSpacing="1">WORKFLOW</text>
+        <text x="470" y="255" textAnchor="middle" fill="#F5A623" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif" aria-hidden="true">AUTO</text>
+        <text x="470" y="269" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="6.5" fontFamily="Inter, sans-serif" letterSpacing="1" aria-hidden="true">WORKFLOW</text>
         {/* API Node */}
         <circle cx="310" cy="260" r="20" fill="url(#nodeGrad)" opacity="0.8"/>
         <circle cx="310" cy="260" r="20" fill="none" stroke="rgba(245,166,35,0.25)" strokeWidth="1"/>
-        <text x="310" y="263" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="7" fontWeight="600" fontFamily="Inter, sans-serif">API</text>
+        <text x="310" y="263" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="7" fontWeight="600" fontFamily="Inter, sans-serif" aria-hidden="true">API</text>
         {/* BI Node */}
         <circle cx="210" cy="380" r="28" fill="url(#nodeGrad)" opacity="0.85"/>
         <circle cx="210" cy="380" r="28" fill="none" stroke="#F5A623" strokeWidth="1" opacity="0.25"/>
-        <text x="210" y="377" textAnchor="middle" fill="#F5A623" fontSize="9" fontWeight="500" fontFamily="Inter, sans-serif">BI</text>
-        <text x="210" y="389" textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="6" fontFamily="Inter, sans-serif" letterSpacing="1">ANALYTICS</text>
+        <text x="210" y="377" textAnchor="middle" fill="#F5A623" fontSize="9" fontWeight="500" fontFamily="Inter, sans-serif" aria-hidden="true">BI</text>
+        <text x="210" y="389" textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="6" fontFamily="Inter, sans-serif" letterSpacing="1" aria-hidden="true">ANALYTICS</text>
         {/* SaaS Node */}
         <circle cx="410" cy="380" r="28" fill="url(#nodeGrad)" opacity="0.85"/>
         <circle cx="410" cy="380" r="28" fill="none" stroke="#F5A623" strokeWidth="1" opacity="0.25"/>
-        <text x="410" y="377" textAnchor="middle" fill="#F5A623" fontSize="9" fontWeight="500" fontFamily="Inter, sans-serif">SaaS</text>
-        <text x="410" y="389" textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="6" fontFamily="Inter, sans-serif" letterSpacing="1">PLATFORM</text>
+        <text x="410" y="377" textAnchor="middle" fill="#F5A623" fontSize="9" fontWeight="500" fontFamily="Inter, sans-serif" aria-hidden="true">SaaS</text>
+        <text x="410" y="389" textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="6" fontFamily="Inter, sans-serif" letterSpacing="1" aria-hidden="true">PLATFORM</text>
         {/* Satellites */}
         <circle cx="80" cy="180" r="8" fill="#0D3B2E" opacity="0.4" className="animate-pulse-glow"/>
         <circle cx="540" cy="180" r="8" fill="#0D3B2E" opacity="0.4" className="animate-pulse-glow"/>
@@ -72,7 +72,7 @@ function SystemDiagram() {
         <line x1="310" y1="460" x2="410" y2="380" stroke="rgba(245,166,35,0.05)" strokeWidth="0.5"/>
         {/* Dashboard frame */}
         <rect x="440" y="55" width="150" height="95" rx="8" fill="rgba(13,59,46,0.03)" stroke="rgba(245,166,35,0.08)" strokeWidth="0.5"/>
-        <text x="515" y="75" textAnchor="middle" fill="rgba(245,166,35,0.2)" fontSize="7" fontFamily="Inter, sans-serif" letterSpacing="1">DASHBOARD</text>
+        <text x="515" y="75" textAnchor="middle" fill="rgba(245,166,35,0.2)" fontSize="7" fontFamily="Inter, sans-serif" letterSpacing="1" aria-hidden="true">DASHBOARD</text>
         <rect x="452" y="85" width="42" height="24" rx="4" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5"/>
         <rect x="502" y="85" width="42" height="24" rx="4" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.06)" strokeWidth="0.5"/>
         <rect x="460" y="122" width="8" height="18" rx="2" fill="rgba(245,166,35,0.1)"/>
@@ -100,18 +100,18 @@ function MobileHeroVisual() {
         {/* AI Node */}
         <circle cx="160" cy="50" r="28" fill="url(#mobileNodeGrad)"/>
         <circle cx="160" cy="50" r="28" fill="none" stroke="#F5A623" strokeWidth="1.5" opacity="0.5"/>
-        <text x="160" y="46" textAnchor="middle" fill="#F5A623" fontSize="10" fontWeight="700" fontFamily="Inter, sans-serif">AI</text>
-        <text x="160" y="58" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="5.5" fontFamily="Inter, sans-serif" letterSpacing="1">ENGINE</text>
+        <text x="160" y="46" textAnchor="middle" fill="#F5A623" fontSize="10" fontWeight="700" fontFamily="Inter, sans-serif" aria-hidden="true">AI</text>
+        <text x="160" y="58" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="5.5" fontFamily="Inter, sans-serif" letterSpacing="1" aria-hidden="true">ENGINE</text>
         {/* Data Node */}
         <circle cx="70" cy="120" r="22" fill="url(#mobileNodeGrad)"/>
         <circle cx="70" cy="120" r="22" fill="none" stroke="#F5A623" strokeWidth="1" opacity="0.35"/>
-        <text x="70" y="118" textAnchor="middle" fill="#F5A623" fontSize="8" fontWeight="600" fontFamily="Inter, sans-serif">DATA</text>
-        <text x="70" y="128" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="5" fontFamily="Inter, sans-serif" letterSpacing="0.5">PIPELINE</text>
+        <text x="70" y="118" textAnchor="middle" fill="#F5A623" fontSize="8" fontWeight="600" fontFamily="Inter, sans-serif" aria-hidden="true">DATA</text>
+        <text x="70" y="128" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="5" fontFamily="Inter, sans-serif" letterSpacing="0.5" aria-hidden="true">PIPELINE</text>
         {/* Automation Node */}
         <circle cx="250" cy="120" r="22" fill="url(#mobileNodeGrad)"/>
         <circle cx="250" cy="120" r="22" fill="none" stroke="#F5A623" strokeWidth="1" opacity="0.35"/>
-        <text x="250" y="118" textAnchor="middle" fill="#F5A623" fontSize="8" fontWeight="600" fontFamily="Inter, sans-serif">AUTO</text>
-        <text x="250" y="128" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="5" fontFamily="Inter, sans-serif" letterSpacing="0.5">WORKFLOW</text>
+        <text x="250" y="118" textAnchor="middle" fill="#F5A623" fontSize="8" fontWeight="600" fontFamily="Inter, sans-serif" aria-hidden="true">AUTO</text>
+        <text x="250" y="128" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="5" fontFamily="Inter, sans-serif" letterSpacing="0.5" aria-hidden="true">WORKFLOW</text>
       </svg>
     </div>
   );
@@ -139,7 +139,7 @@ export default function HeroSection() {
           {/* Left - Copy */}
           <div>
             <AnimatedSection variant="fadeUp" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0D3B2E]/[0.04] border border-[#0D3B2E]/[0.08] mb-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0D3B2E]/[0.06] border border-[#0D3B2E]/[0.12] mb-8">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F5A623] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F5A623]" />
@@ -245,8 +245,8 @@ export default function HeroSection() {
         transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
         aria-hidden="true"
       >
-        <span className="text-[10px] font-medium text-[#5C6B64] tracking-widest uppercase">Scroll</span>
-        <div className="w-5 h-8 rounded-full border-2 border-[#5C6B64]/30 flex items-start justify-center pt-1.5">
+        <span className="text-[11px] font-medium text-[#0D3B2E]/50 tracking-widest uppercase">Scroll</span>
+        <div className="w-5 h-8 rounded-full border-2 border-[#0D3B2E]/20 flex items-start justify-center pt-1.5">
           <motion.div
             className="w-1 h-1.5 rounded-full bg-[#F5A623]"
             animate={{ y: [0, 8, 0] }}
