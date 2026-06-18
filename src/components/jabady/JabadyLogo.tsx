@@ -228,7 +228,7 @@ export function JabadyLogoDark({ className = '' }: { className?: string }) {
       </svg>
       <div className="flex flex-col">
         <span className="font-bold text-lg text-white tracking-tight leading-none">Jabady</span>
-        <span className="text-[8px] font-medium text-white/30 tracking-[0.18em] uppercase leading-none mt-0.5">Consulting</span>
+        <span className="text-[8px] font-medium text-white/60 tracking-[0.18em] uppercase leading-none mt-0.5">Consulting</span>
       </div>
     </div>
   );

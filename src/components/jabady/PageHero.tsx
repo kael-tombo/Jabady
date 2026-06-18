@@ -77,7 +77,7 @@ export default function PageHero({
             {description && (
               <p
                 className={`text-base leading-relaxed mb-8 max-w-2xl ${
-                  isDark ? 'text-white/40' : 'text-[#5C6B64]/80'
+                  isDark ? 'text-white/60' : 'text-[#5C6B64]/80'
                 }`}
               >
                 {description}

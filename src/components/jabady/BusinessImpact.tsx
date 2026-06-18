@@ -9,7 +9,8 @@ const impacts = [
   {
     icon: DollarSign,
     metric: '40-70%',
-    suffix: '',
+    prefix: '40-',
+    suffix: '%',
     endValue: 70,
     title: 'Reduce Operational Costs',
     desc: 'Automate repetitive processes and eliminate manual work, dramatically cutting overhead across departments and freeing budget for growth initiatives.',
@@ -17,7 +18,8 @@ const impacts = [
   {
     icon: Ban,
     metric: '90%+',
-    suffix: '',
+    prefix: '',
+    suffix: '%+',
     endValue: 90,
     title: 'Eliminate Manual Repetitive Work',
     desc: 'Free your team from data entry, report generation, follow-ups, and other low-value tasks through intelligent automation that never sleeps.',
@@ -25,6 +27,7 @@ const impacts = [
   {
     icon: Zap,
     metric: '3-5x',
+    prefix: '3-',
     suffix: 'x',
     endValue: 5,
     title: 'Increase Productivity',
@@ -33,6 +36,7 @@ const impacts = [
   {
     icon: Clock,
     metric: 'Real-time',
+    prefix: '',
     suffix: '',
     endValue: 0,
     title: 'Improve Decision Speed',
@@ -41,6 +45,7 @@ const impacts = [
   {
     icon: TrendingUp,
     metric: '10x',
+    prefix: '',
     suffix: 'x',
     endValue: 10,
     title: 'Scale Without Increasing Headcount',
@@ -49,14 +54,16 @@ const impacts = [
   {
     icon: Unlock,
     metric: '100%',
-    suffix: '',
+    prefix: '',
+    suffix: '%',
     endValue: 100,
     title: 'Unlock Hidden Business Efficiency',
     desc: 'Centralized data and process intelligence reveal inefficiencies and opportunities that were previously invisible to leadership and teams.',
   },
   {
     icon: Heart,
-    metric: '+30',
+    metric: '+30 NPS',
+    prefix: '+',
     suffix: ' NPS',
     endValue: 30,
     title: 'Improve Customer Experience',
@@ -64,13 +71,13 @@ const impacts = [
   },
 ];
 
-function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+function AnimatedCounter({ metric, value, prefix, suffix, shouldAnimate }: { metric: string; value: number; prefix: string; suffix: string; shouldAnimate: boolean }) {
   const [count, setCount] = useState(0);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!isInView || value === 0) return;
+    if (!shouldAnimate || value === 0 || hasAnimated.current) return;
+    hasAnimated.current = true;
     let start = 0;
     const duration = 2000;
     const increment = value / (duration / 16);
@@ -84,23 +91,27 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
       }
     }, 16);
     return () => clearInterval(timer);
-  }, [isInView, value]);
+  }, [shouldAnimate, value]);
 
-  if (value === 0) return <span>Real-time</span>;
+  // For "Real-time" metric, show the text directly
+  if (value === 0) return <span>{metric}</span>;
 
+  // Show the animated number with prefix/suffix
   return (
-    <span ref={ref}>
-      {count}{suffix}
+    <span>
+      {prefix}{count}{suffix}
     </span>
   );
 }
 
 export default function BusinessImpact() {
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: true, margin: '-50px' });
   return (
     <section id="impact" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)" }} />
+      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)" }} />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div ref={containerRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Business Impact</SectionLabel>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
@@ -122,7 +133,7 @@ export default function BusinessImpact() {
                       <Icon className="w-5 h-5 text-[#F5A623]" />
                     </div>
                     <span className="text-3xl font-bold text-[#0D3B2E] tracking-tight">
-                      <AnimatedCounter value={item.endValue} suffix={item.suffix} />
+                      <AnimatedCounter metric={item.metric} value={item.endValue} prefix={item.prefix} suffix={item.suffix} shouldAnimate={isInView} />
                     </span>
                   </div>
                   <h3 className="font-semibold text-[#1A2E26] mb-2">{item.title}</h3>

@@ -8,7 +8,7 @@ import Link from 'next/link';
 export default function FAQSection() {
   return (
     <section id="faq" className="py-20 lg:py-28 bg-white relative overflow-hidden" aria-labelledby="faq-heading">
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] -translate-x-1/2 translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.03) 0%, transparent 70%)" }} />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] -translate-x-1/2 translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)" }} />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="text-center mb-14">
@@ -22,14 +22,14 @@ export default function FAQSection() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <Accordion type="single" collapsible className="space-y-4">
+          <Accordion type="single" collapsible className="space-y-3">
             {faqs.map((faq, i) => (
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="bg-white border border-gray-100 rounded-2xl px-6 lg:px-8 data-[state=open]:border-[#F5A623]/20 data-[state=open]:shadow-lg data-[state=open]:shadow-[#F5A623]/5 transition-all duration-300"
+                className="bg-white border border-gray-100 rounded-2xl px-6 lg:px-8 data-[state=open]:border-[#F5A623]/20 data-[state=open]:shadow-lg data-[state=open]:shadow-[#F5A623]/5 hover:border-[#F5A623]/15 hover:shadow-md hover:shadow-[#F5A623]/5 transition-all duration-300"
               >
-                <AccordionTrigger className="text-left text-[15px] lg:text-base font-semibold text-[#0D3B2E] hover:text-[#F5A623] py-5 lg:py-6 transition-colors [&>svg]:text-[#F5A623]">
+                <AccordionTrigger className="text-left text-[15px] lg:text-base font-semibold text-[#0D3B2E] hover:text-[#F5A623] py-5 lg:py-6 transition-colors [&>svg]:text-[#F5A623] hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-[#5C6B64] leading-relaxed pb-6 text-sm lg:text-base">

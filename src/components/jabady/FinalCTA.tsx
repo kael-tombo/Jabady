@@ -9,7 +9,7 @@ export default function FinalCTA() {
     <section className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-20" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: "radial-gradient(circle, rgba(0,184,255,0.06) 0%, transparent 70%)" }} />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: "radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%)" }} />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0D3B2E] via-transparent to-[#0D3B2E]" />
 
       {/* Floating particles */}
@@ -51,7 +51,7 @@ export default function FinalCTA() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <p className="text-lg text-white/50 leading-relaxed mb-10 max-w-2xl mx-auto">
+          <p className="text-lg text-white/70 leading-relaxed mb-10 max-w-2xl mx-auto">
             Book a free consultation and discover how AI and automation can transform your operations. No commitment, no pressure — just expert insight tailored to your business.
           </p>
         </AnimatedSection>

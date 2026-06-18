@@ -1,0 +1,668 @@
+     1→- link "Skip to main content" [ref=e1]
+     2→- banner
+     3→  - link "Jabady Consulting — Home" [ref=e3]
+     4→  - navigation "Main navigation" [ref=e4]
+     5→    - link "About" [ref=e35]
+     6→    - link "Services" [ref=e36]
+     7→    - link "Industries" [ref=e37]
+     8→    - link "Solutions" [ref=e38]
+     9→    - link "Case Studies" [ref=e39]
+    10→    - link "Resources" [ref=e40]
+    11→    - link "Blog" [ref=e41]
+    12→    - link "Contact" [ref=e42]
+    13→  - link "Call us at +1 (234) 567-890" [ref=e5]
+    14→  - link "Book Consultation" [ref=e6]
+    15→- main
+    16→  - region "Build Intelligent Systems That Automate Your Business" [ref=e21]
+    17→    - generic
+    18→      - generic
+    19→        - StaticText "AI · AUTOMATION · DIGITAL TRANSFORMATION"
+    20→      - heading "Build Intelligent Systems That Automate Your Business" [level=1, ref=e163]
+    21→        - StaticText "Build Intelligent Systems ThatAutomate"
+    22→        - StaticText "Your Business"
+    23→      - paragraph
+    24→        - StaticText "We help companies transform operations using AI, automation, data, and modern software systems. From manual workflows to intelligent ecosystems that scale."
+    25→      - link "Book a Free Consultation" [ref=e164]
+    26→      - link "Explore Services" [ref=e165]
+    27→      - StaticText "Free Consultation"
+    28→      - StaticText "End-to-End Delivery"
+    29→      - StaticText "Enterprise Grade"
+    30→      - image "Intelligent business system diagram showing AI, Data, Automation, Analytics, and SaaS nodes connected in a network"
+    31→        - SvgRoot
+    32→      - paragraph
+    33→        - StaticText "50+"
+    34→      - paragraph
+    35→        - StaticText "Businesses Served"
+    36→      - paragraph
+    37→        - StaticText "200+"
+    38→      - paragraph
+    39→        - StaticText "Automations Deployed"
+    40→      - paragraph
+    41→        - StaticText "65%"
+    42→      - paragraph
+    43→        - StaticText "Avg Cost Reduction"
+    44→      - paragraph
+    45→        - StaticText "120+"
+    46→      - paragraph
+    47→        - StaticText "Projects Delivered"
+    48→  - generic
+    49→    - StaticText "AI & Automation Specialists"
+    50→    - StaticText "End-to-End Digital Transformation"
+    51→    - StaticText "Multi-Industry Expertise"
+    52→    - StaticText "Enterprise-Grade Systems"
+    53→    - StaticText "SME Growth Focus"
+    54→    - StaticText "AI & Automation Specialists"
+    55→    - StaticText "End-to-End Digital Transformation"
+    56→    - StaticText "Multi-Industry Expertise"
+    57→    - StaticText "Enterprise-Grade Systems"
+    58→    - StaticText "SME Growth Focus"
+    59→  - generic
+    60→    - generic
+    61→      - generic
+    62→        - StaticText "THE PROBLEM"
+    63→      - heading "Your Business Is Running Too Manually" [level=2, ref=e166]
+    64→      - paragraph
+    65→        - StaticText "Most growing businesses operate with fragmented systems, manual workflows, and disconnected data. This creates inefficiency, errors, and missed opportunities at every level of the organization — silently draining revenue and growth potential."
+    66→      - generic
+    67→        - generic
+    68→          - heading "Too many repetitive tasks" [level=3, ref=e240]
+    69→      - generic
+    70→        - generic
+    71→          - heading "Disconnected tools & systems" [level=3, ref=e241]
+    72→      - generic
+    73→        - generic
+    74→          - heading "Slow decision-making" [level=3, ref=e242]
+    75→      - generic
+    76→        - generic
+    77→          - heading "Lack of automation" [level=3, ref=e243]
+    78→      - generic
+    79→        - generic
+    80→          - heading "No centralized data visibility" [level=3, ref=e244]
+    81→  - generic
+    82→    - generic
+    83→      - generic
+    84→        - StaticText "OUR APPROACH"
+    85→      - heading "We Turn Operations Into Intelligent Systems" [level=2, ref=e167]
+    86→      - paragraph
+    87→        - StaticText "We design integrated digital ecosystems that connect every layer of your business — from people and processes to data, systems, and customers — creating a unified, intelligent operation that scales effortlessly."
+    88→      - generic
+    89→        - heading "People" [level=3, ref=e218]
+    90→        - paragraph
+    91→        - generic
+    92→      - generic
+    93→        - heading "Processes" [level=3, ref=e219]
+    94→        - paragraph
+    95→        - generic
+    96→      - generic
+    97→        - heading "Data" [level=3, ref=e220]
+    98→        - paragraph
+    99→        - generic
+   100→      - generic
+   101→        - heading "Systems" [level=3, ref=e221]
+   102→        - paragraph
+   103→        - generic
+   104→      - generic
+   105→        - heading "Customers" [level=3, ref=e222]
+   106→        - paragraph
+   107→      - generic
+   108→        - generic
+   109→  - generic
+   110→    - generic
+   111→      - generic
+   112→        - StaticText "CORE SERVICES"
+   113→      - heading "12 Domains of Digital Transformation" [level=2, ref=e43]
+   114→      - paragraph
+   115→        - StaticText "From AI strategy to infrastructure, we cover every dimension of your digital transformation journey. Each service is designed to integrate seamlessly with your existing operations and deliver measurable business outcomes."
+   116→      - link "AI AI & Intelligent Systems Design and deploy AI systems that automate decisions, predict outcomes, and enhance operations across your business. Learn more" [ref=e44]
+   117→        - StaticText "AI"
+   118→        - heading "AI & Intelligent Systems" [level=3, ref=e168]
+   119→        - paragraph
+   120→        - StaticText "Learn more"
+   121→      - link "ML Machine Learning & Predictive Analytics Build predictive models that forecast trends, identify risks, and uncover hidden opportunities in your data. Learn more" [ref=e45]
+   122→        - StaticText "ML"
+   123→        - heading "Machine Learning & Predictive Analytics" [level=3, ref=e169]
+   124→        - paragraph
+   125→        - StaticText "Learn more"
+   126→      - link "GENAI Generative AI & LLM Systems Implement custom GPT-powered assistants, content generators, and AI copilots tailored to your business workflows. Learn more" [ref=e46]
+   127→        - StaticText "GENAI"
+   128→        - heading "Generative AI & LLM Systems" [level=3, ref=e170]
+   129→        - paragraph
+   130→        - StaticText "Learn more"
+   131→      - link "DATA Data Engineering & Architecture Design robust data pipelines, warehouses, and architectures that make your data accessible, clean, and actionable. Learn more" [ref=e47]
+   132→        - StaticText "DATA"
+   133→        - heading "Data Engineering & Architecture" [level=3, ref=e171]
+   134→        - paragraph
+   135→        - StaticText "Learn more"
+   136→      - link "BI Business Intelligence & Analytics Create dashboards and reporting systems that turn raw data into real-time business insights and decisions. Learn more" [ref=e48]
+   137→        - StaticText "BI"
+   138→        - heading "Business Intelligence & Analytics" [level=3, ref=e172]
+   139→        - paragraph
+   140→        - StaticText "Learn more"
+   141→      - link "SAAS Software Engineering & SaaS Platforms Build custom software, web apps, and SaaS platforms designed to scale with your business growth. Learn more" [ref=e49]
+   142→        - StaticText "SAAS"
+   143→        - heading "Software Engineering & SaaS Platforms" [level=3, ref=e173]
+   144→        - paragraph
+   145→        - StaticText "Learn more"
+   146→      - link "DEVOPS Cloud & DevOps Infrastructure Architect and manage cloud infrastructure with CI/CD pipelines, monitoring, and auto-scaling capabilities. Learn more" [ref=e50]
+   147→        - StaticText "DEVOPS"
+   148→        - heading "Cloud & DevOps Infrastructure" [level=3, ref=e174]
+   149→        - paragraph
+   150→        - StaticText "Learn more"
+   151→      - link "AUTO Automation & Workflow Engineering Automate repetitive tasks and design intelligent workflows that eliminate bottlenecks and save time. Learn more" [ref=e51]
+   152→        - StaticText "AUTO"
+   153→        - heading "Automation & Workflow Engineering" [level=3, ref=e175]
+   154→        - paragraph
+   155→        - StaticText "Learn more"
+   156→      - link "CRM CRM & Sales Systems Implement and optimize CRM platforms with automated pipelines, lead scoring, and sales intelligence. Learn more" [ref=e52]
+   157→        - StaticText "CRM"
+   158→        - heading "CRM & Sales Systems" [level=3, ref=e176]
+   159→        - paragraph
+   160→        - StaticText "Learn more"
+   161→      - link "MKTG Digital Marketing Automation Build automated marketing systems for lead generation, nurturing, and conversion across all channels. Learn more" [ref=e53]
+   162→        - StaticText "MKTG"
+   163→        - heading "Digital Marketing Automation" [level=3, ref=e177]
+   164→        - paragraph
+   165→        - StaticText "Learn more"
+   166→      - link "HR/FN HR & Finance Systems Digitization Digitize and automate HR processes, payroll, finance workflows, and compliance reporting systems. Learn more" [ref=e54]
+   167→        - StaticText "HR/FN"
+   168→        - heading "HR & Finance Systems Digitization" [level=3, ref=e178]
+   169→        - paragraph
+   170→        - StaticText "Learn more"
+   171→      - link "IND Industry-Specific Solutions Custom solutions tailored to the unique challenges and opportunities of your specific industry vertical. Learn more" [ref=e55]
+   172→        - StaticText "IND"
+   173→        - heading "Industry-Specific Solutions" [level=3, ref=e179]
+   174→        - paragraph
+   175→        - StaticText "Learn more"
+   176→  - generic
+   177→    - generic
+   178→      - generic
+   179→        - StaticText "AUTOMATION"
+   180→      - heading "From Manual Work to Fully Automated Systems" [level=2, ref=e56]
+   181→      - paragraph
+   182→        - StaticText "Every repetitive task in your business is an opportunity for automation. We design systems that work around the clock, so your team can focus on strategy, creativity, and growth instead of manual execution."
+   183→      - heading "WhatsApp / Messenger Automation" [level=3, ref=e57]
+   184→      - paragraph
+   185→        - StaticText "Automated conversations, lead qualification, and customer support running 24/7 on messaging platforms — so you never miss an inquiry."
+   186→      - StaticText "Customer Message"
+   187→      - StaticText "Auto-Response + Lead Tag"
+   188→      - heading "Facebook & Instagram Lead Capture" [level=3, ref=e58]
+   189→      - paragraph
+   190→        - StaticText "Automatically capture leads from social media ads, DMs, and comments directly into your CRM with instant follow-up triggers."
+   191→      - StaticText "Social Lead"
+   192→      - StaticText "CRM Entry + Nurture"
+   193→      - heading "AI Chatbot Customer Support" [level=3, ref=e59]
+   194→      - paragraph
+   195→        - StaticText "Intelligent chatbots that resolve customer queries, escalate complex issues, and learn from every interaction to continuously improve."
+   196→      - StaticText "Support Request"
+   197→      - StaticText "Resolved or Escalated"
+   198→      - heading "CRM Auto-Updating Pipelines" [level=3, ref=e60]
+   199→      - paragraph
+   200→        - StaticText "Deals, contacts, and activities update automatically based on customer interactions and behaviors — no manual data entry required."
+   201→      - StaticText "Customer Action"
+   202→      - StaticText "Pipeline Update"
+   203→      - heading "Sales Funnel Automation" [level=3, ref=e61]
+   204→      - paragraph
+   205→        - StaticText "Automated lead scoring, nurturing sequences, and handoff workflows from marketing to sales teams — converting more leads with less effort."
+   206→      - StaticText "New Lead"
+   207→      - StaticText "Qualified Opportunity"
+   208→      - heading "Auto Reporting Dashboards" [level=3, ref=e62]
+   209→      - paragraph
+   210→        - StaticText "Real-time dashboards that compile data from all sources, generate reports, and alert on anomalies automatically — zero manual reporting."
+   211→      - StaticText "Raw Data"
+   212→      - StaticText "Live Dashboard"
+   213→  - generic
+   214→    - generic
+   215→      - generic
+   216→        - StaticText "AI POWER"
+   217→      - heading "AI-Powered Business Intelligence" [level=2, ref=e63]
+   218→      - paragraph
+   219→        - StaticText "We don't just implement AI tools — we engineer intelligent systems that learn, adapt, and continuously improve your business operations. Every AI capability is designed for real business impact, not just technical novelty."
+   220→      - generic
+   221→        - generic
+   222→          - heading "AI Copilots for Teams" [level=3, ref=e223]
+   223→      - generic
+   224→        - generic
+   225→          - heading "Predictive Business Models" [level=3, ref=e224]
+   226→      - generic
+   227→        - generic
+   228→          - heading "Decision Automation Systems" [level=3, ref=e225]
+   229→      - generic
+   230→        - generic
+   231→          - heading "Generative AI Assistants" [level=3, ref=e226]
+   232→      - generic
+   233→        - generic
+   234→          - heading "Document Intelligence Systems" [level=3, ref=e227]
+   235→      - generic
+   236→        - generic
+   237→          - heading "Autonomous AI Agents" [level=3, ref=e228]
+   238→      - StaticText "PROCESSING INTELLIGENCE"
+   239→  - generic
+   240→    - StaticText "SOLUTIONS"
+   241→  - heading "Complete Transformation Solutions" [level=2, ref=e64]
+   242→    - StaticText "Complete Transformation Solutions"
+   243→  - paragraph
+   244→    - StaticText "End-to-end transformation systems — not just consulting, but fully engineered solutions that deliver measurable results from day one."
+   245→  - StaticText "AUTOMATION"
+   246→  - heading "Intelligent Automation Platform" [level=3, ref=e65]
+   247→  - paragraph
+   248→    - StaticText "End-to-end automation that connects all your tools, eliminates manual work, and runs your operations on autopilot — from lead capture to invoice processing."
+   249→  - StaticText "90% reduction in manual tasks"
+   250→  - StaticText "3-5x faster process execution"
+   251→  - link "Learn more" [ref=e66]
+   252→  - StaticText "AI"
+   253→  - heading "AI Customer Engine" [level=3, ref=e67]
+   254→  - paragraph
+   255→    - StaticText "An AI-powered customer acquisition and service system that captures leads, qualifies prospects, and provides instant support across every channel — simultaneously."
+   256→  - StaticText "80% of queries resolved by AI"
+   257→  - StaticText "5x faster lead response"
+   258→  - link "Learn more" [ref=e68]
+   259→  - StaticText "DATA"
+   260→  - heading "Data Intelligence Hub" [level=3, ref=e69]
+   261→  - paragraph
+   262→    - StaticText "A centralized data platform that unifies all your data sources, generates real-time insights, and powers predictive analytics for strategic decision-making."
+   263→  - StaticText "100% data visibility"
+   264→  - StaticText "Real-time decision intelligence"
+   265→  - link "Learn more" [ref=e70]
+   266→  - link "View All Solutions" [ref=e180]
+   267→  - generic
+   268→    - generic
+   269→      - generic
+   270→        - StaticText "TESTIMONIALS"
+   271→      - heading "Trusted by Growing Businesses" [level=2, ref=e181]
+   272→      - paragraph
+   273→        - StaticText "Real results from real clients. Our partners see measurable impact within weeks, not months."
+   274→      - blockquote
+   275→        - StaticText "“We went from manual lead tracking in spreadsheets to a fully automated sales pipeline. Our conversion rate tripled and our sales team finally focuses on closing, not data entry.”"
+   276→      - paragraph
+   277→        - StaticText "Amara Johnson"
+   278→      - paragraph
+   279→        - StaticText "VP Sales, PropertyHub"
+   280→      - StaticText "Real Estate"
+   281→      - button "Go to testimonial 1" [ref=e182]
+   282→      - button "Go to testimonial 2" [ref=e183]
+   283→      - button "Go to testimonial 3" [ref=e184]
+   284→      - button "Go to testimonial 4" [ref=e185]
+   285→  - generic
+   286→    - generic
+   287→      - generic
+   288→        - StaticText "INDUSTRIES"
+   289→      - heading "Built for Every Industry" [level=2, ref=e71]
+   290→      - paragraph
+   291→        - StaticText "Our solutions are industry-aware. We understand the unique challenges, regulations, and opportunities in each sector — and tailor our systems to deliver maximum impact where it matters most."
+   292→      - link "E-commerce Automated storefronts, inventory management, and customer journey optimization" [ref=e72]
+   293→        - heading "E-commerce" [level=3, ref=e186]
+   294→        - paragraph
+   295→      - link "Real Estate Lead management, property matching algorithms, and deal flow automation" [ref=e73]
+   296→        - heading "Real Estate" [level=3, ref=e187]
+   297→        - paragraph
+   298→      - link "Healthcare Patient workflow automation, data compliance, and operational intelligence" [ref=e74]
+   299→        - heading "Healthcare" [level=3, ref=e188]
+   300→        - paragraph
+   301→      - link "Education Learning platforms, student management systems, and enrollment analytics" [ref=e75]
+   302→        - heading "Education" [level=3, ref=e189]
+   303→        - paragraph
+   304→      - link "Finance Risk modeling, compliance automation, and real-time reporting systems" [ref=e76]
+   305→        - heading "Finance" [level=3, ref=e190]
+   306→        - paragraph
+   307→      - link "Logistics & Supply Chain Route optimization, real-time tracking, and warehouse automation" [ref=e77]
+   308→        - heading "Logistics & Supply Chain" [level=3, ref=e191]
+   309→        - paragraph
+   310→      - link "SMEs & Local Businesses End-to-end digital operations and growth automation systems" [ref=e78]
+   311→        - heading "SMEs & Local Businesses" [level=3, ref=e192]
+   312→        - paragraph
+   313→      - link "Digital Entrepreneurs Scalable platforms, automated funnels, and AI-powered growth engines" [ref=e79]
+   314→        - heading "Digital Entrepreneurs" [level=3, ref=e193]
+   315→        - paragraph
+   316→  - generic
+   317→    - generic
+   318→      - generic
+   319→        - StaticText "OUR PROCESS"
+   320→      - heading "How We Work" [level=2, ref=e80]
+   321→      - paragraph
+   322→        - StaticText "A proven, structured methodology that transforms your operations from discovery to deployment — with continuous optimization built in from day one."
+   323→      - generic
+   324→        - generic
+   325→          - heading "Discovery & Business Audit" [level=3, ref=e229]
+   326→        - generic
+   327→          - heading "System Architecture Design" [level=3, ref=e230]
+   328→        - generic
+   329→          - heading "Development & Integration" [level=3, ref=e231]
+   330→        - generic
+   331→          - heading "Automation Deployment" [level=3, ref=e232]
+   332→        - generic
+   333→          - heading "Optimization & Scaling" [level=3, ref=e233]
+   334→  - generic
+   335→    - generic
+   336→      - generic
+   337→        - StaticText "BUSINESS IMPACT"
+   338→      - heading "Measurable Results That Matter" [level=2, ref=e81]
+   339→      - paragraph
+   340→        - StaticText "Our transformations deliver tangible, quantifiable business outcomes. Every system we build is measured against real-world impact metrics — not just technical performance, but bottom-line results."
+   341→      - generic
+   342→        - StaticText "0"
+   343→        - heading "Reduce Operational Costs" [level=3, ref=e194]
+   344→        - paragraph
+   345→      - generic
+   346→        - StaticText "0"
+   347→        - heading "Eliminate Manual Repetitive Work" [level=3, ref=e195]
+   348→        - paragraph
+   349→      - generic
+   350→        - StaticText "0"
+   351→        - StaticText "x"
+   352→        - heading "Increase Productivity" [level=3, ref=e196]
+   353→        - paragraph
+   354→      - generic
+   355→        - StaticText "Real-time"
+   356→        - heading "Improve Decision Speed" [level=3, ref=e197]
+   357→        - paragraph
+   358→      - generic
+   359→        - StaticText "0"
+   360→        - StaticText "x"
+   361→        - heading "Scale Without Increasing Headcount" [level=3, ref=e198]
+   362→        - paragraph
+   363→      - generic
+   364→        - StaticText "0"
+   365→        - heading "Unlock Hidden Business Efficiency" [level=3, ref=e199]
+   366→        - paragraph
+   367→      - generic
+   368→        - StaticText "0"
+   369→        - StaticText " NPS"
+   370→        - heading "Improve Customer Experience" [level=3, ref=e200]
+   371→        - paragraph
+   372→  - generic
+   373→    - StaticText "WHY JABADY"
+   374→  - heading "Your Transformation Partner" [level=2, ref=e22]
+   375→    - StaticText "Your Transformation Partner"
+   376→  - paragraph
+   377→    - StaticText "We combine the strategic depth of McKinsey with the technical execution of a world-class engineering team. Not just advice — real, working systems."
+   378→  - heading "Strategy + Technology + Execution" [level=3, ref=e23]
+   379→  - paragraph
+   380→    - StaticText "We don't just advise — we architect, build, deploy, and optimize. Every engagement delivers working systems, not just slide decks and recommendations that gather dust on shelves."
+   381→  - heading "Not an Agency. Not Freelancers." [level=3, ref=e24]
+   382→  - paragraph
+   383→    - StaticText "We are a transformation partner with a dedicated team of AI specialists, automation architects, data engineers, and software developers who collaborate to deliver integrated solutions."
+   384→  - heading "Speed to Value" [level=3, ref=e25]
+   385→  - paragraph
+   386→    - StaticText "Our 5-phase methodology delivers measurable results in weeks, not months. Most clients see ROI within the first 1-3 months, with full transformation completed in 4-10 weeks."
+   387→  - heading "Proven at Scale" [level=3, ref=e26]
+   388→  - paragraph
+   389→    - StaticText "50+ businesses transformed, 200+ automations deployed, 40-70% cost reductions delivered. Our track record speaks for itself — every project is designed for measurable outcomes."
+   390→  - generic
+   391→    - generic
+   392→      - generic
+   393→        - StaticText "CASE STUDIES"
+   394→      - heading "Real Transformations, Real Results" [level=2, ref=e201]
+   395→      - paragraph
+   396→        - StaticText "Every engagement is a story of transformation. Here are examples of how we have helped businesses move from manual chaos to automated intelligence — with measurable outcomes."
+   397→      - generic
+   398→        - heading "SME Automation Transformation" [level=3, ref=e234]
+   399→        - paragraph
+   400→        - paragraph
+   401→        - StaticText "CHALLENGE"
+   402→        - paragraph
+   403→        - StaticText "SOLUTION"
+   404→        - paragraph
+   405→        - StaticText "RESULT"
+   406→        - paragraph
+   407→        - StaticText "Automation"
+   408→        - StaticText "CRM Integration"
+   409→        - StaticText "Reporting"
+   410→      - generic
+   411→        - heading "CRM + Sales Automation System" [level=3, ref=e235]
+   412→        - paragraph
+   413→        - paragraph
+   414→        - StaticText "CHALLENGE"
+   415→        - paragraph
+   416→        - StaticText "SOLUTION"
+   417→        - paragraph
+   418→        - StaticText "RESULT"
+   419→        - paragraph
+   420→        - StaticText "Sales Automation"
+   421→        - StaticText "CRM"
+   422→        - StaticText "Lead Scoring"
+   423→      - generic
+   424→        - heading "AI Chatbot Deployment" [level=3, ref=e236]
+   425→        - paragraph
+   426→        - paragraph
+   427→        - StaticText "CHALLENGE"
+   428→        - paragraph
+   429→        - StaticText "SOLUTION"
+   430→        - paragraph
+   431→        - StaticText "RESULT"
+   432→        - paragraph
+   433→        - StaticText "AI Chatbot"
+   434→        - StaticText "Customer Support"
+   435→        - StaticText "NLP"
+   436→      - generic
+   437→        - heading "Social Media Lead Automation" [level=3, ref=e237]
+   438→        - paragraph
+   439→        - paragraph
+   440→        - StaticText "CHALLENGE"
+   441→        - paragraph
+   442→        - StaticText "SOLUTION"
+   443→        - paragraph
+   444→        - StaticText "RESULT"
+   445→        - paragraph
+   446→        - StaticText "Social Automation"
+   447→        - StaticText "Lead Capture"
+   448→        - StaticText "WhatsApp"
+   449→      - link "View All Case Studies" [ref=e238]
+   450→  - generic
+   451→    - generic
+   452→      - generic
+   453→        - StaticText "ROI CALCULATOR"
+   454→      - heading "Calculate Your Automation ROI" [level=2, ref=e82]
+   455→        - StaticText "Calculate Your Automation ROI"
+   456→      - paragraph
+   457→        - StaticText "See how much your business could save with AI-powered automation. Enter your numbers below for a personalized ROI projection."
+   458→      - heading "Your Business Parameters" [level=3, ref=e83]
+   459→      - LabelText
+   460→        - StaticText "Number of Employees"
+   461→        - StaticText "25"
+   462→      - slider "Number of Employees 25" [ref=e84]: 25
+   463→      - StaticText "5"
+   464→      - StaticText "500"
+   465→      - LabelText
+   466→        - StaticText "Average Annual Salary (USD)"
+   467→        - StaticText "$"
+   468→        - StaticText "50,000"
+   469→      - slider "Average Annual Salary (USD) $50,000" [ref=e85]: 50000
+   470→      - StaticText "$20K"
+   471→      - StaticText "$200K"
+   472→      - LabelText
+   473→        - StaticText "Manual Hours Per Employee / Week"
+   474→        - StaticText "12"
+   475→        - StaticText " hrs"
+   476→      - slider "Manual Hours Per Employee / Week 12 hrs" [ref=e86]: 12
+   477→      - StaticText "2 hrs"
+   478→      - StaticText "40 hrs"
+   479→      - LabelText
+   480→        - StaticText "Current Monthly Tool Costs (USD)"
+   481→        - StaticText "$"
+   482→        - StaticText "2,000"
+   483→      - slider "Current Monthly Tool Costs (USD) $2,000" [ref=e87]: 2000
+   484→      - StaticText "$0"
+   485→      - StaticText "$20K"
+   486→      - LabelText
+   487→        - StaticText "Current Error Rate (%)"
+   488→        - StaticText "10"
+   489→        - StaticText "%"
+   490→      - slider "Current Error Rate (%) 10%" [ref=e88]: 10
+   491→      - StaticText "1%"
+   492→      - StaticText "30%"
+   493→      - button "Calculate ROI" [ref=e89]
+   494→      - button "Reset calculator" [ref=e90]
+   495→      - generic
+   496→        - generic
+   497→          - heading "Your Projected Results" [level=3, ref=e239]
+   498→  - generic
+   499→    - generic
+   500→      - generic
+   501→      - heading "Automation Opportunity Scanner" [level=2, ref=e91]
+   502→      - paragraph
+   503→      - heading "1. What industry are you in?" [level=3, ref=e92]
+   504→      - button "E-Commerce" [ref=e93]
+   505→      - button "Real Estate" [ref=e94]
+   506→      - button "Healthcare" [ref=e95]
+   507→      - button "Education" [ref=e96]
+   508→      - button "Finance" [ref=e97]
+   509→      - button "Logistics" [ref=e98]
+   510→      - button "Retail" [ref=e99]
+   511→      - button "Manufacturing" [ref=e100]
+   512→      - button "Hospitality" [ref=e101]
+   513→      - button "NGO" [ref=e102]
+   514→      - button "Other" [ref=e103]
+   515→      - heading "2. How large is your team?" [level=3, ref=e104]
+   516→      - button "1-10 employees" [ref=e105]
+   517→      - button "11-50 employees" [ref=e106]
+   518→      - button "51-200 employees" [ref=e107]
+   519→      - button "200+ employees" [ref=e108]
+   520→      - heading "3. How automated are you currently?" [level=3, ref=e109]
+   521→      - button "No automation yet Everything is manual" [ref=e110]
+   522→      - button "Some automation A few workflows automated" [ref=e111]
+   523→      - button "Moderately automated Several key processes automated" [ref=e112]
+   524→      - heading "4. Which processes are currently manual?" [level=3, ref=e113]
+   525→      - paragraph
+   526→      - button "Lead Capture & Management Sales" [ref=e114]
+   527→      - button "Customer Support Service" [ref=e115]
+   528→      - button "Invoicing & Billing Finance" [ref=e116]
+   529→      - button "Reporting & Analytics Operations" [ref=e117]
+   530→      - button "Email Communication Marketing" [ref=e118]
+   531→      - button "Social Media Management Marketing" [ref=e119]
+   532→      - button "Data Entry & Transfer Operations" [ref=e120]
+   533→      - button "Scheduling & Appointments Operations" [ref=e121]
+   534→      - button "Client/Employee Onboarding HR" [ref=e122]
+   535→      - button "Inventory Management Operations" [ref=e123]
+   536→      - button "CRM Data Updates Sales" [ref=e124]
+   537→      - button "Document Processing Operations" [ref=e125]
+   538→      - button "Payroll & HR Admin Finance" [ref=e126]
+   539→      - button "Compliance & Audit Legal" [ref=e127]
+   540→      - button "Project Management Operations" [ref=e128]
+   541→      - StaticText "0"
+   542→      - StaticText " process"
+   543→      - StaticText "es"
+   544→      - StaticText " selected"
+   545→      - button "Scan for Opportunities" [disabled, ref=e129]
+   546→  - generic
+   547→    - generic
+   548→      - StaticText "FREE ASSESSMENT"
+   549→    - heading "Digital Maturity Assessment" [level=2, ref=e130]
+   550→      - StaticText "Digital Maturity Assessment"
+   551→    - paragraph
+   552→      - StaticText "Answer 8 quick questions to discover your organization's digital maturity level and receive personalized recommendations."
+   553→    - StaticText "Question "
+   554→    - StaticText "1"
+   555→    - StaticText " of "
+   556→    - StaticText "8"
+   557→    - StaticText "Data"
+   558→    - heading "How centralized is your business data?" [level=3, ref=e131]
+   559→    - generic
+   560→      - button "Spread across spreadsheets and inboxes" [ref=e202]
+   561→      - button "Some data in systems, some manual" [ref=e203]
+   562→      - button "Most data in centralized systems" [ref=e204]
+   563→      - button "Unified data warehouse with real-time access" [ref=e205]
+   564→    - button "← Previous" [disabled, ref=e132]
+   565→    - StaticText "0"
+   566→    - StaticText " / "
+   567→    - StaticText "8"
+   568→    - StaticText " answered"
+   569→  - region "Frequently Asked Questions" [ref=e7]
+   570→    - generic
+   571→      - generic
+   572→      - heading "Frequently Asked Questions" [level=2, ref=e133]
+   573→      - paragraph
+   574→      - heading "What types of businesses do you work with?" [level=3, ref=e134]
+   575→        - button "What types of businesses do you work with?" [expanded=false, ref=e206]
+   576→      - heading "How long does a typical automation project take?" [level=3, ref=e135]
+   577→        - button "How long does a typical automation project take?" [expanded=false, ref=e207]
+   578→      - heading "Do you offer ongoing support after project completion?" [level=3, ref=e136]
+   579→        - button "Do you offer ongoing support after project completion?" [expanded=false, ref=e208]
+   580→      - heading "What is the typical ROI we can expect?" [level=3, ref=e137]
+   581→        - button "What is the typical ROI we can expect?" [expanded=false, ref=e209]
+   582→      - heading "Can you integrate with our existing tools and systems?" [level=3, ref=e138]
+   583→        - button "Can you integrate with our existing tools and systems?" [expanded=false, ref=e210]
+   584→      - heading "How do you ensure data security and compliance?" [level=3, ref=e139]
+   585→        - button "How do you ensure data security and compliance?" [expanded=false, ref=e211]
+   586→      - heading "What makes Jabady different from other consulting firms?" [level=3, ref=e140]
+   587→        - button "What makes Jabady different from other consulting firms?" [expanded=false, ref=e212]
+   588→      - heading "Do you work with companies outside Kenya?" [level=3, ref=e141]
+   589→        - button "Do you work with companies outside Kenya?" [expanded=false, ref=e213]
+   590→      - link "Ask Us Anything" [ref=e142]
+   591→  - generic
+   592→  - heading "Dive Deeper" [level=2, ref=e27]
+   593→  - link "About Us Our story, team & values" [ref=e28]
+   594→  - link "Services 11 service categories" [ref=e29]
+   595→  - link "Industries 10 industry verticals" [ref=e30]
+   596→  - link "Solutions 6 transformation solutions" [ref=e31]
+   597→  - link "Case Studies Real results & impact" [ref=e32]
+   598→  - link "Resources Guides, tools & templates" [ref=e33]
+   599→  - generic
+   600→    - heading "Ready to Transform Your Business?" [level=2, ref=e214]
+   601→    - link "Book Free Consultation" [ref=e215]
+   602→    - link "View Our Services" [ref=e216]
+   603→- contentinfo
+   604→  - StaticText "Jabady"
+   605→  - StaticText "CONSULTING"
+   606→  - paragraph
+   607→    - StaticText "AI, Automation & Digital Transformation Consulting. Turning operations into intelligent systems that scale."
+   608→  - link "LinkedIn" [ref=e8]
+   609→  - link "Facebook" [ref=e9]
+   610→  - link "Instagram" [ref=e10]
+   611→  - link "WhatsApp" [ref=e11]
+   612→  - heading "SERVICES" [level=4, ref=e12]
+   613→  - list
+   614→    - listitem [level=1]
+   615→      - link "AI & Intelligent Systems" [ref=e143]
+   616→    - listitem [level=1]
+   617→      - link "Generative AI" [ref=e144]
+   618→    - listitem [level=1]
+   619→      - link "Machine Learning" [ref=e145]
+   620→    - listitem [level=1]
+   621→      - link "Data Engineering" [ref=e146]
+   622→    - listitem [level=1]
+   623→      - link "Business Intelligence" [ref=e147]
+   624→    - listitem [level=1]
+   625→      - link "Software Engineering" [ref=e148]
+   626→  - heading "SOLUTIONS" [level=4, ref=e13]
+   627→  - list
+   628→    - listitem [level=1]
+   629→      - link "Intelligent Automation" [ref=e149]
+   630→    - listitem [level=1]
+   631→      - link "AI Customer Engine" [ref=e150]
+   632→    - listitem [level=1]
+   633→      - link "Data Intelligence Hub" [ref=e151]
+   634→    - listitem [level=1]
+   635→      - link "Digital Operations" [ref=e152]
+   636→    - listitem [level=1]
+   637→      - link "Social Revenue System" [ref=e153]
+   638→    - listitem [level=1]
+   639→      - link "Predictive Business Engine" [ref=e154]
+   640→  - heading "COMPANY" [level=4, ref=e14]
+   641→  - list
+   642→    - listitem [level=1]
+   643→      - link "About Us" [ref=e155]
+   644→    - listitem [level=1]
+   645→      - link "Case Studies" [ref=e156]
+   646→    - listitem [level=1]
+   647→      - link "Blog" [ref=e157]
+   648→    - listitem [level=1]
+   649→      - link "Resources" [ref=e158]
+   650→    - listitem [level=1]
+   651→      - link "Careers" [ref=e159]
+   652→    - listitem [level=1]
+   653→      - link "Contact" [ref=e160]
+   654→  - heading "CONTACT" [level=4, ref=e15]
+   655→  - list
+   656→    - listitem [level=1]
+   657→      - link "contact@jabady.com" [ref=e161]
+   658→    - listitem [level=1]
+   659→      - link "+1 (234) 567-890" [ref=e162]
+   660→  - link "Book Consultation" [ref=e34]
+   661→  - link "Privacy Policy" [ref=e16]
+   662→  - link "Terms of Service" [ref=e17]
+   663→  - link "Cookie Policy" [ref=e18]
+   664→- generic
+   665→  - button [ref=e19]
+   666→  - link "Chat on WhatsApp" [ref=e20]
+   667→- region "Notifications (F8)" [ref=e2]
+   668→- button "Open Next.js Dev Tools" [expanded=false, ref=e217]

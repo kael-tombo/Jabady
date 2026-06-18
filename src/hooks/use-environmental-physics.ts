@@ -107,11 +107,11 @@ export function usePageEnvironment(page: 'home' | 'services' | 'case-studies' | 
           if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
             // 0-20ms: 1px scent trail forms
             target.style.borderLeftWidth = '3px';
-            target.style.borderLeftColor = 'rgba(0, 184, 255, 0.3)';
+            target.style.borderLeftColor = 'rgba(245, 166, 35, 0.3)';
             // 20-40ms: extends to 8px (territory claim)
             setTimeout(() => {
               target.style.borderLeftWidth = '4px';
-              target.style.borderLeftColor = 'rgba(0, 184, 255, 0.15)';
+              target.style.borderLeftColor = 'rgba(245, 166, 35, 0.15)';
             }, 120);
           }
         };
