@@ -16,6 +16,11 @@ import type { ZoneId } from './ZoneStore';
  *
  * Each zone has unique geometry, atmosphere, and particle effects.
  * Zones blend seamlessly as the camera/civet travels between them.
+ *
+ * Performance notes:
+ * - Point lights are minimized (use emissive materials + bloom instead)
+ * - Math.random uses seeded positions for visual consistency across reloads
+ * - Only current + adjacent zones render (not all 4 simultaneously)
  */
 
 interface ZoneProps {
@@ -23,6 +28,15 @@ interface ZoneProps {
   sceneData: React.MutableRefObject<SceneData>;
   currentZone: ZoneId;
   transitionProgress: number;
+}
+
+// ─── Seeded random for deterministic positions ───────────────────
+function seededRandom(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (s * 16807 + 0) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
 }
 
 // ─── Shared: Sky Dome ────────────────────────────────────────────────
@@ -75,31 +89,33 @@ function NeonCanopy({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
   const groupRef = useRef<THREE.Group>(null);
   const count = quality === 'high' ? 20 : quality === 'medium' ? 12 : 6;
 
-  // Tree positions
+  // Tree positions — seeded for consistency across hot reloads
   const trees = useMemo(() => {
+    const rng = seededRandom(42);
     const t: { pos: [number, number, number]; height: number; variant: string }[] = [];
     for (let i = 0; i < count; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       t.push({
-        pos: [side * (2 + Math.random() * 5), 0, -i * 2.5],
-        height: 2 + Math.random() * 2,
+        pos: [side * (2 + rng() * 5), 0, -i * 2.5],
+        height: 2 + rng() * 2,
         variant: i % 5 === 0 ? 'sentinel' : 'standard',
       });
     }
     return t;
   }, [count]);
 
-  // Firefly particles
+  // Firefly particles — seeded
   const particlesRef = useRef<THREE.Points>(null);
   const particleCount = quality === 'high' ? 200 : quality === 'medium' ? 100 : 40;
   const [positions, phases] = useMemo(() => {
+    const rng = seededRandom(101);
     const pos = new Float32Array(particleCount * 3);
     const ph = new Float32Array(particleCount);
     for (let i = 0; i < particleCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 30;
-      pos[i * 3 + 1] = Math.random() * 10;
-      pos[i * 3 + 2] = -Math.random() * 25;
-      ph[i] = Math.random() * Math.PI * 2;
+      pos[i * 3] = (rng() - 0.5) * 30;
+      pos[i * 3 + 1] = rng() * 10;
+      pos[i * 3 + 2] = -rng() * 25;
+      ph[i] = rng() * Math.PI * 2;
     }
     return [pos, ph];
   }, [particleCount]);
@@ -154,22 +170,25 @@ function NeonCanopy({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
             <icosahedronGeometry args={[tree.variant === 'sentinel' ? 0.9 : 0.6, 1]} />
             <meshBasicMaterial color={0x00B8FF} wireframe transparent opacity={0.15} />
           </mesh>
-          {i < 8 && <pointLight position={[0, 0.5, 0]} color={0x00B8FF} intensity={0.15} distance={5} />}
+          {i < 4 && <pointLight position={[0, 0.5, 0]} color={0x00B8FF} intensity={0.15} distance={5} />}
         </group>
       ))}
 
       {/* Fireflies */}
       <points ref={particlesRef} geometry={particleGeo} material={particleMat} />
 
-      {/* Ambient glow pools */}
-      {Array.from({ length: 4 }).map((_, i) => (
-        <mesh key={`pool-${i}`} position={[(Math.random() - 0.5) * 12, -0.1, -i * 6 - 2]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[1.5, 16]} />
-          <meshBasicMaterial color={0x00B8FF} transparent opacity={0.03} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
-        </mesh>
-      ))}
+      {/* Ambient glow pools — seeded positions */}
+      {(() => {
+        const poolRng = seededRandom(303);
+        return Array.from({ length: 4 }).map((_, i) => (
+          <mesh key={`pool-${i}`} position={[(poolRng() - 0.5) * 12, -0.1, -i * 6 - 2]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[1.5, 16]} />
+            <meshBasicMaterial color={0x00B8FF} transparent opacity={0.03} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+          </mesh>
+        ));
+      })()}
 
-      {/* Accent lights */}
+      {/* Reduced accent lights — only 2 zone-level lights instead of per-tree */}
       <pointLight position={[-5, 3, -5]} color={0x00B8FF} intensity={0.4} distance={18} />
       <pointLight position={[5, 2, -10]} color={0x00B8FF} intensity={0.2} distance={15} />
     </group>
@@ -181,17 +200,18 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
   const groupRef = useRef<THREE.Group>(null);
   const monolithCount = quality === 'high' ? 14 : quality === 'medium' ? 8 : 4;
 
-  // Data stream particles (vertical lines of light)
+  // Data stream particles (vertical lines of light) — seeded
   const streamRef = useRef<THREE.Points>(null);
   const streamCount = quality === 'high' ? 150 : 60;
   const [streamPos, streamVel] = useMemo(() => {
+    const rng = seededRandom(200);
     const pos = new Float32Array(streamCount * 3);
     const vel = new Float32Array(streamCount);
     for (let i = 0; i < streamCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 25;
-      pos[i * 3 + 1] = Math.random() * 12;
-      pos[i * 3 + 2] = -35 + (Math.random() - 0.5) * 20;
-      vel[i] = 0.5 + Math.random() * 1.5;
+      pos[i * 3] = (rng() - 0.5) * 25;
+      pos[i * 3 + 1] = rng() * 12;
+      pos[i * 3 + 2] = -35 + (rng() - 0.5) * 20;
+      vel[i] = 0.5 + rng() * 1.5;
     }
     return [pos, vel];
   }, [streamCount]);
@@ -232,38 +252,44 @@ function NeuralCanyons({ quality, visible }: { quality: 'high' | 'medium' | 'low
         <meshStandardMaterial color={0x040812} roughness={0.05} metalness={0.98} transparent opacity={0.8} />
       </mesh>
 
-      {/* Glass monoliths */}
-      {Array.from({ length: monolithCount }).map((_, i) => {
-        const side = i % 2 === 0 ? -1 : 1;
-        const x = side * (2 + Math.random() * 6);
-        const z = -Math.random() * 18;
-        const height = 3 + Math.random() * 5;
-        const width = 0.3 + Math.random() * 0.4;
-        return (
-          <group key={i} position={[x, 0, z]}>
-            {/* Solid monolith */}
-            <mesh position={[0, height * 0.5, 0]}>
-              <boxGeometry args={[width, height, width * 0.5]} />
-              <meshStandardMaterial color={0x0a1628} roughness={0.05} metalness={0.95} transparent opacity={0.6} />
-            </mesh>
-            {/* Wireframe overlay */}
-            <mesh position={[0, height * 0.5, 0]} scale={1.02}>
-              <boxGeometry args={[width, height, width * 0.5]} />
-              <meshBasicMaterial color={0x00B8FF} wireframe transparent opacity={0.12} />
-            </mesh>
-            {/* Data pulse light */}
-            {i < 6 && <pointLight position={[0, height * 0.3, 0]} color={0x00B8FF} intensity={0.2} distance={6} />}
-          </group>
-        );
-      })}
+      {/* Glass monoliths — seeded positions */}
+      {(() => {
+        const monoRng = seededRandom(400);
+        return Array.from({ length: monolithCount }).map((_, i) => {
+          const side = i % 2 === 0 ? -1 : 1;
+          const x = side * (2 + monoRng() * 6);
+          const z = -monoRng() * 18;
+          const height = 3 + monoRng() * 5;
+          const width = 0.3 + monoRng() * 0.4;
+          return (
+            <group key={i} position={[x, 0, z]}>
+              {/* Solid monolith */}
+              <mesh position={[0, height * 0.5, 0]}>
+                <boxGeometry args={[width, height, width * 0.5]} />
+                <meshStandardMaterial color={0x0a1628} roughness={0.05} metalness={0.95} transparent opacity={0.6} />
+              </mesh>
+              {/* Wireframe overlay */}
+              <mesh position={[0, height * 0.5, 0]} scale={1.02}>
+                <boxGeometry args={[width, height, width * 0.5]} />
+                <meshBasicMaterial color={0x00B8FF} wireframe transparent opacity={0.12} />
+              </mesh>
+              {/* Reduced data pulse lights — only first 3 */}
+              {i < 3 && <pointLight position={[0, height * 0.3, 0]} color={0x00B8FF} intensity={0.2} distance={6} />}
+            </group>
+          );
+        });
+      })()}
 
-      {/* Horizontal data streams (glowing lines) */}
-      {Array.from({ length: quality === 'high' ? 4 : 2 }).map((_, i) => (
-        <mesh key={`stream-${i}`} position={[(Math.random() - 0.5) * 10, 2 + Math.random() * 4, -8 + Math.random() * 16]} rotation={[0, Math.random() * 0.5, 0]}>
-          <planeGeometry args={[12, 0.02]} />
-          <meshBasicMaterial color={0x00B8FF} transparent opacity={0.1 + Math.random() * 0.1} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
-        </mesh>
-      ))}
+      {/* Horizontal data streams (glowing lines) — seeded */}
+      {(() => {
+        const streamRng = seededRandom(500);
+        return Array.from({ length: quality === 'high' ? 4 : 2 }).map((_, i) => (
+          <mesh key={`stream-${i}`} position={[(streamRng() - 0.5) * 10, 2 + streamRng() * 4, -8 + streamRng() * 16]} rotation={[0, streamRng() * 0.5, 0]}>
+            <planeGeometry args={[12, 0.02]} />
+            <meshBasicMaterial color={0x00B8FF} transparent opacity={0.1 + streamRng() * 0.1} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+          </mesh>
+        ));
+      })()}
 
       {/* Vertical data rain */}
       <points ref={streamRef} geometry={streamGeo} material={streamMat} />
@@ -282,6 +308,16 @@ function HolographicArchive({ quality, visible }: { quality: 'high' | 'medium' |
 
   // Floating holographic display animation
   const displaysRef = useRef<THREE.Group[]>([]);
+
+  // Display positions — seeded
+  const displayPositions = useMemo(() => {
+    const rng = seededRandom(600);
+    return Array.from({ length: displayCount }).map((_, i) => {
+      const angle = (i / displayCount) * Math.PI * 0.8 - Math.PI * 0.4;
+      const radius = 5 + rng() * 3;
+      return { angle, radius, x: Math.sin(angle) * radius, z: Math.cos(angle) * radius - 5 };
+    });
+  }, [displayCount]);
 
   useFrame((state) => {
     const time = state.clock.elapsedTime;
@@ -302,14 +338,9 @@ function HolographicArchive({ quality, visible }: { quality: 'high' | 'medium' |
         <meshStandardMaterial color={0x020408} roughness={0.02} metalness={0.99} transparent opacity={0.85} envMapIntensity={1.5} />
       </mesh>
 
-      {/* Floating holographic displays */}
-      {Array.from({ length: displayCount }).map((_, i) => {
-        const angle = (i / displayCount) * Math.PI * 0.8 - Math.PI * 0.4;
-        const radius = 5 + Math.random() * 3;
-        const x = Math.sin(angle) * radius;
-        const z = Math.cos(angle) * radius - 5;
-        return (
-          <group key={i} ref={(el) => { if (el) displaysRef.current[i] = el; }} position={[x, 2.5, z]}>
+      {/* Floating holographic displays — seeded positions */}
+      {displayPositions.map((dp, i) => (
+          <group key={i} ref={(el) => { if (el) displaysRef.current[i] = el; }} position={[dp.x, 2.5, dp.z]}>
             {/* Holographic screen */}
             <mesh>
               <planeGeometry args={[2.5, 1.5]} />
@@ -327,11 +358,10 @@ function HolographicArchive({ quality, visible }: { quality: 'high' | 'medium' |
                 <meshBasicMaterial color={0x00B8FF} transparent opacity={0.15 + j * 0.05} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
               </mesh>
             ))}
-            {/* Floating point light */}
-            <pointLight position={[0, 0, 0.5]} color={0x00B8FF} intensity={0.15} distance={4} />
+            {/* Only first 2 displays get a light */}
+            {i < 2 && <pointLight position={[0, 0, 0.5]} color={0x00B8FF} intensity={0.15} distance={4} />}
           </group>
-        );
-      })}
+        ))}
 
       {/* Central column of light */}
       <mesh position={[0, 4, -5]}>
@@ -352,17 +382,18 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
   const groupRef = useRef<THREE.Group>(null);
   const nodeCount = quality === 'high' ? 60 : quality === 'medium' ? 30 : 15;
 
-  // Cityscape of interconnected nodes
+  // Cityscape of interconnected nodes — seeded
   const [nodePositions, nodeSizes] = useMemo(() => {
+    const rng = seededRandom(700);
     const pos = new Float32Array(nodeCount * 3);
     const sizes = new Float32Array(nodeCount);
     for (let i = 0; i < nodeCount; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 5 + Math.random() * 20;
+      const angle = rng() * Math.PI * 2;
+      const dist = 5 + rng() * 20;
       pos[i * 3] = Math.cos(angle) * dist;
-      pos[i * 3 + 1] = -2 + Math.random() * 6;
-      pos[i * 3 + 2] = -105 + (Math.random() - 0.5) * 30;
-      sizes[i] = 0.1 + Math.random() * 0.3;
+      pos[i * 3 + 1] = -2 + rng() * 6;
+      pos[i * 3 + 2] = -105 + (rng() - 0.5) * 30;
+      sizes[i] = 0.1 + rng() * 0.3;
     }
     return [pos, sizes];
   }, [nodeCount]);
@@ -378,8 +409,9 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
     sizeAttenuation: true, blending: THREE.AdditiveBlending, depthWrite: false,
   }), []);
 
-  // Connection lines between nearby nodes
-  const connectionLines = useMemo(() => {
+  // Connection lines between nearby nodes — pre-built as THREE.Line objects
+  // (avoids useMemo inside .map() which violates React's Rules of Hooks)
+  const connectionLineObjects = useMemo(() => {
     const lines: { from: [number, number, number]; to: [number, number, number] }[] = [];
     for (let i = 0; i < nodeCount; i++) {
       for (let j = i + 1; j < nodeCount; j++) {
@@ -395,14 +427,19 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
         }
       }
     }
-    return lines;
+    return lines.map((line) => {
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array([...line.from, ...line.to]);
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x00B8FF, transparent: true, opacity: 0.06,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      return new THREE.Line(geo, mat);
+    });
   }, [nodePositions, nodeCount]);
 
   // Mountain peak geometry
-  const peakMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: 0x060d18, roughness: 0.08, metalness: 0.97, transparent: true, opacity: 0.8,
-  }), []);
-
   if (!visible) return null;
 
   return (
@@ -421,20 +458,10 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
       {/* Cityscape nodes */}
       <points geometry={nodeGeo} material={nodeMat} />
 
-      {/* Connection lines — imperative THREE.Line to avoid JSX <line> TS conflict */}
-      {connectionLines.map((line, i) => {
-        const lineObj = useMemo(() => {
-          const geo = new THREE.BufferGeometry();
-          const pos = new Float32Array([...line.from, ...line.to]);
-          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          const mat = new THREE.LineBasicMaterial({
-            color: 0x00B8FF, transparent: true, opacity: 0.06,
-            blending: THREE.AdditiveBlending, depthWrite: false,
-          });
-          return new THREE.Line(geo, mat);
-        }, [line]);
-        return <primitive key={i} object={lineObj} />;
-      })}
+      {/* Connection lines — pre-built THREE.Line objects */}
+      {connectionLineObjects.map((lineObj, i) => (
+        <primitive key={i} object={lineObj} />
+      ))}
 
       {/* Horizon glow */}
       <pointLight position={[0, 3, -105]} color={0x00B8FF} intensity={0.5} distance={25} />
@@ -446,13 +473,26 @@ function ApexSummit({ quality, visible }: { quality: 'high' | 'medium' | 'low'; 
 
 // ─── Main Zone Environments Component ────────────────────────────────
 export default function ZoneEnvironments({ quality, sceneData, currentZone, transitionProgress }: ZoneProps) {
-  // All zones are always mounted (for seamless transitions)
-  // During a transition, both previous and current zone are visible
-  // After transition completes (progress=1), only the current zone renders
-  const isNeonCanopy = currentZone === 'neon-canopy' || (transitionProgress < 1);
-  const isNeuralCanyons = currentZone === 'neural-canyons' || (transitionProgress < 1);
-  const isHolographicArchive = currentZone === 'holographic-archive' || (transitionProgress < 1);
-  const isApexSummit = currentZone === 'apex-summit' || (transitionProgress < 1);
+  // Derive previous zone from sceneData for seamless transitions
+  // Only current + previous zone are visible during transitions
+  // After transition completes, only the current zone renders
+  const previousZone = sceneData.current.transition.isTransitioning
+    ? (sceneData.current as any)._previousZone as ZoneId | null
+    : null;
+
+  const isZoneVisible = (zoneId: ZoneId) => {
+    if (zoneId === currentZone) return true;
+    if (previousZone && zoneId === previousZone) return true;
+    // During transition, show both source and destination
+    if (transitionProgress > 0 && transitionProgress < 1) {
+      // Show adjacent zones that overlap with camera path
+      const zoneOrder: ZoneId[] = ['neon-canopy', 'neural-canyons', 'holographic-archive', 'apex-summit'];
+      const currentIdx = zoneOrder.indexOf(currentZone);
+      const zoneIdx = zoneOrder.indexOf(zoneId);
+      return Math.abs(currentIdx - zoneIdx) <= 1;
+    }
+    return false;
+  };
 
   return (
     <group>
@@ -460,16 +500,16 @@ export default function ZoneEnvironments({ quality, sceneData, currentZone, tran
       <SkyDome />
 
       {/* Zone 1: Neon Canopy (0 to -25 Z) */}
-      <NeonCanopy quality={quality} visible={isNeonCanopy} />
+      <NeonCanopy quality={quality} visible={isZoneVisible('neon-canopy')} />
 
       {/* Zone 2: Neural Canyons (-25 to -55 Z) */}
-      <NeuralCanyons quality={quality} visible={isNeuralCanyons} />
+      <NeuralCanyons quality={quality} visible={isZoneVisible('neural-canyons')} />
 
       {/* Zone 3: Holographic Archive (-55 to -85 Z) */}
-      <HolographicArchive quality={quality} visible={isHolographicArchive} />
+      <HolographicArchive quality={quality} visible={isZoneVisible('holographic-archive')} />
 
       {/* Zone 4: Apex Summit (-85 to -115 Z) */}
-      <ApexSummit quality={quality} visible={isApexSummit} />
+      <ApexSummit quality={quality} visible={isZoneVisible('apex-summit')} />
     </group>
   );
 }

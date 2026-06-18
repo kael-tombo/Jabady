@@ -127,7 +127,10 @@ export function useScrollTracker() {
     let rafId = 0;
 
     const tick = () => {
-      update();
+      // Skip expensive DOM queries when tab is not visible
+      if (!document.hidden) {
+        update();
+      }
       rafId = requestAnimationFrame(tick);
     };
 

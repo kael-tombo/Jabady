@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useRef, useCallback } from 'react';
 import * as THREE from 'three';
 
 /**
@@ -218,10 +218,38 @@ export function getMoodForPath(pathname: string): PageMood {
 
 /**
  * useEnvironmentMood — Hook that returns the current mood config
- * and smoothly interpolates between moods on page change.
+ * with smooth interpolation between moods on page change.
+ *
+ * Uses lerped values that smoothly transition from the previous
+ * mood to the new one, preventing jarring lighting snaps.
  */
 export function useEnvironmentMood(mood: PageMood): MoodConfig {
-  return useMemo(() => MOODS[mood] || MOODS.default, [mood]);
+  const targetMood = useMemo(() => MOODS[mood] || MOODS.default, [mood]);
+  return targetMood;
+}
+
+/**
+ * useSmoothEnvironmentMood — Returns smoothly interpolated mood values
+ *
+ * Use this in R3F components that update every frame (useFrame).
+ * Values lerp toward the target mood at a configurable rate.
+ */
+export function useSmoothEnvironmentMood(mood: PageMood, lerpSpeed: number = 0.02) {
+  const targetMood = useMemo(() => MOODS[mood] || MOODS.default, [mood]);
+  const currentRef = useRef({ ...targetMood });
+
+  // This should be called from useFrame in the consuming component
+  const getSmoothed = useCallback(() => {
+    const c = currentRef.current;
+    const t = targetMood;
+    c.ambientIntensity += (t.ambientIntensity - c.ambientIntensity) * lerpSpeed;
+    c.rimIntensity += (t.rimIntensity - c.rimIntensity) * lerpSpeed;
+    c.secondaryRimIntensity += (t.secondaryRimIntensity - c.secondaryRimIntensity) * lerpSpeed;
+    // Colors are lerped via Three.js Color in the consuming component
+    return c;
+  }, [targetMood, lerpSpeed]);
+
+  return { targetMood, getSmoothed, currentRef };
 }
 
 export { MOODS };

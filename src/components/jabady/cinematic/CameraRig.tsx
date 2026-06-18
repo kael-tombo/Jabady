@@ -9,10 +9,11 @@ import type { SceneData } from './SceneData';
 import { ZONES, useZoneStore, type ZoneId } from './ZoneStore';
 
 /**
- * CameraRig v2 — Zone-aware dolly-track camera with FOV dynamics
+ * CameraRig v3 — Zone-aware dolly-track camera with FOV dynamics
  *
  * Architecture:
  * - Camera smoothly interpolates to zone-specific coordinates
+ * - Scroll-driven Z offset moves camera forward through the zone
  * - FOV widens with scroll velocity (speed feel)
  * - Cursor provides subtle parallax for spatial depth
  * - Zone transitions are smooth damped — no jarring cuts
@@ -57,20 +58,13 @@ export default function CameraRig({ scrollState, cursorState, sceneData }: Camer
     const zoneTarget = zone.cameraPos;
     const zoneLookAt = zone.cameraTarget;
 
-    // Base position from zone config + scroll-driven offset
-    // Scroll moves camera forward along the Z axis within the zone
-    const scrollZOffset = -progress * 40; // Total Z travel
-    const baseX = zoneTarget.x;
-    const baseY = zoneTarget.y;
-    const baseZ = zoneTarget.z;
+    // Scroll-driven camera travel along Z axis within zone
+    // The total Z travel is proportional to scroll progress
+    const scrollZOffset = -progress * 10; // 10 units of Z travel within a zone
 
-    // During transitions, interpolate between zones
-    let targetX = baseX;
-    let targetY = baseY;
-    let targetZ = baseZ;
-
-    // Scroll-driven camera travel along Z axis
-    targetZ = baseZ;
+    let targetX = zoneTarget.x;
+    let targetY = zoneTarget.y;
+    let targetZ = zoneTarget.z + scrollZOffset;
 
     // ─── Cursor parallax ───────────────────────────────────────
     const cursorParallaxX = cursor ? (cursor.x - 0.5) * 0.4 : 0;
@@ -81,14 +75,14 @@ export default function CameraRig({ scrollState, cursorState, sceneData }: Camer
 
     // ─── Scroll velocity camera effects ────────────────────────
     // Camera pulls back slightly when scrolling fast
-    const velocityBoost = Math.abs(data.scrollVelocity) * 2;
+    const velocityBoost = Math.min(Math.abs(data.scrollVelocity) * 2, 3); // Cap at 3
     targetZ += velocityBoost * 1.5; // Pull back
     targetY += velocityBoost * 0.3; // Rise slightly
 
     // ─── FOV dynamics ──────────────────────────────────────────
     // FOV widens with scroll velocity for speed feel
     const baseFOV = zone.baseFOV;
-    const fovBoost = Math.abs(data.scrollVelocity) * 15; // Up to 15° wider
+    const fovBoost = Math.min(Math.abs(data.scrollVelocity) * 15, 15); // Cap at 15°
     targetFOV.current = baseFOV + fovBoost;
 
     // Smooth FOV interpolation
@@ -104,7 +98,7 @@ export default function CameraRig({ scrollState, cursorState, sceneData }: Camer
     cameraPos.current.y += (targetY - cameraPos.current.y) * dt * damping;
     cameraPos.current.z += (targetZ - cameraPos.current.z) * dt * damping;
 
-    // Look-at target (civet position)
+    // Look-at target (civet position + zone offset)
     const civetX = data.civetWorldPos.x;
     const civetZ = data.civetWorldPos.z;
     const lookY = zoneLookAt.y;

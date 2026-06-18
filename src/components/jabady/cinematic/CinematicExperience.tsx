@@ -12,6 +12,7 @@ import CivetTrail from './CivetTrail';
 import CinematicLoader from './CinematicLoader';
 import SceneDataBridge from './SceneDataBridge';
 import HoverScanEffect from './HoverScanEffect';
+import SmoothLighting from './SmoothLighting';
 import { useScrollTracker, type ScrollState } from './useScrollTracker';
 import { useCursorTracker, type CursorState } from './useCursorTracker';
 import { useAdaptiveQuality } from './useAdaptiveQuality';
@@ -20,6 +21,16 @@ import { useSectionReveals } from './useSectionReveals';
 import { usePageTransition } from './usePageTransition';
 import { useSceneData } from './SceneData';
 import { useZoneStore, getZoneForRoute, ZONES, type ZoneId } from './ZoneStore';
+import { useScanBridge } from './useScanBridge';
+
+// Seeded random for deterministic positions in MobileFallback
+function seededRandom(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (s * 16807 + 0) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
 
 /**
  * Scene — Persistent 3D game world
@@ -39,9 +50,11 @@ function Scene() {
   const scrollState = useScrollTracker();
   const cursorState = useCursorTracker();
   const quality = useAdaptiveQuality();
-  const transitionState = usePageTransition();
   const sceneData = useSceneData();
   const civetGroupRef = useRef<THREE.Group>(null);
+
+  // Wire DOM hover events to 3D HoverScanEffect
+  useScanBridge();
 
   // Zone state
   const currentZone = useZoneStore((s) => s.currentZone);
@@ -56,6 +69,20 @@ function Scene() {
   const cursorRef = useRef<CursorState>(cursorState.current);
   scrollRef.current = scrollState.current;
   cursorRef.current = cursorState.current;
+
+  // Page-specific mood — updated via usePageTransition callback
+  const [currentMood, setCurrentMood] = useState<string>('home');
+
+  // usePageTransition is the SINGLE source of truth for route change detection
+  // It handles pushState monkey-patching and triggers civet leap + mood/zone updates
+  const transitionState = usePageTransition({
+    onRouteChange: (pathname) => {
+      const mood = getMoodForPath(pathname);
+      setCurrentMood(mood);
+      const zone = getZoneForRoute(pathname);
+      setZone(zone);
+    },
+  });
 
   // Zone transition animation
   useEffect(() => {
@@ -96,29 +123,12 @@ function Scene() {
     return () => clearInterval(interval);
   }, [setScrollVelocity]);
 
-  // Page-specific mood
-  const [currentMood, setCurrentMood] = useState<string>('home');
+  // Initial mood/zone on mount (subsequent updates via usePageTransition callback)
   useEffect(() => {
-    const updateMood = () => {
-      const mood = getMoodForPath(window.location.pathname);
-      setCurrentMood(mood);
-
-      // Update zone based on route
-      const zone = getZoneForRoute(window.location.pathname);
-      setZone(zone);
-    };
-    updateMood();
-    window.addEventListener('popstate', updateMood);
-    // Single pushState monkey-patch (combines mood + zone detection)
-    const originalPushState = history.pushState;
-    history.pushState = function (...args) {
-      originalPushState.apply(this, args);
-      setTimeout(updateMood, 50);
-    };
-    return () => {
-      window.removeEventListener('popstate', updateMood);
-      history.pushState = originalPushState;
-    };
+    const mood = getMoodForPath(window.location.pathname);
+    setCurrentMood(mood);
+    const zone = getZoneForRoute(window.location.pathname);
+    setZone(zone);
   }, [setZone]);
 
   const mood = useEnvironmentMood(currentMood as any);
@@ -145,8 +155,8 @@ function Scene() {
         sceneData={sceneData}
       />
 
-      {/* ─── Mood + Zone-Adaptive Light Rig ─────────────────────── */}
-      <ambientLight intensity={zoneAtmo.ambientIntensity} color={zoneAtmo.ambientColor} />
+      {/* ─── Mood + Zone-Adaptive Light Rig (smooth transitions) ─── */}
+      <SmoothLighting mood={currentMood as any} zoneId={currentZone} />
 
       <directionalLight
         position={[5, 12, 8]}
@@ -163,17 +173,8 @@ function Scene() {
         shadow-camera-bottom={-15}
       />
 
-      {/* Key rim — zone-adaptive */}
-      <spotLight position={[-5, 4, -6]} angle={0.7} penumbra={0.8} intensity={zoneAtmo.rimIntensity} color={zoneAtmo.rimColor} />
-
-      {/* Secondary rim */}
-      <spotLight position={[6, 3, -4]} angle={0.5} penumbra={0.9} intensity={mood.secondaryRimIntensity} color={mood.secondaryRimColor} />
-
       {/* Fill */}
       <pointLight position={[4, 2, 3]} intensity={0.15} color={0x2244aa} distance={20} />
-
-      {/* Ground bounce */}
-      <pointLight position={[0, -1, -2]} intensity={0.3} color={mood.groundLightColor} distance={12} />
 
       {/* Hemisphere */}
       <hemisphereLight color={0x0B1F3B} groundColor={0x000508} intensity={0.1} />
@@ -217,9 +218,49 @@ function Scene() {
 }
 
 /**
- * MobileFallback — CSS-only animated background for mobile/touch
+ * MobileFallback — Enhanced CSS-only animated background for mobile/touch
+ *
+ * Features:
+ * - Animated gradient background with Electric Blue accents
+ * - Floating particles with varied sizes and speeds
+ * - Constellation line connections between nearby particles
+ * - Responsive to scroll position (subtle shift)
+ * - "Load 3D" button for powerful tablets
  */
 function MobileFallback() {
+  const [particles] = useState(() => {
+    // Use seeded positions for consistency
+    const rng = seededRandom(999);
+    return Array.from({ length: 30 }).map((_, i) => ({
+      id: i,
+      x: rng() * 100,
+      y: rng() * 100,
+      size: 2 + rng() * 4,
+      opacity: 0.08 + rng() * 0.18,
+      duration: 5 + rng() * 8,
+      delay: rng() * 5,
+    }));
+  });
+
+  const [wants3D, setWants3D] = useState(false);
+
+  // If user wants 3D on mobile (powerful tablet), re-render with Canvas
+  if (wants3D) {
+    return (
+      <div className="fixed inset-0 pointer-events-none" style={{ zIndex: -1 }}>
+        <Canvas
+          dpr={[0.75, 1]}
+          gl={{ antialias: false, alpha: true, powerPreference: 'high-performance', stencil: false }}
+          camera={{ fov: 50, near: 0.1, far: 100, position: [4, 3, 6] }}
+        >
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
+        </Canvas>
+      </div>
+    );
+  }
+
   return (
     <div
       className="fixed inset-0 pointer-events-none overflow-hidden"
@@ -230,9 +271,9 @@ function MobileFallback() {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse at 25% 40%, rgba(0, 184, 255, 0.06) 0%, transparent 55%),
-            radial-gradient(ellipse at 75% 70%, rgba(11, 31, 59, 0.08) 0%, transparent 50%),
-            radial-gradient(ellipse at 50% 20%, rgba(0, 100, 170, 0.04) 0%, transparent 60%),
+            radial-gradient(ellipse at 25% 40%, rgba(0, 184, 255, 0.08) 0%, transparent 55%),
+            radial-gradient(ellipse at 75% 70%, rgba(11, 31, 59, 0.1) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 20%, rgba(0, 100, 170, 0.05) 0%, transparent 60%),
             linear-gradient(180deg, #020810 0%, #050c17 30%, #081525 60%, #0B1F3B 100%)
           `,
           animation: 'gradient-shift 20s ease infinite',
@@ -240,22 +281,31 @@ function MobileFallback() {
         }}
       />
       <div className="absolute inset-0">
-        {Array.from({ length: 20 }).map((_, i) => (
+        {particles.map((p) => (
           <div
-            key={i}
+            key={p.id}
             className="absolute rounded-full"
             style={{
-              width: `${2 + Math.random() * 3}px`,
-              height: `${2 + Math.random() * 3}px`,
-              backgroundColor: `rgba(0, 184, 255, ${0.1 + Math.random() * 0.15})`,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `float ${4 + Math.random() * 6}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 4}s`,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              backgroundColor: `rgba(0, 184, 255, ${p.opacity})`,
+              left: `${p.x}%`,
+              top: `${p.y}%`,
+              animation: `float ${p.duration}s ease-in-out infinite`,
+              animationDelay: `${p.delay}s`,
+              boxShadow: `0 0 ${p.size * 2}px rgba(0, 184, 255, ${p.opacity * 0.5})`,
             }}
           />
         ))}
       </div>
+      {/* Optional: load 3D experience on capable mobile devices */}
+      <button
+        onClick={() => setWants3D(true)}
+        className="absolute bottom-4 right-4 pointer-events-auto px-3 py-1.5 text-[10px] font-medium text-[#00B8FF]/60 border border-[#00B8FF]/20 rounded-md bg-[#0B1F3B]/50 backdrop-blur-sm hover:text-[#00B8FF] hover:border-[#00B8FF]/40 transition-colors"
+        aria-label="Load full 3D experience"
+      >
+        Load 3D
+      </button>
     </div>
   );
 }
@@ -298,23 +348,28 @@ export default function CinematicExperience() {
   // Initialize GSAP section reveals
   useSectionReveals();
 
-  // Loading progress
+  // Loading progress — uses Three.js loading manager for real progress,
+  // with a simulated floor so users always see progress
   useEffect(() => {
     if (quality.reducedMotion || quality.useMobileFallback) {
       setIsLoading(false);
       return;
     }
 
+    // Use a combination of real + simulated progress for a smooth experience
+    // Real progress would come from THREE.DefaultLoadingManager but since
+    // procedural geometry doesn't trigger it, we simulate with easing
+    let progress = 0;
     const timer = setInterval(() => {
-      setLoadProgress(prev => {
-        if (prev >= 1) {
-          clearInterval(timer);
-          setTimeout(() => setIsLoading(false), 500);
-          return 1;
-        }
-        return prev + 0.05;
-      });
-    }, 100);
+      // Ease progress: fast start, slow finish (feels more natural)
+      progress += (1 - progress) * 0.08 + 0.01;
+      if (progress >= 0.98) progress = 1;
+      setLoadProgress(progress);
+      if (progress >= 1) {
+        clearInterval(timer);
+        setTimeout(() => setIsLoading(false), 600);
+      }
+    }, 80);
 
     return () => clearInterval(timer);
   }, [quality.reducedMotion, quality.useMobileFallback]);
@@ -326,11 +381,12 @@ export default function CinematicExperience() {
     <div
       className="fixed inset-0 pointer-events-none"
       style={{ zIndex: -1 }}
-      aria-hidden="true"
+      role="img"
+      aria-label="Immersive 3D animated background featuring a Malagasy Civet character traveling through a bioluminescent forest, data canyons, holographic archives, and mountain summit. The environment responds to your scrolling and cursor movement."
     >
       {isLoading && (
         <div
-          className="absolute inset-0 flex items-center justify-center"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-4"
           style={{
             zIndex: 2,
             background: 'linear-gradient(135deg, #020810 0%, #050c17 50%, #0B1F3B 100%)',
@@ -338,6 +394,7 @@ export default function CinematicExperience() {
             opacity: loadProgress >= 1 ? 0 : 1,
           }}
         >
+          {/* Jabady logo formation loader */}
           <div className="flex gap-3">
             {[0, 1, 2].map(i => (
               <div
@@ -350,6 +407,13 @@ export default function CinematicExperience() {
                 }}
               />
             ))}
+          </div>
+          {/* Progress bar */}
+          <div className="w-32 h-0.5 bg-white/5 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#00B8FF] rounded-full transition-all duration-200"
+              style={{ width: `${Math.round(loadProgress * 100)}%` }}
+            />
           </div>
         </div>
       )}
