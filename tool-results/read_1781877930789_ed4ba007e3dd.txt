@@ -1,0 +1,597 @@
+     1→'use client';
+     2→
+     3→import { useRef, useMemo, useCallback, useState, useEffect } from 'react';
+     4→import { useFrame } from '@react-three/fiber';
+     5→import * as THREE from 'three';
+     6→import type { ScrollState } from './useScrollTracker';
+     7→import type { CursorState } from './useCursorTracker';
+     8→import type { SceneData } from './SceneData';
+     9→
+    10→/**
+    11→ * CivetModelLoader — GLB-ready model loader with procedural fallback
+    12→ *
+    13→ * Architecture:
+    14→ * 1. Attempts to load /models/civet.glb via drei's useGLTF
+    15→ * 2. If GLB not found, falls back to the enhanced procedural civet
+    16→ * 3. The procedural model is designed to closely match the expected
+    17→ *    GLB model's skeleton so animation code works with either
+    18→ *
+    19→ * To use a real GLB model:
+    20→ * - Place the .glb file at /public/models/civet.glb
+    21→ * - The model should be rigged with bones: spine, head, tail1-8,
+    22→ *   leftFrontLeg, rightFrontLeg, leftRearLeg, rightRearLeg
+    23→ * - The system will automatically detect and use it
+    24→ */
+    25→
+    26→// ─── Color Constants ─────────────────────────────────────────────
+    27→const NAVY = 0x0D3B2E;
+    28→const NAVY_MID = 0x0F4D3A;
+    29→const NAVY_LIGHT = 0x1A6B52;
+    30→const CHARCOAL = 0x121E1A;
+    31→const FUR_DARK = 0x0A1F17;
+    32→const FUR_MID = 0x0F2E23;
+    33→const ELECTRIC = 0xF5A623;
+    34→const ELECTRIC_DIM = 0xC4841A;
+    35→const ELECTRIC_BRIGHT = 0xFFD166;
+    36→
+    37→type LocomotionState = 'idle' | 'prowl' | 'gallop' | 'observe' | 'focus';
+    38→
+    39→interface CivetProps {
+    40→  scrollState: React.RefObject<ScrollState>;
+    41→  cursorState: React.RefObject<CursorState>;
+    42→  quality: 'high' | 'medium' | 'low';
+    43→  /** External ref to the civet's group — used by CivetTrail */
+    44→  civetGroupRef?: React.RefObject<THREE.Group | null>;
+    45→  /** Shared scene data — provides transition state */
+    46→  sceneData?: React.MutableRefObject<SceneData>;
+    47→}
+    48→
+    49→// ─── Procedural Civet Component ──────────────────────────────────
+    50→function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sceneData }: CivetProps) {
+    51→  const internalGroupRef = useRef<THREE.Group>(null);
+    52→  // Use external ref if provided, otherwise use internal
+    53→  const groupRef = (civetGroupRef as React.RefObject<THREE.Group>) || internalGroupRef;
+    54→  const bodyRef = useRef<THREE.Group>(null);
+    55→  const headRef = useRef<THREE.Group>(null);
+    56→  const leftEarRef = useRef<THREE.Group>(null);
+    57→  const rightEarRef = useRef<THREE.Group>(null);
+    58→  const tailGroupsRef = useRef<(THREE.Group | null)[]>([]);
+    59→  const leftFrontLegRef = useRef<THREE.Group>(null);
+    60→  const rightFrontLegRef = useRef<THREE.Group>(null);
+    61→  const leftRearLegRef = useRef<THREE.Group>(null);
+    62→  const rightRearLegRef = useRef<THREE.Group>(null);
+    63→  const spineGlowRef = useRef<THREE.Mesh>(null);
+    64→  const leftEyeRef = useRef<THREE.Mesh>(null);
+    65→  const rightEyeRef = useRef<THREE.Mesh>(null);
+    66→  const noseRef = useRef<THREE.Mesh>(null);
+    67→
+    68→  const animState = useRef({
+    69→    locomotion: 'idle' as LocomotionState,
+    70→    gallopPhase: 0,
+    71→    breathePhase: 0,
+    72→    earTwitchTimer: 2 + Math.random() * 3,
+    73→    earTwitchSide: 0,
+    74→    earTwitchAmount: 0,
+    75→    headRotX: 0,
+    76→    headRotY: 0,
+    77→    targetHeadRotX: 0,
+    78→    targetHeadRotY: 0,
+    79→    tailWave: 0,
+    80→    locomotionBlend: 0,
+    81→    lookAroundPhase: 0,
+    82→    transitionLeapY: 0,
+    83→  });
+    84→
+    85→  // Pre-allocated vectors to avoid per-frame GC pressure
+    86→  const _tempWorldPos = useMemo(() => new THREE.Vector3(), []);
+    87→
+    88→  const materials = useMemo(() => ({
+    89→    body: new THREE.MeshStandardMaterial({ color: NAVY, roughness: 0.8, metalness: 0.15, transparent: true, opacity: 0.95 }),
+    90→    bodyMid: new THREE.MeshStandardMaterial({ color: NAVY_MID, roughness: 0.75, metalness: 0.2, transparent: true, opacity: 0.93 }),
+    91→    bodyLight: new THREE.MeshStandardMaterial({ color: NAVY_LIGHT, roughness: 0.7, metalness: 0.2, transparent: true, opacity: 0.9 }),
+    92→    furDark: new THREE.MeshStandardMaterial({ color: FUR_DARK, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.95 }),
+    93→    furMid: new THREE.MeshStandardMaterial({ color: FUR_MID, roughness: 0.8, metalness: 0.15, transparent: true, opacity: 0.93 }),
+    94→    charcoal: new THREE.MeshStandardMaterial({ color: CHARCOAL, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.9 }),
+    95→    glow: new THREE.MeshStandardMaterial({ color: ELECTRIC, emissive: new THREE.Color(ELECTRIC), emissiveIntensity: 3.0, roughness: 0.15, metalness: 0.85, transparent: true, opacity: 0.95 }),
+    96→    glowBright: new THREE.MeshStandardMaterial({ color: ELECTRIC_BRIGHT, emissive: new THREE.Color(ELECTRIC_BRIGHT), emissiveIntensity: 5.0, roughness: 0.1, metalness: 0.9, transparent: true, opacity: 0.98 }),
+    97→    eye: new THREE.MeshStandardMaterial({ color: ELECTRIC_BRIGHT, emissive: new THREE.Color(ELECTRIC_BRIGHT), emissiveIntensity: 6.0, roughness: 0.05, metalness: 0.95, transparent: true, opacity: 1.0 }),
+    98→    eyeClosed: new THREE.MeshStandardMaterial({ color: NAVY, emissive: new THREE.Color(ELECTRIC_DIM), emissiveIntensity: 0.3, roughness: 0.8, metalness: 0.2, transparent: true, opacity: 0.7 }),
+    99→    tailRing: new THREE.MeshStandardMaterial({ color: ELECTRIC_DIM, emissive: new THREE.Color(ELECTRIC), emissiveIntensity: 2.0, roughness: 0.25, metalness: 0.7, transparent: true, opacity: 0.85 }),
+   100→    nose: new THREE.MeshStandardMaterial({ color: 0x080C0A, roughness: 0.3, metalness: 0.5, transparent: true, opacity: 0.95 }),
+   101→  }), []);
+   102→
+   103→  const s = quality === 'high' ? 1 : quality === 'medium' ? 0.7 : 0.4;
+   104→  const tailSegments = quality === 'low' ? 6 : 10;
+   105→
+   106→  const [isBlinking, setIsBlinking] = useState(false);
+   107→  useEffect(() => {
+   108→    const doBlink = () => setIsBlinking(true);
+   109→    const t = setTimeout(() => { setIsBlinking(false); }, 120);
+   110→    const interval = setInterval(() => { doBlink(); setTimeout(() => setIsBlinking(false), 120); }, 2500 + Math.random() * 4000);
+   111→    return () => { clearInterval(interval); clearTimeout(t); };
+   112→  }, []);
+   113→
+   114→  const setTailRef = useCallback((index: number) => (el: THREE.Group | null) => {
+   115→    tailGroupsRef.current[index] = el;
+   116→  }, []);
+   117→
+   118→  // ─── Animation loop ───────────────────────────────────────────
+   119→  useFrame((state, delta) => {
+   120→    const scroll = scrollState.current;
+   121→    const cursor = cursorState.current;
+   122→    const anim = animState.current;
+   123→    const dt = Math.min(delta, 0.05);
+   124→    const elapsed = state.clock.elapsedTime;
+   125→
+   126→    const speed = scroll?.speed ?? 0;
+   127→    const cursorDist = cursor ? Math.hypot(cursor.rawX - window.innerWidth * 0.3, cursor.rawY - window.innerHeight * 0.6) : 9999;
+   128→    const isObserving = cursorDist < 350;
+   129→    const isOverCTA = cursor?.isOverCTA ?? false;
+   130→
+   131→    // ─── Section-aware behavior ──────────────────────────────
+   132→    const currentSection = scroll?.section ?? 'hero';
+   133→
+   134→    let newState: LocomotionState = 'idle';
+   135→    if (isOverCTA) newState = 'focus';
+   136→    else if (isObserving && speed < 3) newState = 'observe';
+   137→    else if (speed > 15) newState = 'gallop';
+   138→    else if (speed > 3) newState = 'prowl';
+   139→    else newState = 'idle';
+   140→
+   141→    anim.locomotion = newState;
+   142→
+   143→    // Section-specific behavior adjustments
+   144→    if (newState === 'idle') {
+   145→      switch (currentSection) {
+   146→        case 'hero':
+   147→          // More alert at hero — slight prowl
+   148→          newState = 'prowl';
+   149→          break;
+   150→        case 'services':
+   151→        case 'automation':
+   152→        case 'ai-capabilities':
+   153→          // More active in tech sections
+   154→          newState = 'prowl';
+   155→          break;
+   156→        case 'case-studies':
+   157→        case 'testimonials':
+   158→          // Observation mode in proof sections
+   159→          newState = 'observe';
+   160→          break;
+   161→        case 'conversion':
+   162→        case 'roi-calculator':
+   163→          // Focus mode near CTAs
+   164→          if (isObserving) newState = 'observe';
+   165→          break;
+   166→      }
+   167→    }
+   168→
+   169→    const gallopTarget = newState === 'gallop' ? 1 : newState === 'prowl' ? 0.4 : 0;
+   170→    anim.locomotionBlend += (gallopTarget - anim.locomotionBlend) * dt * 3;
+   171→
+   172→    const gallopSpeed = newState === 'gallop' ? 3.5 : newState === 'prowl' ? 1.2 : 0.5;
+   173→    anim.gallopPhase = (anim.gallopPhase + dt * gallopSpeed) % 1;
+   174→    anim.breathePhase += dt * 1.2;
+   175→    anim.lookAroundPhase += dt * 0.3;
+   176→
+   177→    // Ear twitches
+   178→    anim.earTwitchTimer -= dt;
+   179→    if (anim.earTwitchTimer <= 0) {
+   180→      anim.earTwitchTimer = 1.5 + Math.random() * 5;
+   181→      anim.earTwitchSide = Math.random() > 0.5 ? 1 : -1;
+   182→      anim.earTwitchAmount = 0.5;
+   183→    }
+   184→    anim.earTwitchAmount *= 0.92;
+   185→
+   186→    if (leftEarRef.current) {
+   187→      const lt = anim.earTwitchSide === -1 ? anim.earTwitchAmount : 0;
+   188→      leftEarRef.current.rotation.z = 0.2 + lt;
+   189→    }
+   190→    if (rightEarRef.current) {
+   191→      const rt = anim.earTwitchSide === 1 ? anim.earTwitchAmount : 0;
+   192→      rightEarRef.current.rotation.z = -0.2 - rt;
+   193→    }
+   194→
+   195→    // Head tracking
+   196→    if (cursor && groupRef.current) {
+   197→      groupRef.current.getWorldPosition(_tempWorldPos);
+   198→      const targetX = (cursor.x - 0.5) * 20;
+   199→      const targetY = (0.5 - cursor.y) * 12;
+   200→      anim.targetHeadRotY = Math.max(-0.7, Math.min(0.7, (targetX - _tempWorldPos.x) * 0.25));
+   201→      anim.targetHeadRotX = Math.max(-0.4, Math.min(0.4, (targetY - _tempWorldPos.y) * 0.15));
+   202→    }
+   203→
+   204→    if (newState === 'idle' && !isObserving) {
+   205→      anim.targetHeadRotY = Math.sin(anim.lookAroundPhase) * 0.3;
+   206→      anim.targetHeadRotX = Math.sin(anim.lookAroundPhase * 0.7) * 0.1;
+   207→    }
+   208→
+   209→    const headTrackSpeed = newState === 'focus' ? 6 : newState === 'observe' ? 3 : 1.5;
+   210→    anim.headRotX += (anim.targetHeadRotX - anim.headRotX) * dt * headTrackSpeed;
+   211→    anim.headRotY += (anim.targetHeadRotY - anim.headRotY) * dt * headTrackSpeed;
+   212→
+   213→    anim.tailWave += dt * (0.8 + anim.locomotionBlend * 2.5);
+   214→
+   215→    // Apply animations
+   216→    const phase = anim.gallopPhase;
+   217→    const blend = anim.locomotionBlend;
+   218→    const gallopBob = blend * Math.abs(Math.sin(phase * Math.PI * 2)) * 0.2;
+   219→    const breatheBob = Math.sin(anim.breathePhase) * 0.015;
+   220→
+   221→    if (bodyRef.current) {
+   222→      if (newState === 'focus') {
+   223→        bodyRef.current.position.y = 0.45 + breatheBob;
+   224→        bodyRef.current.rotation.x = 0.08;
+   225→      } else {
+   226→        bodyRef.current.position.y = 0.7 + gallopBob + breatheBob;
+   227→        bodyRef.current.rotation.x = -blend * 0.12;
+   228→      }
+   229→    }
+   230→
+   231→    if (headRef.current) {
+   232→      if (newState === 'focus') {
+   233→        headRef.current.rotation.x = anim.headRotX + 0.12;
+   234→        headRef.current.rotation.y = anim.headRotY;
+   235→        headRef.current.rotation.z = Math.sin(elapsed * 0.5) * 0.03;
+   236→      } else {
+   237→        headRef.current.rotation.x = anim.headRotX - blend * 0.06;
+   238→        headRef.current.rotation.y = anim.headRotY;
+   239→        headRef.current.rotation.z = 0;
+   240→      }
+   241→    }
+   242→
+   243→    const legAmplitude = blend * 0.7;
+   244→    const legCycle = phase * Math.PI * 2;
+   245→
+   246→    if (newState !== 'focus') {
+   247→      if (leftFrontLegRef.current) leftFrontLegRef.current.rotation.x = Math.sin(legCycle) * legAmplitude;
+   248→      if (rightFrontLegRef.current) rightFrontLegRef.current.rotation.x = Math.sin(legCycle + Math.PI) * legAmplitude;
+   249→      if (leftRearLegRef.current) leftRearLegRef.current.rotation.x = Math.sin(legCycle + Math.PI * 0.5) * legAmplitude * 0.85;
+   250→      if (rightRearLegRef.current) rightRearLegRef.current.rotation.x = Math.sin(legCycle + Math.PI * 1.5) * legAmplitude * 0.85;
+   251→    } else {
+   252→      if (leftFrontLegRef.current) leftFrontLegRef.current.rotation.x = -0.35;
+   253→      if (rightFrontLegRef.current) rightFrontLegRef.current.rotation.x = -0.35;
+   254→      if (leftRearLegRef.current) leftRearLegRef.current.rotation.x = 0.6;
+   255→      if (rightRearLegRef.current) rightRearLegRef.current.rotation.x = 0.6;
+   256→    }
+   257→
+   258→    tailGroupsRef.current.forEach((tailGroup, i) => {
+   259→      if (!tailGroup) return;
+   260→      const t = i / tailSegments;
+   261→      const wavePhase = anim.tailWave - t * 2.5;
+   262→      const waveAmplitude = 0.15 + t * 0.3 + blend * 0.2;
+   263→      tailGroup.rotation.y = Math.sin(wavePhase) * waveAmplitude;
+   264→      tailGroup.rotation.x = -blend * 0.12 * t;
+   265→    });
+   266→
+   267→    if (spineGlowRef.current) {
+   268→      (spineGlowRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
+   269→        2.5 + Math.sin(elapsed * 2) * 0.8 + blend * 2.0;
+   270→    }
+   271→
+   272→    const eyeIntensity = newState === 'focus' ? 10 : newState === 'observe' ? 7 : 5.0;
+   273→    const eyePulse = Math.sin(elapsed * 3) * 0.5;
+   274→    if (leftEyeRef.current) (leftEyeRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = eyeIntensity + eyePulse;
+   275→    if (rightEyeRef.current) (rightEyeRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = eyeIntensity + eyePulse;
+   276→    if (noseRef.current) (noseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.1 + Math.sin(elapsed * 1.5) * 0.05;
+   277→
+   278→    // ─── Page transition leap animation ────────────────────────
+   279→    if (sceneData) {
+   280→      const transition = sceneData.current.transition;
+   281→      if (transition.isTransitioning) {
+   282→        const t = transition.progress;
+   283→        if (transition.phase === 'crouch') {
+   284→          // Compress down
+   285→          anim.transitionLeapY = -t * 0.3;
+   286→          if (bodyRef.current) bodyRef.current.scale.y = 1 - t * 0.2;
+   287→        } else if (transition.phase === 'leap') {
+   288→          // Launch upward
+   289→          const leapT = (t - 0.25) / 0.375;
+   290→          anim.transitionLeapY = -0.3 + leapT * 1.5;
+   291→          if (bodyRef.current) bodyRef.current.scale.y = 1 + leapT * 0.1;
+   292→        } else if (transition.phase === 'land') {
+   293→          // Settle back down
+   294→          const landT = (t - 0.625) / 0.375;
+   295→          anim.transitionLeapY = 1.2 * (1 - landT);
+   296→          if (bodyRef.current) bodyRef.current.scale.y = 1.1 - landT * 0.1;
+   297→        }
+   298→      } else {
+   299→        // Settle transition leap
+   300→        anim.transitionLeapY *= 0.9;
+   301→        if (bodyRef.current && Math.abs(bodyRef.current.scale.y - 1) > 0.001) {
+   302→          bodyRef.current.scale.y += (1 - bodyRef.current.scale.y) * dt * 5;
+   303→        }
+   304→      }
+   305→
+   306→      // Apply transition leap offset
+   307→      if (groupRef.current && Math.abs(anim.transitionLeapY) > 0.001) {
+   308→        groupRef.current.position.y = anim.transitionLeapY;
+   309→      } else if (groupRef.current) {
+   310→        groupRef.current.position.y = 0;
+   311→      }
+   312→    }
+   313→
+   314→    // ─── Section-aware pathing ──────────────────────────────
+   315→    if (groupRef.current && scroll) {
+   316→      const targetZ = -scroll.progress * 40;
+   317→      const targetX = Math.sin(scroll.progress * Math.PI * 2) * 4;
+   318→      groupRef.current.position.z += (targetZ - groupRef.current.position.z) * dt * 2;
+   319→      groupRef.current.position.x += (targetX - groupRef.current.position.x) * dt * 1.5;
+   320→
+   321→      const moveDir = scroll.velocity;
+   322→      if (Math.abs(moveDir) > 0.05) {
+   323→        const targetRotY = moveDir > 0 ? 0 : Math.PI;
+   324→        groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * dt * 2;
+   325→      }
+   326→    }
+   327→  });
+   328→
+   329→  return (
+   330→    <group ref={groupRef} position={[0, 0, 0]} scale={1.5}>
+   331→      <group ref={bodyRef} position={[0, 0.7, 0]}>
+   332→        {/* Body */}
+   333→        <mesh material={materials.body} rotation={[0, 0, Math.PI / 2]} castShadow>
+   334→          <capsuleGeometry args={[0.28, 0.9, Math.round(8 * s), Math.round(14 * s)]} />
+   335→        </mesh>
+   336→        <mesh position={[0, 0.18, 0]} material={materials.furDark} rotation={[0, 0, Math.PI / 2]}>
+   337→          <capsuleGeometry args={[0.22, 0.85, Math.round(6 * s), Math.round(10 * s)]} />
+   338→        </mesh>
+   339→        <mesh position={[0, -0.1, 0]} material={materials.bodyLight} rotation={[0, 0, Math.PI / 2]}>
+   340→          <capsuleGeometry args={[0.22, 0.8, Math.round(6 * s), Math.round(8 * s)]} />
+   341→        </mesh>
+   342→        <mesh position={[0.35, 0, 0]} material={materials.bodyMid}>
+   343→          <sphereGeometry args={[0.22, Math.round(10 * s), Math.round(8 * s)]} />
+   344→        </mesh>
+   345→        <mesh position={[-0.32, 0, 0]} material={materials.bodyMid}>
+   346→          <sphereGeometry args={[0.24, Math.round(10 * s), Math.round(8 * s)]} />
+   347→        </mesh>
+   348→
+   349→        {/* Spine circuitry — bioluminescent pattern with data pulses */}
+   350→        <SpineCircuitry spineGlowRef={spineGlowRef} glowMat={materials.glow} glowBrightMat={materials.glowBright} scale={s} />
+   351→
+   352→        {/* Head */}
+   353→        <group ref={headRef} position={[0.6, 0.08, 0]}>
+   354→          <mesh material={materials.body} castShadow>
+   355→            <sphereGeometry args={[0.2, Math.round(12 * s), Math.round(10 * s)]} />
+   356→          </mesh>
+   357→          <mesh position={[-0.05, 0.06, 0]} material={materials.furDark}>
+   358→            <sphereGeometry args={[0.14, Math.round(8 * s), Math.round(6 * s)]} />
+   359→          </mesh>
+   360→          <mesh position={[0.15, -0.04, 0]} material={materials.bodyLight}>
+   361→            <sphereGeometry args={[0.12, Math.round(8 * s), Math.round(6 * s)]} />
+   362→          </mesh>
+   363→          <mesh ref={noseRef} position={[0.24, -0.03, 0]} material={materials.nose}>
+   364→            <sphereGeometry args={[0.04, Math.round(6 * s), Math.round(4 * s)]} />
+   365→          </mesh>
+   366→
+   367→          {/* Eyes */}
+   368→          <mesh ref={leftEyeRef} position={[0.12, 0.05, 0.12]} material={isBlinking ? materials.eyeClosed : materials.eye}>
+   369→            <sphereGeometry args={[isBlinking ? 0.015 : 0.035, Math.round(8 * s), Math.round(6 * s)]} />
+   370→          </mesh>
+   371→          <mesh ref={rightEyeRef} position={[0.12, 0.05, -0.12]} material={isBlinking ? materials.eyeClosed : materials.eye}>
+   372→            <sphereGeometry args={[isBlinking ? 0.015 : 0.035, Math.round(8 * s), Math.round(6 * s)]} />
+   373→          </mesh>
+   374→          {!isBlinking && (
+   375→            <>
+   376→              <mesh position={[0.12, 0.05, 0.12]} material={materials.glow}>
+   377→                <sphereGeometry args={[0.05, Math.round(6 * s), Math.round(4 * s)]} />
+   378→              </mesh>
+   379→              <mesh position={[0.12, 0.05, -0.12]} material={materials.glow}>
+   380→                <sphereGeometry args={[0.05, Math.round(6 * s), Math.round(4 * s)]} />
+   381→              </mesh>
+   382→            </>
+   383→          )}
+   384→
+   385→          {/* Ears */}
+   386→          <group ref={leftEarRef} position={[-0.06, 0.17, 0.1]} rotation={[0.2, 0, 0.2]}>
+   387→            <mesh material={materials.body}><coneGeometry args={[0.06, 0.14, Math.round(4 * s)]} /></mesh>
+   388→            <mesh position={[0, -0.01, 0.02]} material={materials.glow}><coneGeometry args={[0.03, 0.08, Math.round(3 * s)]} /></mesh>
+   389→          </group>
+   390→          <group ref={rightEarRef} position={[-0.06, 0.17, -0.1]} rotation={[0.2, 0, -0.2]}>
+   391→            <mesh material={materials.body}><coneGeometry args={[0.06, 0.14, Math.round(4 * s)]} /></mesh>
+   392→            <mesh position={[0, -0.01, -0.02]} material={materials.glow}><coneGeometry args={[0.03, 0.08, Math.round(3 * s)]} /></mesh>
+   393→          </group>
+   394→
+   395→          {/* Whiskers */}
+   396→          {[-1, 1].map(side => (
+   397→            <group key={side}>
+   398→              {[0.04, 0, -0.04].map((yOff, j) => (
+   399→                <mesh key={j} position={[0.2, -0.02 + yOff, side * 0.09]} material={materials.glow}>
+   400→                  <sphereGeometry args={[0.007, 4, 4]} />
+   401→                </mesh>
+   402→              ))}
+   403→            </group>
+   404→          ))}
+   405→        </group>
+   406→
+   407→        {/* Front Legs */}
+   408→        <group ref={leftFrontLegRef} position={[0.32, -0.18, 0.14]}>
+   409→          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
+   410→          <mesh material={materials.furMid} position={[0, -0.26, 0]}><cylinderGeometry args={[0.038, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
+   411→          <mesh material={materials.charcoal} position={[0, -0.36, 0]}><sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+   412→        </group>
+   413→        <group ref={rightFrontLegRef} position={[0.32, -0.18, -0.14]}>
+   414→          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
+   415→          <mesh material={materials.furMid} position={[0, -0.26, 0]}><cylinderGeometry args={[0.038, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
+   416→          <mesh material={materials.charcoal} position={[0, -0.36, 0]}><sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+   417→        </group>
+   418→
+   419→        {/* Rear Legs */}
+   420→        <group ref={leftRearLegRef} position={[-0.3, -0.18, 0.14]}>
+   421→          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
+   422→          <mesh material={materials.furMid} position={[0, -0.28, 0]}><cylinderGeometry args={[0.042, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
+   423→          <mesh material={materials.charcoal} position={[0, -0.38, 0]}><sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+   424→        </group>
+   425→        <group ref={rightRearLegRef} position={[-0.3, -0.18, -0.14]}>
+   426→          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
+   427→          <mesh material={materials.furMid} position={[0, -0.28, 0]}><cylinderGeometry args={[0.042, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
+   428→          <mesh material={materials.charcoal} position={[0, -0.38, 0]}><sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+   429→        </group>
+   430→      </group>
+   431→
+   432→      {/* Tail */}
+   433→      <group position={[-0.75, 0.7, 0]}>
+   434→        {Array.from({ length: tailSegments }).map((_, i) => {
+   435→          const t = i / tailSegments;
+   436→          const isRing = i % 2 === 0;
+   437→          const radius = 0.042 * (1 - t * 0.65);
+   438→          const segmentLen = 0.11;
+   439→          const curveX = -t * 1.5;
+   440→          const curveY = t * 0.3 + Math.sin(t * Math.PI) * 0.3;
+   441→          return (
+   442→            <group key={i} ref={setTailRef(i)} position={[curveX, curveY, 0]}>
+   443→              <mesh material={isRing ? materials.tailRing : materials.body} rotation={[0, 0, Math.PI / 2]}>
+   444→                <capsuleGeometry args={[radius, segmentLen, Math.round(3 * s), Math.round(6 * s)]} />
+   445→              </mesh>
+   446→              {i >= tailSegments - 2 && (
+   447→                <mesh position={[-0.06, 0, 0]} material={materials.glowBright}>
+   448→                  <sphereGeometry args={[0.025, Math.round(6 * s), Math.round(4 * s)]} />
+   449→                </mesh>
+   450→              )}
+   451→            </group>
+   452→          );
+   453→        })}
+   454→      </group>
+   455→    </group>
+   456→  );
+   457→}
+   458→
+   459→// ─── Spine Circuitry Component ─────────────────────────────────
+   460→/**
+   461→ * SpineCircuitry — Bioluminescent circuitry pattern with traveling data pulses
+   462→ *
+   463→ * Instead of a simple glow rod, the spine now features:
+   464→ * - Main spine line (the original glow rod, pulsing)
+   465→ * - Branch nodes at intervals (small glowing spheres along the spine)
+   466→ * - Lateral branches (short lines branching off at each node)
+   467→ * - Traveling data pulse (a bright sphere that moves along the spine)
+   468→ */
+   469→function SpineCircuitry({
+   470→  spineGlowRef,
+   471→  glowMat,
+   472→  glowBrightMat,
+   473→  scale,
+   474→}: {
+   475→  spineGlowRef: React.RefObject<THREE.Mesh | null>;
+   476→  glowMat: THREE.MeshStandardMaterial;
+   477→  glowBrightMat: THREE.MeshStandardMaterial;
+   478→  scale: number;
+   479→}) {
+   480→  const pulseRef = useRef<THREE.Mesh>(null);
+   481→  const nodeRefs = useRef<(THREE.Mesh | null)[]>([]);
+   482→  const branchRefs = useRef<(THREE.Mesh | null)[]>([]);
+   483→
+   484→  // Node positions along the spine (5 nodes from neck to tail)
+   485→  const nodes = useMemo(() => [
+   486→    { x: 0.35, y: 0.35, z: 0 },     // Near neck
+   487→    { x: 0.15, y: 0.38, z: 0.04 },  // Upper spine L
+   488→    { x: -0.05, y: 0.38, z: -0.04 },// Mid spine R
+   489→    { x: -0.25, y: 0.35, z: 0.04 }, // Lower spine L
+   490→    { x: -0.42, y: 0.32, z: -0.04 },// Near tail R
+   491→  ], []);
+   492→
+   493→  // Data pulse animation — travels along the spine
+   494→  useFrame((state) => {
+   495→    const time = state.clock.elapsedTime;
+   496→
+   497→    // Animate data pulse along spine
+   498→    if (pulseRef.current) {
+   499→      const t = ((time * 0.8) % 1); // 0-1 cycle
+   500→      const eased = t < 0.5 ? t * 2 : 2 - t * 2; // Bounce back
+   501→      const startNode = nodes[0];
+   502→      const endNode = nodes[nodes.length - 1];
+   503→      pulseRef.current.position.x = startNode.x + (endNode.x - startNode.x) * eased;
+   504→      pulseRef.current.position.y = startNode.y + (endNode.y - startNode.y) * eased;
+   505→      pulseRef.current.position.z = startNode.z + (endNode.z - startNode.z) * eased;
+   506→      (pulseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
+   507→        4 + Math.sin(time * 6) * 2;
+   508→    }
+   509→
+   510→    // Pulse node glow in sequence
+   511→    nodeRefs.current.forEach((node, i) => {
+   512→      if (node) {
+   513→        const phase = time * 2 + i * 1.2;
+   514→        (node.material as THREE.MeshStandardMaterial).emissiveIntensity =
+   515→          2 + Math.sin(phase) * 1.5;
+   516→      }
+   517→    });
+   518→  });
+   519→
+   520→  return (
+   521→    <group position={[0, 0, 0]}>
+   522→      {/* Main spine glow line */}
+   523→      <mesh ref={spineGlowRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowMat}>
+   524→        <capsuleGeometry args={[0.018, 0.85, Math.round(4 * scale), Math.round(8 * scale)]} />
+   525→      </mesh>
+   526→      {/* Inner bright core */}
+   527→      <mesh position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowBrightMat}>
+   528→        <capsuleGeometry args={[0.008, 0.8, Math.round(3 * scale), Math.round(6 * scale)]} />
+   529→      </mesh>
+   530→
+   531→      {/* Circuitry nodes along spine */}
+   532→      {nodes.map((pos, i) => (
+   533→        <mesh
+   534→          key={`node-${i}`}
+   535→          ref={(el) => { nodeRefs.current[i] = el; }}
+   536→          position={[pos.x, pos.y, pos.z]}
+   537→          material={glowBrightMat}
+   538→        >
+   539→          <sphereGeometry args={[0.02 + (i === 0 || i === nodes.length - 1 ? 0.005 : 0), Math.round(6 * scale), Math.round(4 * scale)]} />
+   540→        </mesh>
+   541→      ))}
+   542→
+   543→      {/* Lateral branches from each node */}
+   544→      {nodes.map((pos, i) => {
+   545→        const side = i % 2 === 0 ? 1 : -1;
+   546→        return (
+   547→          <mesh
+   548→            key={`branch-${i}`}
+   549→            ref={(el) => { branchRefs.current[i] = el; }}
+   550→            position={[pos.x - 0.02 * side, pos.y + 0.02, pos.z + side * 0.06]}
+   551→            rotation={[side * 0.5, 0, side * 0.3]}
+   552→            material={glowMat}
+   553→          >
+   554→            <capsuleGeometry args={[0.006, 0.08, Math.round(3 * scale), Math.round(4 * scale)]} />
+   555→          </mesh>
+   556→        );
+   557→      })}
+   558→
+   559→      {/* Traveling data pulse */}
+   560→      <mesh ref={pulseRef} position={[nodes[0].x, nodes[0].y, nodes[0].z]} material={glowBrightMat}>
+   561→        <sphereGeometry args={[0.025, Math.round(6 * scale), Math.round(4 * scale)]} />
+   562→      </mesh>
+   563→    </group>
+   564→  );
+   565→}
+   566→
+   567→// ─── Main Export — GLB Loader with Fallback ──────────────────────
+   568→export default function AbstractCivet(props: CivetProps) {
+   569→  // For now, always use the procedural model.
+   570→  // When a GLB is available at /models/civet.glb, uncomment the GLB loader below.
+   571→  return <ProceduralCivet {...props} />;
+   572→}
+   573→
+   574→/**
+   575→ * FUTURE: GLB Model Loader
+   576→ * 
+   577→ * When a rigged GLB model is placed at /public/models/civet.glb,
+   578→ * replace the export above with:
+   579→ * 
+   580→ * function GLBCivet({ scrollState, cursorState, quality }: CivetProps) {
+   581→ *   const { scene, animations } = useGLTF('/models/civet.glb');
+   582→ *   const mixerRef = useRef<THREE.AnimationMixer>(null);
+   583→ *   // ... animation mixer setup with scroll-driven blending
+   584→ *   return <primitive ref={groupRef} object={scene} />;
+   585→ * }
+   586→ * 
+   587→ * export default function AbstractCivet(props: CivetProps) {
+   588→ *   const [useGLB, setUseGLB] = useState(false);
+   589→ *   useEffect(() => {
+   590→ *     fetch('/models/civet.glb', { method: 'HEAD' })
+   591→ *       .then(r => r.ok && setUseGLB(true))
+   592→ *       .catch(() => {});
+   593→ *   }, []);
+   594→ *   return useGLB ? <GLBCivet {...props} /> : <ProceduralCivet {...props} />;
+   595→ * }
+   596→ */
+   597→
