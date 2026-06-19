@@ -28,10 +28,14 @@ function calculateROI(inputs: ROIInputs): ROIResults {
   };
 }
 
+function formatNumber(value: number): string {
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
 function formatCurrency(value: number): string {
   if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
   if (value >= 1000) return `$${(value / 1000).toFixed(0)}K`;
-  return `$${value.toLocaleString()}`;
+  return `$${formatNumber(value)}`;
 }
 
 export default function ROICalculator() {
@@ -117,7 +121,7 @@ export default function ROICalculator() {
                 <div>
                   <label htmlFor="roi-salary" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#1A2E26]">Average Annual Salary (USD)</span>
-                    <span className="text-sm font-bold text-[#0D3B2E]">${inputs.avgSalary.toLocaleString()}</span>
+                    <span className="text-sm font-bold text-[#0D3B2E]">${formatNumber(inputs.avgSalary)}</span>
                   </label>
                   <input
                     id="roi-salary"
@@ -159,7 +163,7 @@ export default function ROICalculator() {
                 <div>
                   <label htmlFor="roi-toolcosts" className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-[#1A2E26]">Current Monthly Tool Costs (USD)</span>
-                    <span className="text-sm font-bold text-[#0D3B2E]">${inputs.currentToolCosts.toLocaleString()}</span>
+                    <span className="text-sm font-bold text-[#0D3B2E]">${formatNumber(inputs.currentToolCosts)}</span>
                   </label>
                   <input
                     id="roi-toolcosts"
@@ -250,7 +254,7 @@ export default function ROICalculator() {
                           <Clock className="w-4 h-4 text-[#F5A623]" />
                           <span className="text-xs text-white/70">Hours Recovered</span>
                         </div>
-                        <div className="text-2xl font-bold text-white">{results.hoursRecovered.toLocaleString()}</div>
+                        <div className="text-2xl font-bold text-white">{formatNumber(results.hoursRecovered)}</div>
                         <p className="text-xs text-white/70 mt-0.5">hours/year back to your team</p>
                       </div>
                       <div className="bg-white/[0.06] rounded-xl p-4 border border-white/[0.08]">
