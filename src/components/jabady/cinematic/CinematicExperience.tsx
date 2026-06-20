@@ -446,6 +446,8 @@ export default function CinematicExperience() {
           stencil: false,
           depth: true,
           failIfMajorPerformanceCaveat: false,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.1,
         }}
         camera={{
           fov: 50,
