@@ -31,7 +31,7 @@ interface PostProcessingProps {
 export default function CinematicPostProcessing({ enabled, quality, focusDistance = 5 }: PostProcessingProps) {
   if (!enabled) return null;
 
-  const bloomIntensity = quality === 'high' ? 1.5 : quality === 'medium' ? 1.0 : 0.6;
+  const bloomIntensity = quality === 'high' ? 1.8 : quality === 'medium' ? 1.2 : 0.7;
 
   // Chromatic aberration offset — will be updated by ScrollVelocityDriver
   const chromaOffset = useRef(new THREE.Vector2(0.0006, 0.0006));

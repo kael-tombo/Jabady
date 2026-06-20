@@ -6,22 +6,8 @@ import * as THREE from 'three';
 import type { ScrollState } from './useScrollTracker';
 import type { CursorState } from './useCursorTracker';
 import type { SceneData } from './SceneData';
-
-/**
- * CivetModelLoader — GLB-ready model loader with procedural fallback
- *
- * Architecture:
- * 1. Attempts to load /models/civet.glb via drei's useGLTF
- * 2. If GLB not found, falls back to the enhanced procedural civet
- * 3. The procedural model is designed to closely match the expected
- *    GLB model's skeleton so animation code works with either
- *
- * To use a real GLB model:
- * - Place the .glb file at /public/models/civet.glb
- * - The model should be rigged with bones: spine, head, tail1-8,
- *   leftFrontLeg, rightFrontLeg, leftRearLeg, rightRearLeg
- * - The system will automatically detect and use it
- */
+import { furShellVertexShader, furShellFragmentShader } from './shaders/furShellShaders';
+import { eyeVertexShader, eyeFragmentShader, corneaVertexShader, corneaFragmentShader } from './shaders/eyeShaders';
 
 // ─── Color Constants ─────────────────────────────────────────────
 const NAVY = 0x0D3B2E;
@@ -46,10 +32,189 @@ interface CivetProps {
   sceneData?: React.MutableRefObject<SceneData>;
 }
 
+// ─── Helper: Create Fur Shell Materials Array ────────────────────
+function createFurShellMaterials(
+  shellCount: number,
+  baseColor: number,
+  tipColor: number,
+  accentColor: number,
+  furLength: number,
+  furDensity: number,
+  accentStrength: number,
+  sharedUniforms: {
+    uTime: { value: number };
+    uCameraPos: { value: THREE.Vector3 };
+    uLightPos: { value: THREE.Vector3 };
+  },
+): THREE.ShaderMaterial[] {
+  if (shellCount <= 0) return [];
+  return Array.from({ length: shellCount }, (_, i) => {
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: furShellVertexShader,
+      fragmentShader: furShellFragmentShader,
+      uniforms: {
+        uShellIndex: { value: i },
+        uShellCount: { value: shellCount },
+        uFurLength: { value: furLength },
+        uFurDensity: { value: furDensity },
+        uTime: sharedUniforms.uTime,
+        uBaseColor: { value: new THREE.Color(baseColor) },
+        uTipColor: { value: new THREE.Color(tipColor) },
+        uAccentColor: { value: new THREE.Color(accentColor) },
+        uAccentStrength: { value: accentStrength },
+        uLightPos: sharedUniforms.uLightPos,
+        uCameraPos: sharedUniforms.uCameraPos,
+      },
+      transparent: true,
+      side: THREE.FrontSide,
+      depthWrite: i === 0,
+    });
+    return mat;
+  });
+}
+
+// ─── Spine Circuitry Component (Enhanced) ────────────────────────
+function SpineCircuitry({
+  spineGlowRef,
+  glowMat,
+  glowBrightMat,
+  scale,
+}: {
+  spineGlowRef: React.RefObject<THREE.Mesh | null>;
+  glowMat: THREE.MeshStandardMaterial;
+  glowBrightMat: THREE.MeshStandardMaterial;
+  scale: number;
+}) {
+  const pulseRef = useRef<THREE.Mesh>(null);
+  const nodeRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const branchRefs = useRef<(THREE.Mesh | null)[]>([]);
+
+  const nodes = useMemo(() => [
+    { x: 0.35, y: 0.35, z: 0 },
+    { x: 0.15, y: 0.38, z: 0.04 },
+    { x: -0.05, y: 0.38, z: -0.04 },
+    { x: -0.25, y: 0.35, z: 0.04 },
+    { x: -0.42, y: 0.32, z: -0.04 },
+  ], []);
+
+  // Glow halo materials — additive blending for volumetric glow
+  const haloMat = useMemo(() => new THREE.MeshBasicMaterial({
+    color: ELECTRIC,
+    transparent: true,
+    opacity: 0.12,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  }), []);
+
+  const haloMatBright = useMemo(() => new THREE.MeshBasicMaterial({
+    color: ELECTRIC_BRIGHT,
+    transparent: true,
+    opacity: 0.08,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  }), []);
+
+  // Mesh refs for halo opacity animation via material access
+  const haloMeshRef = useRef<THREE.Mesh>(null);
+  const haloBrightMeshRef = useRef<THREE.Mesh>(null);
+
+  useFrame((state) => {
+    const time = state.clock.elapsedTime;
+
+    if (pulseRef.current) {
+      const t = ((time * 0.8) % 1);
+      const eased = t < 0.5 ? t * 2 : 2 - t * 2;
+      const startNode = nodes[0];
+      const endNode = nodes[nodes.length - 1];
+      pulseRef.current.position.x = startNode.x + (endNode.x - startNode.x) * eased;
+      pulseRef.current.position.y = startNode.y + (endNode.y - startNode.y) * eased;
+      pulseRef.current.position.z = startNode.z + (endNode.z - startNode.z) * eased;
+      (pulseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
+        4 + Math.sin(time * 6) * 2;
+    }
+
+    nodeRefs.current.forEach((node, i) => {
+      if (node) {
+        const phase = time * 2 + i * 1.2;
+        (node.material as THREE.MeshStandardMaterial).emissiveIntensity =
+          2 + Math.sin(phase) * 1.5;
+      }
+    });
+
+    // Pulse the halo opacity via mesh ref material access
+    const haloOpacity = 0.10 + Math.sin(time * 2.0) * 0.04;
+    if (haloMeshRef.current) {
+      (haloMeshRef.current.material as THREE.MeshBasicMaterial).opacity = haloOpacity;
+    }
+    if (haloBrightMeshRef.current) {
+      (haloBrightMeshRef.current.material as THREE.MeshBasicMaterial).opacity = haloOpacity * 0.7;
+    }
+  });
+
+  return (
+    <group position={[0, 0, 0]}>
+      {/* Main spine glow line */}
+      <mesh ref={spineGlowRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowMat}>
+        <capsuleGeometry args={[0.018, 0.85, Math.round(4 * scale), Math.round(8 * scale)]} />
+      </mesh>
+      {/* Inner bright core */}
+      <mesh position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowBrightMat}>
+        <capsuleGeometry args={[0.008, 0.8, Math.round(3 * scale), Math.round(6 * scale)]} />
+      </mesh>
+
+      {/* Volumetric glow halo — outer */}
+      <mesh ref={haloMeshRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={haloMat}>
+        <cylinderGeometry args={[0.045, 0.045, 0.88, 8, 1, true]} />
+      </mesh>
+      {/* Volumetric glow halo — inner brighter */}
+      <mesh ref={haloBrightMeshRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={haloMatBright}>
+        <cylinderGeometry args={[0.03, 0.03, 0.86, 8, 1, true]} />
+      </mesh>
+
+      {/* Circuitry nodes along spine */}
+      {nodes.map((pos, i) => (
+        <mesh
+          key={`node-${i}`}
+          ref={(el) => { nodeRefs.current[i] = el; }}
+          position={[pos.x, pos.y, pos.z]}
+          material={glowBrightMat}
+        >
+          <sphereGeometry args={[0.02 + (i === 0 || i === nodes.length - 1 ? 0.005 : 0), Math.round(6 * scale), Math.round(4 * scale)]} />
+        </mesh>
+      ))}
+
+      {/* Lateral branches from each node */}
+      {nodes.map((pos, i) => {
+        const side = i % 2 === 0 ? 1 : -1;
+        return (
+          <mesh
+            key={`branch-${i}`}
+            ref={(el) => { branchRefs.current[i] = el; }}
+            position={[pos.x - 0.02 * side, pos.y + 0.02, pos.z + side * 0.06]}
+            rotation={[side * 0.5, 0, side * 0.3]}
+            material={glowMat}
+          >
+            <capsuleGeometry args={[0.006, 0.08, Math.round(3 * scale), Math.round(4 * scale)]} />
+          </mesh>
+        );
+      })}
+
+      {/* Traveling data pulse */}
+      <mesh ref={pulseRef} position={[nodes[0].x, nodes[0].y, nodes[0].z]} material={glowBrightMat}>
+        <sphereGeometry args={[0.025, Math.round(6 * scale), Math.round(4 * scale)]} />
+      </mesh>
+      {/* Data pulse glow halo */}
+      <mesh ref={(el) => { /* attach to pulse via position update */ }} position={[nodes[0].x, nodes[0].y, nodes[0].z]}>
+        <sphereGeometry args={[0.05, Math.round(6 * scale), Math.round(4 * scale)]} />
+        <meshBasicMaterial color={ELECTRIC} transparent opacity={0.15} blending={THREE.AdditiveBlending} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+}
+
 // ─── Procedural Civet Component ──────────────────────────────────
 function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sceneData }: CivetProps) {
   const internalGroupRef = useRef<THREE.Group>(null);
-  // Use external ref if provided, otherwise use internal
   const groupRef = (civetGroupRef as React.RefObject<THREE.Group>) || internalGroupRef;
   const bodyRef = useRef<THREE.Group>(null);
   const headRef = useRef<THREE.Group>(null);
@@ -82,27 +247,305 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
     transitionLeapY: 0,
   });
 
-  // Pre-allocated vectors to avoid per-frame GC pressure
   const _tempWorldPos = useMemo(() => new THREE.Vector3(), []);
 
-  const materials = useMemo(() => ({
-    body: new THREE.MeshStandardMaterial({ color: NAVY, roughness: 0.8, metalness: 0.15, transparent: true, opacity: 0.95 }),
-    bodyMid: new THREE.MeshStandardMaterial({ color: NAVY_MID, roughness: 0.75, metalness: 0.2, transparent: true, opacity: 0.93 }),
-    bodyLight: new THREE.MeshStandardMaterial({ color: NAVY_LIGHT, roughness: 0.7, metalness: 0.2, transparent: true, opacity: 0.9 }),
-    furDark: new THREE.MeshStandardMaterial({ color: FUR_DARK, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.95 }),
-    furMid: new THREE.MeshStandardMaterial({ color: FUR_MID, roughness: 0.8, metalness: 0.15, transparent: true, opacity: 0.93 }),
-    charcoal: new THREE.MeshStandardMaterial({ color: CHARCOAL, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.9 }),
-    glow: new THREE.MeshStandardMaterial({ color: ELECTRIC, emissive: new THREE.Color(ELECTRIC), emissiveIntensity: 3.0, roughness: 0.15, metalness: 0.85, transparent: true, opacity: 0.95 }),
-    glowBright: new THREE.MeshStandardMaterial({ color: ELECTRIC_BRIGHT, emissive: new THREE.Color(ELECTRIC_BRIGHT), emissiveIntensity: 5.0, roughness: 0.1, metalness: 0.9, transparent: true, opacity: 0.98 }),
-    eye: new THREE.MeshStandardMaterial({ color: ELECTRIC_BRIGHT, emissive: new THREE.Color(ELECTRIC_BRIGHT), emissiveIntensity: 6.0, roughness: 0.05, metalness: 0.95, transparent: true, opacity: 1.0 }),
-    eyeClosed: new THREE.MeshStandardMaterial({ color: NAVY, emissive: new THREE.Color(ELECTRIC_DIM), emissiveIntensity: 0.3, roughness: 0.8, metalness: 0.2, transparent: true, opacity: 0.7 }),
-    tailRing: new THREE.MeshStandardMaterial({ color: ELECTRIC_DIM, emissive: new THREE.Color(ELECTRIC), emissiveIntensity: 2.0, roughness: 0.25, metalness: 0.7, transparent: true, opacity: 0.85 }),
-    nose: new THREE.MeshStandardMaterial({ color: 0x080C0A, roughness: 0.3, metalness: 0.5, transparent: true, opacity: 0.95 }),
-  }), []);
-
+  // ─── Quality-derived constants ─────────────────────────────
   const s = quality === 'high' ? 1 : quality === 'medium' ? 0.7 : 0.4;
   const tailSegments = quality === 'low' ? 6 : 10;
+  const bodyShellCount = quality === 'high' ? 16 : quality === 'medium' ? 8 : 4;
+  const headShellCount = quality === 'high' ? 12 : quality === 'medium' ? 6 : 3;
+  const legShellCount = quality === 'high' ? 6 : quality === 'medium' ? 3 : 0;
+  const earShellCount = quality === 'high' ? 4 : 0;
 
+  // ─── Shared Uniforms (useRef for safe mutation in useFrame) ─
+  const sharedUniforms = useRef({
+    uTime: { value: 0 },
+    uCameraPos: { value: new THREE.Vector3(0, 2, 5) },
+    uLightPos: { value: new THREE.Vector3(5, 10, 5) },
+  });
+
+  // ─── Geometries ────────────────────────────────────────────
+  const bodyGeom = useMemo(() => {
+    const profile = [
+      new THREE.Vector2(0.03, -0.48),
+      new THREE.Vector2(0.10, -0.42),
+      new THREE.Vector2(0.20, -0.30),
+      new THREE.Vector2(0.27, -0.15),
+      new THREE.Vector2(0.29, 0.00),
+      new THREE.Vector2(0.28, 0.10),
+      new THREE.Vector2(0.25, 0.20),
+      new THREE.Vector2(0.28, 0.32),
+      new THREE.Vector2(0.31, 0.42),
+      new THREE.Vector2(0.27, 0.52),
+      new THREE.Vector2(0.20, 0.60),
+      new THREE.Vector2(0.12, 0.66),
+      new THREE.Vector2(0.06, 0.72),
+    ];
+    const geom = new THREE.LatheGeometry(profile, 24);
+    // Deform: flatten belly, raise spine ridge for arched back
+    const pos = geom.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i); // radial direction (outward from Y axis)
+      const y = pos.getY(i); // along body length
+      // Flatten belly (negative x in local = bottom in world after rotation)
+      if (x < 0) {
+        pos.setX(i, x * 0.72);
+      } else {
+        // Slight spine ridge raise
+        const spineFactor = Math.exp(-((y - 0.1) * (y - 0.1)) / 0.15) * 0.06;
+        pos.setX(i, x * (1.0 + spineFactor));
+      }
+    }
+    pos.needsUpdate = true;
+    geom.computeVertexNormals();
+    return geom;
+  }, []);
+
+  const headGeom = useMemo(() => {
+    const geom = new THREE.SphereGeometry(0.2, Math.round(24 * s), Math.round(18 * s));
+    const pos = geom.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      // Elongate snout direction (+X), flatten slightly vertically
+      pos.setX(i, x * 1.25);
+      pos.setY(i, y * 0.92);
+      // Subtle snout protrusion
+      if (x > 0.08) {
+        const factor = (x - 0.08) * 0.4;
+        pos.setX(i, pos.getX(i) + factor * 0.1);
+        pos.setY(i, pos.getY(i) - factor * 0.05);
+      }
+    }
+    pos.needsUpdate = true;
+    geom.computeVertexNormals();
+    return geom;
+  }, [s]);
+
+  const frontLegGeom = useMemo(() => {
+    const profile = [
+      new THREE.Vector2(0.058, 0.14),
+      new THREE.Vector2(0.054, 0.08),
+      new THREE.Vector2(0.048, 0.00),
+      new THREE.Vector2(0.044, -0.08),
+      new THREE.Vector2(0.040, -0.16),
+      new THREE.Vector2(0.043, -0.24),
+      new THREE.Vector2(0.038, -0.30),
+    ];
+    return new THREE.LatheGeometry(profile, 10);
+  }, []);
+
+  const rearLegGeom = useMemo(() => {
+    const profile = [
+      new THREE.Vector2(0.068, 0.14),
+      new THREE.Vector2(0.064, 0.08),
+      new THREE.Vector2(0.058, 0.00),
+      new THREE.Vector2(0.050, -0.08),
+      new THREE.Vector2(0.044, -0.18),
+      new THREE.Vector2(0.046, -0.26),
+      new THREE.Vector2(0.040, -0.32),
+    ];
+    return new THREE.LatheGeometry(profile, 10);
+  }, []);
+
+  const earGeom = useMemo(() => {
+    return new THREE.ConeGeometry(0.06, 0.14, Math.round(8 * s), 1, true);
+  }, [s]);
+
+  const eyeGeom = useMemo(() => {
+    // Swap X and Y so the iris pattern faces +X (forward) instead of +Y
+    const geom = new THREE.SphereGeometry(0.035, Math.round(16 * s), Math.round(12 * s));
+    const pos = geom.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      pos.setX(i, y);
+      pos.setY(i, x);
+    }
+    pos.needsUpdate = true;
+    geom.computeVertexNormals();
+    return geom;
+  }, [s]);
+
+  const corneaGeom = useMemo(() => {
+    const geom = new THREE.SphereGeometry(0.038, Math.round(16 * s), Math.round(12 * s));
+    const pos = geom.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      pos.setX(i, y);
+      pos.setY(i, x);
+    }
+    pos.needsUpdate = true;
+    geom.computeVertexNormals();
+    return geom;
+  }, [s]);
+
+  // ─── Base Materials (SSS + standard) ──────────────────────
+  const baseMats = useMemo(() => ({
+    bodySSS: new THREE.MeshPhysicalMaterial({
+      color: NAVY,
+      roughness: 0.65,
+      metalness: 0.1,
+      transmission: 0.08,
+      thickness: 0.5,
+      transparent: true,
+      opacity: 0.95,
+      side: THREE.DoubleSide,
+    }),
+    headSSS: new THREE.MeshPhysicalMaterial({
+      color: NAVY_MID,
+      roughness: 0.6,
+      metalness: 0.1,
+      transmission: 0.06,
+      thickness: 0.4,
+      transparent: true,
+      opacity: 0.95,
+      side: THREE.DoubleSide,
+    }),
+    legSSS: new THREE.MeshPhysicalMaterial({
+      color: FUR_DARK,
+      roughness: 0.7,
+      metalness: 0.08,
+      transmission: 0.05,
+      thickness: 0.3,
+      transparent: true,
+      opacity: 0.95,
+    }),
+    rearLegSSS: new THREE.MeshPhysicalMaterial({
+      color: FUR_MID,
+      roughness: 0.7,
+      metalness: 0.08,
+      transmission: 0.05,
+      thickness: 0.3,
+      transparent: true,
+      opacity: 0.95,
+    }),
+    earSSS: new THREE.MeshPhysicalMaterial({
+      color: NAVY,
+      roughness: 0.65,
+      metalness: 0.1,
+      transmission: 0.05,
+      thickness: 0.3,
+      transparent: true,
+      opacity: 0.95,
+    }),
+    glow: new THREE.MeshStandardMaterial({
+      color: ELECTRIC,
+      emissive: new THREE.Color(ELECTRIC),
+      emissiveIntensity: 3.0,
+      roughness: 0.15,
+      metalness: 0.85,
+      transparent: true,
+      opacity: 0.95,
+    }),
+    glowBright: new THREE.MeshStandardMaterial({
+      color: ELECTRIC_BRIGHT,
+      emissive: new THREE.Color(ELECTRIC_BRIGHT),
+      emissiveIntensity: 5.0,
+      roughness: 0.1,
+      metalness: 0.9,
+      transparent: true,
+      opacity: 0.98,
+    }),
+    charcoal: new THREE.MeshStandardMaterial({
+      color: CHARCOAL,
+      roughness: 0.9,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.9,
+    }),
+    nose: new THREE.MeshStandardMaterial({
+      color: 0x080C0A,
+      roughness: 0.3,
+      metalness: 0.5,
+      transparent: true,
+      opacity: 0.95,
+    }),
+    tailRing: new THREE.MeshStandardMaterial({
+      color: ELECTRIC_DIM,
+      emissive: new THREE.Color(ELECTRIC),
+      emissiveIntensity: 2.0,
+      roughness: 0.25,
+      metalness: 0.7,
+      transparent: true,
+      opacity: 0.85,
+    }),
+    tailBase: new THREE.MeshStandardMaterial({
+      color: NAVY,
+      roughness: 0.8,
+      metalness: 0.15,
+      transparent: true,
+      opacity: 0.95,
+    }),
+    eyeLow: new THREE.MeshStandardMaterial({
+      color: ELECTRIC_BRIGHT,
+      emissive: new THREE.Color(ELECTRIC_BRIGHT),
+      emissiveIntensity: 6.0,
+      roughness: 0.05,
+      metalness: 0.95,
+      transparent: true,
+      opacity: 1.0,
+    }),
+  }), []);
+
+  // ─── Fur Shell Materials ───────────────────────────────────
+  const bodyShellMats = useMemo(
+    () => createFurShellMaterials(bodyShellCount, FUR_DARK, NAVY_LIGHT, ELECTRIC, 0.04, 40, 0.6, sharedUniforms.current),
+    [bodyShellCount],
+  );
+  const headShellMats = useMemo(
+    () => createFurShellMaterials(headShellCount, FUR_MID, NAVY_MID, ELECTRIC, 0.025, 50, 0.4, sharedUniforms.current),
+    [headShellCount],
+  );
+  const frontLegShellMats = useMemo(
+    () => createFurShellMaterials(legShellCount, FUR_DARK, NAVY_MID, ELECTRIC_DIM, 0.02, 35, 0.15, sharedUniforms.current),
+    [legShellCount],
+  );
+  const rearLegShellMats = useMemo(
+    () => createFurShellMaterials(legShellCount, FUR_MID, NAVY_MID, ELECTRIC_DIM, 0.022, 32, 0.18, sharedUniforms.current),
+    [legShellCount],
+  );
+  const earShellMats = useMemo(
+    () => createFurShellMaterials(earShellCount, NAVY, NAVY_LIGHT, ELECTRIC_DIM, 0.015, 30, 0.1, sharedUniforms.current),
+    [earShellCount],
+  );
+
+  // ─── Eye Shader Materials ──────────────────────────────────
+  const irisMat = useMemo(() => {
+    if (quality === 'low') return null;
+    return new THREE.ShaderMaterial({
+      vertexShader: eyeVertexShader,
+      fragmentShader: eyeFragmentShader,
+      uniforms: {
+        uIrisColor: { value: new THREE.Color(ELECTRIC) },
+        uIrisColor2: { value: new THREE.Color(ELECTRIC_DIM) },
+        uScleraColor: { value: new THREE.Color(0x1a1a1a) },
+        uPupilColor: { value: new THREE.Color(0x000000) },
+        uAccentColor: { value: new THREE.Color(ELECTRIC_BRIGHT) },
+        uGlowIntensity: { value: 5.0 },
+        uTime: sharedUniforms.current.uTime,
+        uLightPos: sharedUniforms.current.uLightPos,
+        uCameraPos: sharedUniforms.current.uCameraPos,
+      },
+    });
+  }, [quality]);
+
+  const corneaMat = useMemo(() => {
+    if (quality !== 'high') return null;
+    return new THREE.ShaderMaterial({
+      vertexShader: corneaVertexShader,
+      fragmentShader: corneaFragmentShader,
+      uniforms: {
+        uCameraPos: sharedUniforms.current.uCameraPos,
+        uLightPos: sharedUniforms.current.uLightPos,
+      },
+      transparent: true,
+      depthWrite: false,
+    });
+  }, [quality]);
+
+  // ─── Blinking ──────────────────────────────────────────────
   const [isBlinking, setIsBlinking] = useState(false);
   useEffect(() => {
     const doBlink = () => setIsBlinking(true);
@@ -115,13 +558,17 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
     tailGroupsRef.current[index] = el;
   }, []);
 
-  // ─── Animation loop ───────────────────────────────────────────
+  // ─── Animation loop ───────────────────────────────────────
   useFrame((state, delta) => {
     const scroll = scrollState.current;
     const cursor = cursorState.current;
     const anim = animState.current;
     const dt = Math.min(delta, 0.05);
     const elapsed = state.clock.elapsedTime;
+
+    // Update shared uniforms
+    sharedUniforms.current.uTime.value = elapsed;
+    state.camera.getWorldPosition(sharedUniforms.current.uCameraPos.value);
 
     const speed = scroll?.speed ?? 0;
     const cursorDist = cursor ? Math.hypot(cursor.rawX - window.innerWidth * 0.3, cursor.rawY - window.innerHeight * 0.6) : 9999;
@@ -144,23 +591,19 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
     if (newState === 'idle') {
       switch (currentSection) {
         case 'hero':
-          // More alert at hero — slight prowl
           newState = 'prowl';
           break;
         case 'services':
         case 'automation':
         case 'ai-capabilities':
-          // More active in tech sections
           newState = 'prowl';
           break;
         case 'case-studies':
         case 'testimonials':
-          // Observation mode in proof sections
           newState = 'observe';
           break;
         case 'conversion':
         case 'roi-calculator':
-          // Focus mode near CTAs
           if (isObserving) newState = 'observe';
           break;
       }
@@ -271,8 +714,25 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
 
     const eyeIntensity = newState === 'focus' ? 10 : newState === 'observe' ? 7 : 5.0;
     const eyePulse = Math.sin(elapsed * 3) * 0.5;
-    if (leftEyeRef.current) (leftEyeRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = eyeIntensity + eyePulse;
-    if (rightEyeRef.current) (rightEyeRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = eyeIntensity + eyePulse;
+
+    // Eye intensity updates — handle both ShaderMaterial and MeshStandardMaterial
+    if (leftEyeRef.current) {
+      const mat = leftEyeRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial && mat.uniforms.uGlowIntensity) {
+        mat.uniforms.uGlowIntensity.value = eyeIntensity + eyePulse;
+      } else if (mat instanceof THREE.MeshStandardMaterial) {
+        mat.emissiveIntensity = eyeIntensity + eyePulse;
+      }
+    }
+    if (rightEyeRef.current) {
+      const mat = rightEyeRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial && mat.uniforms.uGlowIntensity) {
+        mat.uniforms.uGlowIntensity.value = eyeIntensity + eyePulse;
+      } else if (mat instanceof THREE.MeshStandardMaterial) {
+        mat.emissiveIntensity = eyeIntensity + eyePulse;
+      }
+    }
+
     if (noseRef.current) (noseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.1 + Math.sin(elapsed * 1.5) * 0.05;
 
     // ─── Page transition leap animation ────────────────────────
@@ -281,29 +741,24 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
       if (transition.isTransitioning) {
         const t = transition.progress;
         if (transition.phase === 'crouch') {
-          // Compress down
           anim.transitionLeapY = -t * 0.3;
           if (bodyRef.current) bodyRef.current.scale.y = 1 - t * 0.2;
         } else if (transition.phase === 'leap') {
-          // Launch upward
           const leapT = (t - 0.25) / 0.375;
           anim.transitionLeapY = -0.3 + leapT * 1.5;
           if (bodyRef.current) bodyRef.current.scale.y = 1 + leapT * 0.1;
         } else if (transition.phase === 'land') {
-          // Settle back down
           const landT = (t - 0.625) / 0.375;
           anim.transitionLeapY = 1.2 * (1 - landT);
           if (bodyRef.current) bodyRef.current.scale.y = 1.1 - landT * 0.1;
         }
       } else {
-        // Settle transition leap
         anim.transitionLeapY *= 0.9;
         if (bodyRef.current && Math.abs(bodyRef.current.scale.y - 1) > 0.001) {
           bodyRef.current.scale.y += (1 - bodyRef.current.scale.y) * dt * 5;
         }
       }
 
-      // Apply transition leap offset
       if (groupRef.current && Math.abs(anim.transitionLeapY) > 0.001) {
         groupRef.current.position.y = anim.transitionLeapY;
       } else if (groupRef.current) {
@@ -326,77 +781,98 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
     }
   });
 
+  // ─── Render ────────────────────────────────────────────────
+  const isLowQuality = quality === 'low';
+
   return (
     <group ref={groupRef} position={[0, 0, 0]} scale={1.5}>
       <group ref={bodyRef} position={[0, 0.7, 0]}>
-        {/* Body */}
-        <mesh material={materials.body} rotation={[0, 0, Math.PI / 2]} castShadow>
-          <capsuleGeometry args={[0.28, 0.9, Math.round(8 * s), Math.round(14 * s)]} />
-        </mesh>
-        <mesh position={[0, 0.18, 0]} material={materials.furDark} rotation={[0, 0, Math.PI / 2]}>
-          <capsuleGeometry args={[0.22, 0.85, Math.round(6 * s), Math.round(10 * s)]} />
-        </mesh>
-        <mesh position={[0, -0.1, 0]} material={materials.bodyLight} rotation={[0, 0, Math.PI / 2]}>
-          <capsuleGeometry args={[0.22, 0.8, Math.round(6 * s), Math.round(8 * s)]} />
-        </mesh>
-        <mesh position={[0.35, 0, 0]} material={materials.bodyMid}>
-          <sphereGeometry args={[0.22, Math.round(10 * s), Math.round(8 * s)]} />
-        </mesh>
-        <mesh position={[-0.32, 0, 0]} material={materials.bodyMid}>
-          <sphereGeometry args={[0.24, Math.round(10 * s), Math.round(8 * s)]} />
-        </mesh>
+        {/* ── Body with fur shells ── */}
+        <group rotation={[0, 0, Math.PI / 2]}>
+          <mesh geometry={bodyGeom} material={baseMats.bodySSS} castShadow renderOrder={0} />
+          {bodyShellMats.map((mat, i) => (
+            <mesh key={`body-shell-${i}`} geometry={bodyGeom} material={mat} renderOrder={i + 1} />
+          ))}
+        </group>
 
         {/* Spine circuitry — bioluminescent pattern with data pulses */}
-        <SpineCircuitry spineGlowRef={spineGlowRef} glowMat={materials.glow} glowBrightMat={materials.glowBright} scale={s} />
+        <SpineCircuitry spineGlowRef={spineGlowRef} glowMat={baseMats.glow} glowBrightMat={baseMats.glowBright} scale={s} />
 
-        {/* Head */}
+        {/* ── Head with fur shells ── */}
         <group ref={headRef} position={[0.6, 0.08, 0]}>
-          <mesh material={materials.body} castShadow>
-            <sphereGeometry args={[0.2, Math.round(12 * s), Math.round(10 * s)]} />
-          </mesh>
-          <mesh position={[-0.05, 0.06, 0]} material={materials.furDark}>
-            <sphereGeometry args={[0.14, Math.round(8 * s), Math.round(6 * s)]} />
-          </mesh>
-          <mesh position={[0.15, -0.04, 0]} material={materials.bodyLight}>
-            <sphereGeometry args={[0.12, Math.round(8 * s), Math.round(6 * s)]} />
-          </mesh>
-          <mesh ref={noseRef} position={[0.24, -0.03, 0]} material={materials.nose}>
-            <sphereGeometry args={[0.04, Math.round(6 * s), Math.round(4 * s)]} />
+          <group>
+            <mesh geometry={headGeom} material={baseMats.headSSS} renderOrder={0} />
+            {headShellMats.map((mat, i) => (
+              <mesh key={`head-shell-${i}`} geometry={headGeom} material={mat} renderOrder={i + 1} />
+            ))}
+          </group>
+
+          {/* Nose */}
+          <mesh ref={noseRef} position={[0.24, -0.03, 0]} material={baseMats.nose}>
+            <sphereGeometry args={[0.04, Math.round(8 * s), Math.round(6 * s)]} />
           </mesh>
 
-          {/* Eyes */}
-          <mesh ref={leftEyeRef} position={[0.12, 0.05, 0.12]} material={isBlinking ? materials.eyeClosed : materials.eye}>
-            <sphereGeometry args={[isBlinking ? 0.015 : 0.035, Math.round(8 * s), Math.round(6 * s)]} />
-          </mesh>
-          <mesh ref={rightEyeRef} position={[0.12, 0.05, -0.12]} material={isBlinking ? materials.eyeClosed : materials.eye}>
-            <sphereGeometry args={[isBlinking ? 0.015 : 0.035, Math.round(8 * s), Math.round(6 * s)]} />
-          </mesh>
+          {/* ── Eyes ── */}
+          {/* Left Eye */}
+          <group position={[0.12, 0.05, 0.12]} scale={[1, isBlinking ? 0.15 : 1, 1]}>
+            {isLowQuality ? (
+              <mesh ref={leftEyeRef} geometry={eyeGeom} material={baseMats.eyeLow} />
+            ) : (
+              <>
+                <mesh ref={leftEyeRef} geometry={eyeGeom} material={irisMat!} />
+                {corneaMat && <mesh geometry={corneaGeom} material={corneaMat} />}
+              </>
+            )}
+          </group>
+          {/* Right Eye */}
+          <group position={[0.12, 0.05, -0.12]} scale={[1, isBlinking ? 0.15 : 1, 1]}>
+            {isLowQuality ? (
+              <mesh ref={rightEyeRef} geometry={eyeGeom} material={baseMats.eyeLow} />
+            ) : (
+              <>
+                <mesh ref={rightEyeRef} geometry={eyeGeom} material={irisMat!} />
+                {corneaMat && <mesh geometry={corneaGeom} material={corneaMat} />}
+              </>
+            )}
+          </group>
+
+          {/* Eye glow halos (when not blinking) */}
           {!isBlinking && (
             <>
-              <mesh position={[0.12, 0.05, 0.12]} material={materials.glow}>
-                <sphereGeometry args={[0.05, Math.round(6 * s), Math.round(4 * s)]} />
+              <mesh position={[0.12, 0.05, 0.12]} material={baseMats.glow}>
+                <sphereGeometry args={[0.05, Math.round(8 * s), Math.round(6 * s)]} />
               </mesh>
-              <mesh position={[0.12, 0.05, -0.12]} material={materials.glow}>
-                <sphereGeometry args={[0.05, Math.round(6 * s), Math.round(4 * s)]} />
+              <mesh position={[0.12, 0.05, -0.12]} material={baseMats.glow}>
+                <sphereGeometry args={[0.05, Math.round(8 * s), Math.round(6 * s)]} />
               </mesh>
             </>
           )}
 
-          {/* Ears */}
+          {/* ── Ears with fur shells ── */}
           <group ref={leftEarRef} position={[-0.06, 0.17, 0.1]} rotation={[0.2, 0, 0.2]}>
-            <mesh material={materials.body}><coneGeometry args={[0.06, 0.14, Math.round(4 * s)]} /></mesh>
-            <mesh position={[0, -0.01, 0.02]} material={materials.glow}><coneGeometry args={[0.03, 0.08, Math.round(3 * s)]} /></mesh>
+            <mesh geometry={earGeom} material={baseMats.earSSS} renderOrder={0} />
+            {earShellMats.map((mat, i) => (
+              <mesh key={`lear-shell-${i}`} geometry={earGeom} material={mat} renderOrder={i + 1} />
+            ))}
+            <mesh position={[0, -0.01, 0.02]} material={baseMats.glow}>
+              <coneGeometry args={[0.03, 0.08, Math.round(4 * s)]} />
+            </mesh>
           </group>
           <group ref={rightEarRef} position={[-0.06, 0.17, -0.1]} rotation={[0.2, 0, -0.2]}>
-            <mesh material={materials.body}><coneGeometry args={[0.06, 0.14, Math.round(4 * s)]} /></mesh>
-            <mesh position={[0, -0.01, -0.02]} material={materials.glow}><coneGeometry args={[0.03, 0.08, Math.round(3 * s)]} /></mesh>
+            <mesh geometry={earGeom} material={baseMats.earSSS} renderOrder={0} />
+            {earShellMats.map((mat, i) => (
+              <mesh key={`rear-shell-${i}`} geometry={earGeom} material={mat} renderOrder={i + 1} />
+            ))}
+            <mesh position={[0, -0.01, -0.02]} material={baseMats.glow}>
+              <coneGeometry args={[0.03, 0.08, Math.round(4 * s)]} />
+            </mesh>
           </group>
 
           {/* Whiskers */}
           {[-1, 1].map(side => (
             <group key={side}>
               {[0.04, 0, -0.04].map((yOff, j) => (
-                <mesh key={j} position={[0.2, -0.02 + yOff, side * 0.09]} material={materials.glow}>
+                <mesh key={j} position={[0.2, -0.02 + yOff, side * 0.09]} material={baseMats.glow}>
                   <sphereGeometry args={[0.007, 4, 4]} />
                 </mesh>
               ))}
@@ -404,32 +880,48 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
           ))}
         </group>
 
-        {/* Front Legs */}
+        {/* ── Front Legs with fur shells ── */}
         <group ref={leftFrontLegRef} position={[0.32, -0.18, 0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
-          <mesh material={materials.furMid} position={[0, -0.26, 0]}><cylinderGeometry args={[0.038, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
-          <mesh material={materials.charcoal} position={[0, -0.36, 0]}><sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+          <mesh geometry={frontLegGeom} material={baseMats.legSSS} renderOrder={0} />
+          {frontLegShellMats.map((mat, i) => (
+            <mesh key={`lfl-shell-${i}`} geometry={frontLegGeom} material={mat} renderOrder={i + 1} />
+          ))}
+          <mesh position={[0, -0.28, 0]} material={baseMats.charcoal}>
+            <sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} />
+          </mesh>
         </group>
         <group ref={rightFrontLegRef} position={[0.32, -0.18, -0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.045, 0.038, 0.24, Math.round(6 * s)]} /></mesh>
-          <mesh material={materials.furMid} position={[0, -0.26, 0]}><cylinderGeometry args={[0.038, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
-          <mesh material={materials.charcoal} position={[0, -0.36, 0]}><sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+          <mesh geometry={frontLegGeom} material={baseMats.legSSS} renderOrder={0} />
+          {frontLegShellMats.map((mat, i) => (
+            <mesh key={`rfl-shell-${i}`} geometry={frontLegGeom} material={mat} renderOrder={i + 1} />
+          ))}
+          <mesh position={[0, -0.28, 0]} material={baseMats.charcoal}>
+            <sphereGeometry args={[0.042, Math.round(6 * s), Math.round(4 * s)]} />
+          </mesh>
         </group>
 
-        {/* Rear Legs */}
+        {/* ── Rear Legs with fur shells ── */}
         <group ref={leftRearLegRef} position={[-0.3, -0.18, 0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
-          <mesh material={materials.furMid} position={[0, -0.28, 0]}><cylinderGeometry args={[0.042, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
-          <mesh material={materials.charcoal} position={[0, -0.38, 0]}><sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+          <mesh geometry={rearLegGeom} material={baseMats.rearLegSSS} renderOrder={0} />
+          {rearLegShellMats.map((mat, i) => (
+            <mesh key={`lrl-shell-${i}`} geometry={rearLegGeom} material={mat} renderOrder={i + 1} />
+          ))}
+          <mesh position={[0, -0.30, 0]} material={baseMats.charcoal}>
+            <sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} />
+          </mesh>
         </group>
         <group ref={rightRearLegRef} position={[-0.3, -0.18, -0.14]}>
-          <mesh material={materials.body} position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.058, 0.045, 0.26, Math.round(6 * s)]} /></mesh>
-          <mesh material={materials.furMid} position={[0, -0.28, 0]}><cylinderGeometry args={[0.042, 0.032, 0.16, Math.round(5 * s)]} /></mesh>
-          <mesh material={materials.charcoal} position={[0, -0.38, 0]}><sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} /></mesh>
+          <mesh geometry={rearLegGeom} material={baseMats.rearLegSSS} renderOrder={0} />
+          {rearLegShellMats.map((mat, i) => (
+            <mesh key={`rrl-shell-${i}`} geometry={rearLegGeom} material={mat} renderOrder={i + 1} />
+          ))}
+          <mesh position={[0, -0.30, 0]} material={baseMats.charcoal}>
+            <sphereGeometry args={[0.048, Math.round(6 * s), Math.round(4 * s)]} />
+          </mesh>
         </group>
       </group>
 
-      {/* Tail */}
+      {/* ── Tail (ringed, no fur shells — brand motif) ── */}
       <group position={[-0.75, 0.7, 0]}>
         {Array.from({ length: tailSegments }).map((_, i) => {
           const t = i / tailSegments;
@@ -440,11 +932,11 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
           const curveY = t * 0.3 + Math.sin(t * Math.PI) * 0.3;
           return (
             <group key={i} ref={setTailRef(i)} position={[curveX, curveY, 0]}>
-              <mesh material={isRing ? materials.tailRing : materials.body} rotation={[0, 0, Math.PI / 2]}>
+              <mesh material={isRing ? baseMats.tailRing : baseMats.tailBase} rotation={[0, 0, Math.PI / 2]}>
                 <capsuleGeometry args={[radius, segmentLen, Math.round(3 * s), Math.round(6 * s)]} />
               </mesh>
               {i >= tailSegments - 2 && (
-                <mesh position={[-0.06, 0, 0]} material={materials.glowBright}>
+                <mesh position={[-0.06, 0, 0]} material={baseMats.glowBright}>
                   <sphereGeometry args={[0.025, Math.round(6 * s), Math.round(4 * s)]} />
                 </mesh>
               )}
@@ -456,141 +948,7 @@ function ProceduralCivet({ scrollState, cursorState, quality, civetGroupRef, sce
   );
 }
 
-// ─── Spine Circuitry Component ─────────────────────────────────
-/**
- * SpineCircuitry — Bioluminescent circuitry pattern with traveling data pulses
- *
- * Instead of a simple glow rod, the spine now features:
- * - Main spine line (the original glow rod, pulsing)
- * - Branch nodes at intervals (small glowing spheres along the spine)
- * - Lateral branches (short lines branching off at each node)
- * - Traveling data pulse (a bright sphere that moves along the spine)
- */
-function SpineCircuitry({
-  spineGlowRef,
-  glowMat,
-  glowBrightMat,
-  scale,
-}: {
-  spineGlowRef: React.RefObject<THREE.Mesh | null>;
-  glowMat: THREE.MeshStandardMaterial;
-  glowBrightMat: THREE.MeshStandardMaterial;
-  scale: number;
-}) {
-  const pulseRef = useRef<THREE.Mesh>(null);
-  const nodeRefs = useRef<(THREE.Mesh | null)[]>([]);
-  const branchRefs = useRef<(THREE.Mesh | null)[]>([]);
-
-  // Node positions along the spine (5 nodes from neck to tail)
-  const nodes = useMemo(() => [
-    { x: 0.35, y: 0.35, z: 0 },     // Near neck
-    { x: 0.15, y: 0.38, z: 0.04 },  // Upper spine L
-    { x: -0.05, y: 0.38, z: -0.04 },// Mid spine R
-    { x: -0.25, y: 0.35, z: 0.04 }, // Lower spine L
-    { x: -0.42, y: 0.32, z: -0.04 },// Near tail R
-  ], []);
-
-  // Data pulse animation — travels along the spine
-  useFrame((state) => {
-    const time = state.clock.elapsedTime;
-
-    // Animate data pulse along spine
-    if (pulseRef.current) {
-      const t = ((time * 0.8) % 1); // 0-1 cycle
-      const eased = t < 0.5 ? t * 2 : 2 - t * 2; // Bounce back
-      const startNode = nodes[0];
-      const endNode = nodes[nodes.length - 1];
-      pulseRef.current.position.x = startNode.x + (endNode.x - startNode.x) * eased;
-      pulseRef.current.position.y = startNode.y + (endNode.y - startNode.y) * eased;
-      pulseRef.current.position.z = startNode.z + (endNode.z - startNode.z) * eased;
-      (pulseRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
-        4 + Math.sin(time * 6) * 2;
-    }
-
-    // Pulse node glow in sequence
-    nodeRefs.current.forEach((node, i) => {
-      if (node) {
-        const phase = time * 2 + i * 1.2;
-        (node.material as THREE.MeshStandardMaterial).emissiveIntensity =
-          2 + Math.sin(phase) * 1.5;
-      }
-    });
-  });
-
-  return (
-    <group position={[0, 0, 0]}>
-      {/* Main spine glow line */}
-      <mesh ref={spineGlowRef} position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowMat}>
-        <capsuleGeometry args={[0.018, 0.85, Math.round(4 * scale), Math.round(8 * scale)]} />
-      </mesh>
-      {/* Inner bright core */}
-      <mesh position={[0, 0.3, 0]} rotation={[0, 0, Math.PI / 2]} material={glowBrightMat}>
-        <capsuleGeometry args={[0.008, 0.8, Math.round(3 * scale), Math.round(6 * scale)]} />
-      </mesh>
-
-      {/* Circuitry nodes along spine */}
-      {nodes.map((pos, i) => (
-        <mesh
-          key={`node-${i}`}
-          ref={(el) => { nodeRefs.current[i] = el; }}
-          position={[pos.x, pos.y, pos.z]}
-          material={glowBrightMat}
-        >
-          <sphereGeometry args={[0.02 + (i === 0 || i === nodes.length - 1 ? 0.005 : 0), Math.round(6 * scale), Math.round(4 * scale)]} />
-        </mesh>
-      ))}
-
-      {/* Lateral branches from each node */}
-      {nodes.map((pos, i) => {
-        const side = i % 2 === 0 ? 1 : -1;
-        return (
-          <mesh
-            key={`branch-${i}`}
-            ref={(el) => { branchRefs.current[i] = el; }}
-            position={[pos.x - 0.02 * side, pos.y + 0.02, pos.z + side * 0.06]}
-            rotation={[side * 0.5, 0, side * 0.3]}
-            material={glowMat}
-          >
-            <capsuleGeometry args={[0.006, 0.08, Math.round(3 * scale), Math.round(4 * scale)]} />
-          </mesh>
-        );
-      })}
-
-      {/* Traveling data pulse */}
-      <mesh ref={pulseRef} position={[nodes[0].x, nodes[0].y, nodes[0].z]} material={glowBrightMat}>
-        <sphereGeometry args={[0.025, Math.round(6 * scale), Math.round(4 * scale)]} />
-      </mesh>
-    </group>
-  );
-}
-
-// ─── Main Export — GLB Loader with Fallback ──────────────────────
+// ─── Main Export ──────────────────────────────────────────────────
 export default function AbstractCivet(props: CivetProps) {
-  // For now, always use the procedural model.
-  // When a GLB is available at /models/civet.glb, uncomment the GLB loader below.
   return <ProceduralCivet {...props} />;
 }
-
-/**
- * FUTURE: GLB Model Loader
- * 
- * When a rigged GLB model is placed at /public/models/civet.glb,
- * replace the export above with:
- * 
- * function GLBCivet({ scrollState, cursorState, quality }: CivetProps) {
- *   const { scene, animations } = useGLTF('/models/civet.glb');
- *   const mixerRef = useRef<THREE.AnimationMixer>(null);
- *   // ... animation mixer setup with scroll-driven blending
- *   return <primitive ref={groupRef} object={scene} />;
- * }
- * 
- * export default function AbstractCivet(props: CivetProps) {
- *   const [useGLB, setUseGLB] = useState(false);
- *   useEffect(() => {
- *     fetch('/models/civet.glb', { method: 'HEAD' })
- *       .then(r => r.ok && setUseGLB(true))
- *       .catch(() => {});
- *   }, []);
- *   return useGLB ? <GLBCivet {...props} /> : <ProceduralCivet {...props} />;
- * }
- */
