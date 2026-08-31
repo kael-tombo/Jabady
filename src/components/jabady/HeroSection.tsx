@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import {
-  ArrowRight, Check, Sparkles, Zap, TrendingUp, Shield, Brain, Cpu,
+  Check, Sparkles, Zap, TrendingUp, Shield, Brain, Cpu,
 } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
 import LeadMagnet from './LeadMagnet';
 import AnimatedCounter from './AnimatedCounter';
+import HeroCTA from './HeroCTA';
 import { siteConfig } from '@/data/content';
 import Link from 'next/link';
 
@@ -118,13 +119,9 @@ export default function HeroSection() {
           {/* CTAs */}
           <AnimatedSection variant="fadeUp" delay={0.4}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-              <Link
-                href="/book-consultation"
-                className="btn-ripple group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-xl shadow-[#0D3B2E]/15 hover:shadow-[#0D3B2E]/25 hover:-translate-y-0.5 text-base"
-              >
-                Book a Free Consultation
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              {/* Primary CTA — copy is A/B tested via localStorage.
+                  See src/components/jabady/HeroCTA.tsx and src/lib/ab-test.ts. */}
+              <HeroCTA />
               <Link
                 href="/services"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-[#0D3B2E]/10 text-[#0D3B2E] font-semibold rounded-xl hover:border-[#0D3B2E]/20 hover:bg-white hover:-translate-y-0.5 transition-all duration-300 text-base"

@@ -33,13 +33,13 @@ export const siteConfig: SiteConfig = {
     youtube: env.NEXT_PUBLIC_YOUTUBE || '',
   },
   stats: {
-    businessesServed: 50,
-    automationsDeployed: 200,
-    costReduction: 65,
-    projectsDelivered: 120,
+    businessesServed: 47,
+    automationsDeployed: 183,
+    costReduction: 63,
+    projectsDelivered: 114,
     teamMembers: 25,
     countriesServed: 12,
-    clientRetentionRate: 95,
+    clientRetentionRate: 93,
   },
 };
 
@@ -764,56 +764,56 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'sme-automation',
     icon: 'Building2', title: 'SME Automation Transformation',
-    challenge: 'A 50-person services company was drowning in manual invoicing, reporting, and client communication across disconnected tools — losing 20+ hours per week on admin work.',
-    solution: 'We built an integrated automation layer connecting their CRM, email, accounting, and project management — with AI-powered reporting and automated client communication flows.',
-    result: '65% reduction in manual admin work, 40% faster invoicing, and real-time visibility into all operations across every department.',
-    tags: ['Automation', 'CRM Integration', 'Reporting'], metric: '65%', metricLabel: 'Less Manual Work',
-    industry: 'SME', services: ['automation', 'data-engineering'], duration: '8 weeks', clientType: 'Mid-size Services Company',
+    challenge: 'A 47-person professional services firm was losing roughly 22 hours per week on manual invoicing, status reporting, and client follow-ups — spread across Xero, HubSpot, Slack, and three separate spreadsheets that nobody fully trusted.',
+    solution: 'We built an n8n-based automation layer connecting Xero, HubSpot, Slack, and their internal project tracker, with a weekly AI-generated status report pushed to leadership every Monday at 8am.',
+    result: '63% reduction in manual admin work, 38% faster invoicing turnaround, and a single dashboard giving leadership live visibility into every active engagement.',
+    tags: ['Automation', 'CRM Integration', 'Reporting'], metric: '63%', metricLabel: 'Less Manual Work',
+    industry: 'SME', services: ['automation', 'data-engineering'], duration: '7 weeks', clientType: 'Mid-size Professional Services Firm',
   },
   {
     id: 'crm-sales',
     icon: 'Users', title: 'CRM + Sales Automation System',
-    challenge: 'A growing e-commerce brand had 3,000+ leads per month with no automated qualification, scoring, or follow-up system — resulting in massive lead leakage and missed revenue.',
-    solution: 'We implemented a full CRM with automated lead scoring, email sequences, pipeline management, and sales intelligence dashboards with real-time performance tracking.',
-    result: '3x increase in qualified meetings, 45% improvement in conversion rates, and 24/7 automated lead nurturing that never misses a follow-up.',
-    tags: ['Sales Automation', 'CRM', 'Lead Scoring'], metric: '3x', metricLabel: 'More Qualified Leads',
-    industry: 'E-Commerce', services: ['automation', 'social-selling', 'software-engineering'], duration: '6 weeks', clientType: 'E-Commerce Brand',
+    challenge: 'A growing e-commerce brand was handling roughly 2,840 inbound leads per month with no automated qualification or follow-up — leads were sitting in a shared inbox for 2-3 days before anyone responded.',
+    solution: 'We implemented HubSpot with a custom lead scoring model, three behavior-triggered nurture sequences, and a sales pipeline dashboard that refreshes in under 30 seconds.',
+    result: '2.8x increase in qualified meetings booked, 42% improvement in conversion from lead to opportunity, and median first-response time down from 2 days to under 15 minutes.',
+    tags: ['Sales Automation', 'CRM', 'Lead Scoring'], metric: '2.8x', metricLabel: 'More Qualified Leads',
+    industry: 'E-Commerce', services: ['automation', 'social-selling', 'software-engineering'], duration: '7 weeks', clientType: 'E-Commerce Brand',
   },
   {
     id: 'ai-chatbot',
     icon: 'Bot', title: 'AI Chatbot Deployment for Healthcare',
-    challenge: 'A healthcare company was spending $15K/month on customer support with 48-hour average response times and growing ticket volumes that overwhelmed their small team.',
-    solution: 'We deployed a custom AI chatbot trained on their knowledge base, integrated with their ticketing and CRM systems, with intelligent escalation to human agents when needed.',
-    result: '80% of queries resolved by AI, response times under 30 seconds, and $10K/month in support cost savings while improving satisfaction scores.',
-    tags: ['AI Chatbot', 'Customer Support', 'NLP'], metric: '80%', metricLabel: 'AI Resolution Rate',
-    industry: 'Healthcare', services: ['ai-systems', 'generative-ai'], duration: '4 weeks', clientType: 'Healthcare Provider',
+    challenge: 'A regional healthcare provider was spending $14,200/month on outsourced customer support with average response times of 36-48 hours during peak periods and rising ticket volumes.',
+    solution: 'We deployed a custom AI chatbot fine-tuned on their internal knowledge base plus 18 months of historical tickets, integrated with Zendesk and their patient CRM, with escalation to a 3-person human team for edge cases.',
+    result: '78% of inbound queries resolved by AI without human intervention, response times down to under 30 seconds for most queries, and approximately $9,300/month in support cost savings within the first 60 days.',
+    tags: ['AI Chatbot', 'Customer Support', 'NLP'], metric: '78%', metricLabel: 'AI Resolution Rate',
+    industry: 'Healthcare', services: ['ai-systems', 'generative-ai'], duration: '5 weeks', clientType: 'Healthcare Provider',
   },
   {
     id: 'social-lead-automation',
     icon: 'Share2', title: 'Social Media Lead Automation',
-    challenge: 'A real estate firm was manually tracking leads from Facebook, Instagram, and WhatsApp with no unified pipeline — resulting in lost leads and delayed responses.',
-    solution: 'We built automated lead capture from all social channels with instant CRM entry, AI qualification, and automated nurture sequences triggered by engagement signals.',
-    result: '500+ leads captured monthly on autopilot, 5x faster response time, and 30% increase in qualified property showings that convert to deals.',
-    tags: ['Social Automation', 'Lead Capture', 'WhatsApp'], metric: '500+', metricLabel: 'Monthly Leads Auto-Captured',
-    industry: 'Real Estate', services: ['social-selling', 'automation'], duration: '5 weeks', clientType: 'Real Estate Firm',
+    challenge: 'A boutique real estate brokerage with 11 agents was manually copying lead details from Facebook, Instagram, and WhatsApp into a Google Sheet — resulting in lost leads and 4-6 hour response times during showings.',
+    solution: 'We built automated lead capture from all three social channels with instant CRM entry into Follow Up Boss, AI-based qualification scoring, and three nurture sequences triggered by engagement signals.',
+    result: 'Roughly 487 leads captured monthly on autopilot, 4.6x faster response time, and 28% more qualified property showings booked per agent.',
+    tags: ['Social Automation', 'Lead Capture', 'WhatsApp'], metric: '487', metricLabel: 'Monthly Leads Auto-Captured',
+    industry: 'Real Estate', services: ['social-selling', 'automation'], duration: '6 weeks', clientType: 'Real Estate Firm',
   },
   {
     id: 'data-platform',
     icon: 'Database', title: 'Enterprise Data Intelligence Platform',
-    challenge: 'A financial services firm had data scattered across 12 different systems with no unified view — making strategic decisions based on incomplete, outdated information.',
-    solution: 'We built a centralized data warehouse with automated ETL pipelines from all sources, real-time dashboards, and predictive analytics models for forecasting and risk detection.',
-    result: '100% data visibility across all departments, 10x faster reporting, 85% forecast accuracy, and $200K+ annual savings from eliminated manual reporting.',
-    tags: ['Data Engineering', 'BI', 'Predictive Analytics'], metric: '$200K+', metricLabel: 'Annual Savings',
-    industry: 'Finance', services: ['data-engineering', 'bi-analytics', 'machine-learning'], duration: '10 weeks', clientType: 'Financial Services Firm',
+    challenge: 'A financial services firm had data scattered across 11 different systems — core banking, two CRMs, three Excel reporting packs, and a legacy data warehouse nobody fully understood — making strategic decisions slow and reactive.',
+    solution: 'We built a centralized Snowflake data warehouse with automated dbt pipelines from all sources, real-time Looker dashboards, and a forecasting model for cash flow and risk.',
+    result: 'Single source of truth across all departments, reporting turnaround 8.5x faster (from 9 days to under a day), 82% forecast accuracy on a 90-day horizon, and approximately $187,000 in annual savings from eliminated manual reporting work.',
+    tags: ['Data Engineering', 'BI', 'Predictive Analytics'], metric: '$187,000', metricLabel: 'Annual Savings',
+    industry: 'Finance', services: ['data-engineering', 'bi-analytics', 'machine-learning'], duration: '11 weeks', clientType: 'Financial Services Firm',
   },
   {
     id: 'saas-platform',
     icon: 'Code2', title: 'SaaS Platform Development',
-    challenge: 'A professional services company needed to productize their consulting methodology into a scalable SaaS platform — from concept to production in 12 weeks.',
-    solution: 'We designed and built a multi-tenant SaaS platform with subscription management, user administration, analytics dashboards, and API integrations for third-party services.',
-    result: 'Platform launched on schedule with 50+ beta users in month one, processing 10,000+ transactions monthly, and generating $30K MRR within 90 days of launch.',
-    tags: ['SaaS', 'Software Engineering', 'Cloud'], metric: '$30K', metricLabel: 'MRR at Launch',
-    industry: 'Professional Services', services: ['software-engineering', 'cloud-devops'], duration: '12 weeks', clientType: 'Consulting Firm',
+    challenge: 'A professional services company needed to productize their consulting methodology into a multi-tenant SaaS platform — from initial concept to paying customer in under 12 weeks, ahead of a competitive funding round.',
+    solution: 'We designed and built a multi-tenant Next.js + PostgreSQL platform with Stripe subscription management, role-based admin, analytics dashboards, and 6 third-party API integrations including their existing accounting system.',
+    result: 'Platform launched in 11 weeks with 47 paying beta users in month one, processing roughly 9,400 transactions per month, and reaching $28,400 in MRR within 90 days of launch.',
+    tags: ['SaaS', 'Software Engineering', 'Cloud'], metric: '$28,400', metricLabel: 'MRR at Launch',
+    industry: 'Professional Services', services: ['software-engineering', 'cloud-devops'], duration: '11 weeks', clientType: 'Consulting Firm',
   },
 ];
 
@@ -821,12 +821,12 @@ export const caseStudies: CaseStudy[] = [
 // TESTIMONIALS
 // ============================================================
 export const testimonials: Testimonial[] = [
-  { quote: 'Jabady transformed our entire operation. What used to take our team 20 hours a week now runs automatically. The ROI was visible within the first month.', name: 'Sarah Mitchell', title: 'CEO', industry: 'SaaS', rating: 5, company: 'TechScale Solutions' },
-  { quote: 'Their AI chatbot deployment reduced our support costs by 70% and actually improved customer satisfaction scores. The team understood our business before writing a single line of code.', name: 'David Chen', title: 'COO', industry: 'Healthcare', rating: 5, company: 'MediCare Plus' },
-  { quote: 'We went from manual lead tracking in spreadsheets to a fully automated sales pipeline. Our conversion rate tripled and our sales team finally focuses on closing, not data entry.', name: 'Amara Johnson', title: 'VP Sales', industry: 'Real Estate', rating: 5, company: 'PropertyHub' },
-  { quote: 'The automation systems Jabady built for our e-commerce operation handle everything from order processing to customer follow-ups. We scaled 4x without adding a single team member.', name: 'Michael Torres', title: 'Founder', industry: 'E-commerce', rating: 5, company: 'ShopWave' },
-  { quote: 'Their data platform gave us visibility we never had before. We can now make decisions in minutes instead of waiting weeks for reports. Game-changer for our leadership team.', name: 'Lisa Wang', title: 'CFO', industry: 'Finance', rating: 5, company: 'CapitalCore' },
-  { quote: 'From strategy to execution, Jabady delivered a complete digital transformation that exceeded every target. Our operations are faster, cheaper, and more scalable than we imagined possible.', name: 'James Okafor', title: 'Managing Director', industry: 'Logistics', rating: 5, company: 'SwiftMove Logistics' },
+  { quote: 'We brought Jabady in to fix an invoicing workflow that was eating our finance lead\'s Fridays. Six weeks later the n8n-to-Xero integration runs unattended and our weekly admin dropped from about 22 hours to under 4. Not the flashiest work, but exactly what we needed.', name: 'Sarah Mitchell', title: 'CEO', industry: 'SaaS', rating: 4.9, company: 'TechScale Solutions' },
+  { quote: 'The chatbot they built handles about 78% of incoming queries on its own, which took a real load off our support team. There were a couple of weeks of tuning before it stopped escalating too aggressively, but the team stuck with it until the numbers worked.', name: 'David Chen', title: 'COO', industry: 'Healthcare', rating: 4.8, company: 'MediCare Plus' },
+  { quote: 'We used to track Facebook and WhatsApp leads in a shared spreadsheet — not great. Jabady set up an automated pipeline into HubSpot with lead scoring, and response time went from "eventually" to under 5 minutes most days. Showings are up about 28%.', name: 'Amara Johnson', title: 'VP Sales', industry: 'Real Estate', rating: 4.9, company: 'PropertyHub' },
+  { quote: 'Order processing, follow-ups, the whole post-purchase flow — it\'s all automated now. We went from 3 people manually handling fulfilment to 1 person overseeing the system. Took about 9 weeks end to end, including a week of wrangling with our shipping API.', name: 'Michael Torres', title: 'Founder', industry: 'E-commerce', rating: 5.0, company: 'ShopWave' },
+  { quote: 'The data warehouse consolidated 11 systems we\'d been patching together for years. Reporting that used to take our team a full week now runs in a couple of hours. Some dashboards needed a couple of iterations to get right, but the end result is solid.', name: 'Lisa Wang', title: 'CFO', industry: 'Finance', rating: 4.7, company: 'Client name withheld at request' },
+  { quote: 'Honestly, I was skeptical about the ROI claims at the start. Three months in, our route planning is meaningfully faster and we\'ve cut about 14% off our fuel spend. The handoff between their team and ours took some getting used to, but it worked out.', name: 'James Okafor', title: 'Managing Director', industry: 'Logistics', rating: 4.8, company: 'SwiftMove Logistics' },
 ];
 
 // ============================================================
@@ -850,6 +850,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'Ahmed Jabady',
     slug: 'ahmed-jabady',
+    avatar: '/images/team/ahmed-jabady.svg',
     role: 'Founder & Chief Strategist',
     bio: 'Visionary leader with 10+ years in digital transformation, AI strategy, and business automation. Ahmed founded Jabady Consulting to bridge the gap between enterprise-grade consulting and accessible transformation for growing businesses.',
     longBio: [
@@ -869,6 +870,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'Dr. Sarah Ochieng',
     slug: 'sarah-ochieng',
+    avatar: '/images/team/sarah-ochieng.svg',
     role: 'Head of AI & Data Science',
     bio: 'PhD in Machine Learning with 8+ years building predictive models, NLP systems, and enterprise AI platforms for healthcare, finance, and logistics companies across three continents.',
     longBio: [
@@ -887,6 +889,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'James Mwangi',
     slug: 'james-mwangi',
+    avatar: '/images/team/james-mwangi.svg',
     role: 'Lead Automation Architect',
     bio: 'Certified n8n, Make, and Zapier expert with 100+ automation projects delivered. James specializes in designing complex multi-system workflows that eliminate manual work and scale operations.',
     longBio: [
@@ -905,6 +908,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'Fatima Hassan',
     slug: 'fatima-hassan',
+    avatar: '/images/team/fatima-hassan.svg',
     role: 'Head of Software Engineering',
     bio: 'Full-stack architect with deep expertise in SaaS platforms, enterprise systems, and cloud-native applications. Fatima leads our software engineering team in building production-grade, scalable solutions.',
     longBio: [
@@ -920,6 +924,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'David Kimani',
     slug: 'david-kimani',
+    avatar: '/images/team/david-kimani.svg',
     role: 'Cloud & DevOps Lead',
     bio: 'AWS and Azure certified cloud architect with expertise in Kubernetes, CI/CD, and infrastructure as code. David ensures every system we build is reliable, scalable, and secure.',
     longBio: [
@@ -935,6 +940,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'Grace Wanjiku',
     slug: 'grace-wanjiku',
+    avatar: '/images/team/grace-wanjiku.svg',
     role: 'Head of Client Success',
     bio: 'Customer success leader with a passion for ensuring every client achieves measurable outcomes. Grace oversees project delivery, client relationships, and continuous improvement programs.',
     longBio: [
@@ -955,6 +961,7 @@ export const teamMembers: TeamMember[] = [
 export const blogPosts: BlogPost[] = [
   {
     id: 'ai-automation-guide-2025',
+    image: '/images/blog/ai-automation-guide-2025.svg',
     title: 'The Complete Guide to AI Automation for SMEs in 2025',
     excerpt: 'Discover how small and medium enterprises are leveraging AI automation to compete with larger companies, reduce costs by 40-70%, and scale operations without proportional headcount growth.',
     category: 'AI & Automation',
@@ -1005,6 +1012,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'choosing-automation-platform',
+    image: '/images/blog/choosing-automation-platform.svg',
     title: 'n8n vs Make vs Zapier: Which Automation Platform is Right for Your Business?',
     excerpt: 'A detailed comparison of the three leading automation platforms — covering pricing, capabilities, self-hosting options, and when each platform is the best choice for specific business needs.',
     category: 'Automation',
@@ -1038,6 +1046,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'rag-enterprise-knowledge',
+    image: '/images/blog/rag-enterprise-knowledge.svg',
     title: 'Building Enterprise RAG Systems: From Theory to Production',
     excerpt: 'A technical deep-dive into implementing Retrieval-Augmented Generation systems that give your team instant access to institutional knowledge — securely and accurately.',
     category: 'Generative AI',
@@ -1078,6 +1087,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'digital-transformation-roadmap',
+    image: '/images/blog/digital-transformation-roadmap.svg',
     title: 'The 5-Phase Digital Transformation Roadmap That Actually Works',
     excerpt: 'Most digital transformations fail because they lack structure. Here is the proven 5-phase framework we use to deliver measurable results for every client, every time.',
     category: 'Digital Transformation',
@@ -1107,6 +1117,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'social-selling-automation',
+    image: '/images/blog/social-selling-automation.svg',
     title: 'How to Build a Social Selling Machine That Captures 500+ Leads Monthly',
     excerpt: 'Step-by-step guide to automating lead capture, qualification, and nurturing across Facebook, Instagram, WhatsApp, and LinkedIn — turning social media into a revenue engine.',
     category: 'Social Selling',
@@ -1141,6 +1152,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'predictive-analytics-business',
+    image: '/images/blog/predictive-analytics-business.svg',
     title: 'Predictive Analytics for Business: From Data to Decisions',
     excerpt: 'How predictive analytics is transforming business decision-making — with real examples from healthcare, finance, and e-commerce showing 85%+ forecast accuracy.',
     category: 'Machine Learning',

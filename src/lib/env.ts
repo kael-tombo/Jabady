@@ -18,6 +18,11 @@ const OPTIONAL_ENV = [
   'NEXT_PUBLIC_WHATSAPP',
   'NEXT_PUBLIC_ADDRESS',
   'NEXT_PUBLIC_LINKEDIN',
+  // Cloudflare Turnstile — both keys are optional, but if one is set the
+  // other should be too (a public site key with no secret is useless, and
+  // a secret with no site key means the form can never produce a token).
+  'NEXT_PUBLIC_TURNSTILE_SITE_KEY',
+  'TURNSTILE_SECRET_KEY',
 ] as const;
 
 /** Check required env vars exist — throw on missing */
@@ -40,6 +45,17 @@ export function warnMissingEnv(): void {
     console.warn(
       `[env] Optional environment variables not set: ${missing.join(', ')}. ` +
         'Some features (email, analytics, scheduling) will be limited.'
+    );
+  }
+
+  // Sanity-check Turnstile config — both keys should be set together.
+  const hasSiteKey = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+  const hasSecret = Boolean(process.env.TURNSTILE_SECRET_KEY);
+  if (hasSiteKey !== hasSecret && process.env.NODE_ENV !== 'production') {
+    console.warn(
+      '[env] Cloudflare Turnstile is misconfigured: only one of ' +
+        'NEXT_PUBLIC_TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY is set. ' +
+        'Set both (or neither) for bot protection to work.'
     );
   }
 }

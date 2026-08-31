@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { blogPosts, blogAuthors } from '@/data/content';
 import { ArrowLeft, Calendar, Clock, ChevronRight, Tag, Edit3 } from 'lucide-react';
 import ShareButtons from '@/components/jabady/ShareButtons';
@@ -214,6 +215,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
       </header>
+
+      {/* Hero image */}
+      {post.image && (
+        <figure className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+          <Image
+            src={post.image}
+            alt={post.title}
+            width={1200}
+            height={630}
+            priority
+            className="w-full h-auto rounded-2xl border border-[#DDD8CE] shadow-sm"
+          />
+        </figure>
+      )}
 
       {/* Body */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

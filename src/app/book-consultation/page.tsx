@@ -40,6 +40,7 @@ import {
   Quote,
   Home,
 } from 'lucide-react';
+import Turnstile from '@/components/jabady/Turnstile';
 
 // ── Step definitions — 2-step wizard (was 4) ──
 const STEPS = [
@@ -185,6 +186,10 @@ export default function BookConsultationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  // Turnstile bot-protection token (empty if Turnstile is not configured).
+  // The widget only renders on the final step so verification completes
+  // just before the user clicks "Book My Consultation".
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   // ── Field update helper ──
   const updateField = <K extends keyof WizardForm>(field: K, value: WizardForm[K]) => {
@@ -283,6 +288,9 @@ export default function BookConsultationPage() {
           preferredDate: form.preferredDate || undefined,
           preferredTime: form.preferredTime || undefined,
           source: 'book-consultation-wizard',
+          // Turnstile bot-protection token. If Turnstile is not configured,
+          // this is undefined and the API skips verification.
+          turnstileToken: turnstileToken || undefined,
         }),
       });
       const data = await res.json();
@@ -923,6 +931,16 @@ export default function BookConsultationPage() {
                         </motion.div>
                       </AnimatePresence>
                     </div>
+
+                    {/* Cloudflare Turnstile — invisible bot protection.
+                        Only rendered on the final step so the token is fresh
+                        when the user submits. Renders nothing if
+                        NEXT_PUBLIC_TURNSTILE_SITE_KEY is unset. */}
+                    {currentStep === STEPS.length - 1 && (
+                      <div className="mt-6 flex justify-start">
+                        <Turnstile onVerify={setTurnstileToken} />
+                      </div>
+                    )}
 
                     {/* ── Navigation Buttons ── */}
                     <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#DDD8CE]">
