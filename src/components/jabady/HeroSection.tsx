@@ -6,16 +6,17 @@ import {
 } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
 import LeadMagnet from './LeadMagnet';
+import AnimatedCounter from './AnimatedCounter';
 import { siteConfig } from '@/data/content';
 import Link from 'next/link';
 
 const trustBadges = ['Free Consultation', 'End-to-End Delivery', 'Enterprise Grade'];
 
 const stats = [
-  { icon: TrendingUp, value: `${siteConfig.stats.costReduction}%`, label: 'Avg Cost Reduction' },
-  { icon: Zap, value: `${siteConfig.stats.automationsDeployed}+`, label: 'Automations Deployed' },
-  { icon: Brain, value: `${siteConfig.stats.businessesServed}+`, label: 'Businesses Served' },
-  { icon: Shield, value: `${siteConfig.stats.clientRetentionRate}%`, label: 'Client Retention' },
+  { icon: TrendingUp, value: siteConfig.stats.costReduction, suffix: '%', prefix: '', label: 'Avg Cost Reduction' },
+  { icon: Zap, value: siteConfig.stats.automationsDeployed, suffix: '+', prefix: '', label: 'Automations Deployed' },
+  { icon: Brain, value: siteConfig.stats.businessesServed, suffix: '+', prefix: '', label: 'Businesses Served' },
+  { icon: Shield, value: siteConfig.stats.clientRetentionRate, suffix: '%', prefix: '', label: 'Client Retention' },
 ];
 
 // Social proof — technology partners we work with
@@ -201,8 +202,8 @@ export default function HeroSection() {
                     <Icon className="w-5 h-5 lg:w-6 lg:h-6 text-[#F5A623]" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xl lg:text-2xl font-bold text-[#0D3B2E] stat-counter">
-                      {stat.value}
+                    <p className="text-xl lg:text-2xl font-bold text-[#0D3B2E]">
+                      <AnimatedCounter value={stat.value} suffix={stat.suffix} prefix={stat.prefix} />
                     </p>
                     <p className="text-xs lg:text-sm text-[#5C6B64] font-medium truncate">
                       {stat.label}
