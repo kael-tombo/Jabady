@@ -1,0 +1,718 @@
+     1→'use client';
+     2→
+     3→import { useState, useMemo } from 'react';
+     4→import Link from 'next/link';
+     5→import { motion, AnimatePresence } from 'framer-motion';
+     6→import {
+     7→  AlertTriangle,
+     8→  CheckCircle,
+     9→  ArrowRight,
+    10→  Search,
+    11→  Filter,
+    12→  ShoppingBag,
+    13→  Home,
+    14→  Heart,
+    15→  GraduationCap,
+    16→  DollarSign,
+    17→  Truck,
+    18→  Factory,
+    19→  Store,
+    20→  UtensilsCrossed,
+    21→  Globe,
+    22→  Cpu,
+    23→  Zap,
+    24→  Database,
+    25→  BarChart3,
+    26→  Bot,
+    27→  Layers,
+    28→  X,
+    29→  ChevronDown,
+    30→} from 'lucide-react';
+    31→import Header from '@/components/jabady/Header';
+    32→import Footer from '@/components/jabady/Footer';
+    33→import PageHero from '@/components/jabady/PageHero';
+    34→import Breadcrumbs from '@/components/jabady/Breadcrumbs';
+    35→import ConversionCTA from '@/components/jabady/ConversionCTA';
+    36→import {
+    37→  AnimatedSection,
+    38→  StaggerContainer,
+    39→  StaggerItem,
+    40→  SectionLabel,
+    41→} from '@/components/jabady/AnimatedSection';
+    42→import { industries } from '@/data/content';
+    43→
+    44→// ─── Icon Map ──────────────────────────────────────────────
+    45→const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+    46→  ShoppingBag,
+    47→  Home,
+    48→  Heart,
+    49→  GraduationCap,
+    50→  DollarSign,
+    51→  Truck,
+    52→  Factory,
+    53→  Store,
+    54→  UtensilsCrossed,
+    55→  Globe,
+    56→};
+    57→
+    58→// Pre-resolve icon components so they are stable references (avoids creating components during render)
+    59→const industriesWithIcons = industries.map((ind) => ({
+    60→  ...ind,
+    61→  IconComponent: iconMap[ind.icon] || ShoppingBag,
+    62→}));
+    63→
+    64→// ─── Industry Category Definitions ─────────────────────────
+    65→type IndustryCategory = 'all' | 'commerce' | 'professional' | 'infrastructure' | 'social';
+    66→
+    67→const categories: { id: IndustryCategory; label: string }[] = [
+    68→  { id: 'all', label: 'All Industries' },
+    69→  { id: 'commerce', label: 'Commerce & Retail' },
+    70→  { id: 'professional', label: 'Professional Services' },
+    71→  { id: 'infrastructure', label: 'Infrastructure & Operations' },
+    72→  { id: 'social', label: 'Social Impact' },
+    73→];
+    74→
+    75→const industryCategoryMap: Record<string, IndustryCategory> = {
+    76→  ecommerce: 'commerce',
+    77→  retail: 'commerce',
+    78→  'real-estate': 'professional',
+    79→  finance: 'professional',
+    80→  healthcare: 'professional',
+    81→  education: 'professional',
+    82→  logistics: 'infrastructure',
+    83→  manufacturing: 'infrastructure',
+    84→  hospitality: 'commerce',
+    85→  ngo: 'social',
+    86→};
+    87→
+    88→// ─── Cross-Industry Capabilities Data ──────────────────────
+    89→const crossIndustryCapabilities = [
+    90→  {
+    91→    icon: Cpu,
+    92→    title: 'AI & Machine Learning',
+    93→    desc: 'Predictive models, intelligent automation, and generative AI applied across every sector to drive smarter decisions and autonomous operations.',
+    94→  },
+    95→  {
+    96→    icon: Zap,
+    97→    title: 'Workflow Automation',
+    98→    desc: 'End-to-end process automation that eliminates manual bottlenecks, reduces errors, and accelerates throughput from lead to cash, order to delivery.',
+    99→  },
+   100→  {
+   101→    icon: Database,
+   102→    title: 'Data Engineering & Analytics',
+   103→    desc: 'Unified data platforms, real-time ETL pipelines, and executive dashboards that turn scattered data into strategic intelligence.',
+   104→  },
+   105→  {
+   106→    icon: BarChart3,
+   107→    title: 'Business Intelligence',
+   108→    desc: 'Real-time reporting, KPI tracking, and predictive analytics that give leaders the visibility to act with confidence and speed.',
+   109→  },
+   110→  {
+   111→    icon: Bot,
+   112→    title: 'AI Customer Engagement',
+   113→    desc: 'Multi-channel AI chatbots, lead qualification engines, and personalized communication systems that convert and retain at scale.',
+   114→  },
+   115→  {
+   116→    icon: Layers,
+   117→    title: 'Digital Transformation',
+   118→    desc: 'Legacy modernization, cloud migration, and system integration that builds a scalable, future-ready operational foundation.',
+   119→  },
+   120→];
+   121→
+   122→// ─── Industry Card Component ───────────────────────────────
+   123→function IndustryCard({
+   124→  industry,
+   125→  onClick,
+   126→}: {
+   127→  industry: (typeof industriesWithIcons)[number];
+   128→  onClick: () => void;
+   129→}) {
+   130→  const { IconComponent: Icon } = industry;
+   131→
+   132→  return (
+   133→    <motion.button
+   134→      onClick={onClick}
+   135→      className="group relative flex flex-col items-start text-left p-6 rounded-2xl border border-gray-100 bg-white card-hover gradient-border w-full"
+   136→      whileHover={{ y: -4 }}
+   137→      transition={{ duration: 0.3 }}
+   138→    >
+   139→      <div className="w-12 h-12 rounded-xl bg-[#F8F6F1] flex items-center justify-center mb-4 group-hover:bg-[#0D3B2E] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
+   140→        <Icon className="w-5 h-5 text-[#0D3B2E]/60 group-hover:text-[#F5A623] transition-colors duration-300" />
+   141→      </div>
+   142→      <h3 className="font-semibold text-[#1A2E26] mb-1.5 group-hover:text-[#0D3B2E] transition-colors">
+   143→        {industry.label}
+   144→      </h3>
+   145→      <p className="text-sm text-[#5C6B64] leading-relaxed mb-4 line-clamp-2">
+   146→        {industry.desc}
+   147→      </p>
+   148→      {industry.stats && industry.stats.length > 0 && (
+   149→        <div className="flex flex-wrap gap-2 mt-auto">
+   150→          {industry.stats.slice(0, 2).map((stat) => (
+   151→            <span
+   152→              key={stat.label}
+   153→              className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F5A623]/5 rounded-md text-xs font-medium text-[#0D3B2E]"
+   154→            >
+   155→              <span className="text-[#F5A623] font-bold">{stat.value}</span>
+   156→              {stat.label}
+   157→            </span>
+   158→          ))}
+   159→        </div>
+   160→      )}
+   161→      <ArrowRight className="w-4 h-4 text-[#F5A623] absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+   162→    </motion.button>
+   163→  );
+   164→}
+   165→
+   166→// ─── Industry Detail Modal/Expanded View ───────────────────
+   167→function IndustryDetailPanel({
+   168→  industry,
+   169→  onClose,
+   170→}: {
+   171→  industry: (typeof industriesWithIcons)[number];
+   172→  onClose: () => void;
+   173→}) {
+   174→  const { IconComponent: Icon } = industry;
+   175→
+   176→  return (
+   177→    <motion.div
+   178→      initial={{ opacity: 0 }}
+   179→      animate={{ opacity: 1 }}
+   180→      exit={{ opacity: 0 }}
+   181→      transition={{ duration: 0.2 }}
+   182→      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D3B2E]/50 backdrop-blur-sm"
+   183→      onClick={onClose}
+   184→    >
+   185→      <motion.div
+   186→        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+   187→        animate={{ opacity: 1, scale: 1, y: 0 }}
+   188→        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+   189→        transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+   190→        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto bg-white rounded-2xl shadow-2xl"
+   191→        onClick={(e) => e.stopPropagation()}
+   192→      >
+   193→        {/* Header */}
+   194→        <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 sm:px-8 py-5 flex items-start justify-between gap-4 rounded-t-2xl">
+   195→          <div className="flex items-center gap-4">
+   196→            <div className="w-12 h-12 rounded-xl bg-[#0D3B2E] flex items-center justify-center shadow-lg shadow-[#F5A623]/10">
+   197→              <Icon className="w-5 h-5 text-[#F5A623]" />
+   198→            </div>
+   199→            <div>
+   200→              <h3 className="text-xl font-bold text-[#0D3B2E]">
+   201→                {industry.label}
+   202→              </h3>
+   203→              <p className="text-sm text-[#5C6B64] mt-0.5">{industry.desc}</p>
+   204→            </div>
+   205→          </div>
+   206→          <button
+   207→            onClick={onClose}
+   208→            className="w-9 h-9 rounded-lg bg-[#F8F6F1] flex items-center justify-center hover:bg-gray-200 transition-colors flex-shrink-0"
+   209→            aria-label="Close detail panel"
+   210→          >
+   211→            <X className="w-4 h-4 text-[#5C6B64]" />
+   212→          </button>
+   213→        </div>
+   214→
+   215→        {/* Stats Badges */}
+   216→        {industry.stats && industry.stats.length > 0 && (
+   217→          <div className="px-6 sm:px-8 pt-6">
+   218→            <div className="flex flex-wrap gap-3">
+   219→              {industry.stats.map((stat) => (
+   220→                <div
+   221→                  key={stat.label}
+   222→                  className="flex items-center gap-2 px-4 py-2.5 bg-[#F8F6F1] rounded-xl"
+   223→                >
+   224→                  <span className="text-lg font-bold text-[#F5A623]">
+   225→                    {stat.value}
+   226→                  </span>
+   227→                  <span className="text-sm text-[#5C6B64]">{stat.label}</span>
+   228→                </div>
+   229→              ))}
+   230→            </div>
+   231→          </div>
+   232→        )}
+   233→
+   234→        {/* Challenges & Solutions Grid */}
+   235→        <div className="px-6 sm:px-8 py-6 grid md:grid-cols-2 gap-6">
+   236→          {/* Challenges */}
+   237→          {industry.challenges && industry.challenges.length > 0 && (
+   238→            <div>
+   239→              <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0D3B2E] mb-4">
+   240→                <AlertTriangle className="w-4 h-4 text-amber-500" />
+   241→                Key Challenges
+   242→              </h4>
+   243→              <ul className="space-y-3">
+   244→                {industry.challenges.map((challenge, i) => (
+   245→                  <motion.li
+   246→                    key={i}
+   247→                    initial={{ opacity: 0, x: -10 }}
+   248→                    animate={{ opacity: 1, x: 0 }}
+   249→                    transition={{ delay: i * 0.05 }}
+   250→                    className="flex items-start gap-2.5 text-sm text-[#5C6B64]"
+   251→                  >
+   252→                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 flex-shrink-0" />
+   253→                    {challenge}
+   254→                  </motion.li>
+   255→                ))}
+   256→              </ul>
+   257→            </div>
+   258→          )}
+   259→
+   260→          {/* Solutions */}
+   261→          {industry.solutions && industry.solutions.length > 0 && (
+   262→            <div>
+   263→              <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0D3B2E] mb-4">
+   264→                <CheckCircle className="w-4 h-4 text-emerald-500" />
+   265→                Our Solutions
+   266→              </h4>
+   267→              <ul className="space-y-3">
+   268→                {industry.solutions.map((solution, i) => (
+   269→                  <motion.li
+   270→                    key={i}
+   271→                    initial={{ opacity: 0, x: -10 }}
+   272→                    animate={{ opacity: 1, x: 0 }}
+   273→                    transition={{ delay: i * 0.05 }}
+   274→                    className="flex items-start gap-2.5 text-sm text-[#5C6B64]"
+   275→                  >
+   276→                    <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+   277→                    {solution}
+   278→                  </motion.li>
+   279→                ))}
+   280→              </ul>
+   281→            </div>
+   282→          )}
+   283→        </div>
+   284→
+   285→        {/* CTA */}
+   286→        <div className="px-6 sm:px-8 pb-8">
+   287→          <Link
+   288→            href="/book-consultation"
+   289→            className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto"
+   290→          >
+   291→            Get Started — {industry.label}
+   292→            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+   293→          </Link>
+   294→        </div>
+   295→      </motion.div>
+   296→    </motion.div>
+   297→  );
+   298→}
+   299→
+   300→// ─── Main Page Component ───────────────────────────────────
+   301→export default function IndustriesPage() {
+   302→  const [searchQuery, setSearchQuery] = useState('');
+   303→  const [activeCategory, setActiveCategory] = useState<IndustryCategory>('all');
+   304→  const [selectedIndustry, setSelectedIndustry] = useState<(typeof industriesWithIcons)[number] | null>(null);
+   305→  const [showAllFilters, setShowAllFilters] = useState(false);
+   306→
+   307→  // Filter industries
+   308→  const filteredIndustries = useMemo(() => {
+   309→    return industriesWithIcons.filter((ind) => {
+   310→      const matchesSearch =
+   311→        searchQuery === '' ||
+   312→        ind.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+   313→        ind.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+   314→        (ind.challenges?.some((c) =>
+   315→          c.toLowerCase().includes(searchQuery.toLowerCase())
+   316→        ) ??
+   317→          false);
+   318→
+   319→      const matchesCategory =
+   320→        activeCategory === 'all' ||
+   321→        industryCategoryMap[ind.id] === activeCategory;
+   322→
+   323→      return matchesSearch && matchesCategory;
+   324→    });
+   325→  }, [searchQuery, activeCategory]);
+   326→
+   327→  return (
+   328→    <div className="min-h-screen flex flex-col bg-white">
+   329→      <Header />
+   330→
+   331→      <main id="main-content" className="flex-1">
+   332→        {/* ─── Hero ─────────────────────────────────────────── */}
+   333→        <PageHero
+   334→          label="Industries"
+   335→          title="Deep Expertise. **Tailored Solutions.**"
+   336→          subtitle="We don't offer one-size-fits-all. Every industry has unique challenges, regulations, and growth dynamics — and we build systems that understand them from the inside out."
+   337→          description="From e-commerce cart recovery to healthcare compliance automation, our industry-specific transformations deliver measurable impact where it matters most."
+   338→          primaryCta={{ label: 'Find Your Industry', href: '#solution-finder' }}
+   339→          secondaryCta={{ label: 'Book a Consultation', href: '/book-consultation' }}
+   340→          variant="light"
+   341→        />
+   342→
+   343→        {/* ─── Breadcrumbs ──────────────────────────────────── */}
+   344→        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   345→          <Breadcrumbs items={[{ label: 'Industries', href: '/industries' }]} />
+   346→        </div>
+   347→
+   348→        {/* ─── Industry Solution Finder ─────────────────────── */}
+   349→        <section id="solution-finder" className="py-16 lg:py-24 bg-[#F8F6F1] relative overflow-hidden">
+   350→          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#F5A623]/[0.02] rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2" />
+   351→          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#0D3B2E]/[0.02] rounded-full blur-[120px] -translate-x-1/2 translate-y-1/2" />
+   352→
+   353→          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   354→            <AnimatedSection className="max-w-3xl mx-auto text-center mb-12">
+   355→              <SectionLabel>Solution Finder</SectionLabel>
+   356→              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
+   357→                Find Your Industry
+   358→              </h2>
+   359→              <p className="text-lg text-[#5C6B64] leading-relaxed">
+   360→                Search or filter to discover how we transform operations in your specific sector — with real challenges, real solutions, and real results.
+   361→              </p>
+   362→            </AnimatedSection>
+   363→
+   364→            {/* Search & Filter Controls */}
+   365→            <AnimatedSection variant="fadeUp" delay={0.1} className="mb-10">
+   366→              <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+   367→                {/* Search Input */}
+   368→                <div className="relative w-full sm:w-80">
+   369→                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5C6B64]" />
+   370→                  <input
+   371→                    type="text"
+   372→                    placeholder="Search industries, challenges..."
+   373→                    value={searchQuery}
+   374→                    onChange={(e) => setSearchQuery(e.target.value)}
+   375→                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0D3B2E] placeholder:text-[#5C6B64]/60 focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623]/50 transition-all"
+   376→                    aria-label="Search industries"
+   377→                  />
+   378→                  {searchQuery && (
+   379→                    <button
+   380→                      onClick={() => setSearchQuery('')}
+   381→                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
+   382→                      aria-label="Clear search"
+   383→                    >
+   384→                      <X className="w-4 h-4" />
+   385→                    </button>
+   386→                  )}
+   387→                </div>
+   388→
+   389→                {/* Category Filter Dropdown (mobile) */}
+   390→                <div className="sm:hidden w-full">
+   391→                  <button
+   392→                    onClick={() => setShowAllFilters(!showAllFilters)}
+   393→                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0D3B2E] font-medium hover:bg-gray-50 transition-colors"
+   394→                  >
+   395→                    <Filter className="w-4 h-4" />
+   396→                    {categories.find((c) => c.id === activeCategory)?.label}
+   397→                    <ChevronDown className={`w-4 h-4 transition-transform ${showAllFilters ? 'rotate-180' : ''}`} />
+   398→                  </button>
+   399→                  <AnimatePresence>
+   400→                    {showAllFilters && (
+   401→                      <motion.div
+   402→                        initial={{ opacity: 0, height: 0 }}
+   403→                        animate={{ opacity: 1, height: 'auto' }}
+   404→                        exit={{ opacity: 0, height: 0 }}
+   405→                        className="overflow-hidden mt-2"
+   406→                      >
+   407→                        <div className="bg-white border border-gray-200 rounded-xl p-2 space-y-1">
+   408→                          {categories.map((cat) => (
+   409→                            <button
+   410→                              key={cat.id}
+   411→                              onClick={() => {
+   412→                                setActiveCategory(cat.id);
+   413→                                setShowAllFilters(false);
+   414→                              }}
+   415→                              className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+   416→                                activeCategory === cat.id
+   417→                                  ? 'bg-[#0D3B2E] text-white'
+   418→                                  : 'text-[#5C6B64] hover:bg-[#F8F6F1]'
+   419→                              }`}
+   420→                            >
+   421→                              {cat.label}
+   422→                            </button>
+   423→                          ))}
+   424→                        </div>
+   425→                      </motion.div>
+   426→                    )}
+   427→                  </AnimatePresence>
+   428→                </div>
+   429→              </div>
+   430→
+   431→              {/* Category Pills (desktop) */}
+   432→              <div className="hidden sm:flex items-center justify-center gap-2 mt-6">
+   433→                {categories.map((cat) => (
+   434→                  <button
+   435→                    key={cat.id}
+   436→                    onClick={() => setActiveCategory(cat.id)}
+   437→                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+   438→                      activeCategory === cat.id
+   439→                        ? 'bg-[#0D3B2E] text-white shadow-md shadow-[#0D3B2E]/10'
+   440→                        : 'bg-white text-[#5C6B64] border border-gray-200 hover:border-[#F5A623]/30 hover:text-[#0D3B2E]'
+   441→                    }`}
+   442→                  >
+   443→                    {cat.label}
+   444→                  </button>
+   445→                ))}
+   446→              </div>
+   447→            </AnimatedSection>
+   448→
+   449→            {/* Industry Cards Grid */}
+   450→            <AnimatePresence mode="wait">
+   451→              {filteredIndustries.length > 0 ? (
+   452→                <StaggerContainer
+   453→                  key={`${activeCategory}-${searchQuery}`}
+   454→                  className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+   455→                  staggerDelay={0.06}
+   456→                >
+   457→                  {filteredIndustries.map((industry) => (
+   458→                    <StaggerItem key={industry.id}>
+   459→                      <IndustryCard
+   460→                        industry={industry}
+   461→                        onClick={() => setSelectedIndustry(industry)}
+   462→                      />
+   463→                    </StaggerItem>
+   464→                  ))}
+   465→                </StaggerContainer>
+   466→              ) : (
+   467→                <motion.div
+   468→                  key="empty"
+   469→                  initial={{ opacity: 0 }}
+   470→                  animate={{ opacity: 1 }}
+   471→                  exit={{ opacity: 0 }}
+   472→                  className="text-center py-16"
+   473→                >
+   474→                  <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 flex items-center justify-center mx-auto mb-4">
+   475→                    <Search className="w-6 h-6 text-[#5C6B64]" />
+   476→                  </div>
+   477→                  <h3 className="text-lg font-semibold text-[#0D3B2E] mb-2">
+   478→                    No industries found
+   479→                  </h3>
+   480→                  <p className="text-sm text-[#5C6B64] mb-4">
+   481→                    Try adjusting your search or filter criteria
+   482→                  </p>
+   483→                  <button
+   484→                    onClick={() => {
+   485→                      setSearchQuery('');
+   486→                      setActiveCategory('all');
+   487→                    }}
+   488→                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#F5A623] hover:text-[#0D3B2E] transition-colors"
+   489→                  >
+   490→                    <X className="w-3.5 h-3.5" />
+   491→                    Clear filters
+   492→                  </button>
+   493→                </motion.div>
+   494→              )}
+   495→            </AnimatePresence>
+   496→
+   497→            {/* Results count */}
+   498→            {filteredIndustries.length > 0 && (
+   499→              <p className="text-center text-sm text-[#5C6B64] mt-8">
+   500→                Showing {filteredIndustries.length} of {industries.length} industries
+   501→              </p>
+   502→            )}
+   503→          </div>
+   504→        </section>
+   505→
+   506→        {/* ─── Industry Detail Sections (anchored for mega menu) ── */}
+   507→        <section className="py-16 lg:py-24 bg-white relative overflow-hidden">
+   508→          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+   509→
+   510→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   511→            <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+   512→              <SectionLabel>By Industry</SectionLabel>
+   513→              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
+   514→                Deep-Dive Into Your Sector
+   515→              </h2>
+   516→              <p className="text-lg text-[#5C6B64] leading-relaxed">
+   517→                Each industry has its own language, regulations, and operational DNA. We don&apos;t just understand it — we engineer solutions that fit seamlessly.
+   518→              </p>
+   519→            </AnimatedSection>
+   520→
+   521→            <div className="space-y-6">
+   522→              {industriesWithIcons.map((industry, idx) => {
+   523→                const { IconComponent: Icon } = industry;
+   524→                const isEven = idx % 2 === 0;
+   525→
+   526→                return (
+   527→                  <AnimatedSection
+   528→                    key={industry.id}
+   529→                    variant={isEven ? 'fadeLeft' : 'fadeRight'}
+   530→                    delay={0.1}
+   531→                  >
+   532→                    <div
+   533→                      id={industry.id}
+   534→                      className="scroll-mt-24 group relative rounded-2xl border border-gray-100 bg-white overflow-hidden hover:border-[#F5A623]/20 transition-all duration-500"
+   535→                    >
+   536→                      {/* Accent line */}
+   537→                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0D3B2E] to-[#F5A623] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+   538→
+   539→                      <div className="p-6 sm:p-8 lg:p-10">
+   540→                        <div className="grid lg:grid-cols-3 gap-8">
+   541→                          {/* Left column: Icon, Label, Desc, Stats */}
+   542→                          <div className="lg:col-span-1">
+   543→                            <div className="flex items-center gap-3 mb-4">
+   544→                              <div className="w-11 h-11 rounded-xl bg-[#0D3B2E] flex items-center justify-center shadow-md shadow-[#F5A623]/10">
+   545→                                <Icon className="w-5 h-5 text-[#F5A623]" />
+   546→                              </div>
+   547→                              <div>
+   548→                                <h3 className="text-xl font-bold text-[#0D3B2E]">
+   549→                                  {industry.label}
+   550→                                </h3>
+   551→                              </div>
+   552→                            </div>
+   553→
+   554→                            <p className="text-sm text-[#5C6B64] leading-relaxed mb-5">
+   555→                              {industry.desc}
+   556→                            </p>
+   557→
+   558→                            {/* Stats */}
+   559→                            {industry.stats && industry.stats.length > 0 && (
+   560→                              <div className="flex flex-wrap gap-2 mb-5">
+   561→                                {industry.stats.map((stat) => (
+   562→                                  <span
+   563→                                    key={stat.label}
+   564→                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F5A623]/5 border border-[#F5A623]/10 rounded-lg text-xs font-medium"
+   565→                                  >
+   566→                                    <span className="text-[#F5A623] font-bold text-sm">
+   567→                                      {stat.value}
+   568→                                    </span>
+   569→                                    <span className="text-[#5C6B64]">
+   570→                                      {stat.label}
+   571→                                    </span>
+   572→                                  </span>
+   573→                                ))}
+   574→                              </div>
+   575→                            )}
+   576→
+   577→                            <Link
+   578→                              href="/book-consultation"
+   579→                              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md"
+   580→                            >
+   581→                              Get Started
+   582→                              <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+   583→                            </Link>
+   584→                          </div>
+   585→
+   586→                          {/* Right column: Challenges & Solutions */}
+   587→                          <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+   588→                            {/* Challenges */}
+   589→                            {industry.challenges && industry.challenges.length > 0 && (
+   590→                              <div className="bg-amber-50/40 rounded-xl p-5 border border-amber-100/50">
+   591→                                <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 mb-4">
+   592→                                  <AlertTriangle className="w-3.5 h-3.5" />
+   593→                                  Challenges
+   594→                                </h4>
+   595→                                <ul className="space-y-2.5">
+   596→                                  {industry.challenges.map((challenge, i) => (
+   597→                                    <li
+   598→                                      key={i}
+   599→                                      className="flex items-start gap-2 text-sm text-[#5C6B64]"
+   600→                                    >
+   601→                                      <span className="w-1 h-1 rounded-full bg-amber-400 mt-2 flex-shrink-0" />
+   602→                                      {challenge}
+   603→                                    </li>
+   604→                                  ))}
+   605→                                </ul>
+   606→                              </div>
+   607→                            )}
+   608→
+   609→                            {/* Solutions */}
+   610→                            {industry.solutions && industry.solutions.length > 0 && (
+   611→                              <div className="bg-emerald-50/40 rounded-xl p-5 border border-emerald-100/50">
+   612→                                <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-4">
+   613→                                  <CheckCircle className="w-3.5 h-3.5" />
+   614→                                  Solutions
+   615→                                </h4>
+   616→                                <ul className="space-y-2.5">
+   617→                                  {industry.solutions.map((solution, i) => (
+   618→                                    <li
+   619→                                      key={i}
+   620→                                      className="flex items-start gap-2 text-sm text-[#5C6B64]"
+   621→                                    >
+   622→                                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
+   623→                                      {solution}
+   624→                                    </li>
+   625→                                  ))}
+   626→                                </ul>
+   627→                              </div>
+   628→                            )}
+   629→                          </div>
+   630→                        </div>
+   631→                      </div>
+   632→                    </div>
+   633→                  </AnimatedSection>
+   634→                );
+   635→              })}
+   636→            </div>
+   637→          </div>
+   638→        </section>
+   639→
+   640→        {/* ─── Cross-Industry Capabilities ──────────────────── */}
+   641→        <section className="py-16 lg:py-24 bg-[#0D3B2E] relative overflow-hidden noise-overlay">
+   642→          <div className="absolute inset-0 grid-pattern opacity-50" />
+   643→          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F5A623]/[0.03] rounded-full blur-[150px] translate-x-1/3 -translate-y-1/3" />
+   644→          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F5A623]/[0.02] rounded-full blur-[120px] -translate-x-1/3 translate-y-1/3" />
+   645→
+   646→          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   647→            <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
+   648→              <SectionLabel>Cross-Industry</SectionLabel>
+   649→              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">
+   650→                Capabilities That Scale Across Every Sector
+   651→              </h2>
+   652→              <p className="text-lg text-white/50 leading-relaxed">
+   653→                While each industry has unique needs, these core capabilities form the foundation of every transformation we deliver — adapted and optimized for your specific context.
+   654→              </p>
+   655→            </AnimatedSection>
+   656→
+   657→            <StaggerContainer
+   658→              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+   659→              staggerDelay={0.08}
+   660→            >
+   661→              {crossIndustryCapabilities.map((cap) => {
+   662→                const Icon = cap.icon;
+   663→                return (
+   664→                  <StaggerItem key={cap.title}>
+   665→                    <div className="group relative flex flex-col p-6 rounded-2xl border border-white/[0.06] bg-white/[0.03] hover:bg-white/[0.06] transition-all duration-500 h-full">
+   666→                      <div className="w-11 h-11 rounded-xl bg-[#F5A623]/10 flex items-center justify-center mb-4 group-hover:bg-[#F5A623]/20 transition-colors duration-300">
+   667→                        <Icon className="w-5 h-5 text-[#F5A623]" />
+   668→                      </div>
+   669→                      <h3 className="text-lg font-semibold text-white mb-2">
+   670→                        {cap.title}
+   671→                      </h3>
+   672→                      <p className="text-sm text-white/40 leading-relaxed">
+   673→                        {cap.desc}
+   674→                      </p>
+   675→                    </div>
+   676→                  </StaggerItem>
+   677→                );
+   678→              })}
+   679→            </StaggerContainer>
+   680→
+   681→            {/* Bottom CTA */}
+   682→            <AnimatedSection className="text-center mt-14">
+   683→              <Link
+   684→                href="/services"
+   685→                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300 shadow-lg shadow-[#F5A623]/20 hover:shadow-xl hover:shadow-[#F5A623]/30"
+   686→              >
+   687→                Explore All Services
+   688→                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+   689→              </Link>
+   690→            </AnimatedSection>
+   691→          </div>
+   692→        </section>
+   693→
+   694→        {/* ─── Conversion CTA ───────────────────────────────── */}
+   695→        <ConversionCTA
+   696→          headline="Ready to Transform Your Industry?"
+   697→          subtext="Whether you're in e-commerce or healthcare, finance or logistics — we've built the systems, solved the challenges, and delivered the results. Let's do the same for you."
+   698→          primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
+   699→          secondaryCta={{ label: 'View Case Studies', href: '/case-studies' }}
+   700→          variant="navy"
+   701→        />
+   702→      </main>
+   703→
+   704→      <Footer />
+   705→
+   706→      {/* ─── Industry Detail Modal ──────────────────────────── */}
+   707→      <AnimatePresence>
+   708→        {selectedIndustry && (
+   709→          <IndustryDetailPanel
+   710→            industry={selectedIndustry}
+   711→            onClose={() => setSelectedIndustry(null)}
+   712→          />
+   713→        )}
+   714→      </AnimatePresence>
+   715→    </div>
+   716→  );
+   717→}
+   718→
