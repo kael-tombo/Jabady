@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { caseStudies, caseStudyDetails } from '@/data/content';
 import {
   ArrowLeft, ChevronRight, Target, Zap, TrendingUp, Clock,
-  CheckCircle2, Quote, Building2, Users, Wrench, Layers, Cpu,
+  CheckCircle2, Quote, Building2, Users, Wrench, Layers, Cpu, ArrowRight,
 } from 'lucide-react';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
@@ -300,6 +300,33 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
           </div>
         </section>
+
+        {/* Related Services */}
+        {study.services && study.services.length > 0 && (
+          <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+            <h2 className="text-2xl font-bold text-[#0D3B2E] mb-6">Services Used in This Project</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {study.services.map((service) => (
+                <Link
+                  key={service}
+                  href={`/services#${service}`}
+                  className="group flex items-center gap-3 p-4 rounded-xl border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:bg-[#F8F6F1]/50 transition-all"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-[#F5A623]/[0.08] flex items-center justify-center flex-shrink-0">
+                    <Layers className="w-5 h-5 text-[#F5A623]" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors capitalize">
+                      {service.replace(/-/g, ' ')}
+                    </p>
+                    <p className="text-xs text-[#5C6B64]">Learn more about this service</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#F5A623] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <ConversionCTA
