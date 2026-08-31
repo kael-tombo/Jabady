@@ -9,7 +9,6 @@ import Breadcrumbs from '@/components/jabady/Breadcrumbs';
 import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSection';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { usePageEnvironment } from '@/hooks/use-environmental-physics';
 import { siteConfig, faqs, serviceCategories } from '@/data/content';
 import {
   Mail,
@@ -63,7 +62,6 @@ const contactFaqs = faqs.filter(
 ).slice(0, 4);
 
 export default function ContactPage() {
-  usePageEnvironment('contact');
   const [form, setForm] = useState<ContactForm>({
     name: '',
     email: '',

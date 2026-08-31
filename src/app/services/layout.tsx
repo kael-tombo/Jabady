@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Services — AI, Automation, Data Engineering & More | Jabady Consulting',
-  description: 'Explore our 11 service categories: AI & Intelligent Systems, Generative AI, Machine Learning, Data Engineering, Business Intelligence, Software Engineering, Automation, Social Selling, Cloud & DevOps, Digital Transformation, and Industry Solutions.',
-  keywords: ['AI services', 'automation services', 'data engineering', 'generative AI', 'ML consulting', 'BI dashboards', 'SaaS development', 'workflow automation'],
+  title: 'Services — AI, ML, MLOps, Automation & Digital Transformation | Jabady',
+  description: '15+ service categories: AI & Intelligent Systems, Generative AI, Machine Learning, MLOps & ML Engineering, LLM Engineering, Computer Vision, AI Infrastructure, Data Engineering, Business Intelligence, Software Engineering, Automation, Cloud & DevOps, and more.',
+  keywords: ['AI services', 'ML engineering', 'MLOps consulting', 'LLM engineering', 'RAG systems', 'computer vision', 'AI infrastructure', 'data engineering', 'generative AI', 'automation services', 'SaaS development'],
   openGraph: {
-    title: 'Services — AI, Automation, Data Engineering & More | Jabady Consulting',
-    description: 'Explore our 11 service categories: AI & Intelligent Systems, Generative AI, Machine Learning, Data Engineering, Business Intelligence, Software Engineering, Automation, Social Selling, Cloud & DevOps, Digital Transformation, and Industry Solutions.',
+    title: 'Services — AI, ML, MLOps, Automation & Digital Transformation | Jabady',
+    description: '15+ service categories covering the full AI/ML lifecycle — from MLOps and LLM engineering to computer vision, AI infrastructure, and digital transformation.',
   },
   alternates: { canonical: '/services' },
 };
