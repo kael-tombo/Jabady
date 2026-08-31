@@ -51,18 +51,18 @@ const automations = [
 
 function FlowDiagram({ input, output }: { input: string; output: string }) {
   return (
-    <div className="flex items-center gap-2 text-xs mt-5 pt-4 border-t border-[#E4E4E7]/50">
-      <span className="px-2.5 py-1.5 rounded-lg bg-[#0A0A0F]/[0.04] text-[#0A0A0F] font-medium shrink-0">
+    <div className="flex items-center gap-2 text-xs mt-5 pt-4 border-t border-[#DDD8CE]/50">
+      <span className="px-2.5 py-1.5 rounded-lg bg-[#0D3B2E]/[0.04] text-[#0D3B2E] font-medium shrink-0">
         {input}
       </span>
       <div className="flex items-center gap-1 flex-1 min-w-0">
-        <div className="h-px flex-1 bg-gradient-to-r from-[#0A0A0F]/10 to-[#06B6D4]/30" />
-        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#06B6D4]/15 to-[#8B5CF6]/15 flex items-center justify-center shrink-0">
-          <Zap className="w-3 h-3 text-[#06B6D4]" />
+        <div className="h-px flex-1 bg-gradient-to-r from-[#0D3B2E]/10 to-[#F5A623]/30" />
+        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#F5A623]/15 to-[#F5A623]/15 flex items-center justify-center shrink-0">
+          <Zap className="w-3 h-3 text-[#F5A623]" />
         </div>
-        <div className="h-px flex-1 bg-gradient-to-r from-[#06B6D4]/30 to-[#8B5CF6]/20" />
+        <div className="h-px flex-1 bg-gradient-to-r from-[#F5A623]/30 to-[#F5A623]/20" />
       </div>
-      <span className="px-2.5 py-1.5 rounded-lg bg-[#06B6D4]/[0.06] text-[#06B6D4] font-medium shrink-0">
+      <span className="px-2.5 py-1.5 rounded-lg bg-[#F5A623]/[0.06] text-[#F5A623] font-medium shrink-0">
         {output}
       </span>
     </div>
@@ -71,7 +71,7 @@ function FlowDiagram({ input, output }: { input: string; output: string }) {
 
 export default function AutomationShowcase() {
   return (
-    <section id="automation" className="py-20 lg:py-28 bg-[#0A0A0F] relative overflow-hidden">
+    <section id="automation" className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern opacity-30" />
       <div
@@ -99,10 +99,10 @@ export default function AutomationShowcase() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group p-7 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:border-[#06B6D4]/30 hover:bg-white/[0.08] transition-all duration-500 h-full flex flex-col">
+                <div className="group p-7 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:border-[#F5A623]/30 hover:bg-white/[0.08] transition-all duration-500 h-full flex flex-col">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#06B6D4]/15 to-[#8B5CF6]/15 flex items-center justify-center group-hover:from-[#06B6D4]/25 group-hover:to-[#8B5CF6]/25 transition-all duration-300">
-                      <Icon className="w-5 h-5 text-[#06B6D4]" />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F5A623]/15 to-[#F5A623]/15 flex items-center justify-center group-hover:from-[#F5A623]/25 group-hover:to-[#F5A623]/25 transition-all duration-300">
+                      <Icon className="w-5 h-5 text-[#F5A623]" />
                     </div>
                     <h3 className="font-semibold text-white">{item.title}</h3>
                   </div>

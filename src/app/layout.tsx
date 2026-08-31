@@ -94,8 +94,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0A0F" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D3B2E" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -118,7 +118,7 @@ export default function RootLayout({
           position="bottom-right"
           toastOptions={{
             style: {
-              background: '#0A0A0F',
+              background: '#0D3B2E',
               color: 'white',
               border: '1px solid rgba(6, 182, 212, 0.2)',
               borderRadius: '0.75rem',

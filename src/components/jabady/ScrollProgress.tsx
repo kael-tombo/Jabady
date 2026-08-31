@@ -42,7 +42,7 @@ export default function ScrollProgress() {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#0A0A0F] via-[#06B6D4] to-[#0A0A0F] transition-transform duration-150 ease-out origin-left"
+        className="h-full bg-gradient-to-r from-[#0D3B2E] via-[#F5A623] to-[#0D3B2E] transition-transform duration-150 ease-out origin-left"
         style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>

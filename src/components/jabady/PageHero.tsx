@@ -41,7 +41,7 @@ export default function PageHero({
   return (
     <section
       className={`relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden ${
-        isDark ? 'bg-[#0A0A0F] text-white' : 'bg-[#FAFAFA] text-[#18181B]'
+        isDark ? 'bg-[#0D3B2E] text-white' : 'bg-[#F8F6F1] text-[#1A2E26]'
       }`}
     >
       {/* Background */}
@@ -84,7 +84,7 @@ export default function PageHero({
             {/* Title */}
             <h1
               className={`text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-6 ${
-                isDark ? 'text-white' : 'text-[#18181B]'
+                isDark ? 'text-white' : 'text-[#1A2E26]'
               }`}
             >
               {displayTitle}
@@ -99,7 +99,7 @@ export default function PageHero({
             {/* Subtitle */}
             <p
               className={`text-lg lg:text-xl leading-relaxed mb-4 ${
-                isDark ? 'text-zinc-400' : 'text-[#71717A]'
+                isDark ? 'text-zinc-400' : 'text-[#5C6B64]'
               }`}
             >
               {subtitle}
@@ -109,7 +109,7 @@ export default function PageHero({
             {description && (
               <p
                 className={`text-base leading-relaxed mb-8 max-w-2xl ${
-                  isDark ? 'text-zinc-500' : 'text-[#71717A]/80'
+                  isDark ? 'text-zinc-500' : 'text-[#5C6B64]/80'
                 }`}
               >
                 {description}
@@ -134,7 +134,7 @@ export default function PageHero({
                     className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 font-semibold rounded-lg border transition-all duration-300 ${
                       isDark
                         ? 'border-white/10 text-white hover:bg-white/5 hover:border-cyan-500/30'
-                        : 'border-[#18181B]/10 text-[#18181B] hover:bg-white'
+                        : 'border-[#1A2E26]/10 text-[#1A2E26] hover:bg-white'
                     }`}
                   >
                     {secondaryCta.label}

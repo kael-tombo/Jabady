@@ -78,20 +78,20 @@ export default function CalendlyEmbed({
   if (!url) {
     return (
       <div
-        className="flex items-center justify-center bg-[#FAFAFA] rounded-2xl border border-[#E4E4E7] p-8 text-center"
+        className="flex items-center justify-center bg-[#F8F6F1] rounded-2xl border border-[#DDD8CE] p-8 text-center"
         style={{ minHeight: height }}
       >
         <div className="max-w-md">
-          <p className="text-sm text-[#71717A] mb-4">
+          <p className="text-sm text-[#5C6B64] mb-4">
             Schedule a consultation directly with our team. Set your scheduling URL in the
-            <code className="mx-1 px-1.5 py-0.5 rounded bg-white border border-[#E4E4E7] text-xs">
+            <code className="mx-1 px-1.5 py-0.5 rounded bg-white border border-[#DDD8CE] text-xs">
               NEXT_PUBLIC_CALENDLY_URL
             </code>
             environment variable to enable embedded booking.
           </p>
           <a
             href="mailto:contact@jabady.com?subject=Consultation%20Request"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0A0A0F] text-white text-sm font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors"
           >
             Email us instead
           </a>
@@ -103,7 +103,7 @@ export default function CalendlyEmbed({
   return (
     <div
       ref={containerRef}
-      className="calendly-inline-widget rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white"
+      className="calendly-inline-widget rounded-2xl overflow-hidden border border-[#DDD8CE] bg-white"
       style={{ minWidth: '320px', height: `${height}px` }}
       data-url={url}
     />

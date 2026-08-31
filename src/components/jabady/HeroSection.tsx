@@ -33,7 +33,7 @@ const capabilities = [
 export default function HeroSection() {
   return (
     <section
-      className="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-[#0A0A0F] text-white"
+      className="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-[#0D3B2E] text-white"
       aria-labelledby="hero-heading"
     >
       {/* Animated grid background */}
@@ -169,7 +169,7 @@ export default function HeroSection() {
               return (
                 <div
                   key={stat.label}
-                  className="bg-[#0A0A0F] p-6 lg:p-8 flex items-center gap-4 hover:bg-white/[0.02] transition-colors group"
+                  className="bg-[#0D3B2E] p-6 lg:p-8 flex items-center gap-4 hover:bg-white/[0.02] transition-colors group"
                 >
                   <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center shrink-0 group-hover:from-cyan-500/30 group-hover:to-violet-500/30 transition-all">
                     <Icon className="w-5 h-5 lg:w-6 lg:h-6 text-cyan-400" />

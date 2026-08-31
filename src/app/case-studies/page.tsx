@@ -37,25 +37,25 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
   return (
     <StaggerItem>
       <motion.div
-        className="group bg-white rounded-2xl border border-[#E4E4E7] overflow-hidden card-hover gradient-border"
+        className="group bg-white rounded-2xl border border-[#DDD8CE] overflow-hidden card-hover gradient-border"
         layout
       >
         {/* Top accent */}
-        <div className="h-1 bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4]" />
+        <div className="h-1 bg-gradient-to-r from-[#0D3B2E] to-[#F5A623]" />
 
         <div className="p-6 lg:p-8">
           {/* Header */}
           <div className="flex items-start gap-4 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-[#FAFAFA] flex items-center justify-center flex-shrink-0 group-hover:bg-[#06B6D4]/10 transition-colors duration-300">
-              <Icon className="w-6 h-6 text-[#0A0A0F] group-hover:text-[#06B6D4] transition-colors duration-300" />
+            <div className="w-12 h-12 rounded-xl bg-[#F8F6F1] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/10 transition-colors duration-300">
+              <Icon className="w-6 h-6 text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300" />
             </div>
             <div className="flex-1 min-w-0">
               <Link href={`/case-studies/${study.id}`} className="block">
-                <h3 className="text-xl font-bold text-[#0A0A0F] group-hover:text-[#06B6D4] transition-colors duration-300 mb-1">
+                <h3 className="text-xl font-bold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300 mb-1">
                   {study.title}
                 </h3>
               </Link>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-[#71717A]">
+              <div className="flex flex-wrap items-center gap-3 text-sm text-[#5C6B64]">
                 {study.industry && (
                   <span className="flex items-center gap-1">
                     <Building2 className="w-3.5 h-3.5" />
@@ -79,11 +79,11 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
           </div>
 
           {/* Metric Highlight */}
-          <div className="mb-6 p-4 rounded-xl bg-[#0A0A0F] relative overflow-hidden">
+          <div className="mb-6 p-4 rounded-xl bg-[#0D3B2E] relative overflow-hidden">
             <div className="absolute inset-0 grid-pattern opacity-20" />
             <div className="relative flex items-center gap-4">
               <div className="flex-shrink-0">
-                <span className="text-3xl sm:text-4xl font-bold text-[#06B6D4] stat-counter">
+                <span className="text-3xl sm:text-4xl font-bold text-[#F5A623] stat-counter">
                   {study.metric}
                 </span>
               </div>
@@ -96,11 +96,11 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
 
           {/* Challenge */}
           <div className="mb-4">
-            <h4 className="text-sm font-semibold text-[#0A0A0F] mb-2 flex items-center gap-2">
+            <h4 className="text-sm font-semibold text-[#0D3B2E] mb-2 flex items-center gap-2">
               <Target className="w-4 h-4 text-red-500" />
               Challenge
             </h4>
-            <p className="text-[#71717A] text-sm leading-relaxed line-clamp-3">{study.challenge}</p>
+            <p className="text-[#5C6B64] text-sm leading-relaxed line-clamp-3">{study.challenge}</p>
           </div>
 
           {/* Solution & Result (expandable) */}
@@ -113,31 +113,31 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
                 <div className="mb-4">
-                  <h4 className="text-sm font-semibold text-[#0A0A0F] mb-2 flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-[#06B6D4]" />
+                  <h4 className="text-sm font-semibold text-[#0D3B2E] mb-2 flex items-center gap-2">
+                    <Zap className="w-4 h-4 text-[#F5A623]" />
                     Solution
                   </h4>
-                  <p className="text-[#71717A] text-sm leading-relaxed">{study.solution}</p>
+                  <p className="text-[#5C6B64] text-sm leading-relaxed">{study.solution}</p>
                 </div>
 
                 <div className="mb-4">
-                  <h4 className="text-sm font-semibold text-[#0A0A0F] mb-2 flex items-center gap-2">
+                  <h4 className="text-sm font-semibold text-[#0D3B2E] mb-2 flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-500" />
                     Result
                   </h4>
-                  <p className="text-[#71717A] text-sm leading-relaxed">{study.result}</p>
+                  <p className="text-[#5C6B64] text-sm leading-relaxed">{study.result}</p>
                 </div>
 
                 {/* Services used */}
                 {study.services && study.services.length > 0 && (
                   <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-[#0A0A0F] mb-2">Services Used</h4>
+                    <h4 className="text-sm font-semibold text-[#0D3B2E] mb-2">Services Used</h4>
                     <div className="flex flex-wrap gap-2">
                       {study.services.map((service) => (
                         <Link
                           key={service}
                           href={`/services#${service}`}
-                          className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0A0A0F]/5 text-[#0A0A0F] hover:bg-[#06B6D4]/10 hover:text-[#06B6D4] transition-colors"
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0D3B2E]/5 text-[#0D3B2E] hover:bg-[#F5A623]/10 hover:text-[#F5A623] transition-colors"
                         >
                           {service.replace(/-/g, ' ')}
                         </Link>
@@ -154,7 +154,7 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
             {study.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#0A0A0F] border border-[#E4E4E7]"
+                className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#F8F6F1] text-[#0D3B2E] border border-[#DDD8CE]"
               >
                 {tag}
               </span>
@@ -165,7 +165,7 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setExpanded(!expanded)}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#71717A] hover:text-[#0A0A0F] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
             >
               {expanded ? (
                 <>
@@ -181,7 +181,7 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
             </button>
             <Link
               href={`/case-studies/${study.id}`}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#06B6D4] hover:text-[#0A0A0F] transition-colors ml-auto group/link"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors ml-auto group/link"
             >
               Read Full Story
               <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
@@ -232,9 +232,9 @@ function ImpactSummary() {
   }, []);
 
   return (
-    <section className="py-16 lg:py-24 bg-[#0A0A0F] relative overflow-hidden">
+    <section className="py-16 lg:py-24 bg-[#0D3B2E] relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-30" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#06B6D4]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#F5A623]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
@@ -258,9 +258,9 @@ function ImpactSummary() {
             const StatIcon = stat.icon;
             return (
               <StaggerItem key={stat.label}>
-                <div className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#06B6D4]/30 transition-colors duration-300">
-                  <div className="w-14 h-14 rounded-xl bg-[#06B6D4]/10 flex items-center justify-center mx-auto mb-4">
-                    <StatIcon className="w-7 h-7 text-[#06B6D4]" />
+                <div className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#F5A623]/30 transition-colors duration-300">
+                  <div className="w-14 h-14 rounded-xl bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-4">
+                    <StatIcon className="w-7 h-7 text-[#F5A623]" />
                   </div>
                   <p className="text-4xl font-bold text-white mb-2 stat-counter">{stat.value}</p>
                   <p className="text-white/80 font-semibold mb-1">{stat.label}</p>
@@ -306,7 +306,7 @@ export default function CaseStudiesPage() {
       />
 
       {/* Breadcrumbs */}
-      <div className="bg-[#FAFAFA] border-b border-[#E4E4E7]">
+      <div className="bg-[#F8F6F1] border-b border-[#DDD8CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <Breadcrumbs items={[{ label: 'Case Studies', href: '/case-studies' }]} />
         </div>
@@ -315,19 +315,19 @@ export default function CaseStudiesPage() {
       <main id="main-content" role="main" className="flex-1">
 
       {/* ─── Filter Bar ──────────────────────────────────── */}
-      <section className="py-8 bg-[#FAFAFA] border-b border-[#E4E4E7]">
+      <section className="py-8 bg-[#F8F6F1] border-b border-[#DDD8CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="flex items-center gap-3 mb-4">
-              <Filter className="w-5 h-5 text-[#0A0A0F]" />
-              <h3 className="font-semibold text-[#0A0A0F]">Filter Case Studies</h3>
+              <Filter className="w-5 h-5 text-[#0D3B2E]" />
+              <h3 className="font-semibold text-[#0D3B2E]">Filter Case Studies</h3>
               {hasFilters && (
                 <button
                   onClick={() => {
                     setActiveIndustry(null);
                     setActiveTag(null);
                   }}
-                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0A0A0F] text-white hover:bg-[#0A0A0F]/90 transition-colors"
+                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0D3B2E] text-white hover:bg-[#0D3B2E]/90 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                   Clear Filters
@@ -337,7 +337,7 @@ export default function CaseStudiesPage() {
 
             {/* Industry filter */}
             <div className="mb-3">
-              <span className="text-xs font-semibold text-[#71717A] uppercase tracking-wide mb-2 block">
+              <span className="text-xs font-semibold text-[#5C6B64] uppercase tracking-wide mb-2 block">
                 Industry
               </span>
               <div className="flex flex-wrap gap-2">
@@ -347,8 +347,8 @@ export default function CaseStudiesPage() {
                     onClick={() => setActiveIndustry(activeIndustry === industry ? null : industry)}
                     className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                       activeIndustry === industry
-                        ? 'bg-[#0A0A0F] text-white shadow-sm'
-                        : 'bg-white text-[#0A0A0F] border border-[#E4E4E7] hover:border-[#06B6D4]/40 hover:text-[#06B6D4]'
+                        ? 'bg-[#0D3B2E] text-white shadow-sm'
+                        : 'bg-white text-[#0D3B2E] border border-[#DDD8CE] hover:border-[#F5A623]/40 hover:text-[#F5A623]'
                     }`}
                   >
                     {industry}
@@ -359,7 +359,7 @@ export default function CaseStudiesPage() {
 
             {/* Tag filter */}
             <div>
-              <span className="text-xs font-semibold text-[#71717A] uppercase tracking-wide mb-2 block">
+              <span className="text-xs font-semibold text-[#5C6B64] uppercase tracking-wide mb-2 block">
                 Service / Technology
               </span>
               <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
@@ -369,8 +369,8 @@ export default function CaseStudiesPage() {
                     onClick={() => setActiveTag(activeTag === tag ? null : tag)}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                       activeTag === tag
-                        ? 'bg-[#06B6D4] text-white shadow-sm'
-                        : 'bg-white text-[#71717A] border border-[#E4E4E7] hover:border-[#06B6D4]/40 hover:text-[#06B6D4]'
+                        ? 'bg-[#F5A623] text-white shadow-sm'
+                        : 'bg-white text-[#5C6B64] border border-[#DDD8CE] hover:border-[#F5A623]/40 hover:text-[#F5A623]'
                     }`}
                   >
                     {tag}
@@ -389,11 +389,11 @@ export default function CaseStudiesPage() {
             <div className="flex items-center justify-between mb-10">
               <div>
                 <SectionLabel>Client Stories</SectionLabel>
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F]">
+                <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E]">
                   {hasFilters ? 'Filtered Results' : 'All Case Studies'}
                 </h2>
               </div>
-              <span className="text-sm text-[#71717A] font-medium">
+              <span className="text-sm text-[#5C6B64] font-medium">
                 {filteredStudies.length} {filteredStudies.length === 1 ? 'study' : 'studies'} found
               </span>
             </div>
@@ -423,7 +423,7 @@ export default function CaseStudiesPage() {
                         setActiveIndustry(null);
                         setActiveTag(null);
                       }}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#0A0A0F] text-white font-semibold rounded-xl hover:bg-[#0A0A0F]/90 transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all"
                     >
                       <X className="w-4 h-4" />
                       Clear All Filters
