@@ -1,6 +1,5 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import Header from '@/components/jabady/Header';
 import HeroSection from '@/components/jabady/HeroSection';
 import TrustStrip from '@/components/jabady/TrustStrip';
@@ -14,7 +13,6 @@ import IndustriesServed from '@/components/jabady/IndustriesServed';
 import ProcessSection from '@/components/jabady/ProcessSection';
 import BusinessImpact from '@/components/jabady/BusinessImpact';
 import CaseStudies from '@/components/jabady/CaseStudies';
-import { usePageEnvironment } from '@/hooks/use-environmental-physics';
 import ROICalculator from '@/components/jabady/ROICalculator';
 import MaturityAssessment from '@/components/jabady/MaturityAssessment';
 import AutomationScanner from '@/components/jabady/AutomationScanner';
@@ -27,12 +25,6 @@ import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSecti
 import { siteConfig, serviceCategories, solutions } from '@/data/content';
 import { ArrowRight, ArrowUpRight, Sparkles, Users, Zap, TrendingUp, Globe, Shield, Brain } from 'lucide-react';
 import Link from 'next/link';
-
-// 3D Cinematic Experience — only on homepage, lazy-loaded with SSR disabled
-const EnvironmentalSystem = dynamic(
-  () => import('@/components/jabady/EnvironmentalSystem'),
-  { ssr: false, loading: () => null }
-);
 
 function JsonLd() {
   const structuredData = {
@@ -262,12 +254,9 @@ function ExploreMore() {
 }
 
 export default function Home() {
-  usePageEnvironment('home');
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
       <JsonLd />
-      {/* 3D Cinematic Experience — homepage only, lazy-loaded */}
-      <EnvironmentalSystem />
       <Header />
       <main id="main-content" className="flex-1 relative z-10" role="main">
         <div id="hero"><HeroSection /></div>
