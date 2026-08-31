@@ -14,7 +14,8 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self'",
+  // Allow the preview platform (space-z.ai) to embed this site in an iframe
+  "frame-ancestors 'self' https://*.space-z.ai",
   "upgrade-insecure-requests",
 ].join("; ");
 
@@ -27,7 +28,8 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // X-Frame-Options removed — using CSP frame-ancestors instead (modern spec).
+          // Keeping X-Frame-Options would block the space-z.ai preview iframe.
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
