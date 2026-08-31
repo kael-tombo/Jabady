@@ -48,16 +48,16 @@ const caseStudies = [
 
 export default function CaseStudies() {
   return (
-    <section className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Case Studies</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Real Transformations, Real Results
           </h2>
-          <p className="text-lg text-[#71717A] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Every engagement is a story of transformation. Here are examples of how we have helped businesses move from manual chaos to automated intelligence — with measurable outcomes.
           </p>
         </AnimatedSection>
@@ -67,35 +67,35 @@ export default function CaseStudies() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative p-7 lg:p-8 rounded-2xl bg-white border border-[#E4E4E7]/80 card-hover h-full flex flex-col">
+                <div className="group relative p-7 lg:p-8 rounded-2xl bg-white border border-[#DDD8CE]/80 card-hover h-full flex flex-col">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-5">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl bg-[#0A0A0F] flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-[#06B6D4]" />
+                      <div className="w-11 h-11 rounded-xl bg-[#0D3B2E] flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-[#F5A623]" />
                       </div>
-                      <h3 className="font-semibold text-[#18181B] text-lg">{item.title}</h3>
+                      <h3 className="font-semibold text-[#1A2E26] text-lg">{item.title}</h3>
                     </div>
                     {/* Metric badge */}
                     <div className="text-right shrink-0 ml-4">
-                      <p className="text-2xl font-bold text-[#06B6D4]">{item.metric}</p>
-                      <p className="text-[10px] text-[#71717A] font-medium leading-tight">{item.metricLabel}</p>
+                      <p className="text-2xl font-bold text-[#F5A623]">{item.metric}</p>
+                      <p className="text-[10px] text-[#5C6B64] font-medium leading-tight">{item.metricLabel}</p>
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="space-y-4 flex-1">
                     <div>
-                      <span className="text-[10px] font-bold text-[#71717A] uppercase tracking-[0.15em]">Challenge</span>
-                      <p className="text-sm text-[#71717A] leading-relaxed mt-1">{item.challenge}</p>
+                      <span className="text-[10px] font-bold text-[#5C6B64] uppercase tracking-[0.15em]">Challenge</span>
+                      <p className="text-sm text-[#5C6B64] leading-relaxed mt-1">{item.challenge}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-[#71717A] uppercase tracking-[0.15em]">Solution</span>
-                      <p className="text-sm text-[#71717A] leading-relaxed mt-1">{item.solution}</p>
+                      <span className="text-[10px] font-bold text-[#5C6B64] uppercase tracking-[0.15em]">Solution</span>
+                      <p className="text-sm text-[#5C6B64] leading-relaxed mt-1">{item.solution}</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#06B6D4]/[0.04] border border-[#06B6D4]/10">
-                      <span className="text-[10px] font-bold text-[#06B6D4] uppercase tracking-[0.15em]">Result</span>
-                      <p className="text-sm text-[#18181B] font-medium leading-relaxed mt-1">{item.result}</p>
+                    <div className="p-3 rounded-xl bg-[#F5A623]/[0.04] border border-[#F5A623]/10">
+                      <span className="text-[10px] font-bold text-[#F5A623] uppercase tracking-[0.15em]">Result</span>
+                      <p className="text-sm text-[#1A2E26] font-medium leading-relaxed mt-1">{item.result}</p>
                     </div>
                   </div>
 
@@ -104,7 +104,7 @@ export default function CaseStudies() {
                     {item.tags.map((tag, j) => (
                       <span
                         key={j}
-                        className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[#FAFAFA] text-[#71717A]"
+                        className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[#F8F6F1] text-[#5C6B64]"
                       >
                         {tag}
                       </span>
@@ -119,7 +119,7 @@ export default function CaseStudies() {
         <AnimatedSection className="text-center mt-10">
           <a
             href="/case-studies"
-            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0A0A0F] text-[#0A0A0F] font-semibold rounded-lg hover:bg-[#0A0A0F] hover:text-white transition-all duration-300"
+            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0D3B2E] text-[#0D3B2E] font-semibold rounded-lg hover:bg-[#0D3B2E] hover:text-white transition-all duration-300"
           >
             View All Case Studies
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

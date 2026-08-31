@@ -65,8 +65,8 @@ export default function NewsletterForm({
 
   const isDark = variant === 'dark';
   const inputClass = isDark
-    ? 'border-white/10 bg-white/5 text-white placeholder:text-white/30 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4]'
-    : 'border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:ring-[#06B6D4]/30 focus:border-[#06B6D4]';
+    ? 'border-white/10 bg-white/5 text-white placeholder:text-white/30 focus:ring-[#F5A623]/30 focus:border-[#F5A623]'
+    : 'border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:ring-[#F5A623]/30 focus:border-[#F5A623]';
 
   if (status === 'success') {
     return (
@@ -136,8 +136,8 @@ export default function NewsletterForm({
         disabled={status === 'loading'}
         className={`btn-ripple w-full inline-flex items-center justify-center gap-2 px-4 py-3 font-semibold rounded-xl transition-all duration-300 text-sm disabled:opacity-60 disabled:cursor-not-allowed ${
           isDark
-            ? 'bg-[#06B6D4] text-white hover:bg-[#06B6D4]/90'
-            : 'bg-[#0A0A0F] text-white hover:bg-[#0A0A0F]/90'
+            ? 'bg-[#F5A623] text-white hover:bg-[#F5A623]/90'
+            : 'bg-[#0D3B2E] text-white hover:bg-[#0D3B2E]/90'
         }`}
       >
         {status === 'loading' ? (

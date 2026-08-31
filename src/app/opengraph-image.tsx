@@ -15,7 +15,7 @@ export default async function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: 'linear-gradient(135deg, #0A0A0F 0%, #13131A 60%, #0A0A0F 100%)',
+          background: 'linear-gradient(135deg, #0D3B2E 0%, #1a5240 60%, #0D3B2E 100%)',
           padding: '80px',
           color: 'white',
           fontFamily: 'sans-serif',
@@ -27,13 +27,13 @@ export default async function OpengraphImage() {
               width: 56,
               height: 56,
               borderRadius: 12,
-              background: '#06B6D4',
+              background: '#F5A623',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 28,
               fontWeight: 700,
-              color: '#0A0A0F',
+              color: '#0D3B2E',
             }}
           >
             J
@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1 }}>
             Build Smarter.{' '}
-            <span style={{ color: '#06B6D4' }}>Grow Faster.</span>
+            <span style={{ color: '#F5A623' }}>Grow Faster.</span>
           </div>
           <div style={{ fontSize: 30, opacity: 0.85, lineHeight: 1.4, maxWidth: 900 }}>
             AI · Automation · Digital Transformation consulting for ambitious businesses.

@@ -79,10 +79,10 @@ function calculateMaturity(answers: Record<string, number>): MaturityResult {
 }
 
 const levelColors: Record<string, { bg: string; text: string; border: string }> = {
-  'Digital Starter': { bg: 'bg-[#06B6D4]/10', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/20' },
-  'Digital Explorer': { bg: 'bg-[#8B5CF6]/10', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/20' },
-  'Digital Accelerator': { bg: 'bg-[#06B6D4]/15', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/25' },
-  'Digital Leader': { bg: 'bg-[#8B5CF6]/15', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/25' },
+  'Digital Starter': { bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20' },
+  'Digital Explorer': { bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20' },
+  'Digital Accelerator': { bg: 'bg-[#F5A623]/15', text: 'text-[#F5A623]', border: 'border-[#F5A623]/25' },
+  'Digital Leader': { bg: 'bg-[#F5A623]/15', text: 'text-[#F5A623]', border: 'border-[#F5A623]/25' },
 };
 
 export default function MaturityAssessment() {
@@ -113,26 +113,26 @@ export default function MaturityAssessment() {
   };
 
   return (
-    <section id="maturity-assessment" className="py-20 bg-[#FAFAFA] relative overflow-hidden">
+    <section id="maturity-assessment" className="py-20 bg-[#F8F6F1] relative overflow-hidden">
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection variant="fadeUp">
           <div className="text-center mb-12">
             <SectionLabel>Free Assessment</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
               Digital Maturity <span className="text-gradient">Assessment</span>
             </h2>
-            <p className="text-lg text-[#71717A] max-w-2xl mx-auto">
+            <p className="text-lg text-[#5C6B64] max-w-2xl mx-auto">
               Answer 8 quick questions to discover your organization&apos;s digital maturity level and receive personalized recommendations.
             </p>
           </div>
         </AnimatedSection>
 
         <AnimatedSection variant="fadeUp" delay={0.1}>
-          <div className="bg-white rounded-2xl shadow-lg shadow-black/5 border border-[#E4E4E7] overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-lg shadow-black/5 border border-[#DDD8CE] overflow-hidden">
             {/* Progress Bar */}
-            <div className="h-1.5 bg-[#F4F4F5]">
+            <div className="h-1.5 bg-[#F8F6F1]">
               <div
-                className="h-full bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4] transition-all duration-500 ease-out"
+                className="h-full bg-gradient-to-r from-[#0D3B2E] to-[#F5A623] transition-all duration-500 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -146,30 +146,30 @@ export default function MaturityAssessment() {
                       <BarChart3 className={`w-4 h-4 ${colors.text}`} />
                       <span className={`text-sm font-bold ${colors.text}`}>{result.level}</span>
                     </div>
-                    <h3 className="text-2xl font-bold text-[#0A0A0F] mb-2">Your Digital Maturity Score</h3>
+                    <h3 className="text-2xl font-bold text-[#0D3B2E] mb-2">Your Digital Maturity Score</h3>
                     <div className="flex items-center justify-center gap-2 mb-4">
-                      <span className="text-5xl font-bold text-[#0A0A0F]">{result.score}</span>
-                      <span className="text-xl text-[#71717A]">/ {result.maxScore}</span>
+                      <span className="text-5xl font-bold text-[#0D3B2E]">{result.score}</span>
+                      <span className="text-xl text-[#5C6B64]">/ {result.maxScore}</span>
                     </div>
                     {/* Score Bar */}
-                    <div className="max-w-sm mx-auto h-3 bg-[#F4F4F5] rounded-full overflow-hidden">
+                    <div className="max-w-sm mx-auto h-3 bg-[#F8F6F1] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4] rounded-full transition-all duration-1000"
+                        className="h-full bg-gradient-to-r from-[#0D3B2E] to-[#F5A623] rounded-full transition-all duration-1000"
                         style={{ width: `${(result.score / result.maxScore) * 100}%` }}
                       />
                     </div>
                   </div>
 
-                  <p className="text-[#18181B] leading-relaxed mb-8">{result.description}</p>
+                  <p className="text-[#1A2E26] leading-relaxed mb-8">{result.description}</p>
 
                   {/* Recommendations */}
                   <div className="mb-8">
-                    <h4 className="text-lg font-bold text-[#0A0A0F] mb-4">Recommendations</h4>
+                    <h4 className="text-lg font-bold text-[#0D3B2E] mb-4">Recommendations</h4>
                     <div className="space-y-3">
                       {result.recommendations.map((rec, i) => (
-                        <div key={i} className="flex items-start gap-3 p-3 bg-[#FAFAFA] rounded-lg">
-                          <CheckCircle className="w-5 h-5 text-[#06B6D4] flex-shrink-0 mt-0.5" />
-                          <span className="text-sm text-[#18181B]">{rec}</span>
+                        <div key={i} className="flex items-start gap-3 p-3 bg-[#F8F6F1] rounded-lg">
+                          <CheckCircle className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
+                          <span className="text-sm text-[#1A2E26]">{rec}</span>
                         </div>
                       ))}
                     </div>
@@ -177,31 +177,31 @@ export default function MaturityAssessment() {
 
                   {/* Next Steps */}
                   <div className="mb-8">
-                    <h4 className="text-lg font-bold text-[#0A0A0F] mb-4">Recommended Next Steps</h4>
+                    <h4 className="text-lg font-bold text-[#0D3B2E] mb-4">Recommended Next Steps</h4>
                     <div className="space-y-3">
                       {result.nextSteps.map((step, i) => (
-                        <div key={i} className="flex items-center gap-3 p-3 bg-[#0A0A0F]/[0.03] rounded-lg">
-                          <div className="w-6 h-6 rounded-full bg-[#0A0A0F] flex items-center justify-center flex-shrink-0">
+                        <div key={i} className="flex items-center gap-3 p-3 bg-[#0D3B2E]/[0.03] rounded-lg">
+                          <div className="w-6 h-6 rounded-full bg-[#0D3B2E] flex items-center justify-center flex-shrink-0">
                             <span className="text-xs font-bold text-white">{i + 1}</span>
                           </div>
-                          <span className="text-sm text-[#18181B]">{step}</span>
+                          <span className="text-sm text-[#1A2E26]">{step}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#E4E4E7]">
+                  <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#DDD8CE]">
                     <Link
                       href="/book-consultation"
-                      className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300"
+                      className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300"
                     >
                       Book Free Consultation
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                     <button
                       onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#E4E4E7] text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#DDD8CE] text-[#0D3B2E] font-medium rounded-lg hover:bg-[#F8F6F1] transition-colors"
                     >
                       <RotateCcw className="w-4 h-4" />
                       Retake Assessment
@@ -212,15 +212,15 @@ export default function MaturityAssessment() {
                 /* Question View */
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-sm font-medium text-[#71717A]">
+                    <span className="text-sm font-medium text-[#5C6B64]">
                       Question {currentQuestion + 1} of {maturityQuestions.length}
                     </span>
-                    <span className="text-xs text-[#71717A] bg-[#FAFAFA] px-3 py-1 rounded-full">
+                    <span className="text-xs text-[#5C6B64] bg-[#F8F6F1] px-3 py-1 rounded-full">
                       {question.category}
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#0A0A0F] mb-8">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0D3B2E] mb-8">
                     {question.question}
                   </h3>
 
@@ -233,18 +233,18 @@ export default function MaturityAssessment() {
                           onClick={() => handleAnswer(question.id, option.score)}
                           className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${
                             isSelected
-                              ? 'border-[#06B6D4] bg-[#06B6D4]/5'
-                              : 'border-[#E4E4E7] hover:border-[#06B6D4]/30 hover:bg-[#FAFAFA]'
+                              ? 'border-[#F5A623] bg-[#F5A623]/5'
+                              : 'border-[#DDD8CE] hover:border-[#F5A623]/30 hover:bg-[#F8F6F1]'
                           }`}
                         >
                           <div className="flex items-center gap-3">
                             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                              isSelected ? 'border-[#06B6D4] bg-[#06B6D4]' : 'border-gray-300'
+                              isSelected ? 'border-[#F5A623] bg-[#F5A623]' : 'border-gray-300'
                             }`}>
                               {isSelected && <CheckCircle className="w-3.5 h-3.5 text-white" />}
                             </div>
                             <span className={`text-sm font-medium ${
-                              isSelected ? 'text-[#0A0A0F]' : 'text-[#18181B]'
+                              isSelected ? 'text-[#0D3B2E]' : 'text-[#1A2E26]'
                             }`}>
                               {option.label}
                             </span>
@@ -255,11 +255,11 @@ export default function MaturityAssessment() {
                   </div>
 
                   {/* Navigation */}
-                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E4E4E7]">
+                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#DDD8CE]">
                     <button
                       onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
                       disabled={currentQuestion === 0}
-                      className="text-sm text-[#71717A] hover:text-[#0A0A0F] transition-colors disabled:opacity-30"
+                      className="text-sm text-[#5C6B64] hover:text-[#0D3B2E] transition-colors disabled:opacity-30"
                     >
                       ← Previous
                     </button>
@@ -268,12 +268,12 @@ export default function MaturityAssessment() {
                         <div
                           key={i}
                           className={`w-2 h-2 rounded-full transition-colors ${
-                            i === currentQuestion ? 'bg-[#06B6D4]' : i < currentQuestion ? 'bg-[#0A0A0F]' : 'bg-[#E4E4E7]'
+                            i === currentQuestion ? 'bg-[#F5A623]' : i < currentQuestion ? 'bg-[#0D3B2E]' : 'bg-[#DDD8CE]'
                           }`}
                         />
                       ))}
                     </div>
-                    <span className="text-sm text-[#71717A]">
+                    <span className="text-sm text-[#5C6B64]">
                       {Object.keys(answers).length} / {maturityQuestions.length} answered
                     </span>
                   </div>

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Build intelligent systems that automate your business. AI, automation, and digital transformation consulting.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0A0A0F',
-    theme_color: '#0A0A0F',
+    background_color: '#0D3B2E',
+    theme_color: '#0D3B2E',
     icons: [
       { src: '/logo.svg', sizes: 'any', type: 'image/svg+xml' },
     ],

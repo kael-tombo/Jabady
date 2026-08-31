@@ -95,17 +95,17 @@ const services = [
 
 export default function ServicesGrid() {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
+    <section id="services" className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
       <div className="absolute top-0 left-0 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)" }} />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-y-1/2 translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(139,92,246,0.04) 0%, transparent 70%)" }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Core Services</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             12 Domains of Digital Transformation
           </h2>
-          <p className="text-lg text-[#71717A] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             From AI strategy to infrastructure, we cover every dimension of your digital transformation journey. Each service is designed to integrate seamlessly with your existing operations and deliver measurable business outcomes.
           </p>
         </AnimatedSection>
@@ -115,19 +115,19 @@ export default function ServicesGrid() {
             const Icon = service.icon;
             return (
               <StaggerItem key={i}>
-                <Link href="/services" className="block group relative p-6 rounded-2xl border border-[#E4E4E7] bg-white card-hover gradient-border h-full">
+                <Link href="/services" className="block group relative p-6 rounded-2xl border border-[#DDD8CE] bg-white card-hover gradient-border h-full">
                   <div className="flex items-start justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 flex items-center justify-center group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 transition-all duration-300">
-                      <Icon className="w-5 h-5 text-[#06B6D4] group-hover:text-[#06B6D4] transition-colors duration-300" />
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F5A623]/10 to-[#F5A623]/10 flex items-center justify-center group-hover:from-[#F5A623]/20 group-hover:to-[#F5A623]/20 transition-all duration-300">
+                      <Icon className="w-5 h-5 text-[#F5A623] group-hover:text-[#F5A623] transition-colors duration-300" />
                     </div>
-                    <span className="text-[10px] font-bold tracking-wider uppercase text-[#06B6D4]/70 bg-[#06B6D4]/8 px-2 py-1 rounded-md">
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-[#F5A623]/70 bg-[#F5A623]/8 px-2 py-1 rounded-md">
                       {service.tag}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-[#18181B] mb-2 text-[15px] group-hover:text-[#0A0A0F] transition-colors">{service.title}</h3>
-                  <p className="text-sm text-[#71717A] leading-relaxed">{service.desc}</p>
+                  <h3 className="font-semibold text-[#1A2E26] mb-2 text-[15px] group-hover:text-[#0D3B2E] transition-colors">{service.title}</h3>
+                  <p className="text-sm text-[#5C6B64] leading-relaxed">{service.desc}</p>
                   {/* Learn more arrow */}
-                  <div className="mt-4 flex items-center gap-1 text-[#06B6D4] opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
+                  <div className="mt-4 flex items-center gap-1 text-[#F5A623] opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
                     <span className="text-xs font-semibold">Learn more</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </div>

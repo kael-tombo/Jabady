@@ -58,14 +58,14 @@ function renderSection(section: BlogSection, idx: number) {
       return (
         <h2
           key={idx}
-          className="text-2xl sm:text-3xl font-bold text-[#0A0A0F] mt-12 mb-4 tracking-tight scroll-mt-24"
+          className="text-2xl sm:text-3xl font-bold text-[#0D3B2E] mt-12 mb-4 tracking-tight scroll-mt-24"
         >
           {section.text}
         </h2>
       );
     case 'paragraph':
       return (
-        <p key={idx} className="text-base sm:text-lg text-[#71717A] leading-relaxed mb-6">
+        <p key={idx} className="text-base sm:text-lg text-[#5C6B64] leading-relaxed mb-6">
           {section.text}
         </p>
       );
@@ -73,8 +73,8 @@ function renderSection(section: BlogSection, idx: number) {
       return (
         <ul key={idx} className="space-y-3 mb-6 ml-1">
           {section.items?.map((item, i) => (
-            <li key={i} className="flex gap-3 text-base text-[#71717A] leading-relaxed">
-              <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
+            <li key={i} className="flex gap-3 text-base text-[#5C6B64] leading-relaxed">
+              <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
               <span>{item}</span>
             </li>
           ))}
@@ -152,48 +152,48 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Breadcrumb */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <nav aria-label="Breadcrumb" className="text-sm text-[#71717A] flex items-center gap-1.5 flex-wrap">
-          <Link href="/" className="hover:text-[#0A0A0F]">Home</Link>
+        <nav aria-label="Breadcrumb" className="text-sm text-[#5C6B64] flex items-center gap-1.5 flex-wrap">
+          <Link href="/" className="hover:text-[#0D3B2E]">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/blog" className="hover:text-[#0A0A0F]">Blog</Link>
+          <Link href="/blog" className="hover:text-[#0D3B2E]">Blog</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#0A0A0F] font-medium truncate">{post.category}</span>
+          <span className="text-[#0D3B2E] font-medium truncate">{post.category}</span>
         </nav>
       </div>
 
       {/* Header */}
       <header className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0A0A0F]/5 text-[#0A0A0F] text-xs font-semibold mb-6 border border-[#0A0A0F]/10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D3B2E]/5 text-[#0D3B2E] text-xs font-semibold mb-6 border border-[#0D3B2E]/10">
           {post.category}
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold text-[#0A0A0F] tracking-tight leading-[1.1] mb-6">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#0D3B2E] tracking-tight leading-[1.1] mb-6">
           {post.title}
         </h1>
 
-        <p className="text-xl text-[#71717A] leading-relaxed mb-8">
+        <p className="text-xl text-[#5C6B64] leading-relaxed mb-8">
           {post.excerpt}
         </p>
 
         {/* Author + meta */}
-        <div className="flex flex-wrap items-center gap-6 pb-8 border-b border-[#E4E4E7]">
+        <div className="flex flex-wrap items-center gap-6 pb-8 border-b border-[#DDD8CE]">
           {author && (
             <Link
               href={`/team/${author.slug}`}
               className="flex items-center gap-3 group"
             >
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A0A0F] to-[#13131A] flex items-center justify-center text-white font-bold text-sm">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0D3B2E] to-[#1a5240] flex items-center justify-center text-white font-bold text-sm">
                 {author.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
               </div>
               <div>
-                <p className="font-semibold text-[#0A0A0F] group-hover:text-[#06B6D4] transition-colors">
+                <p className="font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
                   {author.name}
                 </p>
-                <p className="text-xs text-[#71717A]">{author.role}</p>
+                <p className="text-xs text-[#5C6B64]">{author.role}</p>
               </div>
             </Link>
           )}
-          <div className="flex items-center gap-4 text-sm text-[#71717A] ml-auto">
+          <div className="flex items-center gap-4 text-sm text-[#5C6B64] ml-auto">
             <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" />
               {formattedDate}
@@ -211,14 +211,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {post.body?.map((section, idx) => renderSection(section, idx))}
 
         {/* Tags */}
-        <div className="mt-12 pt-8 border-t border-[#E4E4E7]">
+        <div className="mt-12 pt-8 border-t border-[#DDD8CE]">
           <div className="flex items-center gap-2 flex-wrap">
             <Tag className="w-4 h-4 text-[#9CA3AF]" />
             {post.tags.map((tag) => (
               <Link
                 key={tag}
                 href="/blog"
-                className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#FAFAFA] text-[#0A0A0F] border border-[#E4E4E7] hover:border-[#06B6D4]/30 hover:text-[#06B6D4] transition-colors"
+                className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F8F6F1] text-[#0D3B2E] border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:text-[#F5A623] transition-colors"
               >
                 {tag}
               </Link>
@@ -227,7 +227,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         {/* CTA */}
-        <div className="mt-12 p-8 rounded-2xl bg-gradient-to-br from-[#0A0A0F] to-[#13131A] text-white">
+        <div className="mt-12 p-8 rounded-2xl bg-gradient-to-br from-[#0D3B2E] to-[#1a5240] text-white">
           <h2 className="text-2xl font-bold mb-3">Ready to put this into action?</h2>
           <p className="text-white/70 mb-6 leading-relaxed">
             Get a free consultation with our team. We will analyze your operations, identify
@@ -236,7 +236,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </p>
           <Link
             href="/book-consultation"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#06B6D4] text-white font-semibold rounded-lg hover:bg-[#06B6D4]/90 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all"
           >
             Book Free Consultation
             <ChevronRight className="w-4 h-4" />
@@ -247,22 +247,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Related posts */}
       {relatedPosts.length > 0 && (
         <section className="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-[#0A0A0F] mb-8">Related articles</h2>
+          <h2 className="text-2xl font-bold text-[#0D3B2E] mb-8">Related articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedPosts.map((rp) => (
               <Link
                 key={rp.id}
                 href={`/blog/${rp.id}`}
-                className="group bg-white rounded-2xl border border-[#E4E4E7] p-6 hover:border-[#06B6D4]/40 hover:shadow-md transition-all"
+                className="group bg-white rounded-2xl border border-[#DDD8CE] p-6 hover:border-[#F5A623]/40 hover:shadow-md transition-all"
               >
-                <span className="inline-block text-xs font-semibold text-[#06B6D4] mb-2">
+                <span className="inline-block text-xs font-semibold text-[#F5A623] mb-2">
                   {rp.category}
                 </span>
-                <h3 className="font-bold text-[#0A0A0F] group-hover:text-[#06B6D4] transition-colors mb-3 line-clamp-2">
+                <h3 className="font-bold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors mb-3 line-clamp-2">
                   {rp.title}
                 </h3>
-                <p className="text-sm text-[#71717A] line-clamp-2">{rp.excerpt}</p>
-                <div className="flex items-center gap-1.5 mt-4 text-xs text-[#71717A]">
+                <p className="text-sm text-[#5C6B64] line-clamp-2">{rp.excerpt}</p>
+                <div className="flex items-center gap-1.5 mt-4 text-xs text-[#5C6B64]">
                   <Clock className="w-3 h-3" />
                   {rp.readTime}
                 </div>
@@ -276,7 +276,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <div className="mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A0A0F] hover:text-[#06B6D4] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3B2E] hover:text-[#F5A623] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           All articles

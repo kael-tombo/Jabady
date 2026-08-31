@@ -113,17 +113,17 @@ export default function BusinessImpact() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: '-50px' });
   return (
-    <section id="impact" className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
+    <section id="impact" className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
       <div className="absolute top-1/2 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)" }} />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-y-1/2 translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(139,92,246,0.04) 0%, transparent 70%)" }} />
 
       <div ref={containerRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Business Impact</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Measurable Results That Matter
           </h2>
-          <p className="text-lg text-[#71717A] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Our transformations deliver tangible, quantifiable business outcomes. Every system we build is measured against real-world impact metrics — not just technical performance, but bottom-line results.
           </p>
         </AnimatedSection>
@@ -133,17 +133,17 @@ export default function BusinessImpact() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group p-7 rounded-2xl border border-[#E4E4E7] bg-white card-hover gradient-border h-full">
+                <div className="group p-7 rounded-2xl border border-[#DDD8CE] bg-white card-hover gradient-border h-full">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 flex items-center justify-center group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 transition-all duration-300">
-                      <Icon className="w-5 h-5 text-[#06B6D4]" />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F5A623]/10 to-[#F5A623]/10 flex items-center justify-center group-hover:from-[#F5A623]/20 group-hover:to-[#F5A623]/20 transition-all duration-300">
+                      <Icon className="w-5 h-5 text-[#F5A623]" />
                     </div>
-                    <span className="text-3xl font-bold text-[#0A0A0F] tracking-tight">
+                    <span className="text-3xl font-bold text-[#0D3B2E] tracking-tight">
                       <AnimatedCounter metric={item.metric} value={item.endValue} prefix={item.prefix} suffix={item.suffix} shouldAnimate={isInView} />
                     </span>
                   </div>
-                  <h3 className="font-semibold text-[#18181B] mb-2">{item.title}</h3>
-                  <p className="text-sm text-[#71717A] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-[#1A2E26] mb-2">{item.title}</h3>
+                  <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
                 </div>
               </StaggerItem>
             );

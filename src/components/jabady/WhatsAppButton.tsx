@@ -37,20 +37,20 @@ export default function WhatsAppButton() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 10, scale: 0.9 }}
             transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="hidden sm:flex items-center gap-3 pl-4 pr-2 py-2 bg-white rounded-xl shadow-xl shadow-black/10 border border-[#E4E4E7] max-w-xs"
+            className="hidden sm:flex items-center gap-3 pl-4 pr-2 py-2 bg-white rounded-xl shadow-xl shadow-black/10 border border-[#DDD8CE] max-w-xs"
           >
             <div>
-              <p className="text-sm font-semibold text-[#0A0A0F] whitespace-nowrap">
+              <p className="text-sm font-semibold text-[#0D3B2E] whitespace-nowrap">
                 Need help? Chat with us
               </p>
-              <p className="text-xs text-[#71717A]">Average reply time: under 5 minutes</p>
+              <p className="text-xs text-[#5C6B64]">Average reply time: under 5 minutes</p>
             </div>
             <button
               onClick={dismissTooltip}
-              className="w-6 h-6 rounded-full bg-[#F4F4F5] flex items-center justify-center hover:bg-[#E4E4E7] transition-colors flex-shrink-0"
+              className="w-6 h-6 rounded-full bg-[#F8F6F1] flex items-center justify-center hover:bg-[#DDD8CE] transition-colors flex-shrink-0"
               aria-label="Dismiss notification"
             >
-              <X className="w-3 h-3 text-[#71717A]" />
+              <X className="w-3 h-3 text-[#5C6B64]" />
             </button>
           </motion.div>
         )}

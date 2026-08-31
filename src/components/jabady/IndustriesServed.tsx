@@ -23,10 +23,10 @@ export default function IndustriesServed() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Industries</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
             Built for Every Industry
           </h2>
-          <p className="text-lg text-[#71717A] leading-relaxed">
+          <p className="text-lg text-[#5C6B64] leading-relaxed">
             Our solutions are industry-aware. We understand the unique challenges, regulations, and opportunities in each sector — and tailor our systems to deliver maximum impact where it matters most.
           </p>
         </AnimatedSection>
@@ -36,12 +36,12 @@ export default function IndustriesServed() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <Link href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-[#E4E4E7] bg-white card-hover h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 flex items-center justify-center mb-4 group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10">
-                    <Icon className="w-6 h-6 text-[#06B6D4] transition-colors duration-300" />
+                <Link href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-[#DDD8CE] bg-white card-hover h-full">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F5A623]/10 to-[#F5A623]/10 flex items-center justify-center mb-4 group-hover:from-[#F5A623]/20 group-hover:to-[#F5A623]/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
+                    <Icon className="w-6 h-6 text-[#F5A623] transition-colors duration-300" />
                   </div>
-                  <h3 className="font-semibold text-[#18181B] mb-1.5">{item.label}</h3>
-                  <p className="text-xs text-[#71717A] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-[#1A2E26] mb-1.5">{item.label}</h3>
+                  <p className="text-xs text-[#5C6B64] leading-relaxed">{item.desc}</p>
                 </Link>
               </StaggerItem>
             );

@@ -26,10 +26,10 @@ export default function ConversionCTA({
     <section
       className={`relative py-24 overflow-hidden ${
         isDark
-          ? 'bg-[#0A0A0F] text-white'
+          ? 'bg-[#0D3B2E] text-white'
           : isGradient
-          ? 'bg-gradient-to-br from-[#0A0A0F] via-[#13131A] to-[#0A0A0F] text-white'
-          : 'bg-[#FAFAFA] text-[#18181B]'
+          ? 'bg-gradient-to-br from-[#0D3B2E] via-[#1a5240] to-[#0D3B2E] text-white'
+          : 'bg-[#F8F6F1] text-[#1A2E26]'
       }`}
     >
       {/* Background effects */}
@@ -61,7 +61,7 @@ export default function ConversionCTA({
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 backdrop-blur-sm ${
               isDark || isGradient
                 ? 'bg-white/5 border border-cyan-500/20'
-                : 'bg-[#18181B]/5 border border-cyan-500/15'
+                : 'bg-[#1A2E26]/5 border border-cyan-500/15'
             }`}
           >
             <Sparkles className={`w-4 h-4 ${isDark || isGradient ? 'text-cyan-400' : 'text-cyan-600'}`} />
@@ -77,7 +77,7 @@ export default function ConversionCTA({
           {/* Headline */}
           <h2
             className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 ${
-              isDark || isGradient ? 'text-white' : 'text-[#18181B]'
+              isDark || isGradient ? 'text-white' : 'text-[#1A2E26]'
             }`}
           >
             {headline}
@@ -86,7 +86,7 @@ export default function ConversionCTA({
           {/* Subtext */}
           <p
             className={`text-lg leading-relaxed mb-10 max-w-2xl mx-auto ${
-              isDark || isGradient ? 'text-zinc-400' : 'text-[#71717A]'
+              isDark || isGradient ? 'text-zinc-400' : 'text-[#5C6B64]'
             }`}
           >
             {subtext}
@@ -107,7 +107,7 @@ export default function ConversionCTA({
                 className={`inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold rounded-lg border transition-all duration-300 hover:-translate-y-0.5 ${
                   isDark || isGradient
                     ? 'border-white/10 text-white hover:bg-white/5 hover:border-cyan-500/30'
-                    : 'border-[#18181B]/10 text-[#18181B] hover:bg-white'
+                    : 'border-[#1A2E26]/10 text-[#1A2E26] hover:bg-white'
                 }`}
               >
                 {secondaryCta.label}
@@ -118,7 +118,7 @@ export default function ConversionCTA({
           {/* Trust indicators with icons */}
           <div
             className={`mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm ${
-              isDark || isGradient ? 'text-zinc-500' : 'text-[#71717A]'
+              isDark || isGradient ? 'text-zinc-500' : 'text-[#5C6B64]'
             }`}
           >
             {[

@@ -7,9 +7,9 @@ import { JabadyLogoDark } from './JabadyLogo';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A0A0F] relative overflow-hidden pb-20 sm:pb-6">
+    <footer className="bg-[#0D3B2E] relative overflow-hidden pb-20 sm:pb-6">
       {/* Top gradient line */}
-      <div className="h-px bg-gradient-to-r from-transparent via-[#06B6D4]/40 to-transparent" />
+      <div className="h-px bg-gradient-to-r from-transparent via-[#F5A623]/40 to-transparent" />
 
       {/* Background effects */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
@@ -39,7 +39,7 @@ export default function Footer() {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center hover:bg-[#06B6D4]/20 transition-all duration-300 hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center hover:bg-[#F5A623]/20 transition-all duration-300 hover:-translate-y-0.5"
                     aria-label={social.label}
                   >
                     <Icon className="w-4 h-4 text-white/65" />
@@ -62,7 +62,7 @@ export default function Footer() {
                 { label: 'Software Engineering', href: '/services#software-engineering' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#06B6D4] transition-colors duration-300">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#F5A623] transition-colors duration-300">
                     {link.label}
                   </Link>
                 </li>
@@ -83,7 +83,7 @@ export default function Footer() {
                 { label: 'Predictive Business Engine', href: '/solutions#predictive-business-engine' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#06B6D4] transition-colors duration-300">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#F5A623] transition-colors duration-300">
                     {link.label}
                   </Link>
                 </li>
@@ -104,7 +104,7 @@ export default function Footer() {
                 { label: 'Contact', href: '/contact' },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#06B6D4] transition-colors duration-300">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-[#F5A623] transition-colors duration-300">
                     {link.label}
                   </Link>
                 </li>
@@ -117,13 +117,13 @@ export default function Footer() {
             <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/70 mb-5">Contact</h4>
             <ul className="space-y-3">
               <li>
-                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-sm text-white/70 hover:text-[#06B6D4] transition-colors">
+                <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-sm text-white/70 hover:text-[#F5A623] transition-colors">
                   <Mail className="w-3.5 h-3.5 flex-shrink-0" />
                   {siteConfig.email}
                 </a>
               </li>
               <li>
-                <a href={siteConfig.phoneHref} className="flex items-center gap-2 text-sm text-white/70 hover:text-[#06B6D4] transition-colors">
+                <a href={siteConfig.phoneHref} className="flex items-center gap-2 text-sm text-white/70 hover:text-[#F5A623] transition-colors">
                   <Phone className="w-3.5 h-3.5 flex-shrink-0" />
                   {siteConfig.phone}
                 </a>
@@ -138,7 +138,7 @@ export default function Footer() {
             <div className="mt-6">
               <Link
                 href="/book-consultation"
-                className="btn-ripple inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#06B6D4] to-[#8B5CF6] text-white text-sm font-semibold rounded-lg hover:from-[#22D3EE] hover:to-[#A78BFA] transition-all duration-300 shadow-lg shadow-[#06B6D4]/20"
+                className="btn-ripple inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#F5A623] to-[#F5A623] text-white text-sm font-semibold rounded-lg hover:from-[#F5A623] hover:to-[#F5A623] transition-all duration-300 shadow-lg shadow-[#F5A623]/20"
               >
                 Book Consultation
                 <ArrowUpRight className="w-3.5 h-3.5" />
