@@ -94,6 +94,12 @@ import {
   SlidersHorizontal,
   HeartPulse,
   Gauge,
+  Mic,
+  Scale,
+  Volume2,
+  Tag,
+  AlertTriangle,
+  FileCheck,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -176,6 +182,12 @@ const iconLookup: Record<string, LucideIcon> = {
   SlidersHorizontal,
   HeartPulse,
   Gauge,
+  Mic,
+  Scale,
+  Volume2,
+  Tag,
+  AlertTriangle,
+  FileCheck,
 };
 
 function getIcon(name: string): LucideIcon {
