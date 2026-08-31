@@ -6,9 +6,7 @@ import Link from 'next/link';
 
 interface PageHeroProps {
   label: string;
-  /** Main title text (plain string, no markup) */
   title: string;
-  /** Optional highlighted word/phrase shown in brand gradient */
   titleHighlight?: string;
   subtitle: string;
   description?: string;
@@ -17,15 +15,6 @@ interface PageHeroProps {
   variant?: 'light' | 'dark';
 }
 
-/**
- * PageHero — section header for sub-pages.
- *
- * Replaces the previous `**highlight**` string parsing (which broke if copy
- * contained literal asterisks) with explicit `title` + `titleHighlight` props.
- *
- * Backwards-compatible: if old-style title with `**` is passed, it falls back
- * to safe parsing.
- */
 export default function PageHero({
   label,
   title,
@@ -34,13 +23,11 @@ export default function PageHero({
   description,
   primaryCta,
   secondaryCta,
-  variant = 'light',
+  variant = 'dark',
 }: PageHeroProps) {
   const isDark = variant === 'dark';
 
-  // Backwards-compat: if `titleHighlight` is not provided but title contains
-  // `**...**`, extract the highlighted segment. This is the only safe way to
-  // parse the legacy format.
+  // Backwards-compat for legacy `**highlight**` parsing
   let displayTitle = title;
   let displayHighlight = titleHighlight;
   if (!titleHighlight && title.includes('**')) {
@@ -53,45 +40,58 @@ export default function PageHero({
 
   return (
     <section
-      className={`relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden ${
-        isDark ? 'bg-[#0A0A0F]' : 'bg-white'
+      className={`relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden ${
+        isDark ? 'bg-[#0A0A0F] text-white' : 'bg-[#FAFAFA] text-[#18181B]'
       }`}
     >
-      {/* Background grid pattern */}
-      <div className={`absolute inset-0 ${isDark ? 'grid-pattern' : 'grid-pattern opacity-30'}`} />
+      {/* Background */}
+      {isDark && <div className="absolute inset-0 grid-pattern opacity-40" />}
 
-      {/* Gradient accents — using radial gradients instead of blur for perf */}
+      {/* Radial gradient accents */}
       <div
-        className="absolute top-0 right-0 w-96 h-96 -translate-y-1/2 translate-x-1/2 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(245, 166, 35, 0.08) 0%, transparent 70%)' }}
+        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
+        style={{
+          background: isDark
+            ? 'radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 60%)'
+            : 'radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, transparent 60%)',
+        }}
       />
       <div
-        className="absolute bottom-0 left-0 w-72 h-72 translate-y-1/2 -translate-x-1/2 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(245, 166, 35, 0.05) 0%, transparent 70%)' }}
+        className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none"
+        style={{
+          background: isDark
+            ? 'radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 60%)'
+            : 'radial-gradient(circle, rgba(139, 92, 246, 0.04) 0%, transparent 60%)',
+        }}
       />
+
+      {/* Top gradient line */}
+      {isDark && (
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
+      )}
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection variant="fadeUp">
           <div className="max-w-3xl">
             {/* Label */}
             <span className="inline-flex items-center gap-2 mb-6">
-              <span className="w-8 h-px bg-[#06B6D4]" />
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#06B6D4]">
+              <span className="w-8 h-px bg-cyan-400" />
+              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-cyan-400">
                 {label}
               </span>
             </span>
 
             {/* Title */}
             <h1
-              className={`text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6 ${
-                isDark ? 'text-white' : 'text-[#0A0A0F]'
+              className={`text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-6 ${
+                isDark ? 'text-white' : 'text-[#18181B]'
               }`}
             >
               {displayTitle}
               {displayHighlight && (
                 <>
                   {' '}
-                  <span className="text-gradient-navy-electric">{displayHighlight}</span>
+                  <span className="text-gradient-cyan-violet">{displayHighlight}</span>
                 </>
               )}
             </h1>
@@ -99,7 +99,7 @@ export default function PageHero({
             {/* Subtitle */}
             <p
               className={`text-lg lg:text-xl leading-relaxed mb-4 ${
-                isDark ? 'text-white/60' : 'text-[#71717A]'
+                isDark ? 'text-zinc-400' : 'text-[#71717A]'
               }`}
             >
               {subtitle}
@@ -109,7 +109,7 @@ export default function PageHero({
             {description && (
               <p
                 className={`text-base leading-relaxed mb-8 max-w-2xl ${
-                  isDark ? 'text-white/60' : 'text-[#71717A]/80'
+                  isDark ? 'text-zinc-500' : 'text-[#71717A]/80'
                 }`}
               >
                 {description}
@@ -122,10 +122,10 @@ export default function PageHero({
                 {primaryCta && (
                   <Link
                     href={primaryCta.href}
-                    className="group btn-ripple inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0A0A0F]/10"
+                    className="btn-ripple group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-semibold rounded-lg hover:from-cyan-400 hover:to-violet-500 transition-all duration-300 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30"
                   >
                     {primaryCta.label}
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 )}
                 {secondaryCta && (
@@ -133,8 +133,8 @@ export default function PageHero({
                     href={secondaryCta.href}
                     className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 font-semibold rounded-lg border transition-all duration-300 ${
                       isDark
-                        ? 'border-white/20 text-white hover:bg-white/10'
-                        : 'border-[#0A0A0F]/20 text-[#0A0A0F] hover:bg-[#FAFAFA]'
+                        ? 'border-white/10 text-white hover:bg-white/5 hover:border-cyan-500/30'
+                        : 'border-[#18181B]/10 text-[#18181B] hover:bg-white'
                     }`}
                   >
                     {secondaryCta.label}

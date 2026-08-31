@@ -307,7 +307,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           subtext="Join the businesses that have transformed operations with Jabady Consulting. Book a free consultation and discover what we can achieve together."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
           secondaryCta={{ label: 'Explore More Case Studies', href: '/case-studies' }}
-          variant="navy"
+          variant="dark"
         />
       </main>
 

@@ -532,7 +532,7 @@ export default function BlogPage() {
           subtext="Our experts can help you implement the strategies and frameworks discussed in our articles. Get a free consultation and start your transformation journey today."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
           secondaryCta={{ label: 'Explore Resources', href: '/resources' }}
-          variant="navy"
+          variant="dark"
         />
       </main>
       <Footer />

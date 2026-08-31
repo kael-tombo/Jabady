@@ -697,7 +697,7 @@ export default function IndustriesPage() {
           subtext="Whether you're in e-commerce or healthcare, finance or logistics — we've built the systems, solved the challenges, and delivered the results. Let's do the same for you."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
           secondaryCta={{ label: 'View Case Studies', href: '/case-studies' }}
-          variant="navy"
+          variant="dark"
         />
       </main>
 

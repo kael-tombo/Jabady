@@ -673,7 +673,7 @@ export default function AboutPage() {
           subtext="Join 50+ businesses that have reduced costs by 65%, eliminated manual workflows, and unlocked sustainable growth with Jabady Consulting. Your free consultation is one click away."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
           secondaryCta={{ label: 'Explore Our Services', href: '/services' }}
-          variant="navy"
+          variant="dark"
         />
       </main>
 
