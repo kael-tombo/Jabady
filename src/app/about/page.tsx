@@ -59,14 +59,14 @@ const missionPillars = [
   {
     icon: Zap,
     title: 'Automation',
-    color: '#10B981',
+    color: '#F5A623',
     description:
       'Automation is where strategy meets execution at scale. We design intelligent workflows that eliminate repetitive tasks, reduce human error, and free your team to focus on high-value work. Whether it is end-to-end lead nurturing, automated reporting pipelines, or AI-powered customer service, our automation solutions deliver dramatic efficiency gains — often reducing manual work by 70% or more within the first quarter.',
   },
   {
     icon: CheckCircle2,
     title: 'Execution',
-    color: '#F59E0B',
+    color: '#0D3B2E',
     description:
       'Ideas without execution are just wishes. Our team brings relentless focus on delivery — on time, on budget, and on impact. We use agile methodologies, transparent project management, and continuous stakeholder alignment to ensure every initiative crosses the finish line. Our 95% client retention rate is proof: we do not just start projects, we finish them with results that speak for themselves.',
   },

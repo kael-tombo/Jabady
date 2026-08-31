@@ -718,7 +718,7 @@ export default function BookConsultationPage() {
                                       className={`p-3 rounded-lg border text-center transition-all duration-200 ${
                                         form.automationLevel === level.value
                                           ? 'border-[#F5A623] bg-[#F5A623]/5 text-[#0D3B2E]'
-                                          : 'border-[#DDD8CE] bg-white text-[#5C6B64] hover:border-gray-300 hover:bg-[#F8F6F1]/50'
+                                          : 'border-[#DDD8CE] bg-white text-[#5C6B64] hover:border-[#9CA3AF] hover:bg-[#F8F6F1]/50'
                                       }`}
                                     >
                                       <span className="text-lg font-bold block">
@@ -768,14 +768,14 @@ export default function BookConsultationPage() {
                                         className={`flex items-center gap-3 px-4 py-3 rounded-lg border text-left transition-all duration-200 ${
                                           isSelected
                                             ? 'border-[#F5A623] bg-[#F5A623]/5 text-[#0D3B2E]'
-                                            : 'border-[#DDD8CE] bg-white text-[#5C6B64] hover:border-gray-300 hover:bg-[#F8F6F1]/50'
+                                            : 'border-[#DDD8CE] bg-white text-[#5C6B64] hover:border-[#9CA3AF] hover:bg-[#F8F6F1]/50'
                                         }`}
                                       >
                                         <div
                                           className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
                                             isSelected
                                               ? 'border-[#F5A623] bg-[#F5A623]'
-                                              : 'border-gray-300'
+                                              : 'border-[#9CA3AF]'
                                           }`}
                                         >
                                           {isSelected && (
@@ -1092,7 +1092,7 @@ export default function BookConsultationPage() {
                                   {Array.from({ length: t.rating }).map((_, si) => (
                                     <Star
                                       key={si}
-                                      className="w-3 h-3 text-amber-400 fill-amber-400"
+                                      className="w-3 h-3 text-[#F5A623] fill-[#F5A623]"
                                     />
                                   ))}
                                 </div>

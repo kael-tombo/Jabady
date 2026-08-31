@@ -261,7 +261,7 @@ function IndustryDetailPanel({
           {industry.solutions && industry.solutions.length > 0 && (
             <div>
               <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0D3B2E] mb-4">
-                <CheckCircle className="w-4 h-4 text-emerald-500" />
+                <CheckCircle className="w-4 h-4 text-[#F5A623]" />
                 Our Solutions
               </h4>
               <ul className="space-y-3">
@@ -505,7 +505,7 @@ export default function IndustriesPage() {
 
         {/* ─── Industry Detail Sections (anchored for mega menu) ── */}
         <section className="py-16 lg:py-24 bg-white relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#DDD8CE] to-transparent" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">

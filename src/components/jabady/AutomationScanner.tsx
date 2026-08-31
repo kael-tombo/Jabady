@@ -329,7 +329,7 @@ export default function AutomationScanner() {
                         }`}
                       >
                         <div className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${
-                          isSelected ? 'bg-[#F5A623]' : 'border border-gray-300'
+                          isSelected ? 'bg-[#F5A623]' : 'border border-[#9CA3AF]'
                         }`}>
                           {isSelected && <CheckCircle className="w-3.5 h-3.5 text-white" />}
                         </div>
@@ -402,7 +402,7 @@ export default function AutomationScanner() {
                         opp.score >= 8 ? 'bg-[#F5A623]/10' : opp.score >= 6 ? 'bg-[#F5A623]/10' : 'bg-[#F8F6F1]'
                       }`}>
                         <span className={`text-sm font-bold ${
-                          opp.score >= 8 ? 'text-[#F5A623]' : opp.score >= 6 ? 'text-[#F5A623]' : 'text-gray-400'
+                          opp.score >= 8 ? 'text-[#F5A623]' : opp.score >= 6 ? 'text-[#F5A623]' : 'text-[#9CA3AF]'
                         }`}>
                           #{i + 1}
                         </span>
@@ -413,7 +413,7 @@ export default function AutomationScanner() {
                           <h4 className="text-lg font-bold text-[#0D3B2E]">{opp.area}</h4>
                           <div className="flex items-center gap-2">
                             <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-                              opp.score >= 8 ? 'bg-[#F5A623]/10 text-[#F5A623]' : opp.score >= 6 ? 'bg-[#F5A623]/10 text-[#F5A623]' : 'bg-[#F8F6F1] text-gray-400'
+                              opp.score >= 8 ? 'bg-[#F5A623]/10 text-[#F5A623]' : opp.score >= 6 ? 'bg-[#F5A623]/10 text-[#F5A623]' : 'bg-[#F8F6F1] text-[#9CA3AF]'
                             }`}>
                               {opp.score >= 8 ? 'HIGH IMPACT' : opp.score >= 6 ? 'MEDIUM' : 'LOW'}
                             </span>
@@ -423,7 +423,7 @@ export default function AutomationScanner() {
                                   key={s}
                                   className={`w-2 h-4 rounded-sm ${
                                     s < opp.score
-                                      ? opp.score >= 8 ? 'bg-[#F5A623]' : 'bg-[#F5A623]'
+                                      ? opp.score >= 8 ? 'bg-[#F5A623]' : 'bg-[#F5A623]/50'
                                       : 'bg-[#F8F6F1]'
                                   }`}
                                 />
