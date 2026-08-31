@@ -73,7 +73,7 @@ export default function NewsletterForm({
       <div
         role="status"
         className={`flex items-center gap-3 p-4 rounded-xl ${
-          isDark ? 'bg-emerald-500/10 text-emerald-300' : 'bg-emerald-50 text-emerald-700'
+          isDark ? 'bg-[#F5A623]/10 text-[#F5A623]' : 'bg-[#F5A623]/10 text-[#F5A623]'
         }`}
       >
         <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
@@ -82,7 +82,7 @@ export default function NewsletterForm({
           <button
             onClick={() => setStatus('idle')}
             className={`block mt-1 text-xs underline ${
-              isDark ? 'text-emerald-300/70 hover:text-emerald-300' : 'text-emerald-700/70 hover:text-emerald-700'
+              isDark ? 'text-[#F5A623]/70 hover:text-[#F5A623]' : 'text-[#F5A623]/70 hover:text-[#F5A623]'
             }`}
           >
             Subscribe another email

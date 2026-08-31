@@ -167,7 +167,7 @@ export default function CareersPage() {
                             {job.title}
                           </h3>
                           {job.remote && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#F5A623]/10 text-[#F5A623] border border-[#F5A623]/20">
                               Remote
                             </span>
                           )}

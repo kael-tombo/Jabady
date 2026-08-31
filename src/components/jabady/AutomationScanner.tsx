@@ -393,7 +393,7 @@ export default function AutomationScanner() {
                   <div
                     key={opp.area}
                     className={`bg-white rounded-xl border-2 p-6 transition-all duration-300 hover:shadow-lg ${
-                      opp.score >= 8 ? 'border-[#F5A623]/30' : opp.score >= 6 ? 'border-amber-200' : 'border-[#DDD8CE]'
+                      opp.score >= 8 ? 'border-[#F5A623]/30' : opp.score >= 6 ? 'border-[#F5A623]/20' : 'border-[#DDD8CE]'
                     }`}
                   >
                     <div className="flex items-start gap-4">
@@ -423,7 +423,7 @@ export default function AutomationScanner() {
                                   key={s}
                                   className={`w-2 h-4 rounded-sm ${
                                     s < opp.score
-                                      ? opp.score >= 8 ? 'bg-[#F5A623]' : 'bg-amber-400'
+                                      ? opp.score >= 8 ? 'bg-[#F5A623]' : 'bg-[#F5A623]'
                                       : 'bg-[#F8F6F1]'
                                   }`}
                                 />
