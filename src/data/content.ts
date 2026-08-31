@@ -113,7 +113,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'AI & Intelligent Systems',
     tagline: 'Autonomous intelligence for every business function',
     desc: 'We design and deploy AI systems that automate decisions, predict outcomes, and enhance operations across your entire business — from customer-facing applications to back-office operations.',
-    color: 'from-violet-500 to-purple-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'AI Assistants', desc: 'Custom AI assistants that help teams work smarter with contextual intelligence and natural language interfaces.', icon: 'MessageSquare' },
       { title: 'AI Agents', desc: 'Autonomous agents that execute multi-step tasks, monitor systems, and take corrective action without human intervention.', icon: 'Bot' },
@@ -130,7 +130,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Generative AI',
     tagline: 'Enterprise-grade generative intelligence',
     desc: 'We implement custom generative AI systems — from enterprise GPT deployments to RAG platforms — that create content, answer questions, and generate insights from your proprietary data securely and at scale.',
-    color: 'from-pink-500 to-rose-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Enterprise GPT Systems', desc: 'Custom GPT deployments trained on your business data with enterprise security, access controls, and audit trails.', icon: 'BrainCircuit' },
       { title: 'Internal Knowledge Assistants', desc: 'AI-powered assistants that give every employee instant access to company knowledge, policies, and documentation.', icon: 'BookOpen' },
@@ -146,7 +146,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Machine Learning',
     tagline: 'Predictive power for strategic advantage',
     desc: 'We build predictive models that forecast trends, identify risks, and uncover hidden opportunities in your data — giving you strategic advantage before events unfold, not after.',
-    color: 'from-emerald-500 to-green-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Predictive Analytics', desc: 'ML models that forecast business outcomes — demand, revenue, churn, and market shifts with measurable accuracy.', icon: 'LineChart' },
       { title: 'Forecasting Models', desc: 'Time-series forecasting for sales, inventory, capacity planning, and financial projections with confidence intervals.', icon: 'BarChart3' },
@@ -162,7 +162,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Data Engineering',
     tagline: 'From raw data to strategic asset',
     desc: 'We design robust data pipelines, warehouses, and architectures that make your data accessible, clean, and actionable — transforming scattered information into a unified strategic asset.',
-    color: 'from-blue-500 to-indigo-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'ETL / ELT Pipelines', desc: 'Automated data extraction, transformation, and loading pipelines that move data reliably between systems at scale.', icon: 'ArrowLeftRight' },
       { title: 'Data Pipelines', desc: 'Real-time and batch data pipelines that connect all your sources to a unified data infrastructure.', icon: 'GitMerge' },
@@ -178,7 +178,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Business Intelligence',
     tagline: 'Turn data into decisions',
     desc: 'We create dashboards and reporting systems that turn raw data into real-time business insights — enabling faster, more confident decisions at every level of your organization.',
-    color: 'from-cyan-500 to-teal-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Executive Dashboards', desc: 'Real-time executive dashboards with KPIs, trends, and alerts that keep leadership informed and aligned.', icon: 'Monitor' },
       { title: 'KPI Systems', desc: 'Automated KPI tracking and reporting systems with threshold alerts and performance benchmarking.', icon: 'Target' },
@@ -193,7 +193,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Software Engineering',
     tagline: 'Custom software that scales with you',
     desc: 'We build custom software, web apps, and SaaS platforms designed to scale with your business — from MVPs to enterprise-grade systems handling millions of transactions.',
-    color: 'from-orange-500 to-amber-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Web Applications', desc: 'Modern, responsive web applications built with cutting-edge frameworks and optimized for performance and accessibility.', icon: 'Globe' },
       { title: 'Mobile Applications', desc: 'Native and cross-platform mobile apps for iOS and Android with offline capability and push notifications.', icon: 'Smartphone' },
@@ -209,7 +209,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Automation',
     tagline: 'Eliminate manual work forever',
     desc: 'We automate repetitive tasks and design intelligent workflows that eliminate bottlenecks — connecting your tools, triggering actions, and routing data without human intervention.',
-    color: 'from-yellow-500 to-orange-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'n8n Workflows', desc: 'Custom n8n automation workflows with self-hosted infrastructure for complete data control and unlimited execution.', icon: 'Workflow' },
       { title: 'Make Scenarios', desc: 'Complex Make (Integromat) scenarios connecting hundreds of apps with conditional logic and error handling.', icon: 'GitBranch' },
@@ -225,7 +225,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Social Selling Systems',
     tagline: 'Automated revenue from social channels',
     desc: 'We build automated social selling systems that capture leads, nurture prospects, and close sales across every social platform — running 24/7 on autopilot.',
-    color: 'from-pink-500 to-fuchsia-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Facebook Automation', desc: 'Automated lead capture, follow-up, and nurturing from Facebook ads, pages, and Messenger.', icon: 'Facebook' },
       { title: 'Instagram Automation', desc: 'DM automation, comment triggers, story responses, and lead capture from Instagram business profiles.', icon: 'Instagram' },
@@ -243,7 +243,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Cloud & Infrastructure',
     tagline: 'Infrastructure that never sleeps',
     desc: 'We architect and manage cloud infrastructure with CI/CD pipelines, monitoring, and auto-scaling — ensuring your systems are always available, always fast, and always secure.',
-    color: 'from-sky-500 to-blue-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'AWS', desc: 'Amazon Web Services architecture, migration, optimization, and managed services for scalable cloud operations.', icon: 'Cloud' },
       { title: 'Azure', desc: 'Microsoft Azure cloud solutions with enterprise integration, Active Directory, and compliance configurations.', icon: 'CloudCog' },
@@ -261,7 +261,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Digital Transformation',
     tagline: 'From legacy to leading-edge',
     desc: 'We guide organizations through complete digital transformation — from process optimization and technology modernization to cultural change and operational excellence.',
-    color: 'from-indigo-500 to-violet-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Process Optimization', desc: 'Systematic analysis and redesign of business processes for maximum efficiency, quality, and speed.', icon: 'Cog' },
       { title: 'Business Architecture', desc: 'Enterprise architecture design that aligns technology, processes, and people with strategic business objectives.', icon: 'LayoutGrid' },
@@ -276,7 +276,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Industry Solutions',
     tagline: 'Deep expertise, tailored solutions',
     desc: 'Custom solutions tailored to the unique challenges and opportunities of your specific industry vertical — combining domain expertise with technology innovation.',
-    color: 'from-slate-500 to-gray-700',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'E-Commerce Solutions', desc: 'Automated storefronts, inventory management, and customer journey optimization for online retailers.', icon: 'ShoppingBag' },
       { title: 'Real Estate Solutions', desc: 'Lead management, property matching, and deal flow automation for real estate firms and agents.', icon: 'Home' },
@@ -293,7 +293,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'MLOps & ML Engineering',
     tagline: 'Productionize ML — from notebook to scalable, monitored, reliable systems',
     desc: 'We turn ML prototypes into production-grade systems. Model registries, CI/CD pipelines for ML, automated retraining, drift detection, and observability — the engineering discipline that separates demos from dependable AI. Every model we ship is monitored, versioned, and rollback-ready.',
-    color: 'from-indigo-500 to-blue-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'MLOps Platform Setup', desc: 'End-to-end ML pipelines with MLflow, Kubeflow, or Vertex AI — versioning, reproducibility, and audit trails for every model.', icon: 'GitBranch' },
       { title: 'Model Registry & Versioning', desc: 'Centralized model registry with stage transitions (staging → production), lineage tracking, and approval workflows.', icon: 'Database' },
@@ -310,7 +310,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'LLM Engineering',
     tagline: 'Production LLM applications — RAG, agents, fine-tuning, and evaluation',
     desc: 'We build production LLM applications that go beyond demos. Retrieval-Augmented Generation systems, autonomous agents, fine-tuning pipelines, and the evaluation harnesses that ensure reliability. Every LLM system we ship is grounded, cited, and observable.',
-    color: 'from-purple-500 to-pink-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'RAG System Development', desc: 'Production Retrieval-Augmented Generation with hybrid search, reranking, access control, and citation enforcement.', icon: 'Search' },
       { title: 'LLM Agent Systems', desc: 'Autonomous agents that execute multi-step tasks — function calling, tool use, memory, and human-in-the-loop escalation.', icon: 'Bot' },
@@ -327,7 +327,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Computer Vision',
     tagline: 'Visual intelligence — from defect detection to document understanding',
     desc: 'We deploy computer vision systems that work in the real world — messy lighting, varied angles, edge cases. From manufacturing defect detection to medical imaging to document OCR, our CV systems are production-hardened with active learning loops.',
-    color: 'from-emerald-500 to-teal-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Defect Detection', desc: 'Real-time visual inspection for manufacturing — sub-millisecond inference, active learning, and integration with production lines.', icon: 'ScanLine' },
       { title: 'Document Intelligence', desc: 'OCR, layout analysis, and information extraction from invoices, contracts, and forms — structured data from unstructured documents.', icon: 'FileText' },
@@ -344,7 +344,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'AI Infrastructure & Platform',
     tagline: 'The foundation — GPU clusters, training platforms, and cost optimization',
     desc: 'We build the infrastructure that makes AI scale. GPU cluster management, distributed training platforms, cost optimization, and the developer experience that lets your team ship faster. The difference between AI that works and AI that works at scale.',
-    color: 'from-orange-500 to-red-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'GPU Cluster Management', desc: 'Kubernetes-based GPU scheduling with NVIDIA operators, multi-tenant quotas, and cost allocation per team.', icon: 'Server' },
       { title: 'Distributed Training', desc: 'Multi-GPU and multi-node training with DeepSpeed, FSDP, or Megatron — scale to billions of parameters without code rewrites.', icon: 'Network' },
@@ -361,7 +361,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'AI Strategy & Advisory',
     tagline: 'Executive guidance for AI adoption — from opportunity assessment to roadmap',
     desc: 'We help leadership teams navigate the AI landscape with clarity. Opportunity assessment, use-case prioritization, build-vs-buy decisions, ROI modeling, and transformation roadmaps. The strategic foundation that ensures every AI investment delivers measurable business value.',
-    color: 'from-blue-500 to-cyan-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'AI Opportunity Assessment', desc: 'Structured discovery process identifying and ranking AI use cases by business impact, feasibility, and data readiness across your organization.', icon: 'Search' },
       { title: 'AI Transformation Roadmap', desc: 'Multi-phase roadmap with prioritized use cases, resource requirements, success metrics, and quarterly milestones aligned to business strategy.', icon: 'Map' },
@@ -378,7 +378,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'AI Governance, Risk & Compliance',
     tagline: 'Responsible AI — governance frameworks, bias audits, and regulatory compliance',
     desc: 'We design and implement AI governance frameworks that ensure your systems are fair, transparent, accountable, and compliant with emerging regulations (EU AI Act, NIST AI RMF, ISO 42001). Build AI you can trust and defend.',
-    color: 'from-red-500 to-orange-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'AI Governance Framework', desc: 'End-to-end governance framework covering model lifecycle, approval workflows, documentation standards, and accountability matrices.', icon: 'Shield' },
       { title: 'Bias & Fairness Auditing', desc: 'Systematic testing of AI systems for demographic bias, disparate impact, and fairness violations — with remediation recommendations.', icon: 'Scale' },
@@ -395,7 +395,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Conversational AI & Chatbots',
     tagline: 'Production chatbots and voice assistants that actually work',
     desc: 'We build conversational AI systems that handle real complexity — multi-turn conversations, context management, tool use, and seamless human handoff. From customer support to internal helpdesks to voice assistants.',
-    color: 'from-teal-500 to-cyan-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Customer Support Chatbots', desc: 'AI-powered support that resolves 70-80% of queries autonomously — integrated with ticketing, CRM, and knowledge base systems.', icon: 'MessageSquare' },
       { title: 'Internal Helpdesk Assistants', desc: 'Employee-facing AI assistants for IT, HR, and operations — answering questions, filing tickets, and executing routine requests.', icon: 'Users' },
@@ -412,7 +412,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'NLP & Text Intelligence',
     tagline: 'Extract value from unstructured text — classification, extraction, and search',
     desc: 'We build NLP systems that understand your domain. Custom classification, entity extraction, sentiment analysis, document summarization, and semantic search — trained on your data, deployed in your environment.',
-    color: 'from-indigo-500 to-purple-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Text Classification & Categorization', desc: 'Custom classifiers for support tickets, emails, documents — multi-label, hierarchical, and zero-shot classification with production accuracy.', icon: 'Tag' },
       { title: 'Named Entity Recognition', desc: 'Extract people, organizations, locations, dates, custom entities from unstructured text with domain-specific models.', icon: 'Search' },
@@ -429,7 +429,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Predictive Analytics & Forecasting',
     tagline: 'Predict the future from your data — demand, churn, risk, and revenue',
     desc: 'We build predictive models that drive proactive decisions. Demand forecasting, churn prediction, risk scoring, and revenue projection — with full MLOps lifecycle, explainability, and measurable accuracy.',
-    color: 'from-green-500 to-emerald-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Demand Forecasting', desc: 'Time-series forecasting combining historical sales, promotions, weather, and events — 85%+ accuracy at SKU-store-day granularity.', icon: 'TrendingUp' },
       { title: 'Customer Churn Prediction', desc: 'Identify at-risk customers 30-60 days before they churn — with intervention recommendations and retention ROI modeling.', icon: 'Users' },
@@ -446,7 +446,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Recommendation & Personalization',
     tagline: 'Personalize every interaction — products, content, and experiences at scale',
     desc: 'We build recommendation engines that drive engagement and revenue. Collaborative filtering, content-based, and deep learning recommenders — with cold-start solutions, A/B testing, and real-time serving.',
-    color: 'from-pink-500 to-rose-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Product Recommendation Engines', desc: 'Real-time product recommendations for e-commerce — "customers also bought", "frequently purchased together", personalized rankings.', icon: 'ShoppingBag' },
       { title: 'Content Personalization', desc: 'Dynamic content recommendations for media, blogs, and learning platforms — based on behavior, preferences, and context.', icon: 'BookOpen' },
@@ -463,7 +463,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Edge AI & IoT Intelligence',
     tagline: 'AI at the edge — real-time inference on devices, gateways, and sensors',
     desc: 'We deploy AI models to edge devices for real-time inference without cloud round-trips. From IoT sensors to mobile phones to factory cameras — optimized models that run on constrained hardware.',
-    color: 'from-amber-500 to-orange-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Edge Model Optimization', desc: 'Quantization, pruning, and distillation to fit ML models on edge devices — Jetson, Coral, Raspberry Pi, mobile.', icon: 'Cpu' },
       { title: 'IoT Anomaly Detection', desc: 'Real-time anomaly detection on sensor streams — detect equipment failures, quality issues, and security threats at the edge.', icon: 'Activity' },
@@ -480,7 +480,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'AI-Powered Code Generation & Dev Tools',
     tagline: 'Internal developer tools powered by LLMs — copilots, code review, and documentation',
     desc: 'We build custom AI developer tools that understand your codebase, your patterns, and your conventions. Internal copilots, automated code review, documentation generation, and test writing — measured productivity gains.',
-    color: 'from-violet-500 to-purple-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Internal AI Code Copilots', desc: 'Custom copilots trained on your codebase, patterns, and conventions — IDE-integrated suggestions that match your engineering standards.', icon: 'Code2' },
       { title: 'Automated Code Review', desc: 'AI-powered code review that catches bugs, security issues, and style violations — integrated with GitHub/GitLab PR workflows.', icon: 'GitBranch' },
@@ -497,7 +497,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Voice AI & Speech Processing',
     tagline: 'Speech-to-text, text-to-speech, and voice analytics for enterprise',
     desc: 'We build voice AI systems for transcription, voice assistants, and call center analytics. Multi-speaker transcription, real-time captioning, emotion detection, and custom TTS voices.',
-    color: 'from-cyan-500 to-blue-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Speech-to-Text Transcription', desc: 'High-accuracy transcription for meetings, calls, and media — multi-speaker diarization, custom vocabulary, and real-time streaming.', icon: 'Mic' },
       { title: 'Text-to-Speech Synthesis', desc: 'Natural-sounding custom TTS voices for your brand — neural voice cloning, multi-lingual synthesis, and SSML control.', icon: 'Volume2' },
@@ -514,7 +514,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'AI Training & Enablement',
     tagline: 'Build internal AI capability — workshops, coaching, and certification programs',
     desc: 'We help organizations build internal AI capability through structured training programs. Executive workshops, engineer bootcamps, and ongoing coaching — so your team can ship AI systems independently.',
-    color: 'from-emerald-500 to-green-600',
+    color: 'from-[#0D3B2E] to-[#F5A623]',
     services: [
       { title: 'Executive AI Workshops', desc: 'Half-day and full-day workshops for leadership — AI fundamentals, opportunity identification, and strategic decision-making.', icon: 'GraduationCap' },
       { title: 'ML Engineering Bootcamps', desc: 'Intensive 8-12 week programs that take engineers from ML basics to production deployment — project-based with real datasets.', icon: 'Code2' },

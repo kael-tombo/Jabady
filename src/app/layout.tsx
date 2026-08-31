@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/jabady/CustomCursor";
 import ScrollProgress from "@/components/jabady/ScrollProgress";
 import Analytics from "@/components/jabady/Analytics";
 import CookieBanner from "@/components/jabady/CookieConsent";
@@ -111,7 +110,6 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased bg-background text-foreground font-sans`}
       >
-        <CustomCursor />
         <ScrollProgress />
         <PageTransition>{children}</PageTransition>
         <SonnerToaster
