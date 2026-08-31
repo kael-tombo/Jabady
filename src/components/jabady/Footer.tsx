@@ -4,6 +4,7 @@ import { Linkedin, Facebook, Instagram, MessageSquare, ArrowUpRight, Mail, Phone
 import Link from 'next/link';
 import { siteConfig } from '@/data/content';
 import { JabadyLogoDark } from './JabadyLogo';
+import NewsletterForm from './NewsletterForm';
 
 export default function Footer() {
   return (
@@ -12,6 +13,22 @@ export default function Footer() {
       <div className="h-px bg-gradient-to-r from-transparent via-[#F5A623]/20 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        {/* Newsletter capture bar */}
+        <div className="mb-12 p-6 sm:p-8 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
+          <div className="grid md:grid-cols-2 gap-6 items-center">
+            <div>
+              <h3 className="text-lg font-bold text-white mb-1">
+                Get AI insights in your inbox
+              </h3>
+              <p className="text-sm text-white/60 leading-relaxed">
+                Weekly insights on AI, automation, and digital transformation. No spam — unsubscribe anytime.
+              </p>
+            </div>
+            <div className="max-w-sm md:ml-auto w-full">
+              <NewsletterForm source="footer" variant="dark" compact />
+            </div>
+          </div>
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { blogPosts, blogAuthors } from '@/data/content';
 import { ArrowLeft, Calendar, Clock, ChevronRight, Tag } from 'lucide-react';
+import ShareButtons from '@/components/jabady/ShareButtons';
 
 export const dynamicParams = false;
 
@@ -210,19 +211,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {post.body?.map((section, idx) => renderSection(section, idx))}
 
-        {/* Tags */}
+        {/* Tags + Share */}
         <div className="mt-12 pt-8 border-t border-[#DDD8CE]">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Tag className="w-4 h-4 text-[#9CA3AF]" />
-            {post.tags.map((tag) => (
-              <Link
-                key={tag}
-                href="/blog"
-                className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F8F6F1] text-[#0D3B2E] border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:text-[#F5A623] transition-colors"
-              >
-                {tag}
-              </Link>
-            ))}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            {/* Tags */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <Tag className="w-4 h-4 text-[#9CA3AF]" />
+              {post.tags.map((tag) => (
+                <Link
+                  key={tag}
+                  href="/blog"
+                  className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F8F6F1] text-[#0D3B2E] border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:text-[#F5A623] transition-colors"
+                >
+                  {tag}
+                </Link>
+              ))}
+            </div>
+
+            {/* Share buttons */}
+            <ShareButtons url={`https://jabady.com/blog/${post.id}`} title={post.title} />
           </div>
         </div>
 
