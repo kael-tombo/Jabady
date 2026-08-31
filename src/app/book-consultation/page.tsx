@@ -28,6 +28,8 @@ import {
   DollarSign,
   Calendar,
   FileText,
+  BookOpen,
+  TrendingUp,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -362,10 +364,26 @@ export default function BookConsultationPage() {
                   <h2 className="text-3xl lg:text-4xl font-bold text-[#0D3B2E] mb-4">
                     Consultation Booked!
                   </h2>
-                  <p className="text-lg text-[#5C6B64] mb-10 max-w-lg mx-auto">
+                  <p className="text-lg text-[#5C6B64] mb-6 max-w-lg mx-auto">
                     Thank you, {form.name.split(' ')[0]}! We&apos;ve received your consultation
                     request and will confirm your session within 24 hours.
                   </p>
+
+                  {/* Social proof — quick reassurance */}
+                  <div className="flex items-center justify-center gap-6 mb-10 text-sm text-[#5C6B64]">
+                    <span className="flex items-center gap-1.5">
+                      <span className="flex gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                        ))}
+                      </span>
+                      <span className="font-medium">4.9/5 from 50+ clients</span>
+                    </span>
+                    <span className="hidden sm:flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#F5A623]" />
+                      <span>24h response time</span>
+                    </span>
+                  </div>
 
                   {/* What to expect next */}
                   <div className="text-left max-w-md mx-auto space-y-4 mb-10">
@@ -430,6 +448,37 @@ export default function BookConsultationPage() {
                     <Home className="w-4 h-4" />
                     Back to Home
                   </Link>
+
+                  {/* While you wait — keep user engaged */}
+                  <div className="mt-12 pt-8 border-t border-[#DDD8CE]">
+                    <p className="text-sm font-semibold text-[#0D3B2E] mb-4">While you wait, explore:</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <Link
+                        href="/resources"
+                        className="group p-4 rounded-xl border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:bg-[#F8F6F1]/50 transition-all text-left"
+                      >
+                        <FileText className="w-5 h-5 text-[#F5A623] mb-2" />
+                        <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">Free Resources</p>
+                        <p className="text-xs text-[#5C6B64]">Guides, tools & templates</p>
+                      </Link>
+                      <Link
+                        href="/case-studies"
+                        className="group p-4 rounded-xl border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:bg-[#F8F6F1]/50 transition-all text-left"
+                      >
+                        <TrendingUp className="w-5 h-5 text-[#F5A623] mb-2" />
+                        <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">Case Studies</p>
+                        <p className="text-xs text-[#5C6B64]">Real results & ROI</p>
+                      </Link>
+                      <Link
+                        href="/blog"
+                        className="group p-4 rounded-xl border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:bg-[#F8F6F1]/50 transition-all text-left"
+                      >
+                        <BookOpen className="w-5 h-5 text-[#F5A623] mb-2" />
+                        <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">Blog</p>
+                        <p className="text-xs text-[#5C6B64]">AI insights & guides</p>
+                      </Link>
+                    </div>
+                  </div>
                 </motion.div>
               ) : (
                 /* ════════════════════════════════════════
