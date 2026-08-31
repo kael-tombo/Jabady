@@ -14,7 +14,7 @@ const connectors = [
 
 export default function ValueProposition() {
   return (
-    <section className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 grid-pattern opacity-50" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%)' }} />
@@ -22,10 +22,10 @@ export default function ValueProposition() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Our Approach</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
             We Turn Operations Into Intelligent Systems
           </h2>
-          <p className="text-lg text-[#5C6B64] leading-relaxed">
+          <p className="text-lg text-[#71717A] leading-relaxed">
             We design integrated digital ecosystems that connect every layer of your business — from people and processes to data, systems, and customers — creating a unified, intelligent operation that scales effortlessly.
           </p>
         </AnimatedSection>
@@ -36,17 +36,17 @@ export default function ValueProposition() {
             return (
               <StaggerItem key={i}>
                 <div className="group relative flex flex-col items-center text-center p-7 rounded-2xl bg-white border border-gray-100/80 card-hover h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-[#0D3B2E] flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10 transition-all duration-300">
-                    <Icon className="w-6 h-6 text-[#F5A623]" />
+                  <div className="w-14 h-14 rounded-2xl bg-[#0A0A0F] flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10 transition-all duration-300">
+                    <Icon className="w-6 h-6 text-[#06B6D4]" />
                   </div>
-                  <h3 className="font-semibold text-[#1A2E26] text-lg mb-2">{item.label}</h3>
-                  <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-[#18181B] text-lg mb-2">{item.label}</h3>
+                  <p className="text-sm text-[#71717A] leading-relaxed">{item.desc}</p>
 
                   {/* Connection indicator */}
                   {i < connectors.length - 1 && (
                     <div className="hidden lg:flex absolute top-1/2 -right-3 items-center">
-                      <div className="w-6 h-px bg-gradient-to-r from-[#F5A623]/20 to-transparent" />
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#F5A623]/20" />
+                      <div className="w-6 h-px bg-gradient-to-r from-[#06B6D4]/20 to-transparent" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]/20" />
                     </div>
                   )}
                 </div>
@@ -57,10 +57,10 @@ export default function ValueProposition() {
 
         {/* Core Promise Banner */}
         <AnimatedSection delay={0.3} className="mt-14">
-          <div className="relative p-10 lg:p-14 rounded-2xl bg-[#0D3B2E] text-center overflow-hidden noise-overlay">
+          <div className="relative p-10 lg:p-14 rounded-2xl bg-[#0A0A0F] text-center overflow-hidden noise-overlay">
             {/* Background glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-[#F5A623]/10 rounded-full blur-[80px]" />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0D3B2E] via-[#0D3B2E]/95 to-[#F5A623]/5" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-[#06B6D4]/10 rounded-full blur-[80px]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0F] via-[#0A0A0F]/95 to-[#06B6D4]/5" />
 
             <div className="relative">
               <p className="text-sm font-semibold tracking-[0.2em] uppercase text-white/60 mb-3">
@@ -68,7 +68,7 @@ export default function ValueProposition() {
               </p>
               <p className="text-2xl lg:text-4xl font-bold text-white leading-snug max-w-3xl mx-auto">
                 Turn business operations into{' '}
-                <span className="text-[#F5A623] text-glow">intelligent systems</span>{' '}
+                <span className="text-[#06B6D4] text-glow">intelligent systems</span>{' '}
                 that run faster, cheaper, and smarter.
               </p>
             </div>

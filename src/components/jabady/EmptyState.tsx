@@ -44,7 +44,7 @@ export default function EmptyState({
     >
       <div
         className={cn(
-          'rounded-2xl bg-[#F8F6F1] flex items-center justify-center mb-4',
+          'rounded-2xl bg-[#FAFAFA] flex items-center justify-center mb-4',
           isCompact ? 'w-12 h-12' : 'w-16 h-16'
         )}
       >
@@ -55,7 +55,7 @@ export default function EmptyState({
       </div>
       <h3
         className={cn(
-          'font-bold text-[#0D3B2E] mb-2',
+          'font-bold text-[#0A0A0F] mb-2',
           isCompact ? 'text-base' : 'text-xl'
         )}
       >
@@ -64,7 +64,7 @@ export default function EmptyState({
       {description && (
         <p
           className={cn(
-            'text-[#5C6B64] leading-relaxed max-w-md',
+            'text-[#71717A] leading-relaxed max-w-md',
             isCompact ? 'text-xs' : 'text-sm'
           )}
         >

@@ -40,10 +40,10 @@ export default function WhatsAppButton() {
             className="hidden sm:flex items-center gap-3 pl-4 pr-2 py-2 bg-white rounded-xl shadow-xl shadow-black/10 border border-gray-100 max-w-xs"
           >
             <div>
-              <p className="text-sm font-semibold text-[#0D3B2E] whitespace-nowrap">
+              <p className="text-sm font-semibold text-[#0A0A0F] whitespace-nowrap">
                 Need help? Chat with us
               </p>
-              <p className="text-xs text-[#5C6B64]">Average reply time: under 5 minutes</p>
+              <p className="text-xs text-[#71717A]">Average reply time: under 5 minutes</p>
             </div>
             <button
               onClick={dismissTooltip}

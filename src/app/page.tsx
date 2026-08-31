@@ -83,15 +83,15 @@ function JsonLd() {
 /* Quick Solutions Preview Section */
 function SolutionsPreview() {
   return (
-    <section className="py-20 bg-[#F8F6F1]">
+    <section className="py-20 bg-[#FAFAFA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection variant="fadeUp">
           <div className="text-center mb-12">
             <SectionLabel>Solutions</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F] tracking-tight mb-4">
               Complete Transformation <span className="text-gradient">Solutions</span>
             </h2>
-            <p className="text-lg text-[#5C6B64] max-w-2xl mx-auto">
+            <p className="text-lg text-[#71717A] max-w-2xl mx-auto">
               End-to-end transformation systems — not just consulting, but fully engineered solutions that deliver measurable results from day one.
             </p>
           </div>
@@ -101,12 +101,12 @@ function SolutionsPreview() {
           {solutions.slice(0, 3).map((sol, i) => (
             <AnimatedSection key={sol.id} variant="fadeUp" delay={i * 0.1}>
               <div className="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-                <div className="w-12 h-12 rounded-xl bg-[#0D3B2E]/[0.04] flex items-center justify-center mb-4">
-                  <Sparkles className="w-6 h-6 text-[#F5A623]" />
+                <div className="w-12 h-12 rounded-xl bg-[#0A0A0F]/[0.04] flex items-center justify-center mb-4">
+                  <Sparkles className="w-6 h-6 text-[#06B6D4]" />
                 </div>
-                <span className="text-xs font-semibold text-[#F5A623] uppercase tracking-wider mb-2">{sol.category}</span>
-                <h3 className="text-xl font-bold text-[#0D3B2E] mb-3">{sol.title}</h3>
-                <p className="text-sm text-[#5C6B64] leading-relaxed mb-4 flex-1">{sol.desc}</p>
+                <span className="text-xs font-semibold text-[#06B6D4] uppercase tracking-wider mb-2">{sol.category}</span>
+                <h3 className="text-xl font-bold text-[#0A0A0F] mb-3">{sol.title}</h3>
+                <p className="text-sm text-[#71717A] leading-relaxed mb-4 flex-1">{sol.desc}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {sol.outcomes.slice(0, 2).map((outcome, j) => (
                     <span key={j} className="text-xs px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full font-medium">
@@ -116,7 +116,7 @@ function SolutionsPreview() {
                 </div>
                 <Link
                   href={`/solutions#${sol.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D3B2E] hover:text-[#F5A623] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0F] hover:text-[#06B6D4] transition-colors"
                 >
                   Learn more <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -128,7 +128,7 @@ function SolutionsPreview() {
         <div className="text-center mt-10">
           <Link
             href="/solutions"
-            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0D3B2E] text-[#0D3B2E] font-semibold rounded-lg hover:bg-[#0D3B2E] hover:text-white transition-all duration-300"
+            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0A0A0F] text-[#0A0A0F] font-semibold rounded-lg hover:bg-[#0A0A0F] hover:text-white transition-all duration-300"
           >
             View All Solutions
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -170,10 +170,10 @@ function WhyJabady() {
         <AnimatedSection variant="fadeUp">
           <div className="text-center mb-12">
             <SectionLabel>Why Jabady</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F] tracking-tight mb-4">
               Your Transformation <span className="text-gradient">Partner</span>
             </h2>
-            <p className="text-lg text-[#5C6B64] max-w-2xl mx-auto">
+            <p className="text-lg text-[#71717A] max-w-2xl mx-auto">
               We combine the strategic depth of McKinsey with the technical execution of a world-class engineering team. Not just advice — real, working systems.
             </p>
           </div>
@@ -184,13 +184,13 @@ function WhyJabady() {
             const Icon = item.icon;
             return (
               <AnimatedSection key={i} variant="fadeUp" delay={i * 0.1}>
-                <div className="flex gap-5 p-6 rounded-xl bg-[#F8F6F1] hover:bg-white hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
-                  <div className="w-14 h-14 rounded-xl bg-[#0D3B2E] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623] transition-colors duration-300">
+                <div className="flex gap-5 p-6 rounded-xl bg-[#FAFAFA] hover:bg-white hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
+                  <div className="w-14 h-14 rounded-xl bg-[#0A0A0F] flex items-center justify-center flex-shrink-0 group-hover:bg-[#06B6D4] transition-colors duration-300">
                     <Icon className="w-7 h-7 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-2">{item.title}</h3>
-                    <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
+                    <h3 className="text-lg font-bold text-[#0A0A0F] mb-2">{item.title}</h3>
+                    <p className="text-sm text-[#71717A] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </AnimatedSection>
@@ -219,7 +219,7 @@ function ExploreMore() {
         <AnimatedSection variant="fadeUp">
           <div className="text-center mb-12">
             <SectionLabel>Explore</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F] tracking-tight mb-4">
               Dive <span className="text-gradient">Deeper</span>
             </h2>
           </div>
@@ -232,15 +232,15 @@ function ExploreMore() {
               <AnimatedSection key={page.href} variant="fadeUp" delay={i * 0.05}>
                 <Link
                   href={page.href}
-                  className="group flex flex-col items-center text-center p-6 rounded-xl bg-[#F8F6F1] hover:bg-[#0D3B2E] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className="group flex flex-col items-center text-center p-6 rounded-xl bg-[#FAFAFA] hover:bg-[#0A0A0F] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#0D3B2E]/[0.06] group-hover:bg-[#F5A623]/20 flex items-center justify-center mb-3 transition-colors duration-300">
-                    <Icon className="w-6 h-6 text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300" />
+                  <div className="w-12 h-12 rounded-xl bg-[#0A0A0F]/[0.06] group-hover:bg-[#06B6D4]/20 flex items-center justify-center mb-3 transition-colors duration-300">
+                    <Icon className="w-6 h-6 text-[#0A0A0F] group-hover:text-[#06B6D4] transition-colors duration-300" />
                   </div>
-                  <span className="text-sm font-bold text-[#0D3B2E] group-hover:text-white transition-colors duration-300 mb-1">
+                  <span className="text-sm font-bold text-[#0A0A0F] group-hover:text-white transition-colors duration-300 mb-1">
                     {page.label}
                   </span>
-                  <span className="text-xs text-[#5C6B64] group-hover:text-white/50 transition-colors duration-300">
+                  <span className="text-xs text-[#71717A] group-hover:text-white/50 transition-colors duration-300">
                     {page.desc}
                   </span>
                 </Link>

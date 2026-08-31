@@ -39,7 +39,7 @@ const capabilities = [
 
 export default function AICapabilities() {
   return (
-    <section id="ai-capabilities" className="py-20 lg:py-28 bg-[#0D3B2E] relative overflow-hidden">
+    <section id="ai-capabilities" className="py-20 lg:py-28 bg-[#0A0A0F] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-40" />
       <div className="absolute top-0 right-0 w-[600px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%)' }} />
@@ -61,13 +61,13 @@ export default function AICapabilities() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative p-7 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:border-[#F5A623]/30 hover:bg-white/[0.08] transition-all duration-500 h-full">
+                <div className="group relative p-7 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:border-[#06B6D4]/30 hover:bg-white/[0.08] transition-all duration-500 h-full">
                   {/* Glow effect on hover */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F5A623]/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#06B6D4]/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                   <div className="relative">
-                    <div className="w-12 h-12 rounded-xl bg-[#F5A623]/10 flex items-center justify-center mb-5 group-hover:bg-[#F5A623]/20 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10 transition-all duration-300">
-                      <Icon className="w-6 h-6 text-[#F5A623]" />
+                    <div className="w-12 h-12 rounded-xl bg-[#06B6D4]/10 flex items-center justify-center mb-5 group-hover:bg-[#06B6D4]/20 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10 transition-all duration-300">
+                      <Icon className="w-6 h-6 text-[#06B6D4]" />
                     </div>
                     <h3 className="font-semibold text-white mb-3 text-lg">{item.title}</h3>
                     <p className="text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors duration-300">{item.desc}</p>
@@ -85,7 +85,7 @@ export default function AICapabilities() {
               {[...Array(5)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-2 h-8 rounded-full bg-[#F5A623]/20"
+                  className="w-2 h-8 rounded-full bg-[#06B6D4]/20"
                   style={{ transformOrigin: 'bottom' }}
                   animate={{ scaleY: [1, 1.5, 1] }}
                   transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.15, ease: 'easeInOut' }}
@@ -97,7 +97,7 @@ export default function AICapabilities() {
               {[...Array(5)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-2 h-8 rounded-full bg-[#F5A623]/20"
+                  className="w-2 h-8 rounded-full bg-[#06B6D4]/20"
                   style={{ transformOrigin: 'bottom' }}
                   animate={{ scaleY: [1, 1.5, 1] }}
                   transition={{ repeat: Infinity, duration: 1.5, delay: (4 - i) * 0.15, ease: 'easeInOut' }}

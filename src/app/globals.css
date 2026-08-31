@@ -40,49 +40,74 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-navy: #0D3B2E;
-  --color-electric: #F5A623;
-  --color-surface: #F8F6F1;
-  --color-text-primary: #1A2E26;
-  --color-text-muted: #5C6B64;
+
+  /* ==========================================
+     OBSIDIAN ELECTRIC — Brand Color Tokens
+     ========================================== */
+  --color-obsidian: #0A0A0F;       /* primary dark */
+  --color-carbon: #13131A;         /* surface dark */
+  --color-graphite: #1A1A24;       /* card dark */
+  --color-onyx: #27272A;           /* border dark */
+  --color-cyan: #06B6D4;           /* primary accent */
+  --color-cyan-light: #22D3EE;     /* hover accent */
+  --color-violet: #8B5CF6;         /* secondary accent */
+  --color-violet-light: #A78BFA;   /* hover violet */
+  --color-zinc-50: #FAFAFA;
+  --color-zinc-100: #F4F4F5;
+  --color-zinc-200: #E4E4E7;
+  --color-zinc-400: #A1A1AA;
+  --color-zinc-500: #71717A;
+  --color-zinc-700: #3F3F46;
+  --color-zinc-800: #27272A;
+  --color-zinc-900: #18181B;
+  --color-zinc-950: #09090B;
+
+  /* Legacy aliases for backwards compat with components */
+  --color-navy: #0A0A0F;
+  --color-electric: #06B6D4;
+  --color-surface: #FAFAFA;
+  --color-text-primary: #18181B;
+  --color-text-muted: #71717A;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: #FFFFFF;
-  --foreground: #1A2E26;
+
+  /* ── Light mode (default for content sections) ── */
+  --background: #FAFAFA;
+  --foreground: #18181B;
   --card: #FFFFFF;
-  --card-foreground: #1A2E26;
+  --card-foreground: #18181B;
   --popover: #FFFFFF;
-  --popover-foreground: #1A2E26;
-  --primary: #0D3B2E;
-  --primary-foreground: #FFFFFF;
-  --secondary: #F8F6F1;
-  --secondary-foreground: #1A2E26;
-  --muted: #F8F6F1;
-  --muted-foreground: #5C6B64;
-  --accent: #F5A623;
+  --popover-foreground: #18181B;
+  --primary: #0A0A0F;
+  --primary-foreground: #FAFAFA;
+  --secondary: #F4F4F5;
+  --secondary-foreground: #18181B;
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A;
+  --accent: #06B6D4;
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
-  --border: #DDD8CE;
-  --input: #DDD8CE;
-  --ring: #F5A623;
-  --chart-1: #0D3B2E;
-  --chart-2: #F5A623;
+  --border: #E4E4E7;
+  --input: #E4E4E7;
+  --ring: #06B6D4;
+  --chart-1: #06B6D4;
+  --chart-2: #8B5CF6;
   --chart-3: #10B981;
   --chart-4: #F59E0B;
-  --chart-5: #8B5CF6;
-  --sidebar: #F8F6F1;
-  --sidebar-foreground: #1A2E26;
-  --sidebar-primary: #0D3B2E;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #DDD8CE;
-  --sidebar-accent-foreground: #1A2E26;
-  --sidebar-border: #DDD8CE;
-  --sidebar-ring: #F5A623;
+  --chart-5: #EF4444;
+  --sidebar: #F4F4F5;
+  --sidebar-foreground: #18181B;
+  --sidebar-primary: #0A0A0F;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #E4E4E7;
+  --sidebar-accent-foreground: #18181B;
+  --sidebar-border: #E4E4E7;
+  --sidebar-ring: #06B6D4;
 
   /* ==========================================
-     JABADY MOTION SYSTEM — Design Tokens
+     MOTION SYSTEM — Design Tokens
      ========================================== */
   --ease-jabady: cubic-bezier(0.25, 0.1, 0.25, 1.0);
   --ease-snap: cubic-bezier(0.22, 0.68, 0, 1.0);
@@ -111,16 +136,15 @@
   body {
     @apply bg-background text-foreground;
     text-wrap: pretty;
-    /* Subtle anti-aliasing for crisper typography on brand colors */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   /* ── Type Scale (Major Third, 1.250 ratio) ── */
-  h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.015em; }
-  h3 { font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; }
-  h4 { font-size: 1.25rem; line-height: 1.4; }
+  h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.025em; }
+  h3 { font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem); line-height: 1.25; letter-spacing: -0.02em; }
+  h4 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
   h5 { font-size: 1.125rem; line-height: 1.4; }
   h6 { font-size: 1rem; line-height: 1.4; }
 
@@ -130,24 +154,23 @@
 
   /* ── Selection styling ── */
   ::selection {
-    background: rgba(245, 166, 35, 0.25);
-    color: #0D3B2E;
+    background: rgba(6, 182, 212, 0.25);
+    color: #0A0A0F;
   }
   ::-moz-selection {
-    background: rgba(245, 166, 35, 0.25);
-    color: #0D3B2E;
+    background: rgba(6, 182, 212, 0.25);
+    color: #0A0A0F;
   }
 
   /* ── Heading default colors ── */
   h1, h2, h3, h4, h5, h6 {
-    color: #0D3B2E;
+    color: #18181B;
     font-weight: 700;
   }
 }
 
 /* ==========================================
-   ACCESSIBILITY — Reduced Motion (Jabady Respect)
-   All animations snap to final state with 100ms crossfades
+   ACCESSIBILITY — Reduced Motion
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -172,8 +195,8 @@
   transform: translateX(-50%);
   z-index: 9999;
   padding: 0.75rem 1.5rem;
-  background: #0D3B2E;
-  color: #FFFFFF;
+  background: #0A0A0F;
+  color: #FAFAFA;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0.5rem;
   transition: top 0.2s var(--ease-jabady);
@@ -182,32 +205,26 @@
   top: 0;
 }
 
-/* Focus visible styles — visible focus ring for keyboard users */
+/* Focus visible styles */
 :focus-visible {
-  outline: 2px solid #F5A623;
+  outline: 2px solid #06B6D4;
   outline-offset: 2px;
   border-radius: 4px;
 }
-
-/* Mouse users: subtle focus ring only on keyboard navigation */
 :focus:not(:focus-visible) {
   outline: none;
 }
-
-/* Better focus for inputs/buttons that already have a border */
 input:focus-visible,
 button:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid #F5A623;
+  outline: 2px solid #06B6D4;
   outline-offset: 2px;
 }
 
 /* ==========================================
-   JABADY CUSTOM CURSOR SYSTEM (additive — native cursor stays visible)
-   The custom cursor is a decorative overlay on top of the native cursor.
-   The native OS cursor is always shown for accessibility & usability.
+   CUSTOM CURSOR SYSTEM (additive)
    ========================================== */
 .jabady-cursor {
   position: fixed;
@@ -215,7 +232,7 @@ a:focus-visible {
   left: 0;
   width: 8px;
   height: 8px;
-  background: #F5A623;
+  background: #06B6D4;
   border-radius: 50%;
   pointer-events: none;
   z-index: 99999;
@@ -224,21 +241,19 @@ a:focus-visible {
   transition: width 0.25s var(--ease-snap), height 0.25s var(--ease-snap), background 0.25s var(--ease-jabady);
   will-change: transform;
 }
-
 .jabady-cursor--hover {
   width: 40px;
   height: 40px;
   background: transparent;
-  border: 1.5px solid #F5A623;
+  border: 1.5px solid #06B6D4;
 }
-
 .jabady-cursor-trail {
   position: fixed;
   top: 0;
   left: 0;
   width: 8px;
   height: 8px;
-  background: #F5A623;
+  background: #06B6D4;
   border-radius: 50%;
   pointer-events: none;
   z-index: 99998;
@@ -247,8 +262,6 @@ a:focus-visible {
   will-change: transform;
   transition: opacity 0.5s ease;
 }
-
-/* Hide custom cursor on touch devices */
 @media (pointer: coarse) {
   .jabady-cursor, .jabady-cursor-trail {
     display: none !important;
@@ -256,78 +269,60 @@ a:focus-visible {
 }
 
 /* ==========================================
-   JABADY MOTION — Keyframes
+   MOTION — Keyframes
    ========================================== */
-
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-12px); }
 }
-
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.3; transform: scale(1); }
   50% { opacity: 0.8; transform: scale(1.05); }
 }
-
 @keyframes flow-dash {
   0% { stroke-dashoffset: 200; }
   100% { stroke-dashoffset: 0; }
 }
-
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
-
 @keyframes gradient-shift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-
-/* Jabady Node Construction — Logo build animation */
 @keyframes node-construct {
   0% { opacity: 0; transform: scale(0); }
   60% { opacity: 1; transform: scale(1.2); }
   100% { opacity: 1; transform: scale(1); }
 }
-
 @keyframes line-construct {
   0% { stroke-dashoffset: 100; opacity: 0; }
   30% { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
-
 @keyframes text-reveal-up {
   0% { opacity: 0; transform: translateY(30px); }
   100% { opacity: 1; transform: translateY(0); }
 }
-
-/* Magnetic snap for cards */
 @keyframes magnetic-snap {
   0% { transform: translateY(20px); opacity: 0; }
   70% { transform: translateY(-2px); opacity: 1; }
   100% { transform: translateY(0); opacity: 1; }
 }
-
-/* Electric Blue underline draw */
 @keyframes underline-draw {
   0% { transform: scaleX(0); }
   100% { transform: scaleX(1); }
 }
-
-/* Node pulse for loading */
 @keyframes node-pulse {
   0%, 100% { opacity: 0.2; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.3); }
 }
-
-/* Data etch — for case study metrics */
 @keyframes data-etch {
   0% { transform: scaleX(0); transform-origin: left; }
   100% { transform: scaleX(1); transform-origin: left; }
@@ -337,7 +332,7 @@ a:focus-visible {
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 .animate-flow-dash { animation: flow-dash 3s linear infinite; stroke-dasharray: 200; }
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.1), transparent);
   background-size: 200% 100%;
   animation: shimmer 3s ease-in-out infinite;
 }
@@ -351,7 +346,6 @@ a:focus-visible {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
-
 .animate-node-construct { animation: node-construct 0.8s var(--ease-snap) forwards; }
 .animate-line-construct { animation: line-construct 1s var(--ease-jabady) forwards; stroke-dasharray: 100; }
 .animate-text-reveal { animation: text-reveal-up 0.6s var(--ease-observe) forwards; }
@@ -359,22 +353,21 @@ a:focus-visible {
 .animate-data-etch { animation: data-etch 1s var(--ease-jabady) forwards; }
 
 /* ==========================================
-   JABADY CUSTOM SCROLLBAR — Ultra-thin Electric Blue
+   CUSTOM SCROLLBAR — Cyan accent
    ========================================== */
-::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 166, 35, 0.3);
-  border-radius: 2px;
+  background: rgba(6, 182, 212, 0.3);
+  border-radius: 3px;
   transition: background 0.3s var(--ease-jabady);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 166, 35, 0.6);
+  background: rgba(6, 182, 212, 0.6);
 }
-/* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(245, 166, 35, 0.3) transparent;
+  scrollbar-color: rgba(6, 182, 212, 0.3) transparent;
 }
 
 /* ==========================================
@@ -382,53 +375,49 @@ a:focus-visible {
    ========================================== */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(245, 166, 35, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 166, 35, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
-
 .grid-pattern-dense {
   background-image:
-    linear-gradient(rgba(245, 166, 35, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 166, 35, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
 /* ==========================================
-   JABADY CARD EFFECTS — Magnetic Snap + Grid Reconfigure
+   CARD EFFECTS
    ========================================== */
 .card-hover {
   transition: transform 0.4s var(--ease-snap), box-shadow 0.4s var(--ease-jabady);
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(13, 59, 46, 0.08), 0 0 0 1px rgba(245, 166, 35, 0.1);
+  box-shadow: 0 20px 40px rgba(10, 10, 15, 0.08), 0 0 0 1px rgba(6, 182, 212, 0.12);
 }
 
 @media (hover: hover) {
   .card-magnetic:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(13, 59, 46, 0.06), 0 0 0 1px rgba(245, 166, 35, 0.08);
+    box-shadow: 0 12px 28px rgba(10, 10, 15, 0.06), 0 0 0 1px rgba(6, 182, 212, 0.1);
   }
 }
-
 @media (hover: none) {
   .card-magnetic {
     transform: none !important;
   }
 }
-
 .card-magnetic {
   transition: transform 0.35s var(--ease-snap), box-shadow 0.35s var(--ease-jabady);
   will-change: transform;
 }
-
 .card-glow:hover {
-  box-shadow: 0 0 30px rgba(245, 166, 35, 0.15), 0 20px 40px rgba(13, 59, 46, 0.08);
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.18), 0 20px 40px rgba(10, 10, 15, 0.08);
 }
 
 /* ==========================================
-   JABADY GRADIENT BORDERS
+   GRADIENT BORDERS
    ========================================== */
 .gradient-border {
   position: relative;
@@ -441,7 +430,7 @@ a:focus-visible {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(245,166,35,0.3), transparent, rgba(245,166,35,0.15));
+  background: linear-gradient(135deg, rgba(6,182,212,0.35), transparent, rgba(139,92,246,0.2));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -455,21 +444,20 @@ a:focus-visible {
 .gradient-border:hover::before { opacity: 1; }
 
 /* ==========================================
-   JABADY TEXT EFFECTS
+   TEXT EFFECTS
    ========================================== */
 .text-gradient {
-  background: linear-gradient(135deg, #0D3B2E, #F5A623);
+  background: linear-gradient(135deg, #06B6D4, #8B5CF6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-
 .text-glow {
-  text-shadow: 0 0 40px rgba(245, 166, 35, 0.3);
+  text-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
 }
 
 /* ==========================================
-   JABADY BUTTON EFFECTS — Electric Blue Underline Draw
+   BUTTON EFFECTS
    ========================================== */
 .btn-jabady {
   position: relative;
@@ -482,15 +470,13 @@ a:focus-visible {
   left: 0;
   width: 100%;
   height: 2px;
-  background: #F5A623;
+  background: #06B6D4;
   transform-origin: left;
   transition: transform 0.3s var(--ease-jabady);
 }
 .btn-jabady:hover::after {
   transform: scaleX(1);
 }
-
-/* Forward momentum — subtle 2px shift on hover */
 .btn-momentum {
   transition: transform 0.25s var(--ease-jabady);
 }
@@ -499,18 +485,18 @@ a:focus-visible {
 }
 
 /* ==========================================
-   JABADY MAGNETIC INPUT FIELDS
+   MAGNETIC INPUT FIELDS
    ========================================== */
 .magnetic-field {
   transition: border-color 0.25s var(--ease-jabady), box-shadow 0.25s var(--ease-jabady), transform 0.35s var(--ease-magnetic);
 }
 .magnetic-field:focus {
-  border-color: #F5A623;
-  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1), 0 0 20px rgba(245, 166, 35, 0.05);
+  border-color: #06B6D4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1), 0 0 20px rgba(6, 182, 212, 0.05);
 }
 
 /* ==========================================
-   JABADY NOISE TEXTURE OVERLAY
+   NOISE TEXTURE OVERLAY
    ========================================== */
 .noise-overlay::after {
   content: '';
@@ -531,7 +517,7 @@ a:focus-visible {
 }
 
 /* ==========================================
-   JABADY NODE LOADING STATE
+   NODE LOADING STATE
    ========================================== */
 .node-loader {
   display: flex;
@@ -542,7 +528,7 @@ a:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #F5A623;
+  background: #06B6D4;
   animation: node-pulse 1.5s var(--ease-jabady) infinite;
 }
 .node-loader-dot:nth-child(2) { animation-delay: 0.2s; }
@@ -551,37 +537,19 @@ a:focus-visible {
 .node-loader-dot:nth-child(5) { animation-delay: 0.8s; }
 
 /* ==========================================
-   JABADY WEBGL CANVAS
+   GLASSMORPHISM
    ========================================== */
-.jabady-mesh-canvas {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.4;
-}
-
-/* ==========================================
-   JABADY 3D BLEED-THROUGH SECTIONS
-   These classes allow the 3D canvas background
-   to be visible through page content sections.
-   ========================================== */
-
-/* Semi-transparent section that lets 3D bleed through */
 .section-3d-bleed {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px) saturate(1.1);
   -webkit-backdrop-filter: blur(8px) saturate(1.1);
 }
-
-/* Dark section that lets 3D bleed through */
 .section-3d-dark {
-  background: rgba(4, 16, 11, 0.75);
+  background: rgba(10, 10, 15, 0.75);
   backdrop-filter: blur(12px) saturate(1.3);
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
-  color: #FFFFFF;
+  color: #FAFAFA;
 }
-
-/* Subtle Electric Blue glow at section edges where 3D bleeds through */
 .section-3d-edge {
   position: relative;
 }
@@ -592,46 +560,31 @@ a:focus-visible {
   left: 5%;
   right: 5%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.15), rgba(245, 166, 35, 0.25), rgba(245, 166, 35, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.25), rgba(6, 182, 212, 0.15), transparent);
   pointer-events: none;
 }
-
-/* Section spacer that fully reveals the 3D background between sections */
 .section-3d-spacer {
   height: 80px;
   background: transparent;
   position: relative;
 }
-
-/* ==========================================
-   JABADY GLASSMORPHISM — 3D Bleeds Through HTML
-   Content sections with backdrop blur that let
-   the cinematic 3D background bleed through
-   ========================================== */
 .glass-section {
-  background: rgba(4, 16, 11, 0.65);
+  background: rgba(10, 10, 15, 0.65);
   backdrop-filter: blur(12px) saturate(1.3);
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
-  border: 1px solid rgba(245, 166, 35, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.1);
   border-radius: 1rem;
   position: relative;
   overflow: hidden;
 }
-
 .glass-section::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(245, 166, 35, 0.04) 0%,
-    transparent 40%,
-    rgba(13, 59, 46, 0.03) 100%
-  );
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, transparent 40%, rgba(139, 92, 246, 0.03) 100%);
   pointer-events: none;
   border-radius: inherit;
 }
-
 .glass-section::after {
   content: '';
   position: absolute;
@@ -639,49 +592,33 @@ a:focus-visible {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(245, 166, 35, 0.2),
-    rgba(245, 166, 35, 0.35),
-    rgba(245, 166, 35, 0.2),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.25), rgba(6, 182, 212, 0.4), rgba(6, 182, 212, 0.25), transparent);
   pointer-events: none;
 }
-
-/* Variant: stronger blur for hero sections */
 .glass-section-hero {
-  background: rgba(4, 16, 11, 0.55);
+  background: rgba(10, 10, 15, 0.55);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  border: 1px solid rgba(245, 166, 35, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.15);
 }
-
-/* Variant: lighter glass for cards */
 .glass-card {
-  background: rgba(8, 28, 21, 0.5);
+  background: rgba(19, 19, 26, 0.5);
   backdrop-filter: blur(8px) saturate(1.2);
   -webkit-backdrop-filter: blur(8px) saturate(1.2);
-  border: 1px solid rgba(245, 166, 35, 0.06);
+  border: 1px solid rgba(6, 182, 212, 0.08);
   border-radius: 0.75rem;
   transition: border-color 0.4s var(--ease-jabady), box-shadow 0.4s var(--ease-jabady);
 }
-
 .glass-card:hover {
-  border-color: rgba(245, 166, 35, 0.15);
-  box-shadow: 0 8px 32px rgba(245, 166, 35, 0.08), inset 0 1px 0 rgba(245, 166, 35, 0.05);
+  border-color: rgba(6, 182, 212, 0.2);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(6, 182, 212, 0.05);
 }
-
-/* Variant: glass for navigation */
 .glass-nav {
-  background: rgba(4, 16, 11, 0.75);
+  background: rgba(10, 10, 15, 0.75);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border-bottom: 1px solid rgba(245, 166, 35, 0.08);
+  border-bottom: 1px solid rgba(6, 182, 212, 0.1);
 }
-
-/* Mobile: disable expensive backdrop-filters */
 @media (max-width: 768px) {
   .glass-section,
   .glass-section-hero,
@@ -690,10 +627,10 @@ a:focus-visible {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .glass-section { background: rgba(4, 16, 11, 0.92); }
-  .glass-section-hero { background: rgba(4, 16, 11, 0.88); }
-  .glass-card { background: rgba(8, 28, 21, 0.85); }
-  .glass-nav { background: rgba(4, 16, 11, 0.95); }
+  .glass-section { background: rgba(10, 10, 15, 0.92); }
+  .glass-section-hero { background: rgba(10, 10, 15, 0.88); }
+  .glass-card { background: rgba(19, 19, 26, 0.85); }
+  .glass-nav { background: rgba(10, 10, 15, 0.95); }
   .section-3d-bleed {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -702,11 +639,10 @@ a:focus-visible {
   .section-3d-dark {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: rgba(4, 16, 11, 0.92);
+    background: rgba(10, 10, 15, 0.92);
   }
 }
 
-/* Noscript fallback for animated content */
 @media (scripting: none) {
   [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
 }
@@ -721,14 +657,14 @@ a:focus-visible {
   left: 10%;
   right: 10%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.5), transparent);
   border-radius: 1px;
   filter: blur(1px);
   pointer-events: none;
 }
 
 /* ==========================================
-   SCROLL MARGIN — for sticky header anchor offset
+   SCROLL MARGIN
    ========================================== */
 :target,
 [id] {
@@ -778,21 +714,26 @@ a:focus-visible {
    TEXT GRADIENT UTILITY VARIANTS
    ========================================== */
 .text-gradient-navy-electric {
-  background: linear-gradient(135deg, #0D3B2E 0%, #F5A623 100%);
+  background: linear-gradient(135deg, #0A0A0F 0%, #06B6D4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-
 .text-gradient-electric-glow {
-  background: linear-gradient(135deg, #F5A623 0%, #FCD34D 50%, #F5A623 100%);
+  background: linear-gradient(135deg, #06B6D4 0%, #22D3EE 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-cyan-violet {
+  background: linear-gradient(135deg, #06B6D4 0%, #8B5CF6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* ==========================================
-   IMPROVED CARD HOVER — subtle lift + border glow
+   CARD HOVER
    ========================================== */
 .card-lift {
   transition:
@@ -801,21 +742,19 @@ a:focus-visible {
     border-color 0.3s var(--ease-jabady);
   will-change: transform;
 }
-
 .card-lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(13, 59, 46, 0.1), 0 0 0 1px rgba(245, 166, 35, 0.15);
+  box-shadow: 0 12px 24px -8px rgba(10, 10, 15, 0.1), 0 0 0 1px rgba(6, 182, 212, 0.18);
 }
 
 /* ==========================================
-   BUTTON RIPPLE EFFECT — subtle on click
+   BUTTON RIPPLE
    ========================================== */
 .btn-ripple {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-
 .btn-ripple::before {
   content: '';
   position: absolute;
@@ -826,7 +765,6 @@ a:focus-visible {
   pointer-events: none;
   z-index: -1;
 }
-
 .btn-ripple:active::before {
   opacity: 1;
   transition: opacity 0s;
@@ -839,7 +777,6 @@ a:focus-visible {
   position: relative;
   display: inline-block;
 }
-
 .link-underline::after {
   content: '';
   position: absolute;
@@ -852,7 +789,6 @@ a:focus-visible {
   transform-origin: right;
   transition: transform 0.3s var(--ease-snap);
 }
-
 .link-underline:hover::after,
 .link-underline:focus-visible::after {
   transform: scaleX(1);
@@ -872,12 +808,10 @@ a:focus-visible {
   footer {
     display: none !important;
   }
-
   body {
     background: white !important;
     color: black !important;
   }
-
   a[href]::after {
     content: ' (' attr(href) ')';
     font-size: 0.85em;
@@ -887,16 +821,15 @@ a:focus-visible {
 
 /* ==========================================
    ANIMATED GRADIENT BACKGROUND UTILITY
-   For hero / CTA sections — pure CSS, no JS
    ========================================== */
 .bg-animated-gradient {
   background: linear-gradient(
     135deg,
-    rgba(13, 59, 46, 0.02) 0%,
-    rgba(245, 166, 35, 0.04) 25%,
-    rgba(13, 59, 46, 0.02) 50%,
-    rgba(245, 166, 35, 0.04) 75%,
-    rgba(13, 59, 46, 0.02) 100%
+    rgba(10, 10, 15, 0.02) 0%,
+    rgba(6, 182, 212, 0.05) 25%,
+    rgba(10, 10, 15, 0.02) 50%,
+    rgba(139, 92, 246, 0.04) 75%,
+    rgba(10, 10, 15, 0.02) 100%
   );
   background-size: 400% 400%;
   animation: gradient-shift 15s ease infinite;
@@ -904,22 +837,20 @@ a:focus-visible {
 
 /* ==========================================
    SHIMMER LOADING UTILITY
-   For skeleton loaders and image loading states
    ========================================== */
 .shimmer {
   background: linear-gradient(
     90deg,
-    rgba(221, 216, 206, 0.4) 0%,
-    rgba(221, 216, 206, 0.7) 50%,
-    rgba(221, 216, 206, 0.4) 100%
+    rgba(228, 228, 231, 0.4) 0%,
+    rgba(228, 228, 231, 0.7) 50%,
+    rgba(228, 228, 231, 0.4) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
 }
 
 /* ==========================================
-   GLASS MORPHISM UTILITY (lightweight)
-   For cards / modals that need subtle blur
+   GLASS MORPHISM UTILITY
    ========================================== */
 .glass {
   background: rgba(255, 255, 255, 0.7);
@@ -927,23 +858,20 @@ a:focus-visible {
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
-
 .glass-dark {
-  background: rgba(13, 59, 46, 0.7);
+  background: rgba(10, 10, 15, 0.7);
   backdrop-filter: blur(12px) saturate(1.3);
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
-  border: 1px solid rgba(245, 166, 35, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.12);
 }
 
 /* ==========================================
    SECTION SPACING UTILITY
-   Consistent vertical rhythm across sections
    ========================================== */
 .section-spacing {
   padding-top: 5rem;
   padding-bottom: 5rem;
 }
-
 @media (min-width: 1024px) {
   .section-spacing {
     padding-top: 7rem;
@@ -962,14 +890,12 @@ a:focus-visible {
   padding-left: 1rem;
   padding-right: 1rem;
 }
-
 @media (min-width: 640px) {
   .container-jabady {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
 }
-
 @media (min-width: 1024px) {
   .container-jabady {
     padding-left: 2rem;
@@ -979,14 +905,12 @@ a:focus-visible {
 
 /* ==========================================
    INTERSECTION OBSERVER REVEAL
-   For elements that should animate in on scroll
    ========================================== */
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s var(--ease-observe), transform 0.6s var(--ease-observe);
 }
-
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
@@ -994,19 +918,17 @@ a:focus-visible {
 
 /* ==========================================
    FOCUS TRAP UTILITY
-   For modals / dropdowns
    ========================================== */
 .focus-trap {
   outline: none;
 }
-
 .focus-trap:focus-visible {
-  outline: 2px solid #F5A623;
+  outline: 2px solid #06B6D4;
   outline-offset: 4px;
 }
 
 /* ==========================================
-   REDUCED MOTION — disable animations
+   REDUCED MOTION
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
   .bg-animated-gradient {

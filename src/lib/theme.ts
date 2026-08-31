@@ -2,10 +2,10 @@
  * Jabady Theme System — Centralized Color Configuration
  *
  * Theme: "Emerald Aurora"
- * - Primary: Deep Emerald (#0D3B2E) — trust, growth, sophistication
- * - Accent: Warm Amber (#F5A623) — energy, optimism, premium
- * - Surface: Soft Cream (#F8F6F1) — warmth, approachability
- * - Dark: Rich Forest (#081C15) — depth, cinematic 3D
+ * - Primary: Deep Emerald (#0A0A0F) — trust, growth, sophistication
+ * - Accent: Warm Amber (#06B6D4) — energy, optimism, premium
+ * - Surface: Soft Cream (#FAFAFA) — warmth, approachability
+ * - Dark: Rich Forest (#09090B) — depth, cinematic 3D
  *
  * All color references should use these constants.
  * CSS variables are defined in globals.css :root
@@ -15,29 +15,29 @@
 // ─── CSS Variable Names ────────────────────────────────────
 export const THEME = {
   // Primary brand
-  primary: '#0D3B2E',        // Deep Emerald — replaces #0D3B2E (navy)
+  primary: '#0A0A0F',        // Deep Emerald — replaces #0A0A0F (navy)
   primaryRgb: '13, 59, 46',  // For rgba()
 
   // Accent
-  accent: '#F5A623',          // Warm Amber — replaces #F5A623 (electric blue)
+  accent: '#06B6D4',          // Warm Amber — replaces #06B6D4 (electric blue)
   accentRgb: '245, 166, 35',  // For rgba()
   accentDim: '#C4841A',       // Darker amber for subdued accents
   accentBright: '#FFD166',    // Bright amber for highlights
 
   // Surface backgrounds
-  surface: '#F8F6F1',         // Soft Cream — replaces #F8F6F1
+  surface: '#FAFAFA',         // Soft Cream — replaces #FAFAFA
   surfaceDark: '#EDE9E0',     // Darker surface variant
 
   // Text colors
-  textPrimary: '#1A2E26',     // Deep forest text — replaces #1A2E26
-  textMuted: '#5C6B64',       // Muted forest — replaces #5C6B64
-  textHeading: '#0D3B2E',     // Same as primary for headings
+  textPrimary: '#18181B',     // Deep forest text — replaces #18181B
+  textMuted: '#71717A',       // Muted forest — replaces #71717A
+  textHeading: '#0A0A0F',     // Same as primary for headings
 
   // Border
-  border: '#DDD8CE',          // Warm border — replaces #DDD8CE
+  border: '#E4E4E7',          // Warm border — replaces #E4E4E7
 
   // Dark section backgrounds (3D/cinematic)
-  dark: '#081C15',            // Rich Forest — primary dark bg
+  dark: '#09090B',            // Rich Forest — primary dark bg
   darkDeep: '#04100B',        // Deepest forest
   darkMid: '#0A1F17',         // Mid forest
   darkLight: '#0F2E23',       // Lighter dark
@@ -92,7 +92,7 @@ export const ZONE_ATMOSPHERES = {
     fogFar: 45,
     ambientColor: '#1A3B2E',
     ambientIntensity: 0.25,
-    rimColor: '#F5A623',
+    rimColor: '#06B6D4',
     rimIntensity: 0.6,
   },
   'neural-canyons': {
@@ -129,7 +129,7 @@ export const MOOD_COLORS = {
   home: {
     ambientColor: '#1A3B2E',
     ambientIntensity: 0.25,
-    rimColor: '#F5A623',
+    rimColor: '#06B6D4',
     rimIntensity: 0.6,
     secondaryRimColor: '#88BBAA',
     secondaryRimIntensity: 0.3,
@@ -147,7 +147,7 @@ export const MOOD_COLORS = {
   solutions: {
     ambientColor: '#1A3B2E',
     ambientIntensity: 0.22,
-    rimColor: '#F5A623',
+    rimColor: '#06B6D4',
     rimIntensity: 0.55,
     secondaryRimColor: '#5C8B78',
     secondaryRimIntensity: 0.3,
@@ -165,7 +165,7 @@ export const MOOD_COLORS = {
   'case-studies': {
     ambientColor: '#1E3D30',
     ambientIntensity: 0.25,
-    rimColor: '#F5A623',
+    rimColor: '#06B6D4',
     rimIntensity: 0.55,
     secondaryRimColor: '#6BAA94',
     secondaryRimIntensity: 0.3,
@@ -201,7 +201,7 @@ export const MOOD_COLORS = {
   industries: {
     ambientColor: '#1A3B2E',
     ambientIntensity: 0.22,
-    rimColor: '#F5A623',
+    rimColor: '#06B6D4',
     rimIntensity: 0.5,
     secondaryRimColor: '#6BAA94',
     secondaryRimIntensity: 0.3,
