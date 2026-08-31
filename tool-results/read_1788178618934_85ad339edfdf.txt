@@ -1,0 +1,204 @@
+   450→  { icon: 'Unplug', title: 'Disconnected tools & systems', desc: 'Your CRM, email, analytics, accounting, and project management tools operate in complete isolation — no data flows between them, creating information silos and manual transfer work.', accent: 'bg-orange-50', iconColor: 'text-orange-500' },
+   451→  { icon: 'Timer', title: 'Slow decision-making', desc: 'Without real-time data and automated reporting, leadership decisions rely on outdated spreadsheets and guesswork instead of live intelligence — costing time and competitive advantage.', accent: 'bg-amber-50', iconColor: 'text-amber-500' },
+   452→  { icon: 'Bot', title: 'Lack of automation', desc: 'Every workflow — from lead capture to customer onboarding to invoice processing — requires manual human intervention. Nothing runs automatically, creating bottlenecks at every stage.', accent: 'bg-purple-50', iconColor: 'text-purple-500' },
+   453→  { icon: 'Eye', title: 'No centralized data visibility', desc: 'Business data is scattered across dozens of spreadsheets, inboxes, and tools with no single source of truth. Leaders cannot see the full picture, leading to blind spots and missed opportunities.', accent: 'bg-blue-50', iconColor: 'text-blue-500' },
+   454→];
+   455→
+   456→export const connectors: Connector[] = [
+   457→  { icon: 'Users', label: 'People', desc: 'Empower teams with intelligent tools and workflows that amplify productivity and eliminate busywork.' },
+   458→  { icon: 'GitBranch', label: 'Processes', desc: 'Automate and optimize business processes end to end, eliminating bottlenecks and accelerating throughput.' },
+   459→  { icon: 'Database', label: 'Data', desc: 'Unify all data sources into a single source of truth for smarter, faster, more confident decisions.' },
+   460→  { icon: 'Settings', label: 'Systems', desc: 'Integrate all tools and platforms into a seamless operational ecosystem that works as one.' },
+   461→  { icon: 'HeartHandshake', label: 'Customers', desc: 'Deliver personalized, automated experiences at scale that drive retention, loyalty, and growth.' },
+   462→];
+   463→
+   464→export const automations: Automation[] = [
+   465→  { icon: 'MessageSquare', title: 'WhatsApp / Messenger Automation', desc: 'Automated conversations, lead qualification, and customer support running 24/7 on messaging platforms — so you never miss an inquiry.', input: 'Customer Message', output: 'Auto-Response + Lead Tag', color: 'bg-green-50 text-green-600' },
+   466→  { icon: 'Instagram', title: 'Facebook & Instagram Lead Capture', desc: 'Automatically capture leads from social media ads, DMs, and comments directly into your CRM with instant follow-up triggers.', input: 'Social Lead', output: 'CRM Entry + Nurture', color: 'bg-pink-50 text-pink-600' },
+   467→  { icon: 'Bot', title: 'AI Chatbot Customer Support', desc: 'Intelligent chatbots that resolve customer queries, escalate complex issues, and learn from every interaction to continuously improve.', input: 'Support Request', output: 'Resolved or Escalated', color: 'bg-violet-50 text-violet-600' },
+   468→  { icon: 'RefreshCw', title: 'CRM Auto-Updating Pipelines', desc: 'Deals, contacts, and activities update automatically based on customer interactions and behaviors — no manual data entry required.', input: 'Customer Action', output: 'Pipeline Update', color: 'bg-blue-50 text-blue-600' },
+   469→  { icon: 'Funnel', title: 'Sales Funnel Automation', desc: 'Automated lead scoring, nurturing sequences, and handoff workflows from marketing to sales teams — converting more leads with less effort.', input: 'New Lead', output: 'Qualified Opportunity', color: 'bg-amber-50 text-amber-600' },
+   470→  { icon: 'BarChart3', title: 'Auto Reporting Dashboards', desc: 'Real-time dashboards that compile data from all sources, generate reports, and alert on anomalies automatically — zero manual reporting.', input: 'Raw Data', output: 'Live Dashboard', color: 'bg-cyan-50 text-cyan-600' },
+   471→];
+   472→
+   473→export const aiCapabilities: AICapability[] = [
+   474→  { icon: 'Cpu', title: 'AI Copilots for Teams', desc: 'Embedded AI assistants that help your teams write, analyze, code, and decide faster — integrated directly into their daily tools and workflows for seamless adoption.' },
+   475→  { icon: 'TrendingUp', title: 'Predictive Business Models', desc: 'Machine learning models that forecast demand, revenue, churn, and market shifts — giving you a strategic advantage before events unfold, not after.' },
+   476→  { icon: 'Zap', title: 'Decision Automation Systems', desc: 'Rule-based and AI-powered decision engines that automate routine decisions, approvals, and routing — freeing leadership for high-impact strategic work.' },
+   477→  { icon: 'Sparkles', title: 'Generative AI Assistants', desc: 'Custom GPT-style assistants trained on your business data that generate reports, proposals, emails, and insights on demand — securely and accurately.' },
+   478→  { icon: 'FileText', title: 'Document Intelligence Systems', desc: 'AI that reads, extracts, classifies, and processes documents — from invoices and contracts to research papers and compliance filings — at enterprise scale.' },
+   479→  { icon: 'Bot', title: 'Autonomous AI Agents', desc: 'Self-directed AI agents that execute multi-step tasks, monitor systems, and take corrective action without human intervention — 24/7 intelligent operations.' },
+   480→];
+   481→
+   482→export const processSteps: ProcessStep[] = [
+   483→  { icon: 'Search', step: '01', title: 'Discovery & Business Audit', desc: 'We analyze your current operations, identify inefficiencies, map pain points, and define a clear transformation roadmap aligned with your business goals and growth trajectory.' },
+   484→  { icon: 'PenTool', step: '02', title: 'System Architecture Design', desc: 'Our architects design integrated systems — data flows, automation layers, AI models, and software components — all mapped to your specific operational needs and future scale.' },
+   485→  { icon: 'Code', step: '03', title: 'Development & Integration', desc: 'We build and integrate all components — AI models, automation pipelines, dashboards, and platforms — with rigorous testing and quality assurance at every stage.' },
+   486→  { icon: 'Zap', step: '04', title: 'Automation Deployment', desc: 'We deploy automated workflows, AI systems, and intelligent tools into production — ensuring seamless transition with zero business disruption and full team adoption.' },
+   487→  { icon: 'TrendingUp', step: '05', title: 'Optimization & Scaling', desc: 'Post-launch, we continuously monitor, optimize, and scale your systems — adding new capabilities and ensuring peak performance as your business evolves and grows.' },
+   488→];
+   489→
+   490→export const impactMetrics: ImpactMetric[] = [
+   491→  { icon: 'DollarSign', metric: '40-70%', suffix: '', endValue: 70, title: 'Reduce Operational Costs', desc: 'Automate repetitive processes and eliminate manual work, dramatically cutting overhead across departments and freeing budget for growth initiatives.' },
+   492→  { icon: 'Ban', metric: '90%+', suffix: '', endValue: 90, title: 'Eliminate Manual Repetitive Work', desc: 'Free your team from data entry, report generation, follow-ups, and other low-value tasks through intelligent automation that never sleeps.' },
+   493→  { icon: 'Zap', metric: '3-5x', suffix: 'x', endValue: 5, title: 'Increase Productivity', desc: 'Empower every team member with AI tools and automated workflows that multiply their output and effectiveness across all operations.' },
+   494→  { icon: 'Clock', metric: 'Real-time', suffix: '', endValue: 0, title: 'Improve Decision Speed', desc: 'Live dashboards and AI-powered insights mean decisions happen in minutes, not days — with data to back them up and confidence to act.' },
+   495→  { icon: 'TrendingUp', metric: '10x', suffix: 'x', endValue: 10, title: 'Scale Without Increasing Headcount', desc: 'Automated systems handle growth that would otherwise require large team expansions — scale profitably without proportional cost increases.' },
+   496→  { icon: 'Unlock', metric: '100%', suffix: '', endValue: 100, title: 'Unlock Hidden Business Efficiency', desc: 'Centralized data and process intelligence reveal inefficiencies and opportunities that were previously invisible to leadership and teams.' },
+   497→  { icon: 'Heart', metric: '+30', suffix: ' NPS', endValue: 30, title: 'Create Exceptional Customer Experience', desc: 'Faster responses, personalized interactions, and 24/7 automated support create exceptional customer satisfaction and long-term loyalty.' },
+   498→];
+   499→
+   500→// ============================================================
+   501→// CASE STUDIES
+   502→// ============================================================
+   503→export const caseStudies: CaseStudy[] = [
+   504→  {
+   505→    id: 'sme-automation',
+   506→    icon: 'Building2', title: 'SME Automation Transformation',
+   507→    challenge: 'A 50-person services company was drowning in manual invoicing, reporting, and client communication across disconnected tools — losing 20+ hours per week on admin work.',
+   508→    solution: 'We built an integrated automation layer connecting their CRM, email, accounting, and project management — with AI-powered reporting and automated client communication flows.',
+   509→    result: '65% reduction in manual admin work, 40% faster invoicing, and real-time visibility into all operations across every department.',
+   510→    tags: ['Automation', 'CRM Integration', 'Reporting'], metric: '65%', metricLabel: 'Less Manual Work',
+   511→    industry: 'SME', services: ['automation', 'data-engineering'], duration: '8 weeks', clientType: 'Mid-size Services Company',
+   512→  },
+   513→  {
+   514→    id: 'crm-sales',
+   515→    icon: 'Users', title: 'CRM + Sales Automation System',
+   516→    challenge: 'A growing e-commerce brand had 3,000+ leads per month with no automated qualification, scoring, or follow-up system — resulting in massive lead leakage and missed revenue.',
+   517→    solution: 'We implemented a full CRM with automated lead scoring, email sequences, pipeline management, and sales intelligence dashboards with real-time performance tracking.',
+   518→    result: '3x increase in qualified meetings, 45% improvement in conversion rates, and 24/7 automated lead nurturing that never misses a follow-up.',
+   519→    tags: ['Sales Automation', 'CRM', 'Lead Scoring'], metric: '3x', metricLabel: 'More Qualified Leads',
+   520→    industry: 'E-Commerce', services: ['automation', 'social-selling', 'software-engineering'], duration: '6 weeks', clientType: 'E-Commerce Brand',
+   521→  },
+   522→  {
+   523→    id: 'ai-chatbot',
+   524→    icon: 'Bot', title: 'AI Chatbot Deployment for Healthcare',
+   525→    challenge: 'A healthcare company was spending $15K/month on customer support with 48-hour average response times and growing ticket volumes that overwhelmed their small team.',
+   526→    solution: 'We deployed a custom AI chatbot trained on their knowledge base, integrated with their ticketing and CRM systems, with intelligent escalation to human agents when needed.',
+   527→    result: '80% of queries resolved by AI, response times under 30 seconds, and $10K/month in support cost savings while improving satisfaction scores.',
+   528→    tags: ['AI Chatbot', 'Customer Support', 'NLP'], metric: '80%', metricLabel: 'AI Resolution Rate',
+   529→    industry: 'Healthcare', services: ['ai-systems', 'generative-ai'], duration: '4 weeks', clientType: 'Healthcare Provider',
+   530→  },
+   531→  {
+   532→    id: 'social-lead-automation',
+   533→    icon: 'Share2', title: 'Social Media Lead Automation',
+   534→    challenge: 'A real estate firm was manually tracking leads from Facebook, Instagram, and WhatsApp with no unified pipeline — resulting in lost leads and delayed responses.',
+   535→    solution: 'We built automated lead capture from all social channels with instant CRM entry, AI qualification, and automated nurture sequences triggered by engagement signals.',
+   536→    result: '500+ leads captured monthly on autopilot, 5x faster response time, and 30% increase in qualified property showings that convert to deals.',
+   537→    tags: ['Social Automation', 'Lead Capture', 'WhatsApp'], metric: '500+', metricLabel: 'Monthly Leads Auto-Captured',
+   538→    industry: 'Real Estate', services: ['social-selling', 'automation'], duration: '5 weeks', clientType: 'Real Estate Firm',
+   539→  },
+   540→  {
+   541→    id: 'data-platform',
+   542→    icon: 'Database', title: 'Enterprise Data Intelligence Platform',
+   543→    challenge: 'A financial services firm had data scattered across 12 different systems with no unified view — making strategic decisions based on incomplete, outdated information.',
+   544→    solution: 'We built a centralized data warehouse with automated ETL pipelines from all sources, real-time dashboards, and predictive analytics models for forecasting and risk detection.',
+   545→    result: '100% data visibility across all departments, 10x faster reporting, 85% forecast accuracy, and $200K+ annual savings from eliminated manual reporting.',
+   546→    tags: ['Data Engineering', 'BI', 'Predictive Analytics'], metric: '$200K+', metricLabel: 'Annual Savings',
+   547→    industry: 'Finance', services: ['data-engineering', 'bi-analytics', 'machine-learning'], duration: '10 weeks', clientType: 'Financial Services Firm',
+   548→  },
+   549→  {
+   550→    id: 'saas-platform',
+   551→    icon: 'Code2', title: 'SaaS Platform Development',
+   552→    challenge: 'A professional services company needed to productize their consulting methodology into a scalable SaaS platform — from concept to production in 12 weeks.',
+   553→    solution: 'We designed and built a multi-tenant SaaS platform with subscription management, user administration, analytics dashboards, and API integrations for third-party services.',
+   554→    result: 'Platform launched on schedule with 50+ beta users in month one, processing 10,000+ transactions monthly, and generating $30K MRR within 90 days of launch.',
+   555→    tags: ['SaaS', 'Software Engineering', 'Cloud'], metric: '$30K', metricLabel: 'MRR at Launch',
+   556→    industry: 'Professional Services', services: ['software-engineering', 'cloud-devops'], duration: '12 weeks', clientType: 'Consulting Firm',
+   557→  },
+   558→];
+   559→
+   560→// ============================================================
+   561→// TESTIMONIALS
+   562→// ============================================================
+   563→export const testimonials: Testimonial[] = [
+   564→  { quote: 'Jabady transformed our entire operation. What used to take our team 20 hours a week now runs automatically. The ROI was visible within the first month.', name: 'Sarah Mitchell', title: 'CEO', industry: 'SaaS', rating: 5, company: 'TechScale Solutions' },
+   565→  { quote: 'Their AI chatbot deployment reduced our support costs by 70% and actually improved customer satisfaction scores. The team understood our business before writing a single line of code.', name: 'David Chen', title: 'COO', industry: 'Healthcare', rating: 5, company: 'MediCare Plus' },
+   566→  { quote: 'We went from manual lead tracking in spreadsheets to a fully automated sales pipeline. Our conversion rate tripled and our sales team finally focuses on closing, not data entry.', name: 'Amara Johnson', title: 'VP Sales', industry: 'Real Estate', rating: 5, company: 'PropertyHub' },
+   567→  { quote: 'The automation systems Jabady built for our e-commerce operation handle everything from order processing to customer follow-ups. We scaled 4x without adding a single team member.', name: 'Michael Torres', title: 'Founder', industry: 'E-commerce', rating: 5, company: 'ShopWave' },
+   568→  { quote: 'Their data platform gave us visibility we never had before. We can now make decisions in minutes instead of waiting weeks for reports. Game-changer for our leadership team.', name: 'Lisa Wang', title: 'CFO', industry: 'Finance', rating: 5, company: 'CapitalCore' },
+   569→  { quote: 'From strategy to execution, Jabady delivered a complete digital transformation that exceeded every target. Our operations are faster, cheaper, and more scalable than we imagined possible.', name: 'James Okafor', title: 'Managing Director', industry: 'Logistics', rating: 5, company: 'SwiftMove Logistics' },
+   570→];
+   571→
+   572→// ============================================================
+   573→// FAQS
+   574→// ============================================================
+   575→export const faqs: FAQ[] = [
+   576→  { question: 'What types of businesses do you work with?', answer: 'We work primarily with SMEs (10-500 employees), growing startups, e-commerce businesses, and service-based companies across industries like healthcare, real estate, finance, education, and logistics. Our solutions are tailored to each industry\'s unique challenges and regulatory requirements.', category: 'general' },
+   577→  { question: 'How long does a typical automation project take?', answer: 'Most projects follow our 5-step process: Discovery (1-2 weeks), Architecture Design (1 week), Development & Integration (2-6 weeks depending on complexity), Deployment (1 week), and ongoing Optimization. A typical end-to-end project takes 4-10 weeks from kickoff to production deployment.', category: 'process' },
+   578→  { question: 'Do you offer ongoing support after project completion?', answer: 'Absolutely. Every engagement includes a post-launch optimization period where we monitor system performance, fix issues, and fine-tune automations. We also offer ongoing retainer packages for continuous improvement, scaling, and adding new capabilities as your business evolves.', category: 'support' },
+   579→  { question: 'What is the typical ROI we can expect?', answer: 'Our clients typically see 40-70% reduction in operational costs, 3-5x productivity gains, and measurable ROI within the first 1-3 months. During our Discovery phase, we build a detailed ROI projection specific to your business before any development begins.', category: 'results' },
+   580→  { question: 'Can you integrate with our existing tools and systems?', answer: 'Yes — integration is core to what we do. We work with CRMs (Salesforce, HubSpot), ERPs, marketing platforms, communication tools, databases, and custom APIs. If it has an API or data export, we can integrate it into your automated ecosystem.', category: 'technical' },
+   581→  { question: 'How do you ensure data security and compliance?', answer: 'We follow enterprise-grade security practices including encrypted data transmission, role-based access controls, and compliance with GDPR, HIPAA, and SOC 2 requirements where applicable. All systems are built with security-by-design principles from the architecture phase.', category: 'security' },
+   582→  { question: 'What makes Jabady different from other consulting firms?', answer: 'We are a transformation partner, not an agency or freelancer collective. We combine strategy, technology, automation, and execution into a single engagement. Our team includes AI specialists, data engineers, automation architects, and software developers who work together to deliver end-to-end solutions.', category: 'general' },
+   583→  { question: 'Do you work with companies outside Kenya?', answer: 'Yes, we serve clients globally. While we are based in Nairobi, Kenya, our team works remotely with companies across Africa, Europe, North America, and the Middle East. We use modern collaboration tools and async communication to deliver projects seamlessly regardless of location.', category: 'general' },
+   584→];
+   585→
+   586→// ============================================================
+   587→// TEAM MEMBERS
+   588→// ============================================================
+   589→export const teamMembers: TeamMember[] = [
+   590→  { name: 'Ahmed Jabady', role: 'Founder & Chief Strategist', bio: 'Visionary leader with 10+ years in digital transformation, AI strategy, and business automation. Ahmed founded Jabady Consulting to bridge the gap between enterprise-grade consulting and accessible transformation for growing businesses.', specialties: ['Digital Transformation Strategy', 'AI & Automation', 'Business Architecture', 'Executive Advisory'], linkedin: '#' },
+   591→  { name: 'Dr. Sarah Ochieng', role: 'Head of AI & Data Science', bio: 'PhD in Machine Learning with 8+ years building predictive models, NLP systems, and enterprise AI platforms for healthcare, finance, and logistics companies across three continents.', specialties: ['Machine Learning', 'NLP & GenAI', 'Predictive Analytics', 'Data Architecture'], linkedin: '#' },
+   592→  { name: 'James Mwangi', role: 'Lead Automation Architect', bio: 'Certified n8n, Make, and Zapier expert with 100+ automation projects delivered. James specializes in designing complex multi-system workflows that eliminate manual work and scale operations.', specialties: ['Workflow Automation', 'n8n & Make', 'Process Engineering', 'CRM Integration'], linkedin: '#' },
+   593→  { name: 'Fatima Hassan', role: 'Head of Software Engineering', bio: 'Full-stack architect with deep expertise in SaaS platforms, enterprise systems, and cloud-native applications. Fatima leads our software engineering team in building production-grade, scalable solutions.', specialties: ['SaaS Architecture', 'Cloud-Native Development', 'Enterprise Systems', 'API Design'], linkedin: '#' },
+   594→  { name: 'David Kimani', role: 'Cloud & DevOps Lead', bio: 'AWS and Azure certified cloud architect with expertise in Kubernetes, CI/CD, and infrastructure as code. David ensures every system we build is reliable, scalable, and secure.', specialties: ['Cloud Architecture', 'Kubernetes & Docker', 'CI/CD Pipelines', 'Observability'], linkedin: '#' },
+   595→  { name: 'Grace Wanjiku', role: 'Head of Client Success', bio: 'Customer success leader with a passion for ensuring every client achieves measurable outcomes. Grace oversees project delivery, client relationships, and continuous improvement programs.', specialties: ['Client Success', 'Project Management', 'Change Management', 'ROI Optimization'], linkedin: '#' },
+   596→];
+   597→
+   598→// ============================================================
+   599→// BLOG POSTS
+   600→// ============================================================
+   601→export const blogPosts: BlogPost[] = [
+   602→  { id: 'ai-automation-guide-2025', title: 'The Complete Guide to AI Automation for SMEs in 2025', excerpt: 'Discover how small and medium enterprises are leveraging AI automation to compete with larger companies, reduce costs by 40-70%, and scale operations without proportional headcount growth.', category: 'AI & Automation', author: 'Ahmed Jabady', date: '2025-06-10', readTime: '12 min', tags: ['AI', 'Automation', 'SME', 'Strategy'] },
+   603→  { id: 'choosing-automation-platform', title: 'n8n vs Make vs Zapier: Which Automation Platform is Right for Your Business?', excerpt: 'A detailed comparison of the three leading automation platforms — covering pricing, capabilities, self-hosting options, and when each platform is the best choice for specific business needs.', category: 'Automation', author: 'James Mwangi', date: '2025-05-28', readTime: '9 min', tags: ['n8n', 'Make', 'Zapier', 'Comparison'] },
+   604→  { id: 'rag-enterprise-knowledge', title: 'Building Enterprise RAG Systems: From Theory to Production', excerpt: 'A technical deep-dive into implementing Retrieval-Augmented Generation systems that give your team instant access to institutional knowledge — securely and accurately.', category: 'Generative AI', author: 'Dr. Sarah Ochieng', date: '2025-05-15', readTime: '15 min', tags: ['RAG', 'GenAI', 'Enterprise', 'Knowledge Management'] },
+   605→  { id: 'digital-transformation-roadmap', title: 'The 5-Phase Digital Transformation Roadmap That Actually Works', excerpt: 'Most digital transformations fail because they lack structure. Here is the proven 5-phase framework we use to deliver measurable results for every client, every time.', category: 'Digital Transformation', author: 'Ahmed Jabady', date: '2025-05-01', readTime: '10 min', tags: ['Transformation', 'Strategy', 'Framework', 'Process'] },
+   606→  { id: 'social-selling-automation', title: 'How to Build a Social Selling Machine That Captures 500+ Leads Monthly', excerpt: 'Step-by-step guide to automating lead capture, qualification, and nurturing across Facebook, Instagram, WhatsApp, and LinkedIn — turning social media into a revenue engine.', category: 'Social Selling', author: 'James Mwangi', date: '2025-04-20', readTime: '11 min', tags: ['Social Selling', 'Lead Generation', 'Automation', 'WhatsApp'] },
+   607→  { id: 'predictive-analytics-business', title: 'Predictive Analytics for Business: From Data to Decisions', excerpt: 'How predictive analytics is transforming business decision-making — with real examples from healthcare, finance, and e-commerce showing 85%+ forecast accuracy.', category: 'Machine Learning', author: 'Dr. Sarah Ochieng', date: '2025-04-05', readTime: '13 min', tags: ['ML', 'Predictive', 'Analytics', 'Decision Making'] },
+   608→];
+   609→
+   610→// ============================================================
+   611→// RESOURCES
+   612→// ============================================================
+   613→export const resources: Resource[] = [
+   614→  { id: 'automation-readiness-checklist', title: 'Automation Readiness Checklist', desc: 'A 25-point checklist to assess your organization\'s readiness for automation — covering technology, processes, team, and data infrastructure.', type: 'checklist', category: 'Automation', icon: 'CheckSquare' },
+   615→  { id: 'roi-calculator-guide', title: 'ROI Calculation Guide for Digital Transformation', desc: 'Step-by-step guide to calculating the ROI of automation and AI projects, with templates, benchmarks, and real case study examples.', type: 'guide', category: 'Strategy', icon: 'Calculator' },
+   616→  { id: 'ai-adoption-framework', title: 'AI Adoption Framework for Growing Businesses', desc: 'A practical framework for implementing AI in your business — from identifying opportunities to measuring outcomes and scaling success.', type: 'guide', category: 'AI', icon: 'Brain' },
+   617→  { id: 'digital-maturity-assessment', title: 'Digital Maturity Assessment Tool', desc: 'Evaluate your organization\'s digital maturity across 6 dimensions and receive personalized recommendations for improvement.', type: 'tool', category: 'Assessment', icon: 'BarChart3' },
+   618→  { id: 'workflow-automation-template', title: 'Workflow Automation Template Pack', desc: 'Pre-built automation templates for common business workflows — lead nurturing, customer onboarding, reporting, and invoice processing.', type: 'template', category: 'Automation', icon: 'FileCode' },
+   619→  { id: 'state-of-automation-report', title: 'State of Business Automation 2025 Report', desc: 'Industry report covering automation trends, adoption rates, ROI benchmarks, and success stories across 10+ industry verticals.', type: 'report', category: 'Research', icon: 'FileBarChart' },
+   620→  { id: 'data-governance-template', title: 'Data Governance Policy Template', desc: 'Ready-to-customize data governance policy template covering data quality, access controls, privacy, and compliance requirements.', type: 'template', category: 'Data', icon: 'Shield' },
+   621→  { id: 'transformation-business-case', title: 'Transformation Business Case Template', desc: 'Build a compelling business case for digital transformation with ROI projections, risk analysis, and stakeholder presentation materials.', type: 'template', category: 'Strategy', icon: 'Presentation' },
+   622→];
+   623→
+   624→// ============================================================
+   625→// DIGITAL MATURITY ASSESSMENT QUESTIONS
+   626→// ============================================================
+   627→export const maturityQuestions: MaturityQuestion[] = [
+   628→  { id: 'data-centralization', question: 'How centralized is your business data?', category: 'Data', options: [{ label: 'Spread across spreadsheets and inboxes', score: 1 }, { label: 'Some data in systems, some manual', score: 2 }, { label: 'Most data in centralized systems', score: 3 }, { label: 'Unified data warehouse with real-time access', score: 5 }] },
+   629→  { id: 'automation-level', question: 'What percentage of your workflows are automated?', category: 'Automation', options: [{ label: 'Less than 10%', score: 1 }, { label: '10-30% automated', score: 2 }, { label: '30-60% automated', score: 3 }, { label: '60%+ automated', score: 5 }] },
+   630→  { id: 'ai-adoption', question: 'How is your organization using AI?', category: 'AI', options: [{ label: 'Not using AI at all', score: 1 }, { label: 'Exploring AI possibilities', score: 2 }, { label: 'Using AI in some areas', score: 3 }, { label: 'AI integrated across operations', score: 5 }] },
+   631→  { id: 'system-integration', question: 'How well do your business systems connect?', category: 'Technology', options: [{ label: 'Completely disconnected tools', score: 1 }, { label: 'Some manual data transfer between tools', score: 2 }, { label: 'Most systems integrated via APIs', score: 3 }, { label: 'Fully integrated ecosystem with real-time data flow', score: 5 }] },
+   632→  { id: 'decision-making', question: 'How does leadership make strategic decisions?', category: 'Strategy', options: [{ label: 'Gut feeling and intuition', score: 1 }, { label: 'Periodic reports and spreadsheets', score: 2 }, { label: 'Dashboards with historical data', score: 3 }, { label: 'Real-time AI-powered analytics and predictions', score: 5 }] },
+   633→  { id: 'customer-experience', question: 'How automated is your customer experience?', category: 'Customer', options: [{ label: 'Fully manual, human-only support', score: 1 }, { label: 'Basic email auto-responses', score: 2 }, { label: 'Chatbot + human hybrid support', score: 3 }, { label: 'AI-powered 24/7 automated customer journey', score: 5 }] },
+   634→  { id: 'scalability', question: 'Can your operations scale without adding headcount?', category: 'Operations', options: [{ label: 'No — growth requires proportional hiring', score: 1 }, { label: 'Some processes can scale with current tools', score: 2 }, { label: 'Most systems handle increased load automatically', score: 3 }, { label: 'Fully automated — scales 10x without new hires', score: 5 }] },
+   635→  { id: 'process-documentation', question: 'How well documented are your business processes?', category: 'Process', options: [{ label: 'No documentation — everything is in people\'s heads', score: 1 }, { label: 'Some processes documented informally', score: 2 }, { label: 'Core processes documented and standardized', score: 3 }, { label: 'All processes digitized, automated, and continuously optimized', score: 5 }] },
+   636→];
+   637→
+   638→// ============================================================
+   639→// PAGE METADATA (SEO)
+   640→// ============================================================
+   641→export const pageMetadata: Record<string, PageMeta> = {
+   642→  home: { title: 'Jabady Consulting — AI, Automation & Digital Transformation', description: 'Transform your business with AI, automation, and intelligent systems. We help companies reduce costs by 40-70%, eliminate manual work, and scale operations without increasing headcount.', keywords: ['AI consulting', 'business automation', 'digital transformation', 'AI systems', 'automation consulting', 'machine learning', 'data engineering', 'business intelligence'] },
+   643→  about: { title: 'About Jabady Consulting — Your Transformation Partner', description: 'Learn about Jabady Consulting — a team of AI specialists, automation architects, and software engineers dedicated to helping businesses build smarter and grow faster through intelligent systems.', keywords: ['about Jabady', 'consulting team', 'AI specialists', 'transformation partner', 'digital consulting Africa'] },
+   644→  services: { title: 'Services — AI, Automation, Data Engineering & More | Jabady Consulting', description: 'Explore our 11 service categories: AI & Intelligent Systems, Generative AI, Machine Learning, Data Engineering, Business Intelligence, Software Engineering, Automation, Social Selling, Cloud & DevOps, Digital Transformation, and Industry Solutions.', keywords: ['AI services', 'automation services', 'data engineering', 'generative AI', 'ML consulting', 'BI dashboards', 'SaaS development', 'workflow automation'] },
+   645→  industries: { title: 'Industries — Tailored Solutions for 10+ Sectors | Jabady Consulting', description: 'Industry-specific AI, automation, and digital transformation solutions for e-commerce, healthcare, real estate, finance, education, logistics, manufacturing, retail, hospitality, and NGOs.', keywords: ['industry solutions', 'healthcare AI', 'e-commerce automation', 'real estate technology', 'finance automation', 'logistics optimization'] },
+   646→  solutions: { title: 'Solutions — Complete Business Transformation Systems | Jabady Consulting', description: 'End-to-end transformation solutions: Intelligent Automation Platform, AI Customer Engine, Data Intelligence Hub, Digital Operations Platform, Social Revenue System, and Predictive Business Engine.', keywords: ['automation platform', 'AI customer engine', 'data intelligence', 'digital operations', 'social selling system', 'predictive analytics'] },
+   647→  'case-studies': { title: 'Case Studies — Real Results, Real Impact | Jabady Consulting', description: 'See how Jabady Consulting has helped businesses achieve 65% cost reduction, 3x qualified leads, 80% AI resolution rates, and $200K+ annual savings through AI, automation, and digital transformation.', keywords: ['case studies', 'automation results', 'AI implementation', 'digital transformation ROI', 'business automation success'] },
+   648→  resources: { title: 'Resources — Guides, Tools & Templates | Jabady Consulting', description: 'Free guides, tools, templates, and checklists for AI adoption, automation readiness, digital maturity assessment, and business transformation planning.', keywords: ['automation guide', 'AI adoption framework', 'ROI calculator', 'digital maturity assessment', 'workflow templates'] },
+   649→  blog: { title: 'Blog — Insights on AI, Automation & Transformation | Jabady Consulting', description: 'Expert insights on AI automation, digital transformation strategies, workflow optimization, and technology trends from the Jabady Consulting team.', keywords: ['AI blog', 'automation insights', 'digital transformation blog', 'n8n vs Make vs Zapier', 'RAG systems', 'predictive analytics'] },
+   650→  contact: { title: 'Contact — Start Your Transformation | Jabady Consulting', description: 'Get in touch with Jabady Consulting for a free consultation on AI, automation, and digital transformation. We respond within 24 hours.', keywords: ['contact Jabady', 'free consultation', 'AI consulting contact', 'automation quote'] },
+   651→  'book-consultation': { title: 'Book a Free Consultation — Jabady Consulting', description: 'Book a free 30-minute consultation with our experts. We will analyze your operations, identify automation opportunities, and create a tailored transformation roadmap.', keywords: ['book consultation', 'free AI consultation', 'automation assessment', 'digital transformation consultation'] },
+   652→};
+   653→
