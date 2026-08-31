@@ -5,6 +5,8 @@ import ScrollProgress from "@/components/jabady/ScrollProgress";
 import Analytics from "@/components/jabady/Analytics";
 import CookieBanner from "@/components/jabady/CookieConsent";
 import PageTransition from "@/components/jabady/PageTransition";
+import StickyCTA from "@/components/jabady/StickyCTA";
+import ExitIntentPopup from "@/components/jabady/ExitIntentPopup";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { Toaster as SonnerToaster } from "sonner";
 
@@ -124,6 +126,8 @@ export default function RootLayout({
           }}
         />
         <CookieBanner />
+        <StickyCTA />
+        <ExitIntentPopup />
         <Analytics />
         <VercelAnalytics />
       </body>

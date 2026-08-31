@@ -18,6 +18,9 @@ const stats = [
   { icon: Shield, value: `${siteConfig.stats.clientRetentionRate}%`, label: 'Client Retention' },
 ];
 
+// Social proof — technology partners we work with
+const socialProof = ['n8n', 'AWS', 'OpenAI', 'HubSpot', 'Vercel', 'Azure'];
+
 const capabilities = [
   { icon: Brain, label: 'AI & LLM' },
   { icon: Cpu, label: 'MLOps' },
@@ -167,6 +170,25 @@ export default function HeroSection() {
             </div>
           </AnimatedSection>
         </div>
+
+        {/* Social proof — technology partners */}
+        <AnimatedSection variant="fadeUp" delay={0.65} className="mt-12">
+          <div className="flex flex-col items-center gap-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#9CA3AF]">
+              Certified partners & platforms we build on
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              {socialProof.map((name) => (
+                <span
+                  key={name}
+                  className="text-lg font-bold text-[#0D3B2E]/30 hover:text-[#0D3B2E]/60 transition-colors cursor-default"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
 
         {/* Stats Bar */}
         <AnimatedSection variant="fadeUp" delay={0.7} className="mt-16 lg:mt-20">
