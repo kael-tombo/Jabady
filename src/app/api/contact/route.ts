@@ -130,7 +130,6 @@ export async function POST(request: NextRequest) {
       {
         success: true,
         message: "Thank you! We'll be in touch within 24 hours.",
-        id: lead.id,
       },
       { status: 200 }
     );
@@ -140,15 +139,5 @@ export async function POST(request: NextRequest) {
       { error: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
-  }
-}
-
-/** GET — health check, returns total lead count (for admin) */
-export async function GET() {
-  try {
-    const count = await db.lead.count();
-    return NextResponse.json({ ok: true, leads: count });
-  } catch {
-    return NextResponse.json({ ok: false }, { status: 500 });
   }
 }

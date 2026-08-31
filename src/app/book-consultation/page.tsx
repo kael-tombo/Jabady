@@ -280,7 +280,17 @@ export default function BookConsultationPage() {
           email: form.email,
           company: form.company,
           phone: form.phone,
-          message: `Consultation Request\n\nIndustry: ${form.industry || 'N/A'}\nTeam Size: ${form.teamSize}\nCurrent Tools: ${form.currentTools || 'N/A'}\nBiggest Challenge: ${form.biggestChallenge}\nAutomation Level: ${form.automationLevel}/5\nDesired Outcomes: ${form.desiredOutcomes.join(', ')}\nTimeline: ${form.timeline}\nBudget: ${form.budget}\nPreferred Date: ${form.preferredDate}\nPreferred Time: ${form.preferredTime}\nNotes: ${form.additionalNotes || 'N/A'}`,
+          message: form.additionalNotes || form.biggestChallenge || 'Consultation request',
+          // Send structured fields — API stores these in dedicated DB columns
+          industry: form.industry || undefined,
+          teamSize: form.teamSize || undefined,
+          budget_range: form.budget || undefined,
+          timeline: form.timeline || undefined,
+          automationLevel: form.automationLevel || undefined,
+          desiredOutcomes: form.desiredOutcomes.length > 0 ? form.desiredOutcomes : undefined,
+          preferredDate: form.preferredDate || undefined,
+          preferredTime: form.preferredTime || undefined,
+          source: 'book-consultation-wizard',
         }),
       });
       const data = await res.json();

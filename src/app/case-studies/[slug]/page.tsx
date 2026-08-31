@@ -52,7 +52,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     '@type': 'Article',
     headline: `${study.title} — Case Study`,
     description: study.result,
-    datePublished: '2025-01-01',
+    datePublished: '2025-06-15',
     author: { '@type': 'Organization', name: 'Jabady Consulting' },
     publisher: {
       '@type': 'Organization',

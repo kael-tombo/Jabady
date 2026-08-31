@@ -154,11 +154,11 @@
 
   /* ── Selection styling ── */
   ::selection {
-    background: rgba(6, 182, 212, 0.25);
+    background: rgba(245, 166, 35, 0.25);
     color: #0D3B2E;
   }
   ::-moz-selection {
-    background: rgba(6, 182, 212, 0.25);
+    background: rgba(245, 166, 35, 0.25);
     color: #0D3B2E;
   }
 
@@ -181,9 +181,6 @@
   }
   .animate-marquee, .animate-ping, .animate-float, .animate-pulse-glow {
     animation: none !important;
-  }
-  .jabady-cursor, .jabady-cursor-trail {
-    display: none !important;
   }
 }
 
@@ -221,51 +218,6 @@ textarea:focus-visible,
 a:focus-visible {
   outline: 2px solid #F5A623;
   outline-offset: 2px;
-}
-
-/* ==========================================
-   CUSTOM CURSOR SYSTEM (additive)
-   ========================================== */
-.jabady-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: #F5A623;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  mix-blend-mode: difference;
-  transform: translate(-50%, -50%);
-  transition: width 0.25s var(--ease-snap), height 0.25s var(--ease-snap), background 0.25s var(--ease-jabady);
-  will-change: transform;
-}
-.jabady-cursor--hover {
-  width: 40px;
-  height: 40px;
-  background: transparent;
-  border: 1.5px solid #F5A623;
-}
-.jabady-cursor-trail {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: #F5A623;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
-  opacity: 0.15;
-  transform: translate(-50%, -50%);
-  will-change: transform;
-  transition: opacity 0.5s ease;
-}
-@media (pointer: coarse) {
-  .jabady-cursor, .jabady-cursor-trail {
-    display: none !important;
-  }
 }
 
 /* ==========================================
@@ -332,7 +284,7 @@ a:focus-visible {
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 .animate-flow-dash { animation: flow-dash 3s linear infinite; stroke-dasharray: 200; }
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.1), transparent);
   background-size: 200% 100%;
   animation: shimmer 3s ease-in-out infinite;
 }
@@ -358,16 +310,16 @@ a:focus-visible {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(6, 182, 212, 0.3);
+  background: rgba(245, 166, 35, 0.3);
   border-radius: 3px;
   transition: background 0.3s var(--ease-jabady);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(6, 182, 212, 0.6);
+  background: rgba(245, 166, 35, 0.6);
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(6, 182, 212, 0.3) transparent;
+  scrollbar-color: rgba(245, 166, 35, 0.3) transparent;
 }
 
 /* ==========================================
@@ -375,14 +327,14 @@ a:focus-visible {
    ========================================== */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(245, 166, 35, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 166, 35, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 .grid-pattern-dense {
   background-image:
-    linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(245, 166, 35, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 166, 35, 0.06) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
@@ -394,13 +346,13 @@ a:focus-visible {
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(10, 10, 15, 0.08), 0 0 0 1px rgba(6, 182, 212, 0.12);
+  box-shadow: 0 20px 40px rgba(10, 10, 15, 0.08), 0 0 0 1px rgba(245, 166, 35, 0.12);
 }
 
 @media (hover: hover) {
   .card-magnetic:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(10, 10, 15, 0.06), 0 0 0 1px rgba(6, 182, 212, 0.1);
+    box-shadow: 0 12px 28px rgba(10, 10, 15, 0.06), 0 0 0 1px rgba(245, 166, 35, 0.1);
   }
 }
 @media (hover: none) {
@@ -413,7 +365,7 @@ a:focus-visible {
   will-change: transform;
 }
 .card-glow:hover {
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.18), 0 20px 40px rgba(10, 10, 15, 0.08);
+  box-shadow: 0 0 30px rgba(245, 166, 35, 0.18), 0 20px 40px rgba(10, 10, 15, 0.08);
 }
 
 /* ==========================================
@@ -453,7 +405,7 @@ a:focus-visible {
   background-clip: text;
 }
 .text-glow {
-  text-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+  text-shadow: 0 0 40px rgba(245, 166, 35, 0.3);
 }
 
 /* ==========================================
@@ -492,7 +444,7 @@ a:focus-visible {
 }
 .magnetic-field:focus {
   border-color: #F5A623;
-  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1), 0 0 20px rgba(6, 182, 212, 0.05);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1), 0 0 20px rgba(245, 166, 35, 0.05);
 }
 
 /* ==========================================
@@ -560,7 +512,7 @@ a:focus-visible {
   left: 5%;
   right: 5%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.25), rgba(6, 182, 212, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.15), rgba(245, 166, 35, 0.25), rgba(245, 166, 35, 0.15), transparent);
   pointer-events: none;
 }
 .section-3d-spacer {
@@ -572,7 +524,7 @@ a:focus-visible {
   background: rgba(10, 10, 15, 0.65);
   backdrop-filter: blur(12px) saturate(1.3);
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
-  border: 1px solid rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(245, 166, 35, 0.1);
   border-radius: 1rem;
   position: relative;
   overflow: hidden;
@@ -581,7 +533,7 @@ a:focus-visible {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, transparent 40%, rgba(139, 92, 246, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.05) 0%, transparent 40%, rgba(139, 92, 246, 0.03) 100%);
   pointer-events: none;
   border-radius: inherit;
 }
@@ -592,32 +544,32 @@ a:focus-visible {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.25), rgba(6, 182, 212, 0.4), rgba(6, 182, 212, 0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.25), rgba(245, 166, 35, 0.4), rgba(245, 166, 35, 0.25), transparent);
   pointer-events: none;
 }
 .glass-section-hero {
   background: rgba(10, 10, 15, 0.55);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  border: 1px solid rgba(6, 182, 212, 0.15);
+  border: 1px solid rgba(245, 166, 35, 0.15);
 }
 .glass-card {
   background: rgba(19, 19, 26, 0.5);
   backdrop-filter: blur(8px) saturate(1.2);
   -webkit-backdrop-filter: blur(8px) saturate(1.2);
-  border: 1px solid rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(245, 166, 35, 0.08);
   border-radius: 0.75rem;
   transition: border-color 0.4s var(--ease-jabady), box-shadow 0.4s var(--ease-jabady);
 }
 .glass-card:hover {
-  border-color: rgba(6, 182, 212, 0.2);
-  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(6, 182, 212, 0.05);
+  border-color: rgba(245, 166, 35, 0.2);
+  box-shadow: 0 8px 32px rgba(245, 166, 35, 0.1), inset 0 1px 0 rgba(245, 166, 35, 0.05);
 }
 .glass-nav {
   background: rgba(10, 10, 15, 0.75);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+  border-bottom: 1px solid rgba(245, 166, 35, 0.1);
 }
 @media (max-width: 768px) {
   .glass-section,
@@ -657,7 +609,7 @@ a:focus-visible {
   left: 10%;
   right: 10%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.5), transparent);
   border-radius: 1px;
   filter: blur(1px);
   pointer-events: none;
@@ -744,7 +696,7 @@ a:focus-visible {
 }
 .card-lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(10, 10, 15, 0.1), 0 0 0 1px rgba(6, 182, 212, 0.18);
+  box-shadow: 0 12px 24px -8px rgba(10, 10, 15, 0.1), 0 0 0 1px rgba(245, 166, 35, 0.18);
 }
 
 /* ==========================================
@@ -802,16 +754,16 @@ a:focus-visible {
   .glass-nav,
   .glass-section,
   .glass-card,
-  .jabady-cursor,
-  .jabady-cursor-trail,
   .skip-to-content,
   footer {
     display: none !important;
   }
+
   body {
     background: white !important;
     color: black !important;
   }
+
   a[href]::after {
     content: ' (' attr(href) ')';
     font-size: 0.85em;
@@ -826,7 +778,7 @@ a:focus-visible {
   background: linear-gradient(
     135deg,
     rgba(10, 10, 15, 0.02) 0%,
-    rgba(6, 182, 212, 0.05) 25%,
+    rgba(245, 166, 35, 0.05) 25%,
     rgba(10, 10, 15, 0.02) 50%,
     rgba(139, 92, 246, 0.04) 75%,
     rgba(10, 10, 15, 0.02) 100%
@@ -862,7 +814,7 @@ a:focus-visible {
   background: rgba(10, 10, 15, 0.7);
   backdrop-filter: blur(12px) saturate(1.3);
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
-  border: 1px solid rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(245, 166, 35, 0.12);
 }
 
 /* ==========================================

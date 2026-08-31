@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const csp = [
   "default-src 'self'",
   // Allow inline scripts/styles for Next.js hydration & inlined CSS
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cal.com https://calendly.com https://plausible.io",
+  "script-src 'self' 'unsafe-inline' https://cal.com https://calendly.com https://plausible.io",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
