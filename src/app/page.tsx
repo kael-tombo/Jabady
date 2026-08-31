@@ -1,5 +1,3 @@
-'use client';
-
 import Header from '@/components/jabady/Header';
 import HeroSection from '@/components/jabady/HeroSection';
 import TrustStrip from '@/components/jabady/TrustStrip';

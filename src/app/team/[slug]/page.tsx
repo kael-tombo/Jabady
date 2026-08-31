@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { teamMembers, blogPosts } from '@/data/content';
 import {
   ChevronRight, Linkedin, Award, BookOpen, Mic, ArrowRight,
@@ -85,9 +86,19 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
           <AnimatedSection>
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               {/* Avatar */}
-              <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-[#0D3B2E] to-[#1a5240] flex items-center justify-center text-white font-bold text-4xl flex-shrink-0">
-                {member.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
-              </div>
+              {member.avatar ? (
+                <Image
+                  src={member.avatar}
+                  alt={`${member.name} — ${member.role}`}
+                  width={128}
+                  height={128}
+                  className="w-32 h-32 rounded-2xl object-cover flex-shrink-0 ring-1 ring-[#0D3B2E]/10"
+                />
+              ) : (
+                <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-[#0D3B2E] to-[#1a5240] flex items-center justify-center text-white font-bold text-4xl flex-shrink-0">
+                  {member.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
+                </div>
+              )}
 
               <div className="flex-1 min-w-0">
                 <h1 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-2">

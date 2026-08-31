@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
+  // Allow next/image to serve our locally-authored SVG placeholders (team
+  // headshots, blog hero images, case-study cards). SVGs in /public are
+  // first-party assets authored in this repo, so the XSS risk that this
+  // flag guards against does not apply. CSP + sandbox below add defense
+  // in depth for any future user-supplied SVGs.
+  images: {
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  },
   async headers() {
     return [
       {

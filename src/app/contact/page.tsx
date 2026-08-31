@@ -30,6 +30,7 @@ import {
   Globe,
   Briefcase,
 } from 'lucide-react';
+import Turnstile from '@/components/jabady/Turnstile';
 
 // ── Form state type ──
 interface ContactForm {
@@ -91,6 +92,8 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  // Turnstile bot-protection token (empty if Turnstile is not configured)
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   // ── Validation ──
   const validate = (): boolean => {
@@ -118,7 +121,12 @@ export default function ContactPage() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          // Include the Turnstile token. If Turnstile is not configured,
+          // this is an empty string and the API skips verification.
+          turnstileToken: turnstileToken || undefined,
+        }),
       });
       const data = await res.json();
 
@@ -435,6 +443,10 @@ export default function ContactPage() {
                           {submitError}
                         </div>
                       )}
+
+                      {/* Cloudflare Turnstile — invisible bot protection.
+                          Renders nothing if NEXT_PUBLIC_TURNSTILE_SITE_KEY is unset. */}
+                      <Turnstile onVerify={setTurnstileToken} />
 
                       {/* Submit */}
                       <button

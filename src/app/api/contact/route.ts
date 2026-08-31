@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { rateLimit, getClientIP } from '@/lib/rate-limit';
 import { notifyNewLead } from '@/lib/email';
+import { verifyTurnstile } from '@/lib/turnstile';
 
 interface ContactPayload {
   name?: string;
@@ -21,6 +22,8 @@ interface ContactPayload {
   preferredDate?: string;
   preferredTime?: string;
   source?: string;
+  // Cloudflare Turnstile token — required only if a site key is configured.
+  turnstileToken?: string;
   // Honeypot — should remain empty
   website?: string;
 }
@@ -44,9 +47,31 @@ export async function POST(request: NextRequest) {
     const body = (await request.json()) as ContactPayload;
 
     // ── Honeypot field — silently succeed if filled (bot trap) ──
+    // Keep this check BEFORE Turnstile validation so genuine bots (which
+    // fill every field) never reach the heavier Turnstile verification path.
     if (body.website) {
       // Pretend success so bots do not retry
       return NextResponse.json({ success: true, message: 'Thank you!' }, { status: 200 });
+    }
+
+    // ── Cloudflare Turnstile verification ──
+    // If the public site key is configured (server checks via the matching
+    // secret key) we require a valid token. If Turnstile is not configured
+    // at all, verification is skipped and the form remains usable.
+    if (process.env.TURNSTILE_SECRET_KEY) {
+      if (!body.turnstileToken) {
+        return NextResponse.json(
+          { error: 'Bot verification token is missing. Please refresh the page and try again.' },
+          { status: 400 }
+        );
+      }
+      const ok = await verifyTurnstile(body.turnstileToken);
+      if (!ok) {
+        return NextResponse.json(
+          { error: 'Bot verification failed. Please refresh the page and try again.' },
+          { status: 400 }
+        );
+      }
     }
 
     const {
