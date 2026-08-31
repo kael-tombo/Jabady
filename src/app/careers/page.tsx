@@ -237,7 +237,7 @@ export default function CareersPage() {
                   <ul className="space-y-2 mb-8">
                     {job.requirements.map((r, i) => (
                       <li key={i} className="flex gap-2 text-sm text-[#5C6B64] leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#F5A623] flex-shrink-0 mt-0.5" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -263,7 +263,7 @@ export default function CareersPage() {
                       <ul className="space-y-2 mb-8">
                         {job.benefits.map((r, i) => (
                           <li key={i} className="flex gap-2 text-sm text-[#5C6B64] leading-relaxed">
-                            <Heart className="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5" />
+                            <Heart className="w-4 h-4 text-[#F5A623] flex-shrink-0 mt-0.5" />
                             <span>{r}</span>
                           </li>
                         ))}

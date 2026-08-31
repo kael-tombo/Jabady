@@ -97,7 +97,7 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
           {/* Challenge */}
           <div className="mb-4">
             <h4 className="text-sm font-semibold text-[#0D3B2E] mb-2 flex items-center gap-2">
-              <Target className="w-4 h-4 text-red-500" />
+              <Target className="w-4 h-4 text-[#F5A623]" />
               Challenge
             </h4>
             <p className="text-[#5C6B64] text-sm leading-relaxed line-clamp-3">{study.challenge}</p>
@@ -122,7 +122,7 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
 
                 <div className="mb-4">
                   <h4 className="text-sm font-semibold text-[#0D3B2E] mb-2 flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-emerald-500" />
+                    <TrendingUp className="w-4 h-4 text-[#F5A623]" />
                     Result
                   </h4>
                   <p className="text-[#5C6B64] text-sm leading-relaxed">{study.result}</p>

@@ -77,7 +77,7 @@ function SolutionCard({ solution }: { solution: typeof solutions[0] }) {
             <ul className="space-y-2">
               {solution.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2 text-sm text-[#5C6B64]">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#F5A623] mt-0.5 flex-shrink-0" />
                   <span>{feature}</span>
                 </li>
               ))}

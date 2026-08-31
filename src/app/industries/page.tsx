@@ -237,7 +237,7 @@ function IndustryDetailPanel({
           {industry.challenges && industry.challenges.length > 0 && (
             <div>
               <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#0D3B2E] mb-4">
-                <AlertTriangle className="w-4 h-4 text-amber-500" />
+                <AlertTriangle className="w-4 h-4 text-[#F5A623]" />
                 Key Challenges
               </h4>
               <ul className="space-y-3">
@@ -273,7 +273,7 @@ function IndustryDetailPanel({
                     transition={{ delay: i * 0.05 }}
                     className="flex items-start gap-2.5 text-sm text-[#5C6B64]"
                   >
-                    <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-[#F5A623] mt-0.5 flex-shrink-0" />
                     {solution}
                   </motion.li>
                 ))}
@@ -588,7 +588,7 @@ export default function IndustriesPage() {
                             {/* Challenges */}
                             {industry.challenges && industry.challenges.length > 0 && (
                               <div className="bg-[#F5A623]/5 rounded-xl p-5 border border-[#F5A623]/10">
-                                <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 mb-4">
+                                <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5A623] mb-4">
                                   <AlertTriangle className="w-3.5 h-3.5" />
                                   Challenges
                                 </h4>
@@ -608,8 +608,8 @@ export default function IndustriesPage() {
 
                             {/* Solutions */}
                             {industry.solutions && industry.solutions.length > 0 && (
-                              <div className="bg-emerald-50/40 rounded-xl p-5 border border-emerald-100/50">
-                                <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-4">
+                              <div className="bg-[#F5A623]/5 rounded-xl p-5 border border-[#F5A623]/10">
+                                <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5A623] mb-4">
                                   <CheckCircle className="w-3.5 h-3.5" />
                                   Solutions
                                 </h4>
@@ -619,7 +619,7 @@ export default function IndustriesPage() {
                                       key={i}
                                       className="flex items-start gap-2 text-sm text-[#5C6B64]"
                                     >
-                                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                                      <CheckCircle className="w-3.5 h-3.5 text-[#F5A623] mt-0.5 flex-shrink-0" />
                                       {solution}
                                     </li>
                                   ))}

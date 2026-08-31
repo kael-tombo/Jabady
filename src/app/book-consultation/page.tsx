@@ -342,8 +342,8 @@ export default function BookConsultationPage() {
                   transition={{ duration: 0.5 }}
                   className="max-w-2xl mx-auto text-center"
                 >
-                  <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-8">
-                    <CheckCircle2 className="w-10 h-10 text-green-600" />
+                  <div className="w-20 h-20 rounded-full bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-8">
+                    <CheckCircle2 className="w-10 h-10 text-[#F5A623]" />
                   </div>
 
                   <h2 className="text-3xl lg:text-4xl font-bold text-[#0D3B2E] mb-4">
@@ -1021,8 +1021,8 @@ export default function BookConsultationPage() {
                           {
                             icon: Shield,
                             label: '100% Free, No Obligation',
-                            color: 'text-green-600',
-                            bg: 'bg-green-50',
+                            color: 'text-[#F5A623]',
+                            bg: 'bg-[#F5A623]/10',
                           },
                           {
                             icon: Clock,
@@ -1033,8 +1033,8 @@ export default function BookConsultationPage() {
                           {
                             icon: MessageSquare,
                             label: 'Response Within 24 Hours',
-                            color: 'text-amber-600',
-                            bg: 'bg-amber-50',
+                            color: 'text-[#F5A623]',
+                            bg: 'bg-[#F5A623]/10',
                           },
                         ].map((badge) => {
                           const Icon = badge.icon;
