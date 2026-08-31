@@ -445,7 +445,7 @@ export default function CaseStudiesPage() {
         subtext="Join the growing list of businesses that transformed their operations with Jabady Consulting. Book a free consultation and discover how we can deliver measurable results for your organization."
         primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
         secondaryCta={{ label: 'Explore Solutions', href: '/solutions' }}
-        variant="dark"
+        variant="navy"
       />
 
       </main>

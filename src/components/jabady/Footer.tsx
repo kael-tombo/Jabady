@@ -9,11 +9,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#0D3B2E] relative overflow-hidden pb-20 sm:pb-6">
       {/* Top gradient line */}
-      <div className="h-px bg-gradient-to-r from-transparent via-[#F5A623]/40 to-transparent" />
-
-      {/* Background effects */}
-      <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.04) 0%, transparent 60%)' }} />
+      <div className="h-px bg-gradient-to-r from-transparent via-[#F5A623]/20 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 lg:gap-12">
@@ -138,7 +134,7 @@ export default function Footer() {
             <div className="mt-6">
               <Link
                 href="/book-consultation"
-                className="btn-ripple inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#F5A623] to-[#F5A623] text-white text-sm font-semibold rounded-lg hover:from-[#F5A623] hover:to-[#F5A623] transition-all duration-300 shadow-lg shadow-[#F5A623]/20"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F5A623] text-white text-sm font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300"
               >
                 Book Consultation
                 <ArrowUpRight className="w-3.5 h-3.5" />

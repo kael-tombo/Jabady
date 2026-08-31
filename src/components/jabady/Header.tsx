@@ -92,7 +92,7 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'glass-nav shadow-[0_1px_3px_rgba(0,0,0,0.05)]'
-            : 'bg-[#F8F6F1]/80 backdrop-blur-md border-b border-[#DDD8CE]/50'
+            : 'bg-white/95 backdrop-blur-sm border-b border-[#F8F6F1]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -156,7 +156,7 @@ export default function Header() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 8, scale: 0.98 }}
                             transition={{ duration: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
-                            className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-xl shadow-2xl shadow-black/10 border border-[#DDD8CE]/80 overflow-hidden"
+                            className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-xl shadow-2xl shadow-black/10 border border-[#F8F6F1] overflow-hidden"
                             onMouseEnter={() => openMegaMenu(link.label)}
                             onMouseLeave={() => closeMegaMenu()}
                           >
@@ -188,7 +188,7 @@ export default function Header() {
                               </div>
                             </div>
                             {/* Mega Menu Footer */}
-                            <div className="border-t border-[#DDD8CE] px-4 py-3 bg-[#F8F6F1]/50">
+                            <div className="border-t border-[#F8F6F1] px-4 py-3 bg-[#F8F6F1]/50">
                               <Link
                                 href={link.href}
                                 className="flex items-center gap-1.5 text-xs font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors group/footer"
@@ -219,7 +219,7 @@ export default function Header() {
               <Link
                 href="/book-consultation"
                 data-cursor="pointer"
-                className="btn-ripple group inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#F5A623] to-[#F5A623] text-white text-sm font-semibold rounded-lg hover:from-[#F5A623] hover:to-[#F5A623] transition-all duration-300 shadow-lg shadow-[#F5A623]/20 hover:shadow-[#F5A623]/40"
+                className="btn-ripple group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0D3B2E]/10"
               >
                 Book Consultation
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -264,7 +264,7 @@ export default function Header() {
               <SheetContent side="right" className="w-80 sm:w-96 bg-white p-0 overflow-y-auto">
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between gap-2.5 p-6 border-b border-[#DDD8CE]">
+                  <div className="flex items-center justify-between gap-2.5 p-6 border-b border-[#F8F6F1]">
                     <JabadyLogoFull />
                     <button
                       onClick={() => setMobileOpen(false)}
@@ -343,11 +343,11 @@ export default function Header() {
                       );
                     })}
                   </nav>
-                  <div className="p-6 border-t border-[#DDD8CE] space-y-3 bg-[#F8F6F1]/30">
+                  <div className="p-6 border-t border-[#F8F6F1] space-y-3 bg-[#F8F6F1]/30">
                     <Link
                       href="/book-consultation"
                       onClick={() => setMobileOpen(false)}
-                      className="btn-ripple flex items-center justify-center gap-2 w-full px-5 py-3 bg-gradient-to-r from-[#F5A623] to-[#F5A623] text-white font-semibold rounded-lg hover:from-[#F5A623] hover:to-[#F5A623] transition-all shadow-lg shadow-[#F5A623]/20"
+                      className="btn-ripple flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors"
                     >
                       Book Consultation
                       <ArrowRight className="w-4 h-4" />
