@@ -39,12 +39,10 @@ import {
   Home,
 } from 'lucide-react';
 
-// ── Step definitions ──
+// ── Step definitions — 2-step wizard (was 4) ──
 const STEPS = [
-  { id: 1, title: 'Business Info', desc: 'Tell us about yourself and your company' },
-  { id: 2, title: 'Current State', desc: 'Help us understand where you are today' },
-  { id: 3, title: 'Goals', desc: 'What outcomes are you looking for?' },
-  { id: 4, title: 'Schedule', desc: 'Pick a time for your consultation' },
+  { id: 1, title: 'About You', desc: 'Tell us about yourself and your company' },
+  { id: 2, title: 'Your Goals', desc: 'What outcomes are you looking for?' },
 ];
 
 // ── Dropdown options ──
@@ -211,10 +209,11 @@ export default function BookConsultationPage() {
     }
   };
 
-  // ── Step validation ──
+  // ── Step validation — 2-step wizard ──
   const validateStep = (step: number): boolean => {
     const newErrors: StepErrors = {};
 
+    // Step 0: About You — contact info + company basics
     if (step === 0) {
       if (!form.name.trim()) newErrors.name = 'Name is required';
       if (!form.email.trim()) {
@@ -223,25 +222,16 @@ export default function BookConsultationPage() {
         newErrors.email = 'Please enter a valid email';
       }
       if (!form.company.trim()) newErrors.company = 'Company is required';
-    }
-
-    if (step === 1) {
+      if (!form.industry) newErrors.industry = 'Please select your industry';
       if (!form.teamSize) newErrors.teamSize = 'Please select your team size';
-      if (!form.biggestChallenge.trim())
-        newErrors.biggestChallenge = 'Please describe your biggest challenge';
-      if (!form.automationLevel) newErrors.automationLevel = 'Please select an automation level';
     }
 
-    if (step === 2) {
+    // Step 1: Your Goals — outcomes + timeline + budget
+    if (step === 1) {
       if (form.desiredOutcomes.length === 0)
         newErrors.desiredOutcomes = 'Please select at least one outcome';
       if (!form.timeline) newErrors.timeline = 'Please select a timeline';
       if (!form.budget) newErrors.budget = 'Please select a budget range';
-    }
-
-    if (step === 3) {
-      if (!form.preferredDate.trim()) newErrors.preferredDate = 'Please enter a preferred date';
-      if (!form.preferredTime) newErrors.preferredTime = 'Please select a preferred time';
     }
 
     setErrors(newErrors);
@@ -505,7 +495,7 @@ export default function BookConsultationPage() {
                           exit="exit"
                           transition={{ duration: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
                         >
-                          {/* ────── STEP 1: Business Info ────── */}
+                          {/* ────── STEP 1: About You (merged old steps 0+1) ────── */}
                           {currentStep === 0 && (
                             <div className="space-y-6">
                               <div>
@@ -631,7 +621,7 @@ export default function BookConsultationPage() {
                             </div>
                           )}
 
-                          {/* ────── STEP 2: Current State ────── */}
+                          {/* ────── STEP 2: Your Goals (merged old steps 2+3) ────── */}
                           {currentStep === 1 && (
                             <div className="space-y-6">
                               <div>
@@ -750,14 +740,14 @@ export default function BookConsultationPage() {
                             </div>
                           )}
 
-                          {/* ────── STEP 3: Goals ────── */}
-                          {currentStep === 2 && (
+                          {/* ────── STEP 2: Your Goals ────── */}
+                          {currentStep === 1 && (
                             <div className="space-y-6">
                               <div>
-                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
-                                  {STEPS[2].title}
-                                </h2>
-                                <p className="text-[#5C6B64]">{STEPS[2].desc}</p>
+                                <h3 className="text-lg font-bold text-[#0D3B2E] mb-1">
+                                  Your Goals
+                                </h3>
+                                <p className="text-sm text-[#5C6B64]">What outcomes are you looking for?</p>
                               </div>
 
                               <div>
@@ -866,108 +856,6 @@ export default function BookConsultationPage() {
                                   )}
                                 </div>
                               </div>
-                            </div>
-                          )}
-
-                          {/* ────── STEP 4: Schedule ────── */}
-                          {currentStep === 3 && (
-                            <div className="space-y-6">
-                              <div>
-                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
-                                  {STEPS[3].title}
-                                </h2>
-                                <p className="text-[#5C6B64]">{STEPS[3].desc}</p>
-                              </div>
-
-                              <div className="grid sm:grid-cols-2 gap-6">
-                                <div>
-                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
-                                    Preferred Date <span className="text-red-500">*</span>
-                                  </label>
-                                  <div className="relative">
-                                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
-                                    <input
-                                      type="date"
-                                      value={form.preferredDate}
-                                      onChange={(e) =>
-                                        updateField('preferredDate', e.target.value)
-                                      }
-                                      min={new Date().toISOString().split('T')[0]}
-                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
-                                        errors.preferredDate
-                                          ? 'border-red-400'
-                                          : 'border-[#DDD8CE]'
-                                      }`}
-                                    />
-                                  </div>
-                                  {errors.preferredDate && (
-                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-                                      <AlertCircle className="w-3.5 h-3.5" />
-                                      {errors.preferredDate}
-                                    </p>
-                                  )}
-                                </div>
-
-                                <div>
-                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
-                                    Preferred Time <span className="text-red-500">*</span>
-                                  </label>
-                                  <div className="relative">
-                                    <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
-                                    <select
-                                      value={form.preferredTime}
-                                      onChange={(e) =>
-                                        updateField('preferredTime', e.target.value)
-                                      }
-                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
-                                        errors.preferredTime
-                                          ? 'border-red-400'
-                                          : 'border-[#DDD8CE]'
-                                      }`}
-                                    >
-                                      <option value="">Select time slot</option>
-                                      {timeOptions.map((t) => (
-                                        <option key={t} value={t}>
-                                          {t}
-                                        </option>
-                                      ))}
-                                    </select>
-                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
-                                  </div>
-                                  {errors.preferredTime && (
-                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-                                      <AlertCircle className="w-3.5 h-3.5" />
-                                      {errors.preferredTime}
-                                    </p>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div>
-                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
-                                  Additional Notes
-                                </label>
-                                <div className="relative">
-                                  <FileText className="absolute left-3 top-3 w-4 h-4 text-[#9CA3AF]" />
-                                  <textarea
-                                    rows={4}
-                                    value={form.additionalNotes}
-                                    onChange={(e) =>
-                                      updateField('additionalNotes', e.target.value)
-                                    }
-                                    placeholder="Anything else you'd like us to know before the session?"
-                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none"
-                                  />
-                                </div>
-                              </div>
-
-                              {/* Error banner */}
-                              {submitError && (
-                                <div className="flex items-center gap-2 p-4 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm">
-                                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                                  {submitError}
-                                </div>
-                              )}
                             </div>
                           )}
                         </motion.div>
