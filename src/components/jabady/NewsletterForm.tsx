@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { Mail, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 interface NewsletterFormProps {
@@ -41,15 +42,24 @@ export default function NewsletterForm({
       if (res.ok) {
         setStatus('success');
         setMessage(data.message || "You're subscribed!");
+        toast.success('Subscribed!', {
+          description: data.message || "Check your inbox for a welcome email.",
+        });
         setEmail('');
         setName('');
       } else {
         setStatus('error');
         setMessage(data.error || 'Something went wrong.');
+        toast.error('Subscription failed', {
+          description: data.error || 'Please try again.',
+        });
       }
     } catch {
       setStatus('error');
       setMessage('Network error. Please try again.');
+      toast.error('Network error', {
+        description: 'Please check your connection and try again.',
+      });
     }
   };
 
@@ -124,7 +134,7 @@ export default function NewsletterForm({
       <button
         type="submit"
         disabled={status === 'loading'}
-        className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 font-semibold rounded-xl transition-all duration-300 text-sm disabled:opacity-60 disabled:cursor-not-allowed ${
+        className={`btn-ripple w-full inline-flex items-center justify-center gap-2 px-4 py-3 font-semibold rounded-xl transition-all duration-300 text-sm disabled:opacity-60 disabled:cursor-not-allowed ${
           isDark
             ? 'bg-[#F5A623] text-white hover:bg-[#F5A623]/90'
             : 'bg-[#0D3B2E] text-white hover:bg-[#0D3B2E]/90'
@@ -161,3 +171,4 @@ export default function NewsletterForm({
     </form>
   );
 }
+

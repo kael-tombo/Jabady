@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Header from '@/components/jabady/Header';
 import HeroSection from '@/components/jabady/HeroSection';
 import TrustStrip from '@/components/jabady/TrustStrip';
@@ -26,6 +27,12 @@ import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSecti
 import { siteConfig, serviceCategories, solutions } from '@/data/content';
 import { ArrowRight, ArrowUpRight, Sparkles, Users, Zap, TrendingUp, Globe, Shield, Brain } from 'lucide-react';
 import Link from 'next/link';
+
+// 3D Cinematic Experience — only on homepage, lazy-loaded with SSR disabled
+const EnvironmentalSystem = dynamic(
+  () => import('@/components/jabady/EnvironmentalSystem'),
+  { ssr: false, loading: () => null }
+);
 
 function JsonLd() {
   const structuredData = {
@@ -259,6 +266,8 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
       <JsonLd />
+      {/* 3D Cinematic Experience — homepage only, lazy-loaded */}
+      <EnvironmentalSystem />
       <Header />
       <main id="main-content" className="flex-1 relative z-10" role="main">
         <div id="hero"><HeroSection /></div>

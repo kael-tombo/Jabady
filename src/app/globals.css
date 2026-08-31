@@ -104,11 +104,45 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    text-wrap: pretty;
+    /* Subtle anti-aliasing for crisper typography on brand colors */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Type Scale (Major Third, 1.250 ratio) ── */
+  h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.015em; }
+  h3 { font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; }
+  h4 { font-size: 1.25rem; line-height: 1.4; }
+  h5 { font-size: 1.125rem; line-height: 1.4; }
+  h6 { font-size: 1rem; line-height: 1.4; }
+
+  /* ── Vertical rhythm ── */
+  p { line-height: 1.65; }
+  p + p { margin-top: 1em; }
+
+  /* ── Selection styling ── */
+  ::selection {
+    background: rgba(245, 166, 35, 0.25);
+    color: #0D3B2E;
+  }
+  ::-moz-selection {
+    background: rgba(245, 166, 35, 0.25);
+    color: #0D3B2E;
+  }
+
+  /* ── Heading default colors ── */
+  h1, h2, h3, h4, h5, h6 {
+    color: #0D3B2E;
+    font-weight: 700;
   }
 }
 
@@ -149,26 +183,33 @@
   top: 0;
 }
 
-/* Focus visible styles */
+/* Focus visible styles — visible focus ring for keyboard users */
 :focus-visible {
   outline: 2px solid #F5A623;
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* ==========================================
-   JABADY CUSTOM CURSOR SYSTEM
-   ========================================== */
-@media (pointer: fine) {
-  body {
-    cursor: none;
-  }
-  a, button, [role="button"], input, textarea, select, label[for],
-  [data-cursor="pointer"], .cursor-pointer {
-    cursor: none;
-  }
+/* Mouse users: subtle focus ring only on keyboard navigation */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
+/* Better focus for inputs/buttons that already have a border */
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #F5A623;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   JABADY CUSTOM CURSOR SYSTEM (additive — native cursor stays visible)
+   The custom cursor is a decorative overlay on top of the native cursor.
+   The native OS cursor is always shown for accessibility & usability.
+   ========================================== */
 .jabady-cursor {
   position: fixed;
   top: 0;
@@ -212,9 +253,6 @@
 @media (pointer: coarse) {
   .jabady-cursor, .jabady-cursor-trail {
     display: none !important;
-  }
-  body, a, button, input, textarea, select {
-    cursor: auto !important;
   }
 }
 
@@ -688,4 +726,162 @@
   border-radius: 1px;
   filter: blur(1px);
   pointer-events: none;
+}
+
+/* ==========================================
+   SCROLL MARGIN — for sticky header anchor offset
+   ========================================== */
+:target,
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* ==========================================
+   LINE CLAMP UTILITIES
+   ========================================== */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================
+   SCROLLBAR HIDE UTILITY
+   ========================================== */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================
+   TEXT GRADIENT UTILITY VARIANTS
+   ========================================== */
+.text-gradient-navy-electric {
+  background: linear-gradient(135deg, #0D3B2E 0%, #F5A623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-electric-glow {
+  background: linear-gradient(135deg, #F5A623 0%, #FCD34D 50%, #F5A623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================
+   IMPROVED CARD HOVER — subtle lift + border glow
+   ========================================== */
+.card-lift {
+  transition:
+    transform 0.3s var(--ease-snap),
+    box-shadow 0.3s var(--ease-jabady),
+    border-color 0.3s var(--ease-jabady);
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(13, 59, 46, 0.1), 0 0 0 1px rgba(245, 166, 35, 0.15);
+}
+
+/* ==========================================
+   BUTTON RIPPLE EFFECT — subtle on click
+   ========================================== */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-ripple::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn-ripple:active::before {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+/* ==========================================
+   LINK UNDERLINE ANIMATION
+   ========================================== */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-snap);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+@media print {
+  .glass-nav,
+  .glass-section,
+  .glass-card,
+  .jabady-cursor,
+  .jabady-cursor-trail,
+  .skip-to-content,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: #555;
+  }
 }

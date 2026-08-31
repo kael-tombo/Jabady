@@ -4,10 +4,12 @@ import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import CustomCursor from "@/components/jabady/CustomCursor";
-import EnvironmentalSystem from "@/components/jabady/EnvironmentalSystem";
+import ScrollProgress from "@/components/jabady/ScrollProgress";
 import Analytics from "@/components/jabady/Analytics";
 import CookieBanner from "@/components/jabady/CookieConsent";
+import PageTransition from "@/components/jabady/PageTransition";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
+import { Toaster as SonnerToaster } from "sonner";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -117,9 +119,20 @@ export default function RootLayout({
         className={`${inter.variable} ${geistMono.variable} antialiased bg-background text-foreground font-sans`}
       >
         <CustomCursor />
-        <EnvironmentalSystem />
-        {children}
+        <ScrollProgress />
+        <PageTransition>{children}</PageTransition>
         <Toaster />
+        <SonnerToaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: '#0D3B2E',
+              color: 'white',
+              border: '1px solid rgba(245, 166, 35, 0.2)',
+              borderRadius: '0.75rem',
+            },
+          }}
+        />
         <CookieBanner />
         <Analytics />
         <VercelAnalytics />
