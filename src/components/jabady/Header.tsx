@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
-import { Menu, ArrowRight, Phone, ChevronDown, ChevronRight, X } from 'lucide-react';
+import { Menu, ArrowRight, Phone, ChevronDown, ChevronRight, X, Sparkles } from 'lucide-react';
 import { navLinks, siteConfig } from '@/data/content';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -156,59 +156,102 @@ export default function Header() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 8, scale: 0.98 }}
                             transition={{ duration: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
-                            className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 bg-white rounded-xl shadow-2xl shadow-black/10 border border-[#F8F6F1] overflow-hidden ${
+                            className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 bg-white rounded-2xl shadow-2xl shadow-black/15 border border-[#DDD8CE]/50 overflow-hidden ${
                               link.children!.length > 10
-                                ? 'w-[900px]'  // Large mega menu for Services (25 items)
+                                ? 'w-[960px]'  // Large mega menu for Services (25 items)
                                 : 'w-[640px]'  // Standard 2-col for Industries (10 items)
                             }`}
                             onMouseEnter={() => openMegaMenu(link.label)}
                             onMouseLeave={() => closeMegaMenu()}
                           >
-                            {/* Large mega menu: 3 columns with grouped categories */}
+                            {/* Large mega menu — Services (25 items) with grouped columns */}
                             {link.children!.length > 10 ? (
-                              <div className="p-3">
-                                <div className="grid grid-cols-3 gap-1">
-                                  {link.children!.map((child) => (
-                                    <Link
-                                      key={child.href}
-                                      href={child.href}
-                                      className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-200 group/item"
-                                    >
-                                      <div className="w-7 h-7 rounded-md bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
-                                        <span className="text-[#F5A623] text-[10px] font-bold">
-                                          {child.tag || child.icon?.[0] || ''}
-                                        </span>
-                                      </div>
-                                      <div className="min-w-0 flex-1">
-                                        <div className="text-[13px] font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors leading-tight">
-                                          {child.label}
-                                        </div>
-                                        {child.desc && (
-                                          <div className="text-[11px] text-[#5C6B64] mt-0.5 line-clamp-1 leading-relaxed">
-                                            {child.desc}
+                              (() => {
+                                const children = link.children!;
+                                // Group into 3 columns of ~8 items each
+                                const col1 = children.slice(0, 9);
+                                const col2 = children.slice(9, 18);
+                                const col3 = children.slice(18);
+                                const columns = [
+                                  { title: 'AI & Intelligence', items: col1 },
+                                  { title: 'Data & Engineering', items: col2 },
+                                  { title: 'Strategy & Enablement', items: col3 },
+                                ];
+                                return (
+                                  <div className="flex">
+                                    {/* Left: 3-column grouped grid */}
+                                    <div className="flex-1 p-4">
+                                      <div className="grid grid-cols-3 gap-3">
+                                        {columns.map((col, ci) => (
+                                          <div key={ci}>
+                                            <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#9CA3AF] px-2.5 mb-2 pb-2 border-b border-[#F8F6F1]">
+                                              {col.title}
+                                            </h4>
+                                            <div className="space-y-0.5">
+                                              {col.items.map((child) => (
+                                                <Link
+                                                  key={child.href}
+                                                  href={child.href}
+                                                  className="flex items-start gap-2 p-2 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-150 group/item"
+                                                >
+                                                  <div className="w-6 h-6 rounded bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
+                                                    <span className="text-[#F5A623] text-[9px] font-bold">
+                                                      {child.tag || child.icon?.[0] || ''}
+                                                    </span>
+                                                  </div>
+                                                  <div className="min-w-0 flex-1">
+                                                    <div className="text-[12px] font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors leading-tight">
+                                                      {child.label}
+                                                    </div>
+                                                  </div>
+                                                </Link>
+                                              ))}
+                                            </div>
                                           </div>
-                                        )}
+                                        ))}
                                       </div>
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
+                                    </div>
+
+                                    {/* Right: Featured sidebar */}
+                                    <div className="w-56 bg-[#0D3B2E] p-5 flex flex-col justify-between">
+                                      <div>
+                                        <div className="w-10 h-10 rounded-xl bg-[#F5A623]/15 flex items-center justify-center mb-4">
+                                          <Sparkles className="w-5 h-5 text-[#F5A623]" />
+                                        </div>
+                                        <h4 className="text-sm font-bold text-white mb-2">
+                                          Explore all 25 services
+                                        </h4>
+                                        <p className="text-xs text-white/50 leading-relaxed mb-4">
+                                          From AI strategy to MLOps — we cover the full spectrum of intelligent systems engineering.
+                                        </p>
+                                      </div>
+                                      <Link
+                                        href={link.href}
+                                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F5A623] text-white text-xs font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-colors"
+                                      >
+                                        View All Services
+                                        <ArrowRight className="w-3 h-3" />
+                                      </Link>
+                                    </div>
+                                  </div>
+                                );
+                              })()
                             ) : (
                               /* Standard 2-column mega menu for Industries */
-                              <div className="p-2">
-                                <div className="grid grid-cols-2 gap-0.5">
+                              <div className="p-3">
+                                <div className="grid grid-cols-2 gap-1">
                                   {link.children!.map((child) => (
                                     <Link
                                       key={child.href}
                                       href={child.href}
                                       className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-200 group/item"
                                     >
-                                      <div className="w-8 h-8 rounded-md bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
+                                      <div className="w-9 h-9 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
                                         <span className="text-[#F5A623] text-xs font-bold">
                                           {child.tag || child.icon?.[0] || ''}
                                         </span>
                                       </div>
-                                      <div className="min-w-0">
+                                      <div className="min-w-0 flex-1">
                                         <div className="text-sm font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors">
                                           {child.label}
                                         </div>
@@ -223,19 +266,21 @@ export default function Header() {
                                 </div>
                               </div>
                             )}
-                            {/* Mega Menu Footer */}
-                            <div className="border-t border-[#F8F6F1] px-4 py-3 bg-[#F8F6F1]/50 flex items-center justify-between">
-                              <span className="text-xs text-[#5C6B64]">
-                                {link.children!.length} categor{link.children!.length === 1 ? 'y' : 'ies'}
-                              </span>
-                              <Link
-                                href={link.href}
-                                className="flex items-center gap-1.5 text-xs font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors group/footer"
-                              >
-                                View all {link.label.toLowerCase()}
-                                <ArrowRight className="w-3 h-3 group-hover/footer:translate-x-0.5 transition-transform" />
-                              </Link>
-                            </div>
+                            {/* Mega Menu Footer — only for standard (Industries) menu */}
+                            {!(link.children!.length > 10) && (
+                              <div className="border-t border-[#F8F6F1] px-4 py-3 bg-[#F8F6F1]/50 flex items-center justify-between">
+                                <span className="text-xs text-[#5C6B64]">
+                                  {link.children!.length} categor{link.children!.length === 1 ? 'y' : 'ies'}
+                                </span>
+                                <Link
+                                  href={link.href}
+                                  className="flex items-center gap-1.5 text-xs font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors group/footer"
+                                >
+                                  View all {link.label.toLowerCase()}
+                                  <ArrowRight className="w-3 h-3 group-hover/footer:translate-x-0.5 transition-transform" />
+                                </Link>
+                              </div>
+                            )}
                           </motion.div>
                         )}
                       </AnimatePresence>
