@@ -49,9 +49,11 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
               <Icon className="w-6 h-6 text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-xl font-bold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300 mb-1">
-                {study.title}
-              </h3>
+              <Link href={`/case-studies/${study.id}`} className="block">
+                <h3 className="text-xl font-bold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300 mb-1">
+                  {study.title}
+                </h3>
+              </Link>
               <div className="flex flex-wrap items-center gap-3 text-sm text-[#5C6B64]">
                 {study.industry && (
                   <span className="flex items-center gap-1">
@@ -97,7 +99,7 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
               <Target className="w-4 h-4 text-red-500" />
               Challenge
             </h4>
-            <p className="text-[#5C6B64] text-sm leading-relaxed">{study.challenge}</p>
+            <p className="text-[#5C6B64] text-sm leading-relaxed line-clamp-3">{study.challenge}</p>
           </div>
 
           {/* Solution & Result (expandable) */}
@@ -158,23 +160,32 @@ function CaseStudyCard({ study }: { study: typeof caseStudies[0] }) {
             ))}
           </div>
 
-          {/* Read More toggle */}
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors"
-          >
-            {expanded ? (
-              <>
-                Show Less
-                <ChevronUp className="w-4 h-4" />
-              </>
-            ) : (
-              <>
-                Read More
-                <ChevronDown className="w-4 h-4" />
-              </>
-            )}
-          </button>
+          {/* Actions */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5C6B64] hover:text-[#0D3B2E] transition-colors"
+            >
+              {expanded ? (
+                <>
+                  Show Less
+                  <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  Quick View
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </button>
+            <Link
+              href={`/case-studies/${study.id}`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors ml-auto group/link"
+            >
+              Read Full Story
+              <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
         </div>
       </motion.div>
     </StaggerItem>
