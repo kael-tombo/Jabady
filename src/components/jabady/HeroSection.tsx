@@ -5,6 +5,7 @@ import {
   ArrowRight, Check, Sparkles, Zap, TrendingUp, Shield, Brain, Cpu,
 } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
+import LeadMagnet from './LeadMagnet';
 import { siteConfig } from '@/data/content';
 import Link from 'next/link';
 
@@ -141,6 +142,13 @@ export default function HeroSection() {
                   <span className="font-medium">{badge}</span>
                 </div>
               ))}
+            </div>
+          </AnimatedSection>
+
+          {/* Lead Magnet — free guide capture */}
+          <AnimatedSection variant="fadeUp" delay={0.55}>
+            <div className="flex justify-center mb-8">
+              <LeadMagnet />
             </div>
           </AnimatedSection>
 
