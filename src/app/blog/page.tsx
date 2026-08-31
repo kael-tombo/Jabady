@@ -33,6 +33,7 @@ import {
   StaggerItem,
   SectionLabel,
 } from '@/components/jabady/AnimatedSection';
+import NewsletterForm from '@/components/jabady/NewsletterForm';
 import { blogPosts } from '@/data/content';
 
 /* ------------------------------------------------------------------ */
@@ -167,17 +168,6 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
 /* ------------------------------------------------------------------ */
 
 function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string | null; onCategoryClick: (cat: string | null) => void }) {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail('');
-    }
-  };
-
   // Count posts per category
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -264,7 +254,7 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
         </div>
       </div>
 
-      {/* Subscribe CTA */}
+      {/* Subscribe CTA — now wired to real API */}
       <div className="bg-[#0D3B2E] rounded-2xl p-6 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-20" />
         <div className="absolute top-0 right-0 w-32 h-32 bg-[#F5A623]/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
@@ -276,31 +266,7 @@ function Sidebar({ activeCategory, onCategoryClick }: { activeCategory: string |
           <p className="text-white/50 text-sm leading-relaxed mb-4">
             Get the latest insights on AI, automation, and digital transformation delivered to your inbox every week.
           </p>
-
-          {subscribed ? (
-            <div className="flex items-center gap-2 text-emerald-400 text-sm font-semibold">
-              <Sparkles className="w-4 h-4" />
-              You&apos;re subscribed!
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} className="space-y-3">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
-                required
-                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all duration-300 text-sm"
-              />
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#F5A623] text-white font-semibold rounded-xl hover:bg-[#F5A623]/90 transition-all duration-300 text-sm"
-              >
-                Subscribe
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-          )}
+          <NewsletterForm source="blog-sidebar" variant="dark" />
         </div>
       </div>
 

@@ -39,6 +39,7 @@ interface AnimatedSectionProps {
   duration?: number;
   className?: string;
   once?: boolean;
+  id?: string;
 }
 
 export function AnimatedSection({
@@ -48,6 +49,7 @@ export function AnimatedSection({
   duration = 0.6,
   className = '',
   once = true,
+  id,
 }: AnimatedSectionProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, margin: '-80px' });
@@ -55,6 +57,7 @@ export function AnimatedSection({
   return (
     <motion.div
       ref={ref}
+      id={id}
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
       variants={variants[variant]}

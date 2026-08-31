@@ -185,11 +185,19 @@ export interface FAQ {
 // --- Team ---
 export interface TeamMember {
   name: string;
+  slug: string;
   role: string;
   bio: string;
+  longBio?: string[];
   specialties: string[];
   avatar?: string;
   linkedin?: string;
+  twitter?: string;
+  github?: string;
+  website?: string;
+  expertise?: string[];
+  certifications?: string[];
+  speakingEngagements?: { event: string; year: string; topic: string }[];
 }
 
 // --- Blog ---
@@ -199,10 +207,66 @@ export interface BlogPost {
   excerpt: string;
   category: string;
   author: string;
+  authorSlug?: string;
   date: string;
   readTime: string;
   image?: string;
   tags: string[];
+  body?: BlogPostSection[];
+  featured?: boolean;
+}
+
+export interface BlogPostSection {
+  type: 'heading' | 'paragraph' | 'list' | 'quote' | 'callout';
+  text?: string;
+  items?: string[];
+  variant?: 'info' | 'warning' | 'success';
+}
+
+// --- Authors (for filterable blog) ---
+export interface BlogAuthor {
+  name: string;
+  slug: string;
+  role: string;
+  bio: string;
+  avatar?: string;
+  linkedin?: string;
+}
+
+// --- Case Study Detail (extends CaseStudy with long-form content) ---
+export type CaseStudyDetail = Partial<CaseStudy> & {
+  overview?: string;
+  objectives?: string[];
+  approach?: string[];
+  resultsBreakdown?: { metric: string; value: string; label: string }[];
+  testimonial?: { quote: string; name: string; title: string };
+  timeline?: { phase: string; duration: string; description: string }[];
+  techStack?: string[];
+  gallery?: { caption: string; gradient: string }[];
+};
+
+// --- Partners / Technology ---
+export interface Partner {
+  name: string;
+  category: 'automation' | 'cloud' | 'ai' | 'crm' | 'data' | 'dev';
+  description: string;
+  website: string;
+  certified?: boolean;
+}
+
+// --- Careers ---
+export interface JobOpening {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  type: 'full-time' | 'part-time' | 'contract';
+  remote: boolean;
+  description: string;
+  responsibilities: string[];
+  requirements: string[];
+  niceToHave?: string[];
+  benefits?: string[];
 }
 
 // --- Resources ---

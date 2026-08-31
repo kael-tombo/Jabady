@@ -94,7 +94,7 @@ export default function Footer() {
                 { label: 'Case Studies', href: '/case-studies' },
                 { label: 'Blog', href: '/blog' },
                 { label: 'Resources', href: '/resources' },
-                { label: 'Careers', href: '/about#careers' },
+                { label: 'Careers', href: '/careers' },
                 { label: 'Contact', href: '/contact' },
               ].map((link) => (
                 <li key={link.href}>

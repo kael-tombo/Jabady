@@ -5,6 +5,7 @@ import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
 import Breadcrumbs from '@/components/jabady/Breadcrumbs';
+import CalendlyEmbed from '@/components/jabady/CalendlyEmbed';
 import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSection';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
@@ -378,22 +379,25 @@ export default function BookConsultationPage() {
                     ))}
                   </div>
 
-                  {/* Calendar placeholder */}
+                  {/* Calendar placeholder — replaced with live Calendly embed if configured */}
                   <div className="rounded-2xl border border-gray-100 bg-[#F8F6F1] p-8 mb-8">
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center mb-6">
                       <Calendar className="w-10 h-10 text-[#F5A623] mb-3" />
                       <h4 className="text-lg font-bold text-[#0D3B2E] mb-1">
-                        Calendar Invitation
+                        Pick a time that works for you
                       </h4>
-                      <p className="text-sm text-[#5C6B64] mb-4 max-w-sm">
-                        You&apos;ll receive a calendar invite at <strong>{form.email}</strong> once
-                        we confirm your session.
+                      <p className="text-sm text-[#5C6B64] mb-2 max-w-sm text-center">
+                        Self-serve booking below, or wait for our team to email you at{' '}
+                        <strong>{form.email}</strong> within 24 hours.
                       </p>
-                      <div className="flex items-center gap-2 text-sm text-[#5C6B64]">
-                        <Clock className="w-4 h-4" />
-                        <span>30-minute video call</span>
-                      </div>
                     </div>
+                    <CalendlyEmbed
+                      url={process.env.NEXT_PUBLIC_CALENDLY_URL || ''}
+                      name={form.name}
+                      email={form.email}
+                      notes={`Industry: ${form.industry || 'N/A'} | Team: ${form.teamSize || 'N/A'} | Budget: ${form.budget || 'N/A'} | Timeline: ${form.timeline || 'N/A'}`}
+                      height={560}
+                    />
                   </div>
 
                   <Link

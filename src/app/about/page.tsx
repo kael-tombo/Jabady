@@ -1,10 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
 import Breadcrumbs from '@/components/jabady/Breadcrumbs';
 import ConversionCTA from '@/components/jabady/ConversionCTA';
+import PartnersSection from '@/components/jabady/PartnersSection';
 import {
   AnimatedSection,
   StaggerContainer,
@@ -32,6 +34,7 @@ import {
   TrendingUp,
   Globe2,
   BarChart3,
+  ArrowRight,
 } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
@@ -573,7 +576,10 @@ export default function AboutPage() {
             <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {teamMembers.map((member) => (
                 <StaggerItem key={member.name}>
-                  <div className="bg-[#F8F6F1] rounded-2xl p-6 lg:p-8 h-full card-hover gradient-border group">
+                  <Link
+                    href={`/team/${member.slug}`}
+                    className="block bg-[#F8F6F1] rounded-2xl p-6 lg:p-8 h-full card-hover gradient-border group"
+                  >
                     {/* Avatar placeholder */}
                     <div className="flex items-start gap-4 mb-5">
                       <div className="w-16 h-16 rounded-xl bg-[#0D3B2E] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623] transition-colors duration-300">
@@ -607,18 +613,12 @@ export default function AboutPage() {
                       ))}
                     </div>
 
-                    {/* LinkedIn */}
-                    {member.linkedin && (
-                      <a
-                        href={member.linkedin}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C6B64] hover:text-[#F5A623] transition-colors"
-                        aria-label={`${member.name} on LinkedIn`}
-                      >
-                        <Linkedin className="w-3.5 h-3.5" />
-                        LinkedIn
-                      </a>
-                    )}
-                  </div>
+                    {/* View profile */}
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5A623]">
+                      View profile
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                  </Link>
                 </StaggerItem>
               ))}
             </StaggerContainer>
@@ -659,6 +659,11 @@ export default function AboutPage() {
             </StaggerContainer>
           </div>
         </section>
+
+        {/* ══════════════════════════════════════════════════════════════
+            PARTNERS & TECHNOLOGY
+            ══════════════════════════════════════════════════════════════ */}
+        <PartnersSection />
 
         {/* ══════════════════════════════════════════════════════════════
             CTA

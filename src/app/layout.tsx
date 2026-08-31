@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import CustomCursor from "@/components/jabady/CustomCursor";
 import EnvironmentalSystem from "@/components/jabady/EnvironmentalSystem";
+import Analytics from "@/components/jabady/Analytics";
+import CookieBanner from "@/components/jabady/CookieConsent";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -51,8 +54,13 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: "/logo.svg",
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: "Jabady Consulting — AI, Automation & Digital Transformation",
     description:
@@ -60,12 +68,21 @@ export const metadata: Metadata = {
     siteName: "Jabady Consulting",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Jabady Consulting — AI, Automation & Digital Transformation",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Jabady Consulting — AI, Automation & Digital Transformation",
     description:
       "Build intelligent systems that automate your business. AI, automation, and digital transformation consulting.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -78,6 +95,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D3B2E" },
+  ],
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -94,6 +120,9 @@ export default function RootLayout({
         <EnvironmentalSystem />
         {children}
         <Toaster />
+        <CookieBanner />
+        <Analytics />
+        <VercelAnalytics />
       </body>
     </html>
   );
