@@ -18,7 +18,7 @@ const industries = [
 export default function IndustriesServed() {
   return (
     <section id="industries" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-x-1/2 translate-y-1/2" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.03) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-x-1/2 translate-y-1/2" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -37,7 +37,7 @@ export default function IndustriesServed() {
             return (
               <StaggerItem key={i}>
                 <Link href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-[#DDD8CE] bg-white card-hover h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F5A623]/10 to-[#F5A623]/10 flex items-center justify-center mb-4 group-hover:from-[#F5A623]/20 group-hover:to-[#F5A623]/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
+                  <div className="w-14 h-14 rounded-2xl bg-[#F5A623]/[0.08] flex items-center justify-center mb-4 group-hover:bg-[#F5A623]/15 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
                     <Icon className="w-6 h-6 text-[#F5A623] transition-colors duration-300" />
                   </div>
                   <h3 className="font-semibold text-[#1A2E26] mb-1.5">{item.label}</h3>

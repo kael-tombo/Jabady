@@ -66,10 +66,10 @@ export default function ProcessSection() {
                   <div className="group relative text-center">
                     {/* Step number circle */}
                     <div className="relative mx-auto mb-6">
-                      <div className="w-[84px] h-[84px] rounded-2xl bg-gradient-to-br from-[#F5A623]/10 to-[#F5A623]/10 border-2 border-[#F5A623]/20 group-hover:border-[#F5A623]/40 group-hover:from-[#F5A623]/20 group-hover:to-[#F5A623]/20 flex items-center justify-center mx-auto transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/15">
+                      <div className="w-[84px] h-[84px] rounded-2xl bg-[#F5A623]/[0.08] border-2 border-[#F5A623]/20 group-hover:border-[#F5A623]/40 group-hover:bg-[#F5A623]/15 flex items-center justify-center mx-auto transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/15">
                         <Icon className="w-7 h-7 text-[#F5A623] transition-colors duration-300" />
                       </div>
-                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-gradient-to-br from-[#F5A623] to-[#F5A623] text-white text-xs font-bold flex items-center justify-center shadow-sm">
+                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#0D3B2E] text-[#F5A623] text-xs font-bold flex items-center justify-center shadow-sm">
                         {item.step}
                       </span>
                     </div>
