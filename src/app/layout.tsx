@@ -120,7 +120,7 @@ export default function RootLayout({
             style: {
               background: '#0A0A0F',
               color: 'white',
-              border: '1px solid rgba(245, 166, 35, 0.2)',
+              border: '1px solid rgba(6, 182, 212, 0.2)',
               borderRadius: '0.75rem',
             },
           }}

@@ -92,7 +92,7 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'glass-nav shadow-[0_1px_3px_rgba(0,0,0,0.05)]'
-            : 'bg-white/95 backdrop-blur-sm'
+            : 'bg-[#FAFAFA]/80 backdrop-blur-md border-b border-[#E4E4E7]/50'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -219,7 +219,7 @@ export default function Header() {
               <Link
                 href="/book-consultation"
                 data-cursor="pointer"
-                className="btn-ripple group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A0A0F] text-white text-sm font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0A0A0F]/10"
+                className="btn-ripple group inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#06B6D4] to-[#8B5CF6] text-white text-sm font-semibold rounded-lg hover:from-[#22D3EE] hover:to-[#A78BFA] transition-all duration-300 shadow-lg shadow-[#06B6D4]/20 hover:shadow-[#06B6D4]/40"
               >
                 Book Consultation
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -347,7 +347,7 @@ export default function Header() {
                     <Link
                       href="/book-consultation"
                       onClick={() => setMobileOpen(false)}
-                      className="btn-ripple flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-colors"
+                      className="btn-ripple flex items-center justify-center gap-2 w-full px-5 py-3 bg-gradient-to-r from-[#06B6D4] to-[#8B5CF6] text-white font-semibold rounded-lg hover:from-[#22D3EE] hover:to-[#A78BFA] transition-all shadow-lg shadow-[#06B6D4]/20"
                     >
                       Book Consultation
                       <ArrowRight className="w-4 h-4" />

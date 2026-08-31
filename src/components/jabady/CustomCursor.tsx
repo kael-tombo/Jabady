@@ -53,7 +53,7 @@ export default function CustomCursor() {
       width: '32px', height: '32px', position: 'fixed', top: '0', left: '0',
       borderRadius: '50%', pointerEvents: 'none', zIndex: '99998',
       willChange: 'transform',
-      border: '1.5px solid rgba(245, 166, 35, 0.4)',
+      border: '1.5px solid rgba(6, 182, 212, 0.4)',
       transition: 'width 0.3s cubic-bezier(0.22, 0.68, 0, 1.0), height 0.3s cubic-bezier(0.22, 0.68, 0, 1.0), border-color 0.3s ease, box-shadow 0.3s ease',
     });
     ring.setAttribute('aria-hidden', 'true');
@@ -66,7 +66,7 @@ export default function CustomCursor() {
       width: '6px', height: '6px', position: 'fixed', top: '0', left: '0',
       borderRadius: '50%', background: '#06B6D4', pointerEvents: 'none',
       zIndex: '99999', willChange: 'transform',
-      boxShadow: '0 0 8px rgba(245, 166, 35, 0.6)',
+      boxShadow: '0 0 8px rgba(6, 182, 212, 0.6)',
       transition: 'width 0.25s cubic-bezier(0.22, 0.68, 0, 1.0), height 0.25s cubic-bezier(0.22, 0.68, 0, 1.0), background 0.25s ease, box-shadow 0.25s ease',
     });
     cursor.className = 'jabady-cursor';
@@ -91,25 +91,25 @@ export default function CustomCursor() {
         // Expand ring
         ring.style.width = '48px';
         ring.style.height = '48px';
-        ring.style.borderColor = 'rgba(245, 166, 35, 0.8)';
-        ring.style.boxShadow = '0 0 16px rgba(245, 166, 35, 0.3)';
+        ring.style.borderColor = 'rgba(6, 182, 212, 0.8)';
+        ring.style.boxShadow = '0 0 16px rgba(6, 182, 212, 0.3)';
         // Shrink center dot to a small point
         cursor.style.width = '3px';
         cursor.style.height = '3px';
-        cursor.style.background = 'rgba(245, 166, 35, 0.9)';
-        cursor.style.boxShadow = '0 0 12px rgba(245, 166, 35, 0.8)';
+        cursor.style.background = 'rgba(6, 182, 212, 0.9)';
+        cursor.style.boxShadow = '0 0 12px rgba(6, 182, 212, 0.8)';
       } else if (!isClickable && isHovering.current) {
         isHovering.current = false;
         // Collapse ring back
         ring.style.width = '32px';
         ring.style.height = '32px';
-        ring.style.borderColor = 'rgba(245, 166, 35, 0.4)';
+        ring.style.borderColor = 'rgba(6, 182, 212, 0.4)';
         ring.style.boxShadow = 'none';
         // Restore center dot
         cursor.style.width = '6px';
         cursor.style.height = '6px';
         cursor.style.background = '#06B6D4';
-        cursor.style.boxShadow = '0 0 8px rgba(245, 166, 35, 0.6)';
+        cursor.style.boxShadow = '0 0 8px rgba(6, 182, 212, 0.6)';
       }
     };
 
