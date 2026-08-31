@@ -287,6 +287,19 @@ export default function BookConsultationPage() {
 
       if (res.ok) {
         setSubmitted(true);
+        // Save to localStorage for progressive profiling on contact form
+        try {
+          localStorage.setItem('jabady:wizard-data', JSON.stringify({
+            name: form.name,
+            email: form.email,
+            company: form.company,
+            phone: form.phone,
+            industry: form.industry,
+            budget: form.budget,
+          }));
+        } catch {
+          // localStorage may be unavailable
+        }
         toast.success('Consultation booked!', {
           description: "We'll confirm your session within 24 hours.",
         });

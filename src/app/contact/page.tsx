@@ -62,14 +62,29 @@ const contactFaqs = faqs.filter(
 ).slice(0, 4);
 
 export default function ContactPage() {
-  const [form, setForm] = useState<ContactForm>({
-    name: '',
-    email: '',
-    company: '',
-    phone: '',
-    service_interest: '',
-    budget_range: '',
-    message: '',
+  // Pre-fill from localStorage if user already filled the consultation wizard
+  const [form, setForm] = useState<ContactForm>(() => {
+    if (typeof window === 'undefined') {
+      return { name: '', email: '', company: '', phone: '', service_interest: '', budget_range: '', message: '' };
+    }
+    try {
+      const stored = localStorage.getItem('jabady:wizard-data');
+      if (stored) {
+        const data = JSON.parse(stored);
+        return {
+          name: data.name || '',
+          email: data.email || '',
+          company: data.company || '',
+          phone: data.phone || '',
+          service_interest: data.industry || '',
+          budget_range: data.budget || '',
+          message: '',
+        };
+      }
+    } catch {
+      // localStorage may be unavailable
+    }
+    return { name: '', email: '', company: '', phone: '', service_interest: '', budget_range: '', message: '' };
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
