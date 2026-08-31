@@ -110,7 +110,7 @@ export default function ROICalculator() {
                     step="5"
                     value={inputs.employees}
                     onChange={(e) => setInputs({ ...inputs, employees: Number(e.target.value) })}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
+                    className="w-full h-2 bg-[#E4E4E7] rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
                   />
                   <div className="flex justify-between text-xs text-[#71717A] mt-1">
                     <span>5</span><span>500</span>
@@ -131,7 +131,7 @@ export default function ROICalculator() {
                     step="5000"
                     value={inputs.avgSalary}
                     onChange={(e) => setInputs({ ...inputs, avgSalary: Number(e.target.value) })}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
+                    className="w-full h-2 bg-[#E4E4E7] rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
                   />
                   <div className="flex justify-between text-xs text-[#71717A] mt-1">
                     <span>$20K</span><span>$200K</span>
@@ -152,7 +152,7 @@ export default function ROICalculator() {
                     step="1"
                     value={inputs.manualHoursPerWeek}
                     onChange={(e) => setInputs({ ...inputs, manualHoursPerWeek: Number(e.target.value) })}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
+                    className="w-full h-2 bg-[#E4E4E7] rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
                   />
                   <div className="flex justify-between text-xs text-[#71717A] mt-1">
                     <span>2 hrs</span><span>40 hrs</span>
@@ -173,7 +173,7 @@ export default function ROICalculator() {
                     step="500"
                     value={inputs.currentToolCosts}
                     onChange={(e) => setInputs({ ...inputs, currentToolCosts: Number(e.target.value) })}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
+                    className="w-full h-2 bg-[#E4E4E7] rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
                   />
                   <div className="flex justify-between text-xs text-[#71717A] mt-1">
                     <span>$0</span><span>$20K</span>
@@ -194,7 +194,7 @@ export default function ROICalculator() {
                     step="1"
                     value={inputs.errorRatePercent}
                     onChange={(e) => setInputs({ ...inputs, errorRatePercent: Number(e.target.value) })}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
+                    className="w-full h-2 bg-[#E4E4E7] rounded-lg appearance-none cursor-pointer accent-[#06B6D4]"
                   />
                   <div className="flex justify-between text-xs text-[#71717A] mt-1">
                     <span>1%</span><span>30%</span>
@@ -212,7 +212,7 @@ export default function ROICalculator() {
                 </button>
                 <button
                   onClick={handleReset}
-                  className="px-4 py-3 border border-gray-200 rounded-lg text-[#71717A] hover:bg-white transition-colors"
+                  className="px-4 py-3 border border-[#E4E4E7] rounded-lg text-[#71717A] hover:bg-white transition-colors"
                   aria-label="Reset calculator"
                 >
                   <RotateCcw className="w-4 h-4" />

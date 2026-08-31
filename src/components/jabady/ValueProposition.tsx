@@ -35,7 +35,7 @@ export default function ValueProposition() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative flex flex-col items-center text-center p-7 rounded-2xl bg-white border border-gray-100/80 card-hover h-full">
+                <div className="group relative flex flex-col items-center text-center p-7 rounded-2xl bg-white border border-[#E4E4E7]/80 card-hover h-full">
                   <div className="w-14 h-14 rounded-2xl bg-[#0A0A0F] flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10 transition-all duration-300">
                     <Icon className="w-6 h-6 text-[#06B6D4]" />
                   </div>

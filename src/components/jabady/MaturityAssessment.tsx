@@ -79,10 +79,10 @@ function calculateMaturity(answers: Record<string, number>): MaturityResult {
 }
 
 const levelColors: Record<string, { bg: string; text: string; border: string }> = {
-  'Digital Starter': { bg: 'bg-red-50', text: 'text-red-600', border: 'border-red-200' },
-  'Digital Explorer': { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-200' },
-  'Digital Accelerator': { bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-200' },
-  'Digital Leader': { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-200' },
+  'Digital Starter': { bg: 'bg-[#06B6D4]/10', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/20' },
+  'Digital Explorer': { bg: 'bg-[#8B5CF6]/10', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/20' },
+  'Digital Accelerator': { bg: 'bg-[#06B6D4]/15', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/25' },
+  'Digital Leader': { bg: 'bg-[#8B5CF6]/15', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/25' },
 };
 
 export default function MaturityAssessment() {
@@ -128,9 +128,9 @@ export default function MaturityAssessment() {
         </AnimatedSection>
 
         <AnimatedSection variant="fadeUp" delay={0.1}>
-          <div className="bg-white rounded-2xl shadow-lg shadow-black/5 border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-lg shadow-black/5 border border-[#E4E4E7] overflow-hidden">
             {/* Progress Bar */}
-            <div className="h-1.5 bg-gray-100">
+            <div className="h-1.5 bg-[#F4F4F5]">
               <div
                 className="h-full bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4] transition-all duration-500 ease-out"
                 style={{ width: `${progress}%` }}
@@ -152,7 +152,7 @@ export default function MaturityAssessment() {
                       <span className="text-xl text-[#71717A]">/ {result.maxScore}</span>
                     </div>
                     {/* Score Bar */}
-                    <div className="max-w-sm mx-auto h-3 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="max-w-sm mx-auto h-3 bg-[#F4F4F5] rounded-full overflow-hidden">
                       <div
                         className="h-full bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4] rounded-full transition-all duration-1000"
                         style={{ width: `${(result.score / result.maxScore) * 100}%` }}
@@ -191,7 +191,7 @@ export default function MaturityAssessment() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-100">
+                  <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#E4E4E7]">
                     <Link
                       href="/book-consultation"
                       className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300"
@@ -201,7 +201,7 @@ export default function MaturityAssessment() {
                     </Link>
                     <button
                       onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-gray-200 text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#E4E4E7] text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
                     >
                       <RotateCcw className="w-4 h-4" />
                       Retake Assessment
@@ -234,7 +234,7 @@ export default function MaturityAssessment() {
                           className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${
                             isSelected
                               ? 'border-[#06B6D4] bg-[#06B6D4]/5'
-                              : 'border-gray-100 hover:border-[#06B6D4]/30 hover:bg-[#FAFAFA]'
+                              : 'border-[#E4E4E7] hover:border-[#06B6D4]/30 hover:bg-[#FAFAFA]'
                           }`}
                         >
                           <div className="flex items-center gap-3">
@@ -255,7 +255,7 @@ export default function MaturityAssessment() {
                   </div>
 
                   {/* Navigation */}
-                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
+                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E4E4E7]">
                     <button
                       onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
                       disabled={currentQuestion === 0}
@@ -268,7 +268,7 @@ export default function MaturityAssessment() {
                         <div
                           key={i}
                           className={`w-2 h-2 rounded-full transition-colors ${
-                            i === currentQuestion ? 'bg-[#06B6D4]' : i < currentQuestion ? 'bg-[#0A0A0F]' : 'bg-gray-200'
+                            i === currentQuestion ? 'bg-[#06B6D4]' : i < currentQuestion ? 'bg-[#0A0A0F]' : 'bg-[#E4E4E7]'
                           }`}
                         />
                       ))}

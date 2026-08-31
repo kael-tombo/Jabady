@@ -132,7 +132,7 @@ function IndustryCard({
   return (
     <motion.button
       onClick={onClick}
-      className="group relative flex flex-col items-start text-left p-6 rounded-2xl border border-gray-100 bg-white card-hover gradient-border w-full"
+      className="group relative flex flex-col items-start text-left p-6 rounded-2xl border border-[#E4E4E7] bg-white card-hover gradient-border w-full"
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
     >
@@ -191,7 +191,7 @@ function IndustryDetailPanel({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 sm:px-8 py-5 flex items-start justify-between gap-4 rounded-t-2xl">
+        <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-[#E4E4E7] px-6 sm:px-8 py-5 flex items-start justify-between gap-4 rounded-t-2xl">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#0A0A0F] flex items-center justify-center shadow-lg shadow-[#06B6D4]/10">
               <Icon className="w-5 h-5 text-[#06B6D4]" />
@@ -205,7 +205,7 @@ function IndustryDetailPanel({
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-lg bg-[#FAFAFA] flex items-center justify-center hover:bg-gray-200 transition-colors flex-shrink-0"
+            className="w-9 h-9 rounded-lg bg-[#FAFAFA] flex items-center justify-center hover:bg-[#E4E4E7] transition-colors flex-shrink-0"
             aria-label="Close detail panel"
           >
             <X className="w-4 h-4 text-[#71717A]" />
@@ -372,7 +372,7 @@ export default function IndustriesPage() {
                     placeholder="Search industries, challenges..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0A0A0F] placeholder:text-[#71717A]/60 focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4]/50 transition-all"
+                    className="w-full pl-10 pr-4 py-3 bg-white border border-[#E4E4E7] rounded-xl text-sm text-[#0A0A0F] placeholder:text-[#71717A]/60 focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4]/50 transition-all"
                     aria-label="Search industries"
                   />
                   {searchQuery && (
@@ -390,7 +390,7 @@ export default function IndustriesPage() {
                 <div className="sm:hidden w-full">
                   <button
                     onClick={() => setShowAllFilters(!showAllFilters)}
-                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-[#0A0A0F] font-medium hover:bg-gray-50 transition-colors"
+                    className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-white border border-[#E4E4E7] rounded-xl text-sm text-[#0A0A0F] font-medium hover:bg-[#FAFAFA] transition-colors"
                   >
                     <Filter className="w-4 h-4" />
                     {categories.find((c) => c.id === activeCategory)?.label}
@@ -404,7 +404,7 @@ export default function IndustriesPage() {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden mt-2"
                       >
-                        <div className="bg-white border border-gray-200 rounded-xl p-2 space-y-1">
+                        <div className="bg-white border border-[#E4E4E7] rounded-xl p-2 space-y-1">
                           {categories.map((cat) => (
                             <button
                               key={cat.id}
@@ -437,7 +437,7 @@ export default function IndustriesPage() {
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                       activeCategory === cat.id
                         ? 'bg-[#0A0A0F] text-white shadow-md shadow-[#0A0A0F]/10'
-                        : 'bg-white text-[#71717A] border border-gray-200 hover:border-[#06B6D4]/30 hover:text-[#0A0A0F]'
+                        : 'bg-white text-[#71717A] border border-[#E4E4E7] hover:border-[#06B6D4]/30 hover:text-[#0A0A0F]'
                     }`}
                   >
                     {cat.label}
@@ -471,7 +471,7 @@ export default function IndustriesPage() {
                   exit={{ opacity: 0 }}
                   className="text-center py-16"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 rounded-2xl bg-white border border-[#E4E4E7] flex items-center justify-center mx-auto mb-4">
                     <Search className="w-6 h-6 text-[#71717A]" />
                   </div>
                   <h3 className="text-lg font-semibold text-[#0A0A0F] mb-2">
@@ -531,7 +531,7 @@ export default function IndustriesPage() {
                   >
                     <div
                       id={industry.id}
-                      className="scroll-mt-24 group relative rounded-2xl border border-gray-100 bg-white overflow-hidden hover:border-[#06B6D4]/20 transition-all duration-500"
+                      className="scroll-mt-24 group relative rounded-2xl border border-[#E4E4E7] bg-white overflow-hidden hover:border-[#06B6D4]/20 transition-all duration-500"
                     >
                       {/* Accent line */}
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

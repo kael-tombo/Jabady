@@ -95,7 +95,7 @@ export default function Testimonials() {
             onFocus={handlePause}
             onBlur={handleResume}
           >
-            <div className="relative p-8 lg:p-12 rounded-2xl bg-[#FAFAFA] border border-gray-100">
+            <div className="relative p-8 lg:p-12 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7]">
               <Quote className="absolute top-6 left-8 w-10 h-10 text-[#06B6D4]/10" />
 
               <AnimatePresence mode="wait">
@@ -139,7 +139,7 @@ export default function Testimonials() {
                   className={`transition-all duration-300 rounded-full ${
                     i === current
                       ? 'w-8 h-2 bg-[#06B6D4]'
-                      : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
+                      : 'w-2 h-2 bg-[#E4E4E7] hover:bg-[#06B6D4]/40'
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />

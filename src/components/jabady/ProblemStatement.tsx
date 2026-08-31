@@ -63,7 +63,7 @@ export default function ProblemStatement() {
             const Icon = point.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative p-7 rounded-2xl border border-gray-100 bg-white hover:border-gray-200 card-hover h-full">
+                <div className="group relative p-7 rounded-2xl border border-[#E4E4E7] bg-white hover:border-[#E4E4E7] card-hover h-full">
                   {/* Hover gradient overlay */}
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#06B6D4]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 

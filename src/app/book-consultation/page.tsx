@@ -376,7 +376,7 @@ export default function BookConsultationPage() {
                     ].map((item) => (
                       <div
                         key={item.step}
-                        className="flex items-start gap-4 p-4 rounded-xl border border-gray-100 bg-[#FAFAFA]/50"
+                        className="flex items-start gap-4 p-4 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA]/50"
                       >
                         <div className="w-8 h-8 rounded-full bg-[#06B6D4]/10 flex items-center justify-center flex-shrink-0">
                           <span className="text-sm font-bold text-[#06B6D4]">{item.step}</span>
@@ -390,7 +390,7 @@ export default function BookConsultationPage() {
                   </div>
 
                   {/* Calendar placeholder — replaced with live Calendly embed if configured */}
-                  <div className="rounded-2xl border border-gray-100 bg-[#FAFAFA] p-8 mb-8">
+                  <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-8 mb-8">
                     <div className="flex flex-col items-center mb-6">
                       <Calendar className="w-10 h-10 text-[#06B6D4] mb-3" />
                       <h4 className="text-lg font-bold text-[#0A0A0F] mb-1">
@@ -442,7 +442,7 @@ export default function BookConsultationPage() {
                                   ? 'bg-[#06B6D4] text-white'
                                   : i === currentStep
                                   ? 'bg-[#0A0A0F] text-white'
-                                  : 'bg-gray-100 text-[#9CA3AF]'
+                                  : 'bg-[#F4F4F5] text-[#9CA3AF]'
                               }`}
                             >
                               {i < currentStep ? (
@@ -461,7 +461,7 @@ export default function BookConsultationPage() {
                             {i < STEPS.length - 1 && (
                               <div
                                 className={`hidden sm:block w-8 h-0.5 rounded transition-colors ${
-                                  i < currentStep ? 'bg-[#06B6D4]' : 'bg-gray-200'
+                                  i < currentStep ? 'bg-[#06B6D4]' : 'bg-[#E4E4E7]'
                                 }`}
                               />
                             )}
@@ -473,7 +473,7 @@ export default function BookConsultationPage() {
                         Step {currentStep + 1} of {STEPS.length}: {STEPS[currentStep].title}
                       </p>
                       {/* Progress bar */}
-                      <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-3">
+                      <div className="w-full h-1.5 bg-[#F4F4F5] rounded-full overflow-hidden mt-3">
                         <motion.div
                           className="h-full bg-gradient-to-r from-[#0A0A0F] to-[#06B6D4] rounded-full"
                           initial={false}
@@ -518,7 +518,7 @@ export default function BookConsultationPage() {
                                       onChange={(e) => updateField('name', e.target.value)}
                                       placeholder="John Doe"
                                       className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all ${
-                                        errors.name ? 'border-red-400' : 'border-gray-200'
+                                        errors.name ? 'border-red-400' : 'border-[#E4E4E7]'
                                       }`}
                                     />
                                   </div>
@@ -542,7 +542,7 @@ export default function BookConsultationPage() {
                                       onChange={(e) => updateField('email', e.target.value)}
                                       placeholder="john@company.com"
                                       className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all ${
-                                        errors.email ? 'border-red-400' : 'border-gray-200'
+                                        errors.email ? 'border-red-400' : 'border-[#E4E4E7]'
                                       }`}
                                     />
                                   </div>
@@ -568,7 +568,7 @@ export default function BookConsultationPage() {
                                       onChange={(e) => updateField('company', e.target.value)}
                                       placeholder="Acme Inc."
                                       className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all ${
-                                        errors.company ? 'border-red-400' : 'border-gray-200'
+                                        errors.company ? 'border-red-400' : 'border-[#E4E4E7]'
                                       }`}
                                     />
                                   </div>
@@ -591,7 +591,7 @@ export default function BookConsultationPage() {
                                       value={form.phone}
                                       onChange={(e) => updateField('phone', e.target.value)}
                                       placeholder="+1 (234) 567-890"
-                                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
+                                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
                                     />
                                   </div>
                                 </div>
@@ -606,7 +606,7 @@ export default function BookConsultationPage() {
                                   <select
                                     value={form.industry}
                                     onChange={(e) => updateField('industry', e.target.value)}
-                                    className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none"
+                                    className="w-full pl-10 pr-10 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none"
                                   >
                                     <option value="">Select your industry</option>
                                     {industryOptions.map((ind) => (
@@ -641,7 +641,7 @@ export default function BookConsultationPage() {
                                     value={form.teamSize}
                                     onChange={(e) => updateField('teamSize', e.target.value)}
                                     className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none ${
-                                      errors.teamSize ? 'border-red-400' : 'border-gray-200'
+                                      errors.teamSize ? 'border-red-400' : 'border-[#E4E4E7]'
                                     }`}
                                   >
                                     <option value="">Select team size</option>
@@ -672,7 +672,7 @@ export default function BookConsultationPage() {
                                     value={form.currentTools}
                                     onChange={(e) => updateField('currentTools', e.target.value)}
                                     placeholder="e.g., Salesforce, HubSpot, Google Workspace, custom ERP..."
-                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
+                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
                                   />
                                 </div>
                               </div>
@@ -693,7 +693,7 @@ export default function BookConsultationPage() {
                                     className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all resize-none ${
                                       errors.biggestChallenge
                                         ? 'border-red-400'
-                                        : 'border-gray-200'
+                                        : 'border-[#E4E4E7]'
                                     }`}
                                   />
                                 </div>
@@ -718,7 +718,7 @@ export default function BookConsultationPage() {
                                       className={`p-3 rounded-lg border text-center transition-all duration-200 ${
                                         form.automationLevel === level.value
                                           ? 'border-[#06B6D4] bg-[#06B6D4]/5 text-[#0A0A0F]'
-                                          : 'border-gray-200 bg-white text-[#71717A] hover:border-gray-300 hover:bg-[#FAFAFA]/50'
+                                          : 'border-[#E4E4E7] bg-white text-[#71717A] hover:border-gray-300 hover:bg-[#FAFAFA]/50'
                                       }`}
                                     >
                                       <span className="text-lg font-bold block">
@@ -768,7 +768,7 @@ export default function BookConsultationPage() {
                                         className={`flex items-center gap-3 px-4 py-3 rounded-lg border text-left transition-all duration-200 ${
                                           isSelected
                                             ? 'border-[#06B6D4] bg-[#06B6D4]/5 text-[#0A0A0F]'
-                                            : 'border-gray-200 bg-white text-[#71717A] hover:border-gray-300 hover:bg-[#FAFAFA]/50'
+                                            : 'border-[#E4E4E7] bg-white text-[#71717A] hover:border-gray-300 hover:bg-[#FAFAFA]/50'
                                         }`}
                                       >
                                         <div
@@ -806,7 +806,7 @@ export default function BookConsultationPage() {
                                       value={form.timeline}
                                       onChange={(e) => updateField('timeline', e.target.value)}
                                       className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none ${
-                                        errors.timeline ? 'border-red-400' : 'border-gray-200'
+                                        errors.timeline ? 'border-red-400' : 'border-[#E4E4E7]'
                                       }`}
                                     >
                                       <option value="">Select timeline</option>
@@ -836,7 +836,7 @@ export default function BookConsultationPage() {
                                       value={form.budget}
                                       onChange={(e) => updateField('budget', e.target.value)}
                                       className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none ${
-                                        errors.budget ? 'border-red-400' : 'border-gray-200'
+                                        errors.budget ? 'border-red-400' : 'border-[#E4E4E7]'
                                       }`}
                                     >
                                       <option value="">Select budget</option>
@@ -886,7 +886,7 @@ export default function BookConsultationPage() {
                                       className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all ${
                                         errors.preferredDate
                                           ? 'border-red-400'
-                                          : 'border-gray-200'
+                                          : 'border-[#E4E4E7]'
                                       }`}
                                     />
                                   </div>
@@ -912,7 +912,7 @@ export default function BookConsultationPage() {
                                       className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none ${
                                         errors.preferredTime
                                           ? 'border-red-400'
-                                          : 'border-gray-200'
+                                          : 'border-[#E4E4E7]'
                                       }`}
                                     >
                                       <option value="">Select time slot</option>
@@ -946,7 +946,7 @@ export default function BookConsultationPage() {
                                       updateField('additionalNotes', e.target.value)
                                     }
                                     placeholder="Anything else you'd like us to know before the session?"
-                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all resize-none"
+                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all resize-none"
                                   />
                                 </div>
                               </div>
@@ -965,7 +965,7 @@ export default function BookConsultationPage() {
                     </div>
 
                     {/* ── Navigation Buttons ── */}
-                    <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
+                    <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E4E4E7]">
                       <button
                         type="button"
                         onClick={goBack}
@@ -973,7 +973,7 @@ export default function BookConsultationPage() {
                         className={`inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold transition-all ${
                           currentStep === 0
                             ? 'opacity-0 pointer-events-none'
-                            : 'text-[#0A0A0F] border border-gray-200 hover:bg-[#FAFAFA]'
+                            : 'text-[#0A0A0F] border border-[#E4E4E7] hover:bg-[#FAFAFA]'
                         }`}
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -1041,7 +1041,7 @@ export default function BookConsultationPage() {
                           return (
                             <div
                               key={badge.label}
-                              className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 bg-white"
+                              className="flex items-center gap-3 p-4 rounded-xl border border-[#E4E4E7] bg-white"
                             >
                               <div
                                 className={`w-10 h-10 rounded-lg ${badge.bg} flex items-center justify-center flex-shrink-0`}
@@ -1065,7 +1065,7 @@ export default function BookConsultationPage() {
                           {pickedTestimonials.map((t, i) => (
                             <div
                               key={i}
-                              className="rounded-xl border border-gray-100 bg-[#FAFAFA]/50 p-5"
+                              className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA]/50 p-5"
                             >
                               <Quote className="w-5 h-5 text-[#06B6D4]/30 mb-2" />
                               <p className="text-sm text-[#0A0A0F] leading-relaxed mb-3 line-clamp-3">

@@ -253,7 +253,7 @@ export default function AutomationScanner() {
                         className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                           industry === name
                             ? 'bg-[#0A0A0F] text-white shadow-md'
-                            : 'bg-white border border-gray-200 text-[#18181B] hover:border-[#06B6D4] hover:shadow-sm'
+                            : 'bg-white border border-[#E4E4E7] text-[#18181B] hover:border-[#06B6D4] hover:shadow-sm'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -275,7 +275,7 @@ export default function AutomationScanner() {
                       className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                         teamSize === size
                           ? 'bg-[#0A0A0F] text-white shadow-md'
-                          : 'bg-white border border-gray-200 text-[#18181B] hover:border-[#06B6D4]'
+                          : 'bg-white border border-[#E4E4E7] text-[#18181B] hover:border-[#06B6D4]'
                       }`}
                     >
                       {size} employees
@@ -299,7 +299,7 @@ export default function AutomationScanner() {
                       className={`px-5 py-3 rounded-lg text-left transition-all duration-200 ${
                         currentAutomation === opt.value
                           ? 'bg-[#0A0A0F] text-white shadow-md'
-                          : 'bg-white border border-gray-200 hover:border-[#06B6D4]'
+                          : 'bg-white border border-[#E4E4E7] hover:border-[#06B6D4]'
                       }`}
                     >
                       <div className="text-sm font-medium">{opt.label}</div>
@@ -325,7 +325,7 @@ export default function AutomationScanner() {
                         className={`flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 ${
                           isSelected
                             ? 'bg-[#06B6D4]/10 border-2 border-[#06B6D4]'
-                            : 'bg-white border border-gray-200 hover:border-[#06B6D4]/50'
+                            : 'bg-white border border-[#E4E4E7] hover:border-[#06B6D4]/50'
                         }`}
                       >
                         <div className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${
@@ -344,7 +344,7 @@ export default function AutomationScanner() {
               </div>
 
               {/* Scan Button */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-gray-200">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-[#E4E4E7]">
                 <div>
                   <span className="text-sm text-[#71717A]">
                     {selectedProcesses.length} process{selectedProcesses.length !== 1 ? 'es' : ''} selected
@@ -393,16 +393,16 @@ export default function AutomationScanner() {
                   <div
                     key={opp.area}
                     className={`bg-white rounded-xl border-2 p-6 transition-all duration-300 hover:shadow-lg ${
-                      opp.score >= 8 ? 'border-[#06B6D4]/30' : opp.score >= 6 ? 'border-amber-200' : 'border-gray-100'
+                      opp.score >= 8 ? 'border-[#06B6D4]/30' : opp.score >= 6 ? 'border-amber-200' : 'border-[#E4E4E7]'
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       {/* Priority Badge */}
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                        opp.score >= 8 ? 'bg-[#06B6D4]/10' : opp.score >= 6 ? 'bg-amber-50' : 'bg-gray-50'
+                        opp.score >= 8 ? 'bg-[#06B6D4]/10' : opp.score >= 6 ? 'bg-[#8B5CF6]/10' : 'bg-[#FAFAFA]'
                       }`}>
                         <span className={`text-sm font-bold ${
-                          opp.score >= 8 ? 'text-[#06B6D4]' : opp.score >= 6 ? 'text-amber-600' : 'text-gray-400'
+                          opp.score >= 8 ? 'text-[#06B6D4]' : opp.score >= 6 ? 'text-[#8B5CF6]' : 'text-gray-400'
                         }`}>
                           #{i + 1}
                         </span>
@@ -413,7 +413,7 @@ export default function AutomationScanner() {
                           <h4 className="text-lg font-bold text-[#0A0A0F]">{opp.area}</h4>
                           <div className="flex items-center gap-2">
                             <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-                              opp.score >= 8 ? 'bg-[#06B6D4]/10 text-[#06B6D4]' : opp.score >= 6 ? 'bg-amber-50 text-amber-600' : 'bg-gray-50 text-gray-400'
+                              opp.score >= 8 ? 'bg-[#06B6D4]/10 text-[#06B6D4]' : opp.score >= 6 ? 'bg-[#8B5CF6]/10 text-[#8B5CF6]' : 'bg-[#FAFAFA] text-gray-400'
                             }`}>
                               {opp.score >= 8 ? 'HIGH IMPACT' : opp.score >= 6 ? 'MEDIUM' : 'LOW'}
                             </span>
@@ -424,7 +424,7 @@ export default function AutomationScanner() {
                                   className={`w-2 h-4 rounded-sm ${
                                     s < opp.score
                                       ? opp.score >= 8 ? 'bg-[#06B6D4]' : 'bg-amber-400'
-                                      : 'bg-gray-100'
+                                      : 'bg-[#F4F4F5]'
                                   }`}
                                 />
                               ))}
@@ -450,8 +450,8 @@ export default function AutomationScanner() {
                         </div>
 
                         {/* Savings & Tools */}
-                        <div className="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-gray-100">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full text-xs font-semibold">
+                        <div className="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-[#E4E4E7]">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#06B6D4]/10 text-[#06B6D4] rounded-full text-xs font-semibold">
                             <CheckCircle className="w-3 h-3" />
                             {opp.savings}
                           </span>
@@ -482,7 +482,7 @@ export default function AutomationScanner() {
                   </Link>
                   <button
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-gray-200 text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[#E4E4E7] text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
                     Scan Again

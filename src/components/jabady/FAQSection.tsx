@@ -46,7 +46,7 @@ export default function FAQSection() {
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="bg-white border border-gray-100 rounded-2xl px-6 lg:px-8 data-[state=open]:border-[#06B6D4]/20 data-[state=open]:shadow-lg data-[state=open]:shadow-[#06B6D4]/5 hover:border-[#06B6D4]/15 hover:shadow-md hover:shadow-[#06B6D4]/5 transition-all duration-300"
+                className="bg-white border border-[#E4E4E7] rounded-2xl px-6 lg:px-8 data-[state=open]:border-[#06B6D4]/20 data-[state=open]:shadow-lg data-[state=open]:shadow-[#06B6D4]/5 hover:border-[#06B6D4]/15 hover:shadow-md hover:shadow-[#06B6D4]/5 transition-all duration-300"
               >
                 <AccordionTrigger className="text-left text-[15px] lg:text-base font-semibold text-[#0A0A0F] hover:text-[#06B6D4] py-5 lg:py-6 transition-colors [&>svg]:text-[#06B6D4] hover:no-underline">
                   {faq.question}

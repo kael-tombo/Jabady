@@ -24,14 +24,14 @@ const iconMap: Record<string, LucideIcon> = {
   Zap, Bot, BarChart3, Rocket, Share2, TrendingUp,
 };
 
-// Category color mapping
+// Category color mapping — Obsidian Electric theme (cyan + violet)
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  Automation: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
-  AI: { bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-200' },
-  Data: { bg: 'bg-cyan-50', text: 'text-cyan-700', border: 'border-cyan-200' },
-  Transformation: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
-  Sales: { bg: 'bg-pink-50', text: 'text-pink-700', border: 'border-pink-200' },
-  ML: { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200' },
+  Automation: { bg: 'bg-[#06B6D4]/10', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/20' },
+  AI: { bg: 'bg-[#8B5CF6]/10', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/20' },
+  Data: { bg: 'bg-[#06B6D4]/10', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/20' },
+  Transformation: { bg: 'bg-[#8B5CF6]/10', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/20' },
+  Sales: { bg: 'bg-[#06B6D4]/10', text: 'text-[#06B6D4]', border: 'border-[#06B6D4]/20' },
+  ML: { bg: 'bg-[#8B5CF6]/10', text: 'text-[#8B5CF6]', border: 'border-[#8B5CF6]/20' },
 };
 
 // ─── Solutions Grid Card ────────────────────────────────────
