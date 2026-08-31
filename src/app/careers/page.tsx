@@ -310,7 +310,7 @@ export default function CareersPage() {
           subtext="If our values resonate and you want to ship real systems with real impact, we would love to hear from you."
           primaryCta={{ label: 'See Open Roles', href: '#openings' }}
           secondaryCta={{ label: 'Contact the Team', href: '/contact' }}
-          variant="dark"
+          variant="navy"
         />
       </main>
 

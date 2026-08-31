@@ -225,7 +225,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
             subtext="Book a free consultation to discuss your project. We will bring the right expertise to your challenge."
             primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
             secondaryCta={{ label: 'See the Full Team', href: '/about#team' }}
-            variant="dark"
+            variant="navy"
           />
         </div>
       </main>

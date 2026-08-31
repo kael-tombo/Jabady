@@ -495,7 +495,7 @@ export default function ServicesPage() {
           subtext="Whether you need a single automation or a complete digital transformation, our team is ready to architect, build, and deploy solutions that deliver real business outcomes."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
           secondaryCta={{ label: 'View Case Studies', href: '/case-studies' }}
-          variant="dark"
+          variant="navy"
         />
       </main>
 
