@@ -122,15 +122,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {detail.objectives && (
               <section>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center">
-                    <Target className="w-5 h-5 text-red-500" />
+                  <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 flex items-center justify-center">
+                    <Target className="w-5 h-5 text-[#F5A623]" />
                   </div>
                   <h2 className="text-2xl font-bold text-[#0D3B2E]">Objectives</h2>
                 </div>
                 <ul className="space-y-3">
                   {detail.objectives.map((obj, i) => (
                     <li key={i} className="flex gap-3 text-[#5C6B64] leading-relaxed">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
                       <span>{obj}</span>
                     </li>
                   ))}
@@ -141,8 +141,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {/* Challenge */}
             <section>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center">
-                  <Target className="w-5 h-5 text-red-500" />
+                <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 flex items-center justify-center">
+                  <Target className="w-5 h-5 text-[#F5A623]" />
                 </div>
                 <h2 className="text-2xl font-bold text-[#0D3B2E]">The Challenge</h2>
               </div>
@@ -174,8 +174,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {/* Solution */}
             <section>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-                  <Wrench className="w-5 h-5 text-blue-500" />
+                <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 flex items-center justify-center">
+                  <Wrench className="w-5 h-5 text-[#F5A623]" />
                 </div>
                 <h2 className="text-2xl font-bold text-[#0D3B2E]">The Solution</h2>
               </div>
@@ -186,8 +186,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {detail.resultsBreakdown && (
               <section>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-emerald-500" />
+                  <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-[#F5A623]" />
                   </div>
                   <h2 className="text-2xl font-bold text-[#0D3B2E]">Results</h2>
                 </div>
@@ -232,8 +232,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {detail.techStack && (
               <section>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center">
-                    <Layers className="w-5 h-5 text-purple-500" />
+                  <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 flex items-center justify-center">
+                    <Layers className="w-5 h-5 text-[#F5A623]" />
                   </div>
                   <h2 className="text-2xl font-bold text-[#0D3B2E]">Tech Stack</h2>
                 </div>

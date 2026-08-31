@@ -12,7 +12,7 @@ import {
   StaggerItem,
   SectionLabel,
 } from '@/components/jabady/AnimatedSection';
-import { serviceCategories, processSteps } from '@/data/content';
+import { serviceCategories } from '@/data/content';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import {
@@ -198,32 +198,6 @@ function getIcon(name: string): LucideIcon {
 // ---------------------------------------------------------------------------
 // Why Choose Us data
 // ---------------------------------------------------------------------------
-const differentiators = [
-  {
-    icon: Lightbulb,
-    title: 'End-to-End Capability',
-    desc: 'From strategy and architecture to deployment and optimization, we handle every stage of your transformation — no fragmented vendor handoffs, no gaps in accountability.',
-    accent: 'from-[#F5A623] to-[#F5A623]',
-  },
-  {
-    icon: CircuitBoard,
-    title: 'Integrated Systems, Not Silos',
-    desc: 'Every solution we build connects with the rest. AI feeds automation, automation feeds analytics, analytics feeds strategy — creating compounding value across your business.',
-    accent: 'from-[#F5A623] to-[#F5A623]',
-  },
-  {
-    icon: Timer,
-    title: 'Speed to Value',
-    desc: 'We prioritize quick wins and phased rollouts so you see measurable ROI within weeks, not months. Our agile delivery ensures continuous value delivery from day one.',
-    accent: 'from-[#F5A623] to-[#F5A623]',
-  },
-  {
-    icon: CheckCircle2,
-    title: 'Proven at Scale',
-    desc: 'With 200+ automations deployed, 120+ projects delivered, and a 95% client retention rate, our track record speaks for itself. We deliver results, not promises.',
-    accent: 'from-[#F5A623] to-[#F5A623]',
-  },
-];
 
 // ===========================================================================
 // SERVICES PAGE

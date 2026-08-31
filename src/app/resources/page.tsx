@@ -61,11 +61,11 @@ const iconMap: Record<string, LucideIcon> = {
 /* ------------------------------------------------------------------ */
 
 const typeColors: Record<string, { bg: string; text: string; border: string; dot: string }> = {
-  guide: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', dot: 'bg-blue-500' },
-  tool: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', dot: 'bg-emerald-500' },
-  template: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200', dot: 'bg-purple-500' },
-  report: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200', dot: 'bg-orange-500' },
-  checklist: { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', dot: 'bg-teal-500' },
+  guide: { bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20', dot: 'bg-[#F5A623]' },
+  tool: { bg: 'bg-[#0D3B2E]/10', text: 'text-[#0D3B2E]', border: 'border-[#0D3B2E]/20', dot: 'bg-[#0D3B2E]' },
+  template: { bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20', dot: 'bg-[#F5A623]' },
+  report: { bg: 'bg-[#0D3B2E]/10', text: 'text-[#0D3B2E]', border: 'border-[#0D3B2E]/20', dot: 'bg-[#0D3B2E]' },
+  checklist: { bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20', dot: 'bg-[#F5A623]' },
 };
 
 const typeLabels: Record<string, string> = {
@@ -187,12 +187,12 @@ function FeaturedResource() {
               {/* Content */}
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F5A623]/10 text-[#F5A623] border border-[#F5A623]/20">
                     <Star className="w-3 h-3" />
                     Featured
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F5A623]/10 text-[#F5A623] border border-[#F5A623]/20">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
                     Interactive Tool
                   </span>
                 </div>

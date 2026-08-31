@@ -249,7 +249,7 @@ function IndustryDetailPanel({
                     transition={{ delay: i * 0.05 }}
                     className="flex items-start gap-2.5 text-sm text-[#5C6B64]"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] mt-1.5 flex-shrink-0" />
                     {challenge}
                   </motion.li>
                 ))}
@@ -587,7 +587,7 @@ export default function IndustriesPage() {
                           <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
                             {/* Challenges */}
                             {industry.challenges && industry.challenges.length > 0 && (
-                              <div className="bg-amber-50/40 rounded-xl p-5 border border-amber-100/50">
+                              <div className="bg-[#F5A623]/5 rounded-xl p-5 border border-[#F5A623]/10">
                                 <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 mb-4">
                                   <AlertTriangle className="w-3.5 h-3.5" />
                                   Challenges
@@ -598,7 +598,7 @@ export default function IndustriesPage() {
                                       key={i}
                                       className="flex items-start gap-2 text-sm text-[#5C6B64]"
                                     >
-                                      <span className="w-1 h-1 rounded-full bg-amber-400 mt-2 flex-shrink-0" />
+                                      <span className="w-1 h-1 rounded-full bg-[#F5A623] mt-2 flex-shrink-0" />
                                       {challenge}
                                     </li>
                                   ))}
