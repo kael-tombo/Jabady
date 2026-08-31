@@ -376,7 +376,7 @@ export default function SolutionsPage() {
         subtext="Discover which solution delivers the greatest impact for your organization. Book a free 30-minute consultation with our transformation experts and get a personalized roadmap."
         primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
         secondaryCta={{ label: 'View Case Studies', href: '/case-studies' }}
-        variant="navy"
+        variant="dark"
       />
 
       </main>

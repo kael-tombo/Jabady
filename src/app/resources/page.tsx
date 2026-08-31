@@ -509,7 +509,7 @@ export default function ResourcesPage() {
           subtext="Our experts can help you identify the right resources and create a tailored transformation roadmap for your business. Book a free consultation today."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
           secondaryCta={{ label: 'View Our Services', href: '/services' }}
-          variant="navy"
+          variant="dark"
         />
       </main>
       <Footer />
