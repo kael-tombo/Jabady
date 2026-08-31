@@ -82,9 +82,9 @@ function renderSection(section: BlogSection, idx: number) {
       );
     case 'callout': {
       const variants = {
-        info: 'bg-blue-50 border-blue-200 text-blue-900',
-        warning: 'bg-amber-50 border-amber-200 text-amber-900',
-        success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        info: 'bg-[#F5A623]/5 border-[#F5A623]/30 text-[#0D3B2E]',
+        warning: 'bg-[#F5A623]/10 border-[#F5A623]/40 text-[#0D3B2E]',
+        success: 'bg-[#0D3B2E]/5 border-[#0D3B2E]/20 text-[#0D3B2E]',
       };
       const cls = variants[section.variant || 'info'];
       return (

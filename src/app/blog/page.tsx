@@ -44,12 +44,12 @@ import { blogPosts } from '@/data/content';
 import type { LucideIcon } from 'lucide-react';
 
 const categoryConfig: Record<string, { icon: LucideIcon; color: string; bg: string; text: string; border: string }> = {
-  'AI & Automation': { icon: Bot, color: '#3B82F6', bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
-  'Automation': { icon: Workflow, color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
-  'Generative AI': { icon: Sparkles, color: '#F5A623', bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
-  'Digital Transformation': { icon: TrendingUp, color: '#F59E0B', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
-  'Social Selling': { icon: Share2, color: '#EF4444', bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-200' },
-  'Machine Learning': { icon: BrainCircuit, color: '#F5A623', bg: 'bg-cyan-50', text: 'text-cyan-700', border: 'border-cyan-200' },
+  'AI & Automation': { icon: Bot, color: '#F5A623', bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20' },
+  'Automation': { icon: Workflow, color: '#0D3B2E', bg: 'bg-[#0D3B2E]/10', text: 'text-[#0D3B2E]', border: 'border-[#0D3B2E]/20' },
+  'Generative AI': { icon: Sparkles, color: '#F5A623', bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20' },
+  'Digital Transformation': { icon: TrendingUp, color: '#0D3B2E', bg: 'bg-[#0D3B2E]/10', text: 'text-[#0D3B2E]', border: 'border-[#0D3B2E]/20' },
+  'Social Selling': { icon: Share2, color: '#F5A623', bg: 'bg-[#F5A623]/10', text: 'text-[#F5A623]', border: 'border-[#F5A623]/20' },
+  'Machine Learning': { icon: BrainCircuit, color: '#0D3B2E', bg: 'bg-[#0D3B2E]/10', text: 'text-[#0D3B2E]', border: 'border-[#0D3B2E]/20' },
 };
 
 const allCategories = Object.keys(categoryConfig);
@@ -506,9 +506,9 @@ export default function BlogPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
                 {[
-                  { icon: Bot, label: 'AI & Automation', count: '2 Articles', color: 'text-blue-500', bg: 'bg-blue-50' },
-                  { icon: TrendingUp, label: 'Digital Transformation', count: '1 Article', color: 'text-amber-500', bg: 'bg-amber-50' },
-                  { icon: BrainCircuit, label: 'Machine Learning', count: '1 Article', color: 'text-cyan-500', bg: 'bg-cyan-50' },
+                  { icon: Bot, label: 'AI & Automation', count: '2 Articles', color: 'text-[#F5A623]', bg: 'bg-[#F5A623]/10' },
+                  { icon: TrendingUp, label: 'Digital Transformation', count: '1 Article', color: 'text-[#0D3B2E]', bg: 'bg-[#0D3B2E]/10' },
+                  { icon: BrainCircuit, label: 'Machine Learning', count: '1 Article', color: 'text-[#F5A623]', bg: 'bg-[#F5A623]/10' },
                 ].map((item) => (
                   <div
                     key={item.label}

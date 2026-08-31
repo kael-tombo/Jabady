@@ -181,10 +181,10 @@ export default function ContactPage() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.4 }}
-                      className="rounded-2xl border border-green-100 bg-green-50/50 p-8 lg:p-12 text-center"
+                      className="rounded-2xl border border-[#F5A623]/20 bg-[#F5A623]/5 p-8 lg:p-12 text-center"
                     >
-                      <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-                        <CheckCircle2 className="w-8 h-8 text-green-600" />
+                      <div className="w-16 h-16 rounded-full bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle2 className="w-8 h-8 text-[#F5A623]" />
                       </div>
                       <h3 className="text-2xl font-bold text-[#0D3B2E] mb-3">
                         Message Sent Successfully!
@@ -491,12 +491,12 @@ export default function ContactPage() {
                         rel="noopener noreferrer"
                         className="flex items-start gap-3 group"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0 group-hover:bg-green-100 transition-colors">
-                          <MessageCircle className="w-4 h-4 text-green-600" />
+                        <div className="w-10 h-10 rounded-lg bg-[#F5A623]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/20 transition-colors">
+                          <MessageCircle className="w-4 h-4 text-[#F5A623]" />
                         </div>
                         <div>
                           <p className="text-xs text-[#5C6B64] mb-0.5">WhatsApp</p>
-                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-green-600 transition-colors">
+                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
                             {siteConfig.whatsappLabel}
                           </p>
                         </div>
@@ -516,9 +516,9 @@ export default function ContactPage() {
                       </div>
 
                       {/* Response time badge */}
-                      <div className="flex items-center gap-2 p-3 rounded-lg bg-green-50 border border-green-100">
-                        <Clock className="w-4 h-4 text-green-600" />
-                        <span className="text-sm font-medium text-green-700">
+                      <div className="flex items-center gap-2 p-3 rounded-lg bg-[#F5A623]/10 border border-[#F5A623]/20">
+                        <Clock className="w-4 h-4 text-[#F5A623]" />
+                        <span className="text-sm font-medium text-[#F5A623]">
                           We respond within 24 hours
                         </span>
                       </div>
