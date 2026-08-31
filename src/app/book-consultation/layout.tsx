@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     title: 'Book a Free Consultation — Jabady Consulting',
     description: 'Book a free 30-minute consultation with our experts. We will analyze your operations, identify automation opportunities, and create a tailored transformation roadmap.',
   },
+  alternates: { canonical: '/book-consultation' },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

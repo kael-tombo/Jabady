@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     title: 'Solutions — Complete Business Transformation Systems | Jabady Consulting',
     description: 'End-to-end transformation solutions: Intelligent Automation Platform, AI Customer Engine, Data Intelligence Hub, Digital Operations Platform, Social Revenue System, and Predictive Business Engine.',
   },
+  alternates: { canonical: '/solutions' },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

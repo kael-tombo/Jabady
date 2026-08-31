@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
@@ -286,11 +287,20 @@ export default function BookConsultationPage() {
 
       if (res.ok) {
         setSubmitted(true);
+        toast.success('Consultation booked!', {
+          description: "We'll confirm your session within 24 hours.",
+        });
       } else {
         setSubmitError(data.error || 'Something went wrong. Please try again.');
+        toast.error('Booking failed', {
+          description: data.error || 'Please try again.',
+        });
       }
     } catch {
       setSubmitError('Network error. Please check your connection and try again.');
+      toast.error('Network error', {
+        description: 'Please check your connection and try again.',
+      });
     } finally {
       setSubmitting(false);
     }
