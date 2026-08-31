@@ -156,39 +156,78 @@ export default function Header() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 8, scale: 0.98 }}
                             transition={{ duration: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
-                            className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-xl shadow-2xl shadow-black/10 border border-[#F8F6F1] overflow-hidden"
+                            className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 bg-white rounded-xl shadow-2xl shadow-black/10 border border-[#F8F6F1] overflow-hidden ${
+                              link.children!.length > 10
+                                ? 'w-[900px]'  // Large mega menu for Services (25 items)
+                                : 'w-[640px]'  // Standard 2-col for Industries (10 items)
+                            }`}
                             onMouseEnter={() => openMegaMenu(link.label)}
                             onMouseLeave={() => closeMegaMenu()}
                           >
-                            <div className="p-2">
-                              <div className="grid grid-cols-2 gap-0.5">
-                                {link.children!.map((child) => (
-                                  <Link
-                                    key={child.href}
-                                    href={child.href}
-                                    className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-200 group/item"
-                                  >
-                                    <div className="w-8 h-8 rounded-md bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
-                                      <span className="text-[#F5A623] text-xs font-bold">
-                                        {child.tag || child.icon?.[0] || ''}
-                                      </span>
-                                    </div>
-                                    <div className="min-w-0">
-                                      <div className="text-sm font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors">
-                                        {child.label}
+                            {/* Large mega menu: 3 columns with grouped categories */}
+                            {link.children!.length > 10 ? (
+                              <div className="p-3">
+                                <div className="grid grid-cols-3 gap-1">
+                                  {link.children!.map((child) => (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      className="flex items-start gap-2.5 p-2.5 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-200 group/item"
+                                    >
+                                      <div className="w-7 h-7 rounded-md bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
+                                        <span className="text-[#F5A623] text-[10px] font-bold">
+                                          {child.tag || child.icon?.[0] || ''}
+                                        </span>
                                       </div>
-                                      {child.desc && (
-                                        <div className="text-xs text-[#5C6B64] mt-0.5 line-clamp-2 leading-relaxed">
-                                          {child.desc}
+                                      <div className="min-w-0 flex-1">
+                                        <div className="text-[13px] font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors leading-tight">
+                                          {child.label}
                                         </div>
-                                      )}
-                                    </div>
-                                  </Link>
-                                ))}
+                                        {child.desc && (
+                                          <div className="text-[11px] text-[#5C6B64] mt-0.5 line-clamp-1 leading-relaxed">
+                                            {child.desc}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </Link>
+                                  ))}
+                                </div>
                               </div>
-                            </div>
+                            ) : (
+                              /* Standard 2-column mega menu for Industries */
+                              <div className="p-2">
+                                <div className="grid grid-cols-2 gap-0.5">
+                                  {link.children!.map((child) => (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F8F6F1] transition-colors duration-200 group/item"
+                                    >
+                                      <div className="w-8 h-8 rounded-md bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#F5A623]/10 transition-colors">
+                                        <span className="text-[#F5A623] text-xs font-bold">
+                                          {child.tag || child.icon?.[0] || ''}
+                                        </span>
+                                      </div>
+                                      <div className="min-w-0">
+                                        <div className="text-sm font-semibold text-[#0D3B2E] group-hover/item:text-[#F5A623] transition-colors">
+                                          {child.label}
+                                        </div>
+                                        {child.desc && (
+                                          <div className="text-xs text-[#5C6B64] mt-0.5 line-clamp-2 leading-relaxed">
+                                            {child.desc}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
                             {/* Mega Menu Footer */}
-                            <div className="border-t border-[#F8F6F1] px-4 py-3 bg-[#F8F6F1]/50">
+                            <div className="border-t border-[#F8F6F1] px-4 py-3 bg-[#F8F6F1]/50 flex items-center justify-between">
+                              <span className="text-xs text-[#5C6B64]">
+                                {link.children!.length} categor{link.children!.length === 1 ? 'y' : 'ies'}
+                              </span>
                               <Link
                                 href={link.href}
                                 className="flex items-center gap-1.5 text-xs font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors group/footer"
@@ -324,17 +363,27 @@ export default function Header() {
                                   transition={{ duration: 0.2 }}
                                   className="overflow-hidden bg-[#F8F6F1]/50"
                                 >
-                                  {link.children!.map((child) => (
-                                    <Link
-                                      key={child.href}
-                                      href={child.href}
-                                      onClick={() => setMobileOpen(false)}
-                                      className="flex items-center gap-2 px-10 py-2.5 text-sm text-[#1A2E26]/70 hover:text-[#0D3B2E] hover:bg-[#F8F6F1] transition-colors"
-                                    >
-                                      <ChevronRight className="w-3 h-3 text-[#F5A623]" />
-                                      {child.label}
-                                    </Link>
-                                  ))}
+                                  <div className="max-h-[400px] overflow-y-auto py-1">
+                                    {link.children!.map((child) => (
+                                      <Link
+                                        key={child.href}
+                                        href={child.href}
+                                        onClick={() => setMobileOpen(false)}
+                                        className="flex items-center gap-2 px-10 py-2.5 text-sm text-[#1A2E26]/70 hover:text-[#0D3B2E] hover:bg-[#F8F6F1] transition-colors"
+                                      >
+                                        <ChevronRight className="w-3 h-3 text-[#F5A623]" />
+                                        {child.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                  <Link
+                                    href={link.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="flex items-center justify-center gap-1.5 px-6 py-3 text-xs font-semibold text-[#F5A623] hover:text-[#0D3B2E] transition-colors border-t border-[#F8F6F1]"
+                                  >
+                                    View all {link.label.toLowerCase()}
+                                    <ArrowRight className="w-3 h-3" />
+                                  </Link>
                                 </motion.div>
                               )}
                             </AnimatePresence>
