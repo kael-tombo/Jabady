@@ -58,17 +58,17 @@ const automations = [
 function FlowDiagram({ input, output }: { input: string; output: string }) {
   return (
     <div className="flex items-center gap-2 text-xs mt-5 pt-4 border-t border-gray-50">
-      <span className="px-2.5 py-1.5 rounded-lg bg-[#0D3B2E]/[0.04] text-[#0D3B2E] font-medium shrink-0">
+      <span className="px-2.5 py-1.5 rounded-lg bg-[#0A0A0F]/[0.04] text-[#0A0A0F] font-medium shrink-0">
         {input}
       </span>
       <div className="flex items-center gap-1 flex-1 min-w-0">
-        <div className="h-px flex-1 bg-gradient-to-r from-[#0D3B2E]/10 to-[#F5A623]/30" />
-        <div className="w-6 h-6 rounded-full bg-[#F5A623]/10 flex items-center justify-center shrink-0">
-          <Zap className="w-3 h-3 text-[#F5A623]" />
+        <div className="h-px flex-1 bg-gradient-to-r from-[#0A0A0F]/10 to-[#06B6D4]/30" />
+        <div className="w-6 h-6 rounded-full bg-[#06B6D4]/10 flex items-center justify-center shrink-0">
+          <Zap className="w-3 h-3 text-[#06B6D4]" />
         </div>
-        <div className="h-px flex-1 bg-gradient-to-r from-[#F5A623]/30 to-[#0D3B2E]/10" />
+        <div className="h-px flex-1 bg-gradient-to-r from-[#06B6D4]/30 to-[#0A0A0F]/10" />
       </div>
-      <span className="px-2.5 py-1.5 rounded-lg bg-[#F5A623]/[0.06] text-[#F5A623] font-medium shrink-0">
+      <span className="px-2.5 py-1.5 rounded-lg bg-[#06B6D4]/[0.06] text-[#06B6D4] font-medium shrink-0">
         {output}
       </span>
     </div>
@@ -77,16 +77,16 @@ function FlowDiagram({ input, output }: { input: string; output: string }) {
 
 export default function AutomationShowcase() {
   return (
-    <section id="automation" className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
+    <section id="automation" className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-30" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Automation</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
             From Manual Work to Fully Automated Systems
           </h2>
-          <p className="text-lg text-[#5C6B64] leading-relaxed">
+          <p className="text-lg text-[#71717A] leading-relaxed">
             Every repetitive task in your business is an opportunity for automation. We design systems that work around the clock, so your team can focus on strategy, creativity, and growth instead of manual execution.
           </p>
         </AnimatedSection>
@@ -101,9 +101,9 @@ export default function AutomationShowcase() {
                     <div className={`w-10 h-10 rounded-xl ${item.color.split(' ')[0]} flex items-center justify-center`}>
                       <Icon className={`w-5 h-5 ${item.color.split(' ')[1]}`} />
                     </div>
-                    <h3 className="font-semibold text-[#1A2E26]">{item.title}</h3>
+                    <h3 className="font-semibold text-[#18181B]">{item.title}</h3>
                   </div>
-                  <p className="text-sm text-[#5C6B64] leading-relaxed flex-1">{item.desc}</p>
+                  <p className="text-sm text-[#71717A] leading-relaxed flex-1">{item.desc}</p>
                   <FlowDiagram input={item.input} output={item.output} />
                 </div>
               </StaggerItem>

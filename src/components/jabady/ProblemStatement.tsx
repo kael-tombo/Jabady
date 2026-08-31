@@ -8,36 +8,36 @@ const painPoints = [
     icon: AlertTriangle,
     title: 'Too many repetitive tasks',
     desc: 'Your team spends countless hours on manual data entry, approvals, reporting, and follow-ups that should be running on autopilot. This drains productivity and morale across every department.',
-    accent: 'bg-[#F5A623]/[0.08]',
-    iconColor: 'text-[#F5A623]',
+    accent: 'bg-[#06B6D4]/[0.08]',
+    iconColor: 'text-[#06B6D4]',
   },
   {
     icon: Unplug,
     title: 'Disconnected tools & systems',
     desc: 'Your CRM, email, analytics, accounting, and project management tools operate in complete isolation — no data flows between them, creating information silos and manual transfer work.',
-    accent: 'bg-[#F5A623]/[0.08]',
-    iconColor: 'text-[#F5A623]',
+    accent: 'bg-[#06B6D4]/[0.08]',
+    iconColor: 'text-[#06B6D4]',
   },
   {
     icon: Timer,
     title: 'Slow decision-making',
     desc: 'Without real-time data and automated reporting, leadership decisions rely on outdated spreadsheets and guesswork instead of live intelligence — costing time and competitive advantage.',
-    accent: 'bg-[#F5A623]/[0.08]',
-    iconColor: 'text-[#F5A623]',
+    accent: 'bg-[#06B6D4]/[0.08]',
+    iconColor: 'text-[#06B6D4]',
   },
   {
     icon: Bot,
     title: 'Lack of automation',
     desc: 'Every workflow — from lead capture to customer onboarding to invoice processing — requires manual human intervention. Nothing runs automatically, creating bottlenecks at every stage.',
-    accent: 'bg-[#F5A623]/[0.08]',
-    iconColor: 'text-[#F5A623]',
+    accent: 'bg-[#06B6D4]/[0.08]',
+    iconColor: 'text-[#06B6D4]',
   },
   {
     icon: Eye,
     title: 'No centralized data visibility',
     desc: 'Business data is scattered across dozens of spreadsheets, inboxes, and tools with no single source of truth. Leaders can not see the full picture, leading to blind spots and missed opportunities.',
-    accent: 'bg-[#F5A623]/[0.08]',
-    iconColor: 'text-[#F5A623]',
+    accent: 'bg-[#06B6D4]/[0.08]',
+    iconColor: 'text-[#06B6D4]',
   },
 ];
 
@@ -50,10 +50,10 @@ export default function ProblemStatement() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>The Problem</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
             Your Business Is Running Too Manually
           </h2>
-          <p className="text-lg text-[#5C6B64] leading-relaxed">
+          <p className="text-lg text-[#71717A] leading-relaxed">
             Most growing businesses operate with fragmented systems, manual workflows, and disconnected data. This creates inefficiency, errors, and missed opportunities at every level of the organization — silently draining revenue and growth potential.
           </p>
         </AnimatedSection>
@@ -65,7 +65,7 @@ export default function ProblemStatement() {
               <StaggerItem key={i}>
                 <div className="group relative p-7 rounded-2xl border border-gray-100 bg-white hover:border-gray-200 card-hover h-full">
                   {/* Hover gradient overlay */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F5A623]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#06B6D4]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                   <div className="relative">
                     <div className="flex items-start gap-4 mb-4">
@@ -73,8 +73,8 @@ export default function ProblemStatement() {
                         <Icon className={`w-5 h-5 ${point.iconColor}`} />
                       </div>
                     </div>
-                    <h3 className="font-semibold text-[#1A2E26] text-lg mb-3">{point.title}</h3>
-                    <p className="text-sm text-[#5C6B64] leading-relaxed">{point.desc}</p>
+                    <h3 className="font-semibold text-[#18181B] text-lg mb-3">{point.title}</h3>
+                    <p className="text-sm text-[#71717A] leading-relaxed">{point.desc}</p>
                   </div>
                 </div>
               </StaggerItem>

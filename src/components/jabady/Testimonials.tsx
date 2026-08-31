@@ -80,10 +80,10 @@ export default function Testimonials() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <SectionLabel>Testimonials</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0D3B2E] tracking-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
             Trusted by Growing Businesses
           </h2>
-          <p className="text-lg text-[#5C6B64] leading-relaxed">
+          <p className="text-lg text-[#71717A] leading-relaxed">
             Real results from real clients. Our partners see measurable impact within weeks, not months.
           </p>
         </AnimatedSection>
@@ -95,8 +95,8 @@ export default function Testimonials() {
             onFocus={handlePause}
             onBlur={handleResume}
           >
-            <div className="relative p-8 lg:p-12 rounded-2xl bg-[#F8F6F1] border border-gray-100">
-              <Quote className="absolute top-6 left-8 w-10 h-10 text-[#F5A623]/10" />
+            <div className="relative p-8 lg:p-12 rounded-2xl bg-[#FAFAFA] border border-gray-100">
+              <Quote className="absolute top-6 left-8 w-10 h-10 text-[#06B6D4]/10" />
 
               <AnimatePresence mode="wait">
                 <motion.div
@@ -109,20 +109,20 @@ export default function Testimonials() {
                   {/* Stars */}
                   <div className="flex gap-1 mb-6">
                     {[...Array(testimonials[current].rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#F5A623] text-[#F5A623]" />
+                      <Star key={i} className="w-4 h-4 fill-[#06B6D4] text-[#06B6D4]" />
                     ))}
                   </div>
 
-                  <blockquote className="text-xl lg:text-2xl font-medium text-[#0D3B2E] leading-relaxed mb-8">
+                  <blockquote className="text-xl lg:text-2xl font-medium text-[#0A0A0F] leading-relaxed mb-8">
                     &ldquo;{testimonials[current].quote}&rdquo;
                   </blockquote>
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-semibold text-[#1A2E26]">{testimonials[current].name}</p>
-                      <p className="text-sm text-[#5C6B64]">{testimonials[current].title}</p>
+                      <p className="font-semibold text-[#18181B]">{testimonials[current].name}</p>
+                      <p className="text-sm text-[#71717A]">{testimonials[current].title}</p>
                     </div>
-                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#F5A623]/10 text-[#F5A623]">
+                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#06B6D4]/10 text-[#06B6D4]">
                       {testimonials[current].industry}
                     </span>
                   </div>
@@ -138,7 +138,7 @@ export default function Testimonials() {
                   onClick={() => goTo(i)}
                   className={`transition-all duration-300 rounded-full ${
                     i === current
-                      ? 'w-8 h-2 bg-[#F5A623]'
+                      ? 'w-8 h-2 bg-[#06B6D4]'
                       : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}

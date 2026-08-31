@@ -76,7 +76,7 @@ export default function BackToTop() {
               cy="24"
               r={radius}
               fill="none"
-              stroke="#F5A623"
+              stroke="#06B6D4"
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray={circumference}
@@ -85,7 +85,7 @@ export default function BackToTop() {
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-8 h-8 rounded-full bg-[#0D3B2E] flex items-center justify-center text-white/80 group-hover:text-white group-hover:bg-[#0D3B2E]/90 transition-all duration-300">
+            <div className="w-8 h-8 rounded-full bg-[#0A0A0F] flex items-center justify-center text-white/80 group-hover:text-white group-hover:bg-[#0A0A0F]/90 transition-all duration-300">
               <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
             </div>
           </div>

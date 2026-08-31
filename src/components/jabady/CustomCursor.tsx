@@ -38,7 +38,7 @@ export default function CustomCursor() {
       const dot = document.createElement('div');
       Object.assign(dot.style, {
         width: '4px', height: '4px', position: 'fixed', top: '0', left: '0',
-        borderRadius: '50%', background: '#F5A623', pointerEvents: 'none',
+        borderRadius: '50%', background: '#06B6D4', pointerEvents: 'none',
         zIndex: '99998', willChange: 'transform', opacity: `${0.12 - i * 0.02}`,
         transition: 'opacity 0.3s ease',
       });
@@ -64,7 +64,7 @@ export default function CustomCursor() {
     const cursor = document.createElement('div');
     Object.assign(cursor.style, {
       width: '6px', height: '6px', position: 'fixed', top: '0', left: '0',
-      borderRadius: '50%', background: '#F5A623', pointerEvents: 'none',
+      borderRadius: '50%', background: '#06B6D4', pointerEvents: 'none',
       zIndex: '99999', willChange: 'transform',
       boxShadow: '0 0 8px rgba(245, 166, 35, 0.6)',
       transition: 'width 0.25s cubic-bezier(0.22, 0.68, 0, 1.0), height 0.25s cubic-bezier(0.22, 0.68, 0, 1.0), background 0.25s ease, box-shadow 0.25s ease',
@@ -108,7 +108,7 @@ export default function CustomCursor() {
         // Restore center dot
         cursor.style.width = '6px';
         cursor.style.height = '6px';
-        cursor.style.background = '#F5A623';
+        cursor.style.background = '#06B6D4';
         cursor.style.boxShadow = '0 0 8px rgba(245, 166, 35, 0.6)';
       }
     };

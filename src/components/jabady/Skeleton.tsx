@@ -13,7 +13,7 @@ export function Skeleton({ className, variant = 'default', ...props }: SkeletonP
   return (
     <div
       className={cn(
-        'rounded-md bg-[#DDD8CE]/60',
+        'rounded-md bg-[#E4E4E7]/60',
         variant === 'shimmer' && 'animate-shimmer',
         className
       )}
@@ -61,7 +61,7 @@ interface SkeletonCardProps {
 /** Card-shaped skeleton for blog/case-study/team grids */
 export function SkeletonCard({ withImage = true, withAvatar = false, className }: SkeletonCardProps) {
   return (
-    <div className={cn('rounded-2xl border border-[#DDD8CE] bg-white overflow-hidden', className)}>
+    <div className={cn('rounded-2xl border border-[#E4E4E7] bg-white overflow-hidden', className)}>
       {withImage && <Skeleton className="h-48 w-full rounded-none" variant="shimmer" />}
       <div className="p-6 space-y-4">
         {withAvatar && (

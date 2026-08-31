@@ -228,10 +228,10 @@ export default function AutomationScanner() {
         <AnimatedSection variant="fadeUp">
           <div className="text-center mb-12">
             <SectionLabel>Free Tool</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F] tracking-tight mb-4">
               Automation Opportunity <span className="text-gradient">Scanner</span>
             </h2>
-            <p className="text-lg text-[#5C6B64] max-w-2xl mx-auto">
+            <p className="text-lg text-[#71717A] max-w-2xl mx-auto">
               Discover which business processes you should automate first for maximum impact. Select your manual processes and get a prioritized automation roadmap.
             </p>
           </div>
@@ -239,10 +239,10 @@ export default function AutomationScanner() {
 
         {step === 'input' ? (
           <AnimatedSection variant="fadeUp" delay={0.1}>
-            <div className="bg-[#F8F6F1] rounded-2xl p-6 lg:p-10 max-w-4xl mx-auto">
+            <div className="bg-[#FAFAFA] rounded-2xl p-6 lg:p-10 max-w-4xl mx-auto">
               {/* Step 1: Industry */}
               <div className="mb-8">
-                <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">1. What industry are you in?</h3>
+                <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">1. What industry are you in?</h3>
                 <div className="flex flex-wrap gap-2">
                   {Object.entries(industryIcons).map(([name, IconComp]) => {
                     const Icon = IconComp;
@@ -252,8 +252,8 @@ export default function AutomationScanner() {
                         onClick={() => setIndustry(name)}
                         className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                           industry === name
-                            ? 'bg-[#0D3B2E] text-white shadow-md'
-                            : 'bg-white border border-gray-200 text-[#1A2E26] hover:border-[#F5A623] hover:shadow-sm'
+                            ? 'bg-[#0A0A0F] text-white shadow-md'
+                            : 'bg-white border border-gray-200 text-[#18181B] hover:border-[#06B6D4] hover:shadow-sm'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -266,7 +266,7 @@ export default function AutomationScanner() {
 
               {/* Step 2: Team Size */}
               <div className="mb-8">
-                <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">2. How large is your team?</h3>
+                <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">2. How large is your team?</h3>
                 <div className="flex flex-wrap gap-2">
                   {['1-10', '11-50', '51-200', '200+'].map((size) => (
                     <button
@@ -274,8 +274,8 @@ export default function AutomationScanner() {
                       onClick={() => setTeamSize(size)}
                       className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                         teamSize === size
-                          ? 'bg-[#0D3B2E] text-white shadow-md'
-                          : 'bg-white border border-gray-200 text-[#1A2E26] hover:border-[#F5A623]'
+                          ? 'bg-[#0A0A0F] text-white shadow-md'
+                          : 'bg-white border border-gray-200 text-[#18181B] hover:border-[#06B6D4]'
                       }`}
                     >
                       {size} employees
@@ -286,7 +286,7 @@ export default function AutomationScanner() {
 
               {/* Step 3: Current Automation Level */}
               <div className="mb-8">
-                <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">3. How automated are you currently?</h3>
+                <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">3. How automated are you currently?</h3>
                 <div className="flex flex-wrap gap-2">
                   {[
                     { value: 'none', label: 'No automation yet', desc: 'Everything is manual' },
@@ -298,12 +298,12 @@ export default function AutomationScanner() {
                       onClick={() => setCurrentAutomation(opt.value)}
                       className={`px-5 py-3 rounded-lg text-left transition-all duration-200 ${
                         currentAutomation === opt.value
-                          ? 'bg-[#0D3B2E] text-white shadow-md'
-                          : 'bg-white border border-gray-200 hover:border-[#F5A623]'
+                          ? 'bg-[#0A0A0F] text-white shadow-md'
+                          : 'bg-white border border-gray-200 hover:border-[#06B6D4]'
                       }`}
                     >
                       <div className="text-sm font-medium">{opt.label}</div>
-                      <div className={`text-xs mt-0.5 ${currentAutomation === opt.value ? 'text-white/70' : 'text-[#5C6B64]'}`}>
+                      <div className={`text-xs mt-0.5 ${currentAutomation === opt.value ? 'text-white/70' : 'text-[#71717A]'}`}>
                         {opt.desc}
                       </div>
                     </button>
@@ -313,8 +313,8 @@ export default function AutomationScanner() {
 
               {/* Step 4: Manual Processes */}
               <div className="mb-8">
-                <h3 className="text-lg font-bold text-[#0D3B2E] mb-2">4. Which processes are currently manual?</h3>
-                <p className="text-sm text-[#5C6B64] mb-4">Select all that apply — these are your automation opportunities.</p>
+                <h3 className="text-lg font-bold text-[#0A0A0F] mb-2">4. Which processes are currently manual?</h3>
+                <p className="text-sm text-[#71717A] mb-4">Select all that apply — these are your automation opportunities.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                   {businessProcesses.map((proc) => {
                     const isSelected = selectedProcesses.includes(proc.id);
@@ -324,18 +324,18 @@ export default function AutomationScanner() {
                         onClick={() => toggleProcess(proc.id)}
                         className={`flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 ${
                           isSelected
-                            ? 'bg-[#F5A623]/10 border-2 border-[#F5A623]'
-                            : 'bg-white border border-gray-200 hover:border-[#F5A623]/50'
+                            ? 'bg-[#06B6D4]/10 border-2 border-[#06B6D4]'
+                            : 'bg-white border border-gray-200 hover:border-[#06B6D4]/50'
                         }`}
                       >
                         <div className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${
-                          isSelected ? 'bg-[#F5A623]' : 'border border-gray-300'
+                          isSelected ? 'bg-[#06B6D4]' : 'border border-gray-300'
                         }`}>
                           {isSelected && <CheckCircle className="w-3.5 h-3.5 text-white" />}
                         </div>
                         <div>
-                          <div className="text-sm font-medium text-[#0D3B2E]">{proc.label}</div>
-                          <div className="text-xs text-[#5C6B64]">{proc.category}</div>
+                          <div className="text-sm font-medium text-[#0A0A0F]">{proc.label}</div>
+                          <div className="text-xs text-[#71717A]">{proc.category}</div>
                         </div>
                       </button>
                     );
@@ -346,11 +346,11 @@ export default function AutomationScanner() {
               {/* Scan Button */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-gray-200">
                 <div>
-                  <span className="text-sm text-[#5C6B64]">
+                  <span className="text-sm text-[#71717A]">
                     {selectedProcesses.length} process{selectedProcesses.length !== 1 ? 'es' : ''} selected
                   </span>
                   {(!industry || !teamSize || !currentAutomation || selectedProcesses.length === 0) && (
-                    <p className="text-xs text-[#5C6B64]/70 mt-1">
+                    <p className="text-xs text-[#71717A]/70 mt-1">
                       {!industry ? 'Select your industry' : !teamSize ? 'Choose team size' : !currentAutomation ? 'Select automation level' : 'Select at least one process'} to scan
                     </p>
                   )}
@@ -358,7 +358,7 @@ export default function AutomationScanner() {
                 <button
                   onClick={handleScan}
                   disabled={!industry || !teamSize || !currentAutomation || selectedProcesses.length === 0}
-                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#0D3B2E]"
+                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#0A0A0F]"
                 >
                   <Search className="w-4 h-4" />
                   Scan for Opportunities
@@ -373,16 +373,16 @@ export default function AutomationScanner() {
             <div className="max-w-5xl mx-auto">
               {/* Summary Bar */}
               <div className="grid grid-cols-3 gap-4 mb-8">
-                <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
-                  <div className="text-3xl font-bold text-[#F5A623]">{results.length}</div>
+                <div className="bg-[#0A0A0F] rounded-xl p-5 text-center">
+                  <div className="text-3xl font-bold text-[#06B6D4]">{results.length}</div>
                   <div className="text-sm text-white/70 mt-1">Opportunities Found</div>
                 </div>
-                <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
-                  <div className="text-3xl font-bold text-[#F5A623]">{highImpactCount}</div>
+                <div className="bg-[#0A0A0F] rounded-xl p-5 text-center">
+                  <div className="text-3xl font-bold text-[#06B6D4]">{highImpactCount}</div>
                   <div className="text-sm text-white/70 mt-1">High Impact</div>
                 </div>
-                <div className="bg-[#0D3B2E] rounded-xl p-5 text-center">
-                  <div className="text-3xl font-bold text-[#F5A623]">{totalPotentialSavings}+</div>
+                <div className="bg-[#0A0A0F] rounded-xl p-5 text-center">
+                  <div className="text-3xl font-bold text-[#06B6D4]">{totalPotentialSavings}+</div>
                   <div className="text-sm text-white/70 mt-1">Hrs/Wk Saved</div>
                 </div>
               </div>
@@ -393,16 +393,16 @@ export default function AutomationScanner() {
                   <div
                     key={opp.area}
                     className={`bg-white rounded-xl border-2 p-6 transition-all duration-300 hover:shadow-lg ${
-                      opp.score >= 8 ? 'border-[#F5A623]/30' : opp.score >= 6 ? 'border-amber-200' : 'border-gray-100'
+                      opp.score >= 8 ? 'border-[#06B6D4]/30' : opp.score >= 6 ? 'border-amber-200' : 'border-gray-100'
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       {/* Priority Badge */}
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                        opp.score >= 8 ? 'bg-[#F5A623]/10' : opp.score >= 6 ? 'bg-amber-50' : 'bg-gray-50'
+                        opp.score >= 8 ? 'bg-[#06B6D4]/10' : opp.score >= 6 ? 'bg-amber-50' : 'bg-gray-50'
                       }`}>
                         <span className={`text-sm font-bold ${
-                          opp.score >= 8 ? 'text-[#F5A623]' : opp.score >= 6 ? 'text-amber-600' : 'text-gray-400'
+                          opp.score >= 8 ? 'text-[#06B6D4]' : opp.score >= 6 ? 'text-amber-600' : 'text-gray-400'
                         }`}>
                           #{i + 1}
                         </span>
@@ -410,10 +410,10 @@ export default function AutomationScanner() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-2">
-                          <h4 className="text-lg font-bold text-[#0D3B2E]">{opp.area}</h4>
+                          <h4 className="text-lg font-bold text-[#0A0A0F]">{opp.area}</h4>
                           <div className="flex items-center gap-2">
                             <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-                              opp.score >= 8 ? 'bg-[#F5A623]/10 text-[#F5A623]' : opp.score >= 6 ? 'bg-amber-50 text-amber-600' : 'bg-gray-50 text-gray-400'
+                              opp.score >= 8 ? 'bg-[#06B6D4]/10 text-[#06B6D4]' : opp.score >= 6 ? 'bg-amber-50 text-amber-600' : 'bg-gray-50 text-gray-400'
                             }`}>
                               {opp.score >= 8 ? 'HIGH IMPACT' : opp.score >= 6 ? 'MEDIUM' : 'LOW'}
                             </span>
@@ -423,7 +423,7 @@ export default function AutomationScanner() {
                                   key={s}
                                   className={`w-2 h-4 rounded-sm ${
                                     s < opp.score
-                                      ? opp.score >= 8 ? 'bg-[#F5A623]' : 'bg-amber-400'
+                                      ? opp.score >= 8 ? 'bg-[#06B6D4]' : 'bg-amber-400'
                                       : 'bg-gray-100'
                                   }`}
                                 />
@@ -438,14 +438,14 @@ export default function AutomationScanner() {
                               <AlertTriangle className="w-3.5 h-3.5 text-red-400" />
                               <span className="text-xs font-semibold text-red-400 uppercase">Current Problem</span>
                             </div>
-                            <p className="text-sm text-[#5C6B64] leading-relaxed">{opp.description}</p>
+                            <p className="text-sm text-[#71717A] leading-relaxed">{opp.description}</p>
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5 mb-2">
-                              <Zap className="w-3.5 h-3.5 text-[#F5A623]" />
-                              <span className="text-xs font-semibold text-[#F5A623] uppercase">Automated Solution</span>
+                              <Zap className="w-3.5 h-3.5 text-[#06B6D4]" />
+                              <span className="text-xs font-semibold text-[#06B6D4] uppercase">Automated Solution</span>
                             </div>
-                            <p className="text-sm text-[#5C6B64] leading-relaxed">{opp.automation}</p>
+                            <p className="text-sm text-[#71717A] leading-relaxed">{opp.automation}</p>
                           </div>
                         </div>
 
@@ -456,7 +456,7 @@ export default function AutomationScanner() {
                             {opp.savings}
                           </span>
                           {opp.tools.map((tool) => (
-                            <span key={tool} className="px-3 py-1.5 bg-[#F8F6F1] text-[#5C6B64] rounded-full text-xs font-medium">
+                            <span key={tool} className="px-3 py-1.5 bg-[#FAFAFA] text-[#71717A] rounded-full text-xs font-medium">
                               {tool}
                             </span>
                           ))}
@@ -469,20 +469,20 @@ export default function AutomationScanner() {
 
               {/* CTA */}
               <div className="mt-10 text-center">
-                <p className="text-[#5C6B64] mb-6 max-w-xl mx-auto">
+                <p className="text-[#71717A] mb-6 max-w-xl mx-auto">
                   These opportunities are just the beginning. Our team can build a detailed automation roadmap tailored to your specific business, tools, and goals.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Link
                     href="/book-consultation"
-                    className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-lg"
+                    className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300 shadow-lg"
                   >
                     Get Custom Automation Plan
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                   <button
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-gray-200 text-[#0D3B2E] font-medium rounded-lg hover:bg-[#F8F6F1] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-gray-200 text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
                     Scan Again

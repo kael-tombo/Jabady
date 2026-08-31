@@ -37,8 +37,8 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
           </feMerge>
         </filter>
         <radialGradient id="nodeGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#F5A623" stopOpacity="1" />
-          <stop offset="100%" stopColor="#F5A623" stopOpacity="0.6" />
+          <stop offset="0%" stopColor="#06B6D4" stopOpacity="1" />
+          <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.6" />
         </radialGradient>
       </defs>
 
@@ -47,7 +47,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
         width="120"
         height="120"
         rx="28"
-        fill="#0D3B2E"
+        fill="#0A0A0F"
         initial={animated ? { opacity: 0, scale: 0.8 } : undefined}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
@@ -56,7 +56,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
       {/* Civet head outline — continuous path forming the head, body, and tail */}
       <motion.path
         d="M35 45 C35 30, 50 20, 58 22 C62 23, 68 20, 72 25 C76 30, 80 28, 82 35 C84 42, 78 48, 75 52 C72 56, 74 65, 70 72 C66 79, 58 85, 50 82 C42 79, 38 75, 40 68 C42 61, 48 58, 52 55 C56 52, 54 48, 50 45 C46 42, 38 48, 35 45Z"
-        stroke="#F5A623"
+        stroke="#06B6D4"
         strokeWidth="1.5"
         fill="none"
         strokeLinecap="round"
@@ -82,7 +82,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
       {/* Ear accent lines */}
       <motion.path
         d="M58 22 L56 15 M72 25 L76 18"
-        stroke="#F5A623"
+        stroke="#06B6D4"
         strokeWidth="1"
         fill="none"
         strokeLinecap="round"
@@ -98,7 +98,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
         cy="38"
         rx="2"
         ry="3"
-        fill="#F5A623"
+        fill="#06B6D4"
         opacity={0.6}
         initial={animated ? { scale: 0 } : undefined}
         animate={{ scale: 1 }}
@@ -147,7 +147,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
         y1="18"
         x2="60"
         y2="70"
-        stroke="#F5A623"
+        stroke="#06B6D4"
         strokeWidth="0.5"
         opacity={0.2}
         initial={animated ? { pathLength: 0 } : undefined}
@@ -159,7 +159,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
         y1="70"
         x2="50"
         y2="82"
-        stroke="#F5A623"
+        stroke="#06B6D4"
         strokeWidth="0.5"
         opacity={0.2}
         initial={animated ? { pathLength: 0 } : undefined}
@@ -171,7 +171,7 @@ export default function JabadyLogo({ className = '', animated = true, size = 40 
         y1="18"
         x2="50"
         y2="82"
-        stroke="#F5A623"
+        stroke="#06B6D4"
         strokeWidth="0.3"
         opacity={0.1}
         initial={animated ? { pathLength: 0 } : undefined}
@@ -190,10 +190,10 @@ export function JabadyLogoFull({ className = '', animated = true }: { className?
     <div className={`flex items-center gap-3 ${className}`}>
       <JabadyLogo animated={animated} size={44} />
       <div className="flex flex-col">
-        <span className="font-bold text-xl text-[#0D3B2E] tracking-tight leading-none">
+        <span className="font-bold text-xl text-[#0A0A0F] tracking-tight leading-none">
           Jabady
         </span>
-        <span className="text-[9px] font-semibold text-[#5C6B64] tracking-[0.2em] uppercase leading-none mt-0.5">
+        <span className="text-[9px] font-semibold text-[#71717A] tracking-[0.2em] uppercase leading-none mt-0.5">
           Consulting
         </span>
       </div>
@@ -214,14 +214,14 @@ export function JabadyLogoDark({ className = '' }: { className?: string }) {
             <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
           <radialGradient id="nodeGradDark" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#F5A623" stopOpacity="1" />
-            <stop offset="100%" stopColor="#F5A623" stopOpacity="0.6" />
+            <stop offset="0%" stopColor="#06B6D4" stopOpacity="1" />
+            <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.6" />
           </radialGradient>
         </defs>
         <rect width="120" height="120" rx="28" fill="rgba(255,255,255,0.08)" />
-        <path d="M35 45 C35 30, 50 20, 58 22 C62 23, 68 20, 72 25 C76 30, 80 28, 82 35 C84 42, 78 48, 75 52 C72 56, 74 65, 70 72 C66 79, 58 85, 50 82 C42 79, 38 75, 40 68 C42 61, 48 58, 52 55 C56 52, 54 48, 50 45 C46 42, 38 48, 35 45Z" stroke="#F5A623" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.5" />
+        <path d="M35 45 C35 30, 50 20, 58 22 C62 23, 68 20, 72 25 C76 30, 80 28, 82 35 C84 42, 78 48, 75 52 C72 56, 74 65, 70 72 C66 79, 58 85, 50 82 C42 79, 38 75, 40 68 C42 61, 48 58, 52 55 C56 52, 54 48, 50 45 C46 42, 38 48, 35 45Z" stroke="#06B6D4" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.5" />
         <path d="M52 78 L60 55 L68 78 M55 70 L65 70" stroke="#FFFFFF" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />
-        <ellipse cx="64" cy="38" rx="2" ry="3" fill="#F5A623" opacity="0.6" />
+        <ellipse cx="64" cy="38" rx="2" ry="3" fill="#06B6D4" opacity="0.6" />
         <circle cx="76" cy="18" r="3.5" fill="url(#nodeGradDark)" filter="url(#glowDark)" />
         <circle cx="60" cy="70" r="3.5" fill="url(#nodeGradDark)" filter="url(#glowDark)" />
         <circle cx="50" cy="82" r="3.5" fill="url(#nodeGradDark)" filter="url(#glowDark)" />
