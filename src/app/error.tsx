@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 /**
  * Global error boundary for the Next.js app.
  * Catches runtime errors and displays a user-friendly recovery UI.
+ * Sends errors to Sentry if configured.
  */
 export default function Error({
   error,
@@ -14,8 +15,18 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to an error reporting service
+    // Log to console
     console.error('Application error:', error);
+
+    // Send to Sentry if available
+    const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+    if (sentryDsn && typeof window !== 'undefined') {
+      // @ts-expect-error Sentry may be loaded via Analytics component
+      if (window.Sentry) {
+        // @ts-expect-error Sentry attaches to window
+        window.Sentry.captureException(error);
+      }
+    }
   }, [error]);
 
   return (
