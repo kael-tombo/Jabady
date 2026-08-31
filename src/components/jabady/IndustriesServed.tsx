@@ -18,7 +18,7 @@ const industries = [
 export default function IndustriesServed() {
   return (
     <section id="industries" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-x-1/2 translate-y-1/2" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-x-1/2 translate-y-1/2" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.03) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -36,9 +36,9 @@ export default function IndustriesServed() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <Link href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-gray-100 bg-white card-hover h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FAFAFA] flex items-center justify-center mb-4 group-hover:bg-[#0A0A0F] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10">
-                    <Icon className="w-6 h-6 text-[#0A0A0F]/60 group-hover:text-[#06B6D4] transition-colors duration-300" />
+                <Link href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-[#E4E4E7] bg-white card-hover h-full">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 flex items-center justify-center mb-4 group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10">
+                    <Icon className="w-6 h-6 text-[#06B6D4] transition-colors duration-300" />
                   </div>
                   <h3 className="font-semibold text-[#18181B] mb-1.5">{item.label}</h3>
                   <p className="text-xs text-[#71717A] leading-relaxed">{item.desc}</p>

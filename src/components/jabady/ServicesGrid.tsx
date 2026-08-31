@@ -95,8 +95,9 @@ const services = [
 
 export default function ServicesGrid() {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)" }} />
+    <section id="services" className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)" }} />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-y-1/2 translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(139,92,246,0.04) 0%, transparent 70%)" }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -114,10 +115,10 @@ export default function ServicesGrid() {
             const Icon = service.icon;
             return (
               <StaggerItem key={i}>
-                <Link href="/services" className="block group relative p-6 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
+                <Link href="/services" className="block group relative p-6 rounded-2xl border border-[#E4E4E7] bg-white card-hover gradient-border h-full">
                   <div className="flex items-start justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#0A0A0F]/[0.04] flex items-center justify-center group-hover:bg-[#0A0A0F] transition-all duration-300">
-                      <Icon className="w-5 h-5 text-[#0A0A0F]/60 group-hover:text-[#06B6D4] transition-colors duration-300" />
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 flex items-center justify-center group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 transition-all duration-300">
+                      <Icon className="w-5 h-5 text-[#06B6D4] group-hover:text-[#06B6D4] transition-colors duration-300" />
                     </div>
                     <span className="text-[10px] font-bold tracking-wider uppercase text-[#06B6D4]/70 bg-[#06B6D4]/8 px-2 py-1 rounded-md">
                       {service.tag}

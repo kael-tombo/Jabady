@@ -113,8 +113,9 @@ export default function BusinessImpact() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: '-50px' });
   return (
-    <section id="impact" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(245,166,35,0.03) 0%, transparent 70%)" }} />
+    <section id="impact" className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
+      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)" }} />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] translate-y-1/2 translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(139,92,246,0.04) 0%, transparent 70%)" }} />
 
       <div ref={containerRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -132,9 +133,9 @@ export default function BusinessImpact() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group p-7 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
+                <div className="group p-7 rounded-2xl border border-[#E4E4E7] bg-white card-hover gradient-border h-full">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#06B6D4]/[0.08] flex items-center justify-center group-hover:bg-[#06B6D4]/15 transition-colors duration-300">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 flex items-center justify-center group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 transition-all duration-300">
                       <Icon className="w-5 h-5 text-[#06B6D4]" />
                     </div>
                     <span className="text-3xl font-bold text-[#0A0A0F] tracking-tight">

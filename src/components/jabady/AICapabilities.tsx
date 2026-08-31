@@ -42,8 +42,8 @@ export default function AICapabilities() {
     <section id="ai-capabilities" className="py-20 lg:py-28 bg-[#0A0A0F] relative overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 grid-pattern-dense opacity-40" />
-      <div className="absolute top-0 right-0 w-[600px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%)' }} />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%)' }} />
+      <div className="absolute top-0 right-0 w-[600px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%)' }} />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px]" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%)' }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">

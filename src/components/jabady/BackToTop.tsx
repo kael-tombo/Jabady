@@ -67,8 +67,8 @@ export default function BackToTop() {
               cx="24"
               cy="24"
               r={radius}
-              fill="rgba(13, 59, 46, 0.05)"
-              stroke="rgba(245, 166, 35, 0.15)"
+              fill="rgba(10, 10, 15, 0.05)"
+              stroke="rgba(6, 182, 212, 0.15)"
               strokeWidth="2"
             />
             <circle
