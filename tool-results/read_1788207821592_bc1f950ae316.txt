@@ -1,0 +1,702 @@
+     1→     1→'use client';
+     2→     2→
+     3→     3→import { useState } from 'react';
+     4→     4→import { toast } from 'sonner';
+     5→     5→import Header from '@/components/jabady/Header';
+     6→     6→import Footer from '@/components/jabady/Footer';
+     7→     7→import PageHero from '@/components/jabady/PageHero';
+     8→     8→import Breadcrumbs from '@/components/jabady/Breadcrumbs';
+     9→     9→import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSection';
+    10→    10→import { motion, AnimatePresence } from 'framer-motion';
+    11→    11→import Link from 'next/link';
+    12→    12→import { siteConfig, faqs, serviceCategories } from '@/data/content';
+    13→    13→import {
+    14→    14→  Mail,
+    15→    15→  Phone,
+    16→    16→  MapPin,
+    17→    17→  MessageCircle,
+    18→    18→  Clock,
+    19→    19→  Send,
+    20→    20→  CheckCircle2,
+    21→    21→  AlertCircle,
+    22→    22→  ChevronDown,
+    23→    23→  Linkedin,
+    24→    24→  Facebook,
+    25→    25→  Instagram,
+    26→    26→  Twitter,
+    27→    27→  Loader2,
+    28→    28→  Building2,
+    29→    29→  User,
+    30→    30→  Globe,
+    31→    31→  Briefcase,
+    32→    32→} from 'lucide-react';
+    33→    33→
+    34→    34→// ── Form state type ──
+    35→    35→interface ContactForm {
+    36→    36→  name: string;
+    37→    37→  email: string;
+    38→    38→  company: string;
+    39→    39→  phone: string;
+    40→    40→  service_interest: string;
+    41→    41→  budget_range: string;
+    42→    42→  message: string;
+    43→    43→}
+    44→    44→
+    45→    45→interface FormErrors {
+    46→    46→  name?: string;
+    47→    47→  email?: string;
+    48→    48→  message?: string;
+    49→    49→}
+    50→    50→
+    51→    51→const budgetOptions = [
+    52→    52→  'Under $5,000',
+    53→    53→  '$5,000 – $15,000',
+    54→    54→  '$15,000 – $50,000',
+    55→    55→  '$50,000 – $100,000',
+    56→    56→  '$100,000+',
+    57→    57→  'Not sure yet',
+    58→    58→];
+    59→    59→
+    60→    60→const contactFaqs = faqs.filter(
+    61→    61→  (f) => f.category === 'general' || f.category === 'support'
+    62→    62→).slice(0, 4);
+    63→    63→
+    64→    64→export default function ContactPage() {
+    65→    65→  const [form, setForm] = useState<ContactForm>({
+    66→    66→    name: '',
+    67→    67→    email: '',
+    68→    68→    company: '',
+    69→    69→    phone: '',
+    70→    70→    service_interest: '',
+    71→    71→    budget_range: '',
+    72→    72→    message: '',
+    73→    73→  });
+    74→    74→  const [errors, setErrors] = useState<FormErrors>({});
+    75→    75→  const [submitting, setSubmitting] = useState(false);
+    76→    76→  const [submitted, setSubmitted] = useState(false);
+    77→    77→  const [submitError, setSubmitError] = useState('');
+    78→    78→  const [openFaq, setOpenFaq] = useState<number | null>(null);
+    79→    79→
+    80→    80→  // ── Validation ──
+    81→    81→  const validate = (): boolean => {
+    82→    82→    const newErrors: FormErrors = {};
+    83→    83→    if (!form.name.trim()) newErrors.name = 'Name is required';
+    84→    84→    if (!form.email.trim()) {
+    85→    85→      newErrors.email = 'Email is required';
+    86→    86→    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    87→    87→      newErrors.email = 'Please enter a valid email';
+    88→    88→    }
+    89→    89→    if (!form.message.trim()) newErrors.message = 'Message is required';
+    90→    90→    setErrors(newErrors);
+    91→    91→    return Object.keys(newErrors).length === 0;
+    92→    92→  };
+    93→    93→
+    94→    94→  // ── Submit handler ──
+    95→    95→  const handleSubmit = async (e: React.FormEvent) => {
+    96→    96→    e.preventDefault();
+    97→    97→    if (!validate()) return;
+    98→    98→
+    99→    99→    setSubmitting(true);
+   100→   100→    setSubmitError('');
+   101→   101→
+   102→   102→    try {
+   103→   103→      const res = await fetch('/api/contact', {
+   104→   104→        method: 'POST',
+   105→   105→        headers: { 'Content-Type': 'application/json' },
+   106→   106→        body: JSON.stringify(form),
+   107→   107→      });
+   108→   108→      const data = await res.json();
+   109→   109→
+   110→   110→      if (res.ok) {
+   111→   111→        setSubmitted(true);
+   112→   112→        toast.success('Message sent!', {
+   113→   113→          description: "We'll be in touch within 24 hours.",
+   114→   114→        });
+   115→   115→      } else {
+   116→   116→        setSubmitError(data.error || 'Something went wrong. Please try again.');
+   117→   117→        toast.error('Submission failed', {
+   118→   118→          description: data.error || 'Please try again.',
+   119→   119→        });
+   120→   120→      }
+   121→   121→    } catch {
+   122→   122→      setSubmitError('Network error. Please check your connection and try again.');
+   123→   123→      toast.error('Network error', {
+   124→   124→        description: 'Please check your connection and try again.',
+   125→   125→      });
+   126→   126→    } finally {
+   127→   127→      setSubmitting(false);
+   128→   128→    }
+   129→   129→  };
+   130→   130→
+   131→   131→  const updateField = (field: keyof ContactForm, value: string) => {
+   132→   132→    setForm((prev) => ({ ...prev, [field]: value }));
+   133→   133→    if (errors[field as keyof FormErrors]) {
+   134→   134→      setErrors((prev) => {
+   135→   135→        const next = { ...prev };
+   136→   136→        delete next[field as keyof FormErrors];
+   137→   137→        return next;
+   138→   138→      });
+   139→   139→    }
+   140→   140→  };
+   141→   141→
+   142→   142→  return (
+   143→   143→    <>
+   144→   144→      <Header />
+   145→   145→      <main id="main-content" className="min-h-screen flex flex-col">
+   146→   146→        {/* ── Hero ── */}
+   147→   147→        <PageHero
+   148→   148→          label="Contact"
+   149→   149→          title="Let's Build **Something Great**"
+   150→   150→          subtitle="Have a project in mind or just want to explore possibilities? We'd love to hear from you. Reach out and let's start the conversation."
+   151→   151→        />
+   152→   152→
+   153→   153→        {/* ── Breadcrumbs ── */}
+   154→   154→        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+   155→   155→          <Breadcrumbs items={[{ label: 'Contact', href: '/contact' }]} />
+   156→   156→        </div>
+   157→   157→
+   158→   158→        {/* ── Contact Form + Sidebar ── */}
+   159→   159→        <section className="py-16 lg:py-24 bg-white">
+   160→   160→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   161→   161→            <div className="grid lg:grid-cols-3 gap-12 lg:gap-16">
+   162→   162→              {/* ── Form Column ── */}
+   163→   163→              <div className="lg:col-span-2">
+   164→   164→                <AnimatedSection variant="fadeUp">
+   165→   165→                  <SectionLabel>Send Us a Message</SectionLabel>
+   166→   166→                  <h2 className="text-3xl font-bold text-[#0D3B2E] mb-2">
+   167→   167→                    Tell Us About Your Project
+   168→   168→                  </h2>
+   169→   169→                  <p className="text-[#5C6B64] mb-8 max-w-xl">
+   170→   170→                    Fill out the form below and our team will get back to you within 24 hours with a
+   171→   171→                    personalized response.
+   172→   172→                  </p>
+   173→   173→                </AnimatedSection>
+   174→   174→
+   175→   175→                {/* ── Success State ── */}
+   176→   176→                <AnimatePresence mode="wait">
+   177→   177→                  {submitted ? (
+   178→   178→                    <motion.div
+   179→   179→                      key="success"
+   180→   180→                      initial={{ opacity: 0, scale: 0.95 }}
+   181→   181→                      animate={{ opacity: 1, scale: 1 }}
+   182→   182→                      exit={{ opacity: 0 }}
+   183→   183→                      transition={{ duration: 0.4 }}
+   184→   184→                      className="rounded-2xl border border-[#F5A623]/20 bg-[#F5A623]/5 p-8 lg:p-12 text-center"
+   185→   185→                    >
+   186→   186→                      <div className="w-16 h-16 rounded-full bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-6">
+   187→   187→                        <CheckCircle2 className="w-8 h-8 text-[#F5A623]" />
+   188→   188→                      </div>
+   189→   189→                      <h3 className="text-2xl font-bold text-[#0D3B2E] mb-3">
+   190→   190→                        Message Sent Successfully!
+   191→   191→                      </h3>
+   192→   192→                      <p className="text-[#5C6B64] mb-6 max-w-md mx-auto">
+   193→   193→                        Thank you for reaching out. Our team will review your message and respond
+   194→   194→                        within 24 hours.
+   195→   195→                      </p>
+   196→   196→                      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+   197→   197→                        <button
+   198→   198→                          onClick={() => {
+   199→   199→                            setSubmitted(false);
+   200→   200→                            setForm({
+   201→   201→                              name: '',
+   202→   202→                              email: '',
+   203→   203→                              company: '',
+   204→   204→                              phone: '',
+   205→   205→                              service_interest: '',
+   206→   206→                              budget_range: '',
+   207→   207→                              message: '',
+   208→   208→                            });
+   209→   209→                          }}
+   210→   210→                          className="px-6 py-3 border border-[#0D3B2E]/20 text-[#0D3B2E] font-semibold rounded-lg hover:bg-[#F8F6F1] transition-colors"
+   211→   211→                        >
+   212→   212→                          Send Another Message
+   213→   213→                        </button>
+   214→   214→                        <Link
+   215→   215→                          href="/"
+   216→   216→                          className="px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors text-center"
+   217→   217→                        >
+   218→   218→                          Back to Home
+   219→   219→                        </Link>
+   220→   220→                      </div>
+   221→   221→                    </motion.div>
+   222→   222→                  ) : (
+   223→   223→                    <motion.form
+   224→   224→                      key="form"
+   225→   225→                      initial={{ opacity: 0 }}
+   226→   226→                      animate={{ opacity: 1 }}
+   227→   227→                      exit={{ opacity: 0 }}
+   228→   228→                      onSubmit={handleSubmit}
+   229→   229→                      className="space-y-6"
+   230→   230→                      noValidate
+   231→   231→                    >
+   232→   232→                      {/* Row 1: Name + Email */}
+   233→   233→                      <div className="grid sm:grid-cols-2 gap-6">
+   234→   234→                        <div>
+   235→   235→                          <label
+   236→   236→                            htmlFor="contact-name"
+   237→   237→                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   238→   238→                          >
+   239→   239→                            Full Name <span className="text-red-500">*</span>
+   240→   240→                          </label>
+   241→   241→                          <div className="relative">
+   242→   242→                            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   243→   243→                            <input
+   244→   244→                              id="contact-name"
+   245→   245→                              type="text"
+   246→   246→                              autoComplete="name"
+   247→   247→                              value={form.name}
+   248→   248→                              onChange={(e) => updateField('name', e.target.value)}
+   249→   249→                              placeholder="John Doe"
+   250→   250→                              className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
+   251→   251→                                errors.name ? 'border-red-400' : 'border-[#DDD8CE]'
+   252→   252→                              }`}
+   253→   253→                            />
+   254→   254→                          </div>
+   255→   255→                          {errors.name && (
+   256→   256→                            <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   257→   257→                              <AlertCircle className="w-3.5 h-3.5" />
+   258→   258→                              {errors.name}
+   259→   259→                            </p>
+   260→   260→                          )}
+   261→   261→                        </div>
+   262→   262→                        <div>
+   263→   263→                          <label
+   264→   264→                            htmlFor="contact-email"
+   265→   265→                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   266→   266→                          >
+   267→   267→                            Email Address <span className="text-red-500">*</span>
+   268→   268→                          </label>
+   269→   269→                          <div className="relative">
+   270→   270→                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   271→   271→                            <input
+   272→   272→                              id="contact-email"
+   273→   273→                              type="email"
+   274→   274→                              autoComplete="email"
+   275→   275→                              value={form.email}
+   276→   276→                              onChange={(e) => updateField('email', e.target.value)}
+   277→   277→                              placeholder="john@company.com"
+   278→   278→                              className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
+   279→   279→                                errors.email ? 'border-red-400' : 'border-[#DDD8CE]'
+   280→   280→                              }`}
+   281→   281→                            />
+   282→   282→                          </div>
+   283→   283→                          {errors.email && (
+   284→   284→                            <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   285→   285→                              <AlertCircle className="w-3.5 h-3.5" />
+   286→   286→                              {errors.email}
+   287→   287→                            </p>
+   288→   288→                          )}
+   289→   289→                        </div>
+   290→   290→                      </div>
+   291→   291→
+   292→   292→                      {/* Row 2: Company + Phone */}
+   293→   293→                      <div className="grid sm:grid-cols-2 gap-6">
+   294→   294→                        <div>
+   295→   295→                          <label
+   296→   296→                            htmlFor="contact-company"
+   297→   297→                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   298→   298→                          >
+   299→   299→                            Company
+   300→   300→                          </label>
+   301→   301→                          <div className="relative">
+   302→   302→                            <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   303→   303→                            <input
+   304→   304→                              id="contact-company"
+   305→   305→                              type="text"
+   306→   306→                              autoComplete="organization"
+   307→   307→                              value={form.company}
+   308→   308→                              onChange={(e) => updateField('company', e.target.value)}
+   309→   309→                              placeholder="Acme Inc."
+   310→   310→                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
+   311→   311→                            />
+   312→   312→                          </div>
+   313→   313→                        </div>
+   314→   314→                        <div>
+   315→   315→                          <label
+   316→   316→                            htmlFor="contact-phone"
+   317→   317→                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   318→   318→                          >
+   319→   319→                            Phone Number
+   320→   320→                          </label>
+   321→   321→                          <div className="relative">
+   322→   322→                            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   323→   323→                            <input
+   324→   324→                              id="contact-phone"
+   325→   325→                              type="tel"
+   326→   326→                              autoComplete="tel"
+   327→   327→                              value={form.phone}
+   328→   328→                              onChange={(e) => updateField('phone', e.target.value)}
+   329→   329→                              placeholder="+1 (234) 567-890"
+   330→   330→                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
+   331→   331→                            />
+   332→   332→                          </div>
+   333→   333→                        </div>
+   334→   334→                      </div>
+   335→   335→
+   336→   336→                      {/* Row 3: Service Interest + Budget */}
+   337→   337→                      <div className="grid sm:grid-cols-2 gap-6">
+   338→   338→                        <div>
+   339→   339→                          <label
+   340→   340→                            htmlFor="contact-service"
+   341→   341→                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   342→   342→                          >
+   343→   343→                            Service Interest
+   344→   344→                          </label>
+   345→   345→                          <div className="relative">
+   346→   346→                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   347→   347→                            <select
+   348→   348→                              id="contact-service"
+   349→   349→                              value={form.service_interest}
+   350→   350→                              onChange={(e) => updateField('service_interest', e.target.value)}
+   351→   351→                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none"
+   352→   352→                            >
+   353→   353→                              <option value="">Select a service</option>
+   354→   354→                              {serviceCategories.map((cat) => (
+   355→   355→                                <option key={cat.id} value={cat.id}>
+   356→   356→                                  {cat.title}
+   357→   357→                                </option>
+   358→   358→                              ))}
+   359→   359→                            </select>
+   360→   360→                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   361→   361→                          </div>
+   362→   362→                        </div>
+   363→   363→                        <div>
+   364→   364→                          <label
+   365→   365→                            htmlFor="contact-budget"
+   366→   366→                            className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   367→   367→                          >
+   368→   368→                            Budget Range
+   369→   369→                          </label>
+   370→   370→                          <div className="relative">
+   371→   371→                            <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   372→   372→                            <select
+   373→   373→                              id="contact-budget"
+   374→   374→                              value={form.budget_range}
+   375→   375→                              onChange={(e) => updateField('budget_range', e.target.value)}
+   376→   376→                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none"
+   377→   377→                            >
+   378→   378→                              <option value="">Select budget range</option>
+   379→   379→                              {budgetOptions.map((b) => (
+   380→   380→                                <option key={b} value={b}>
+   381→   381→                                  {b}
+   382→   382→                                </option>
+   383→   383→                              ))}
+   384→   384→                            </select>
+   385→   385→                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   386→   386→                          </div>
+   387→   387→                        </div>
+   388→   388→                      </div>
+   389→   389→
+   390→   390→                      {/* Message */}
+   391→   391→                      <div>
+   392→   392→                        <label
+   393→   393→                          htmlFor="contact-message"
+   394→   394→                          className="block text-sm font-semibold text-[#0D3B2E] mb-2"
+   395→   395→                        >
+   396→   396→                          Your Message <span className="text-red-500">*</span>
+   397→   397→                        </label>
+   398→   398→                        <textarea
+   399→   399→                          id="contact-message"
+   400→   400→                          rows={5}
+   401→   401→                          value={form.message}
+   402→   402→                          onChange={(e) => updateField('message', e.target.value)}
+   403→   403→                          placeholder="Tell us about your project, challenges, and goals..."
+   404→   404→                          className={`w-full px-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none ${
+   405→   405→                            errors.message ? 'border-red-400' : 'border-[#DDD8CE]'
+   406→   406→                          }`}
+   407→   407→                        />
+   408→   408→                        {errors.message && (
+   409→   409→                          <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   410→   410→                            <AlertCircle className="w-3.5 h-3.5" />
+   411→   411→                            {errors.message}
+   412→   412→                          </p>
+   413→   413→                        )}
+   414→   414→                      </div>
+   415→   415→
+   416→   416→                      {/* Error banner */}
+   417→   417→                      {submitError && (
+   418→   418→                        <div className="flex items-center gap-2 p-4 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm">
+   419→   419→                          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+   420→   420→                          {submitError}
+   421→   421→                        </div>
+   422→   422→                      )}
+   423→   423→
+   424→   424→                      {/* Submit */}
+   425→   425→                      <button
+   426→   426→                        type="submit"
+   427→   427→                        disabled={submitting}
+   428→   428→                        className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+   429→   429→                      >
+   430→   430→                        {submitting ? (
+   431→   431→                          <>
+   432→   432→                            <Loader2 className="w-4 h-4 animate-spin" />
+   433→   433→                            Sending...
+   434→   434→                          </>
+   435→   435→                        ) : (
+   436→   436→                          <>
+   437→   437→                            <Send className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+   438→   438→                            Send Message
+   439→   439→                          </>
+   440→   440→                        )}
+   441→   441→                      </button>
+   442→   442→                    </motion.form>
+   443→   443→                  )}
+   444→   444→                </AnimatePresence>
+   445→   445→              </div>
+   446→   446→
+   447→   447→              {/* ── Sidebar Column ── */}
+   448→   448→              <div className="lg:col-span-1">
+   449→   449→                <AnimatedSection variant="fadeRight" delay={0.2}>
+   450→   450→                  <div className="sticky top-28 space-y-6">
+   451→   451→                    {/* Quick Contact Card */}
+   452→   452→                    <div className="rounded-2xl border border-[#DDD8CE] bg-[#F8F6F1]/50 p-6 space-y-5">
+   453→   453→                      <h3 className="text-lg font-bold text-[#0D3B2E]">Quick Contact</h3>
+   454→   454→
+   455→   455→                      {/* Email */}
+   456→   456→                      <a
+   457→   457→                        href={`mailto:${siteConfig.email}`}
+   458→   458→                        className="flex items-start gap-3 group"
+   459→   459→                      >
+   460→   460→                        <div className="w-10 h-10 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/10 transition-colors">
+   461→   461→                          <Mail className="w-4 h-4 text-[#F5A623]" />
+   462→   462→                        </div>
+   463→   463→                        <div>
+   464→   464→                          <p className="text-xs text-[#5C6B64] mb-0.5">Email</p>
+   465→   465→                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
+   466→   466→                            {siteConfig.email}
+   467→   467→                          </p>
+   468→   468→                        </div>
+   469→   469→                      </a>
+   470→   470→
+   471→   471→                      {/* Phone */}
+   472→   472→                      <a
+   473→   473→                        href={siteConfig.phoneHref}
+   474→   474→                        className="flex items-start gap-3 group"
+   475→   475→                      >
+   476→   476→                        <div className="w-10 h-10 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/10 transition-colors">
+   477→   477→                          <Phone className="w-4 h-4 text-[#F5A623]" />
+   478→   478→                        </div>
+   479→   479→                        <div>
+   480→   480→                          <p className="text-xs text-[#5C6B64] mb-0.5">Phone</p>
+   481→   481→                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
+   482→   482→                            {siteConfig.phone}
+   483→   483→                          </p>
+   484→   484→                        </div>
+   485→   485→                      </a>
+   486→   486→
+   487→   487→                      {/* WhatsApp */}
+   488→   488→                      <a
+   489→   489→                        href={siteConfig.whatsapp}
+   490→   490→                        target="_blank"
+   491→   491→                        rel="noopener noreferrer"
+   492→   492→                        className="flex items-start gap-3 group"
+   493→   493→                      >
+   494→   494→                        <div className="w-10 h-10 rounded-lg bg-[#F5A623]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623]/20 transition-colors">
+   495→   495→                          <MessageCircle className="w-4 h-4 text-[#F5A623]" />
+   496→   496→                        </div>
+   497→   497→                        <div>
+   498→   498→                          <p className="text-xs text-[#5C6B64] mb-0.5">WhatsApp</p>
+   499→   499→                          <p className="text-sm font-semibold text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors">
+   500→   500→                            {siteConfig.whatsappLabel}
+   501→   501→                          </p>
+   502→   502→                        </div>
+   503→   503→                      </a>
+   504→   504→
+   505→   505→                      {/* Address */}
+   506→   506→                      <div className="flex items-start gap-3">
+   507→   507→                        <div className="w-10 h-10 rounded-lg bg-[#0D3B2E]/[0.04] flex items-center justify-center flex-shrink-0">
+   508→   508→                          <MapPin className="w-4 h-4 text-[#F5A623]" />
+   509→   509→                        </div>
+   510→   510→                        <div>
+   511→   511→                          <p className="text-xs text-[#5C6B64] mb-0.5">Office</p>
+   512→   512→                          <p className="text-sm font-semibold text-[#0D3B2E]">
+   513→   513→                            {siteConfig.address}
+   514→   514→                          </p>
+   515→   515→                        </div>
+   516→   516→                      </div>
+   517→   517→
+   518→   518→                      {/* Response time badge */}
+   519→   519→                      <div className="flex items-center gap-2 p-3 rounded-lg bg-[#F5A623]/10 border border-[#F5A623]/20">
+   520→   520→                        <Clock className="w-4 h-4 text-[#F5A623]" />
+   521→   521→                        <span className="text-sm font-medium text-[#F5A623]">
+   522→   522→                          We respond within 24 hours
+   523→   523→                        </span>
+   524→   524→                      </div>
+   525→   525→                    </div>
+   526→   526→
+   527→   527→                    {/* Social Links Card */}
+   528→   528→                    <div className="rounded-2xl border border-[#DDD8CE] bg-white p-6">
+   529→   529→                      <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">Follow Us</h3>
+   530→   530→                      <div className="grid grid-cols-2 gap-3">
+   531→   531→                        {[
+   532→   532→                          { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn' },
+   533→   533→                          { icon: Facebook, href: siteConfig.social.facebook, label: 'Facebook' },
+   534→   534→                          { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
+   535→   535→                          { icon: Twitter, href: siteConfig.social.twitter, label: 'Twitter' },
+   536→   536→                        ].map((social) => {
+   537→   537→                          const Icon = social.icon;
+   538→   538→                          return (
+   539→   539→                            <a
+   540→   540→                              key={social.label}
+   541→   541→                              href={social.href}
+   542→   542→                              target="_blank"
+   543→   543→                              rel="noopener noreferrer"
+   544→   544→                              className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-[#DDD8CE] text-[#5C6B64] hover:text-[#F5A623] hover:border-[#F5A623]/20 hover:bg-[#F5A623]/5 transition-all duration-300"
+   545→   545→                            >
+   546→   546→                              <Icon className="w-4 h-4" />
+   547→   547→                              <span className="text-xs font-medium">{social.label}</span>
+   548→   548→                            </a>
+   549→   549→                          );
+   550→   550→                        })}
+   551→   551→                      </div>
+   552→   552→                    </div>
+   553→   553→
+   554→   554→                    {/* Book Consultation CTA */}
+   555→   555→                    <div className="rounded-2xl bg-[#0D3B2E] p-6 text-white">
+   556→   556→                      <h3 className="text-lg font-bold mb-2">Prefer a Live Conversation?</h3>
+   557→   557→                      <p className="text-sm text-white/60 mb-4">
+   558→   558→                        Book a free 30-minute consultation with our team to discuss your project
+   559→   559→                        directly.
+   560→   560→                      </p>
+   561→   561→                      <Link
+   562→   562→                        href="/book-consultation"
+   563→   563→                        className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all duration-300"
+   564→   564→                      >
+   565→   565→                        Book Free Consultation
+   566→   566→                      </Link>
+   567→   567→                    </div>
+   568→   568→                  </div>
+   569→   569→                </AnimatedSection>
+   570→   570→              </div>
+   571→   571→            </div>
+   572→   572→          </div>
+   573→   573→        </section>
+   574→   574→
+   575→   575→        {/* ── FAQ Section ── */}
+   576→   576→        <section className="py-16 lg:py-24 bg-[#F8F6F1]">
+   577→   577→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   578→   578→            <AnimatedSection variant="fadeUp">
+   579→   579→              <SectionLabel>FAQ</SectionLabel>
+   580→   580→              <h2 className="text-3xl font-bold text-[#0D3B2E] mb-2">
+   581→   581→                Frequently Asked Questions
+   582→   582→              </h2>
+   583→   583→              <p className="text-[#5C6B64] mb-10 max-w-xl">
+   584→   584→                Quick answers to common questions about working with us.
+   585→   585→              </p>
+   586→   586→            </AnimatedSection>
+   587→   587→
+   588→   588→            <div className="max-w-3xl space-y-3">
+   589→   589→              {contactFaqs.map((faq, i) => (
+   590→   590→                <AnimatedSection key={i} variant="fadeUp" delay={i * 0.1}>
+   591→   591→                  <div className="rounded-xl border border-[#DDD8CE] bg-white overflow-hidden">
+   592→   592→                    <button
+   593→   593→                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
+   594→   594→                      className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+   595→   595→                    >
+   596→   596→                      <span className="text-[#0D3B2E] font-semibold text-sm sm:text-base">
+   597→   597→                        {faq.question}
+   598→   598→                      </span>
+   599→   599→                      <motion.div
+   600→   600→                        animate={{ rotate: openFaq === i ? 180 : 0 }}
+   601→   601→                        transition={{ duration: 0.2 }}
+   602→   602→                        className="flex-shrink-0"
+   603→   603→                      >
+   604→   604→                        <ChevronDown className="w-4 h-4 text-[#5C6B64]" />
+   605→   605→                      </motion.div>
+   606→   606→                    </button>
+   607→   607→                    <AnimatePresence>
+   608→   608→                      {openFaq === i && (
+   609→   609→                        <motion.div
+   610→   610→                          initial={{ height: 0, opacity: 0 }}
+   611→   611→                          animate={{ height: 'auto', opacity: 1 }}
+   612→   612→                          exit={{ height: 0, opacity: 0 }}
+   613→   613→                          transition={{ duration: 0.25 }}
+   614→   614→                          className="overflow-hidden"
+   615→   615→                        >
+   616→   616→                          <div className="px-6 pb-5 text-sm text-[#5C6B64] leading-relaxed">
+   617→   617→                            {faq.answer}
+   618→   618→                          </div>
+   619→   619→                        </motion.div>
+   620→   620→                      )}
+   621→   621→                    </AnimatePresence>
+   622→   622→                  </div>
+   623→   623→                </AnimatedSection>
+   624→   624→              ))}
+   625→   625→            </div>
+   626→   626→          </div>
+   627→   627→        </section>
+   628→   628→
+   629→   629→        {/* ── Office / Location Section ── */}
+   630→   630→        <section className="py-16 lg:py-24 bg-white">
+   631→   631→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   632→   632→            <AnimatedSection variant="fadeUp">
+   633→   633→              <SectionLabel>Our Location</SectionLabel>
+   634→   634→              <h2 className="text-3xl font-bold text-[#0D3B2E] mb-2">Visit Our Office</h2>
+   635→   635→              <p className="text-[#5C6B64] mb-10 max-w-xl">
+   636→   636→                While we serve clients globally, you&apos;re always welcome to visit us in Nairobi.
+   637→   637→              </p>
+   638→   638→            </AnimatedSection>
+   639→   639→
+   640→   640→            <div className="grid lg:grid-cols-2 gap-8">
+   641→   641→              {/* Map Placeholder */}
+   642→   642→              <AnimatedSection variant="fadeLeft">
+   643→   643→                <div className="rounded-2xl overflow-hidden border border-[#DDD8CE] bg-[#F8F6F1] aspect-[4/3] lg:aspect-auto lg:min-h-[400px] relative">
+   644→   644→                  <div className="absolute inset-0 grid-pattern-dense" />
+   645→   645→                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+   646→   646→                    <div className="w-16 h-16 rounded-full bg-[#F5A623]/10 flex items-center justify-center mb-4">
+   647→   647→                      <MapPin className="w-7 h-7 text-[#F5A623]" />
+   648→   648→                    </div>
+   649→   649→                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-1">
+   650→   650→                      Jabady Consulting
+   651→   651→                    </h3>
+   652→   652→                    <p className="text-sm text-[#5C6B64] mb-4 max-w-xs">
+   653→   653→                      Nairobi, Kenya — Serving clients globally
+   654→   654→                    </p>
+   655→   655→                    <a
+   656→   656→                      href="https://maps.google.com/?q=Nairobi,+Kenya"
+   657→   657→                      target="_blank"
+   658→   658→                      rel="noopener noreferrer"
+   659→   659→                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white text-sm font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-colors"
+   660→   660→                    >
+   661→   661→                      <MapPin className="w-4 h-4" />
+   662→   662→                      Open in Google Maps
+   663→   663→                    </a>
+   664→   664→                  </div>
+   665→   665→                </div>
+   666→   666→              </AnimatedSection>
+   667→   667→
+   668→   668→              {/* Office Info */}
+   669→   669→              <AnimatedSection variant="fadeRight" delay={0.15}>
+   670→   670→                <div className="space-y-6">
+   671→   671→                  <div className="rounded-2xl border border-[#DDD8CE] p-6">
+   672→   672→                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-4">Office Details</h3>
+   673→   673→                    <div className="space-y-4">
+   674→   674→                      <div className="flex items-start gap-3">
+   675→   675→                        <MapPin className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
+   676→   676→                        <div>
+   677→   677→                          <p className="text-sm font-semibold text-[#0D3B2E]">Address</p>
+   678→   678→                          <p className="text-sm text-[#5C6B64]">{siteConfig.address}</p>
+   679→   679→                        </div>
+   680→   680→                      </div>
+   681→   681→                      <div className="flex items-start gap-3">
+   682→   682→                        <Clock className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
+   683→   683→                        <div>
+   684→   684→                          <p className="text-sm font-semibold text-[#0D3B2E]">Working Hours</p>
+   685→   685→                          <p className="text-sm text-[#5C6B64]">
+   686→   686→                            Mon – Fri: 8:00 AM – 6:00 PM (EAT)
+   687→   687→                          </p>
+   688→   688→                          <p className="text-sm text-[#5C6B64]">
+   689→   689→                            Sat: 9:00 AM – 1:00 PM (EAT)
+   690→   690→                          </p>
+   691→   691→                        </div>
+   692→   692→                      </div>
+   693→   693→                      <div className="flex items-start gap-3">
+   694→   694→                        <Globe className="w-5 h-5 text-[#F5A623] flex-shrink-0 mt-0.5" />
+   695→   695→                        <div>
+   696→   696→                          <p className="text-sm font-semibold text-[#0D3B2E]">Remote Friendly</p>
+   697→   697→                          <p className="text-sm text-[#5C6B64]">
+   698→   698→                            We work with clients across Africa, Europe, North America, and the
+   699→   699→                            Middle East via modern collaboration tools.
+   700→   700→                          </p>
+
+[showing lines 1-700 of 729; use offset=701 with limit to continue reading]

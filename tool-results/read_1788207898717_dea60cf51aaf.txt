@@ -1,0 +1,302 @@
+  1100→      { type: 'heading', text: 'Phase 5: Optimization (ongoing)' },
+  1101→      { type: 'paragraph', text: 'The first 90 days post-launch are where most transformation projects regress. Without active optimization, automation decays — data drifts, APIs change, edge cases accumulate. We retain every client for at least 90 days post-launch with weekly metrics review and monthly improvement sprints.' },
+  1102→      { type: 'callout', variant: 'success', text: 'The 90-day optimization window is where ROI compounds. Most clients see another 20-30% improvement in automation effectiveness during this phase, on top of the initial deployment.' },
+  1103→      { type: 'heading', text: 'Why This Framework Works' },
+  1104→      { type: 'paragraph', text: 'Three things make this framework effective. First, it produces measurable ROI at every phase — Discovery surfaces quick wins, Build ships them, Optimization compounds them. Second, it forces stakeholder alignment early — the architecture blueprint prevents the "this is not what we asked for" moment. Third, it treats transformation as a continuous capability, not a one-time project.' },
+  1105→      { type: 'paragraph', text: 'If your transformation initiative is stalling, the most likely cause is skipping Discovery or skipping Optimization. Both feel like overhead and both are non-negotiable.' },
+  1106→    ],
+  1107→  },
+  1108→  {
+  1109→    id: 'social-selling-automation',
+  1110→    title: 'How to Build a Social Selling Machine That Captures 500+ Leads Monthly',
+  1111→    excerpt: 'Step-by-step guide to automating lead capture, qualification, and nurturing across Facebook, Instagram, WhatsApp, and LinkedIn — turning social media into a revenue engine.',
+  1112→    category: 'Social Selling',
+  1113→    author: 'James Mwangi',
+  1114→    authorSlug: 'james-mwangi',
+  1115→    date: '2025-04-20',
+  1116→    readTime: '11 min',
+  1117→    tags: ['Social Selling', 'Lead Generation', 'Automation', 'WhatsApp'],
+  1118→    body: [
+  1119→      { type: 'paragraph', text: 'Social selling is not about posting more. It is about building a system that captures every lead that touches your social channels, qualifies them automatically, and nurtures them until they are ready to buy. This article walks through the exact system we ship for clients — one that consistently captures 500+ leads per month with under 5% manual effort.' },
+  1120→      { type: 'heading', text: 'The Lead Capture Problem' },
+  1121→      { type: 'paragraph', text: 'Most businesses lose 60-80% of social leads. A prospect comments on a post, sends a DM, fills out a form on Instagram — and the lead sits in a notification queue that nobody checks for 48 hours. By the time a salesperson responds, the prospect has moved on. Speed-to-lead is the single most predictive metric for conversion, and most businesses are 24+ hours slow.' },
+  1122→      { type: 'callout', variant: 'warning', text: 'Leads contacted within 5 minutes convert at 9x the rate of leads contacted after 30 minutes. Yet most teams take 24+ hours to respond.' },
+  1123→      { type: 'heading', text: 'The 4-Channel Capture Architecture' },
+  1124→      { type: 'paragraph', text: 'A complete social selling system captures leads from four channels in parallel: Facebook (forms, messenger, comments), Instagram (DMs, story replies), WhatsApp (click-to-chat from ads and bio), and LinkedIn (connection requests, messages, comments). Each channel has its own integration pattern, but all feed into a single CRM with unified lead scoring.' },
+  1125→      { type: 'list', items: [
+  1126→        'Facebook — Webhook on form submission, messenger API for DMs, comment-detection automation',
+  1127→        'Instagram — Graph API for DMs and story mentions, comment-to-DM automation',
+  1128→        'WhatsApp — WhatsApp Business API with template messages and chatbot handoff',
+  1129→        'LinkedIn — Sales Navigator integration with connection-request automation (compliant)',
+  1130→      ]},
+  1131→      { type: 'heading', text: 'AI Qualification Flow' },
+  1132→      { type: 'paragraph', text: 'Once a lead is captured, the qualification flow kicks in. An LLM-powered assistant sends a personalized first message, asks 3-5 qualifying questions (budget, timeline, use case), and routes the lead to the right salesperson with a complete context summary. The whole flow takes under 90 seconds from lead capture to salesperson notification.' },
+  1133→      { type: 'paragraph', text: 'The AI is instructed to be helpful, not pushy. It answers basic questions about pricing, capabilities, and case studies. If the lead signals buying intent (asks for a demo, asks for pricing), the AI immediately escalates to a human. Otherwise, it qualifies and routes — never blocking the sales conversation.' },
+  1134→      { type: 'heading', text: 'Nurture Sequences' },
+  1135→      { type: 'paragraph', text: 'Leads that do not convert immediately enter nurture sequences tailored to their channel and qualification. WhatsApp leads get short, conversational nudges over 14 days. Email leads get longer-form value content. LinkedIn leads get connection-warming messages and content shares. Every sequence has a defined exit (converted, unsubscribed, or qualified-out).' },
+  1136→      { type: 'callout', variant: 'info', text: 'One client recovered 67 previously "lost" leads in the first week of turning on nurture sequences — that\'s $200K in pipeline from leads that had been sitting untouched.' },
+  1137→      { type: 'heading', text: 'Measuring What Matters' },
+  1138→      { type: 'paragraph', text: 'The vanity metric is follower count. The metric that matters is pipeline created. Every social selling system should report on: leads captured by channel, qualification rate, time-to-first-response, conversion to meeting, and conversion to closed-won. If a channel is not producing pipeline, kill it and double down on what works.' },
+  1139→      { type: 'paragraph', text: 'Social selling is not a marketing exercise — it is a revenue operation. Treat it like one and the numbers follow.' },
+  1140→    ],
+  1141→  },
+  1142→  {
+  1143→    id: 'predictive-analytics-business',
+  1144→    title: 'Predictive Analytics for Business: From Data to Decisions',
+  1145→    excerpt: 'How predictive analytics is transforming business decision-making — with real examples from healthcare, finance, and e-commerce showing 85%+ forecast accuracy.',
+  1146→    category: 'Machine Learning',
+  1147→    author: 'Dr. Sarah Ochieng',
+  1148→    authorSlug: 'sarah-ochieng',
+  1149→    date: '2025-04-05',
+  1150→    readTime: '13 min',
+  1151→    tags: ['ML', 'Predictive', 'Analytics', 'Decision Making'],
+  1152→    body: [
+  1153→      { type: 'paragraph', text: 'Predictive analytics is the difference between reacting to what happened and acting on what will happen. After eight years of shipping predictive models in three regulated industries, here is what works, what does not, and the patterns that produce 85%+ forecast accuracy in production.' },
+  1154→      { type: 'heading', text: 'The Three Use Cases That Matter' },
+  1155→      { type: 'paragraph', text: 'Most predictive analytics projects fail because they pick the wrong use case. The right use cases share three traits: (1) the outcome is measurable, (2) the cost of being wrong is bounded, and (3) the data exists to train a model with sufficient signal. After 80+ projects, three use cases consistently meet all three criteria:' },
+  1156→      { type: 'list', items: [
+  1157→        'Demand forecasting — inventory, staffing, capacity planning',
+  1158→        'Churn prediction — customers, employees, subscription tiers',
+  1159→        'Risk scoring — fraud, default, equipment failure',
+  1160→      ]},
+  1161→      { type: 'heading', text: 'Demand Forecasting in Practice' },
+  1162→      { type: 'paragraph', text: 'A retail client was using a 13-week moving average for demand forecasting and carrying 40% excess inventory. We built a model combining historical sales, promotional calendars, weather, and local events. Forecast accuracy improved from 62% to 89% in eight weeks. Inventory carrying costs dropped $480K in the first year — and stockouts dropped 78%.' },
+  1163→      { type: 'callout', variant: 'success', text: 'Demand forecasting is the highest-ROI predictive analytics use case for any business with inventory or capacity constraints. Payback is typically under 6 months.' },
+  1164→      { type: 'heading', text: 'Churn: The Hidden Revenue Leak' },
+  1165→      { type: 'paragraph', text: 'Most companies do not know they are losing customers until the customer is gone. Predictive churn changes that — the model flags customers at risk 30-60 days before they actually churn, giving the customer success team a window to intervene. A SaaS client reduced monthly churn from 4.2% to 1.8% in four months using this approach.' },
+  1166→      { type: 'heading', text: 'Risk Scoring: Beyond Credit' },
+  1167→      { type: 'paragraph', text: 'Risk scoring extends far beyond credit decisions. Insurance uses it for fraud detection. Manufacturing for predictive maintenance. Healthcare for patient deterioration. In every case, the model identifies high-risk cases early enough to intervene — and the intervention is the value, not the score itself.' },
+  1168→      { type: 'callout', variant: 'warning', text: 'A risk model without an intervention workflow is wasted. Always design the intervention before the model — what action will you take, who takes it, how is it measured?' },
+  1169→      { type: 'heading', text: 'The Production Model Lifecycle' },
+  1170→      { type: 'paragraph', text: 'Most predictive analytics projects ship a model and then watch accuracy decay over 6-12 months. Production ML requires a lifecycle: monitoring for data drift, scheduled retraining, A/B testing of new models, and rollback when performance regresses. Without MLOps, your model\'s half-life is shorter than you think.' },
+  1171→      { type: 'list', items: [
+  1172→        'Monitor — track prediction distribution, input data drift, and ground-truth accuracy daily',
+  1173→        'Retrain — schedule retraining monthly at minimum, weekly for high-volatility use cases',
+  1174→        'A/B test — never ship a new model to 100% of traffic; ramp up from 5% to 50% to 100%',
+  1175→        'Rollback — automated rollback if accuracy drops below threshold for 24 hours',
+  1176→      ]},
+  1177→      { type: 'heading', text: 'The Build-vs-Buy Decision' },
+  1178→      { type: 'paragraph', text: 'Not every predictive use case requires a custom model. For common use cases (demand forecasting, churn, fraud), pre-built solutions exist that ship in weeks, not months. Custom models make sense when your data is unique, your use case is differentiated, or your regulatory environment requires explainability that off-the-shelf models cannot provide.' },
+  1179→      { type: 'paragraph', text: 'The right answer is usually hybrid: buy the commoditized pieces, build the differentiated ones. We have clients using BigQuery ML for baseline forecasts and custom models for the top-10% most valuable use cases — best of both worlds.' },
+  1180→    ],
+  1181→  },
+  1182→];
+  1183→
+  1184→// ============================================================
+  1185→// RESOURCES
+  1186→// ============================================================
+  1187→export const resources: Resource[] = [
+  1188→  { id: 'automation-readiness-checklist', title: 'Automation Readiness Checklist', desc: 'A 25-point checklist to assess your organization\'s readiness for automation — covering technology, processes, team, and data infrastructure.', type: 'checklist', category: 'Automation', icon: 'CheckSquare' },
+  1189→  { id: 'roi-calculator-guide', title: 'ROI Calculation Guide for Digital Transformation', desc: 'Step-by-step guide to calculating the ROI of automation and AI projects, with templates, benchmarks, and real case study examples.', type: 'guide', category: 'Strategy', icon: 'Calculator' },
+  1190→  { id: 'ai-adoption-framework', title: 'AI Adoption Framework for Growing Businesses', desc: 'A practical framework for implementing AI in your business — from identifying opportunities to measuring outcomes and scaling success.', type: 'guide', category: 'AI', icon: 'Brain' },
+  1191→  { id: 'digital-maturity-assessment', title: 'Digital Maturity Assessment Tool', desc: 'Evaluate your organization\'s digital maturity across 6 dimensions and receive personalized recommendations for improvement.', type: 'tool', category: 'Assessment', icon: 'BarChart3' },
+  1192→  { id: 'workflow-automation-template', title: 'Workflow Automation Template Pack', desc: 'Pre-built automation templates for common business workflows — lead nurturing, customer onboarding, reporting, and invoice processing.', type: 'template', category: 'Automation', icon: 'FileCode' },
+  1193→  { id: 'state-of-automation-report', title: 'State of Business Automation 2025 Report', desc: 'Industry report covering automation trends, adoption rates, ROI benchmarks, and success stories across 10+ industry verticals.', type: 'report', category: 'Research', icon: 'FileBarChart' },
+  1194→  { id: 'data-governance-template', title: 'Data Governance Policy Template', desc: 'Ready-to-customize data governance policy template covering data quality, access controls, privacy, and compliance requirements.', type: 'template', category: 'Data', icon: 'Shield' },
+  1195→  { id: 'transformation-business-case', title: 'Transformation Business Case Template', desc: 'Build a compelling business case for digital transformation with ROI projections, risk analysis, and stakeholder presentation materials.', type: 'template', category: 'Strategy', icon: 'Presentation' },
+  1196→];
+  1197→
+  1198→// ============================================================
+  1199→// DIGITAL MATURITY ASSESSMENT QUESTIONS
+  1200→// ============================================================
+  1201→export const maturityQuestions: MaturityQuestion[] = [
+  1202→  { id: 'data-centralization', question: 'How centralized is your business data?', category: 'Data', options: [{ label: 'Spread across spreadsheets and inboxes', score: 1 }, { label: 'Some data in systems, some manual', score: 2 }, { label: 'Most data in centralized systems', score: 3 }, { label: 'Unified data warehouse with real-time access', score: 5 }] },
+  1203→  { id: 'automation-level', question: 'What percentage of your workflows are automated?', category: 'Automation', options: [{ label: 'Less than 10%', score: 1 }, { label: '10-30% automated', score: 2 }, { label: '30-60% automated', score: 3 }, { label: '60%+ automated', score: 5 }] },
+  1204→  { id: 'ai-adoption', question: 'How is your organization using AI?', category: 'AI', options: [{ label: 'Not using AI at all', score: 1 }, { label: 'Exploring AI possibilities', score: 2 }, { label: 'Using AI in some areas', score: 3 }, { label: 'AI integrated across operations', score: 5 }] },
+  1205→  { id: 'system-integration', question: 'How well do your business systems connect?', category: 'Technology', options: [{ label: 'Completely disconnected tools', score: 1 }, { label: 'Some manual data transfer between tools', score: 2 }, { label: 'Most systems integrated via APIs', score: 3 }, { label: 'Fully integrated ecosystem with real-time data flow', score: 5 }] },
+  1206→  { id: 'decision-making', question: 'How does leadership make strategic decisions?', category: 'Strategy', options: [{ label: 'Gut feeling and intuition', score: 1 }, { label: 'Periodic reports and spreadsheets', score: 2 }, { label: 'Dashboards with historical data', score: 3 }, { label: 'Real-time AI-powered analytics and predictions', score: 5 }] },
+  1207→  { id: 'customer-experience', question: 'How automated is your customer experience?', category: 'Customer', options: [{ label: 'Fully manual, human-only support', score: 1 }, { label: 'Basic email auto-responses', score: 2 }, { label: 'Chatbot + human hybrid support', score: 3 }, { label: 'AI-powered 24/7 automated customer journey', score: 5 }] },
+  1208→  { id: 'scalability', question: 'Can your operations scale without adding headcount?', category: 'Operations', options: [{ label: 'No — growth requires proportional hiring', score: 1 }, { label: 'Some processes can scale with current tools', score: 2 }, { label: 'Most systems handle increased load automatically', score: 3 }, { label: 'Fully automated — scales 10x without new hires', score: 5 }] },
+  1209→  { id: 'process-documentation', question: 'How well documented are your business processes?', category: 'Process', options: [{ label: 'No documentation — everything is in people\'s heads', score: 1 }, { label: 'Some processes documented informally', score: 2 }, { label: 'Core processes documented and standardized', score: 3 }, { label: 'All processes digitized, automated, and continuously optimized', score: 5 }] },
+  1210→];
+  1211→
+  1212→// ============================================================
+  1213→// BLOG AUTHORS (derived from team members for filterable blog)
+  1214→// ============================================================
+  1215→export const blogAuthors: BlogAuthor[] = teamMembers.map((m) => ({
+  1216→  name: m.name,
+  1217→  slug: m.slug,
+  1218→  role: m.role,
+  1219→  bio: m.bio,
+  1220→  linkedin: m.linkedin,
+  1221→}));
+  1222→
+  1223→// ============================================================
+  1224→// CASE STUDY DETAILS (extends caseStudies with long-form content)
+  1225→// ============================================================
+  1226→export const caseStudyDetails: Record<string, CaseStudyDetail> = {
+  1227→  'sme-automation': {
+  1228→    overview:
+  1229→      'A 50-person professional services firm was losing 20+ hours per week to manual invoicing, client reporting, and cross-tool data entry. Their existing stack — HubSpot, QuickBooks, Asana, and Google Workspace — worked, but the seams between them were stitched together with spreadsheets and copy-paste. We rebuilt those seams with a unified automation layer that turned four disconnected tools into one operating system.',
+  1230→    objectives: [
+  1231→      'Reduce manual administrative workload by 60% within 8 weeks',
+  1232→      'Eliminate duplicate data entry across CRM, accounting, and project management',
+  1233→      'Give leadership real-time visibility into utilization, invoicing, and pipeline',
+  1234→      'Build a foundation that could scale to 2x headcount without proportional admin growth',
+  1235→    ],
+  1236→    approach: [
+  1237→      'Discovery week — interviewed 12 team members across operations, finance, and leadership to map every manual workflow and quantify its time cost',
+  1238→      'Architecture sprint — designed an n8n-based automation layer connecting HubSpot, QuickBooks, Asana, and Google Workspace through their public APIs',
+  1239→      'Built a real-time data warehouse on Postgres with nightly ETL from all four systems',
+  1240→      'Implemented an executive dashboard in Metabase showing utilization, pipeline, and cash position',
+  1241→      'Shipped 9 production automations: lead-to-project, project-to-invoice, invoice-to-reminder, and weekly auto-reporting',
+  1242→      'Trained the operations team on monitoring and exception handling via a runbook and on-call rotation',
+  1243→    ],
+  1244→    resultsBreakdown: [
+  1245→      { metric: '65%', value: '65%', label: 'Reduction in manual admin work' },
+  1246→      { metric: '40%', value: '40%', label: 'Faster invoicing cycle' },
+  1247→      { metric: '20+', value: '20+', label: 'Hours per week recovered' },
+  1248→      { metric: '100%', value: '100%', label: 'Real-time visibility across operations' },
+  1249→    ],
+  1250→    testimonial: {
+  1251→      quote: 'Jabady transformed our entire operation. What used to take our team 20 hours a week now runs automatically. The ROI was visible within the first month.',
+  1252→      name: 'Sarah Mitchell',
+  1253→      title: 'CEO, TechScale Solutions',
+  1254→    },
+  1255→    timeline: [
+  1256→      { phase: 'Discovery', duration: '1 week', description: 'Workflow audit and stakeholder interviews' },
+  1257→      { phase: 'Architecture', duration: '1 week', description: 'System blueprint and ROI model' },
+  1258→      { phase: 'Build', duration: '4 weeks', description: '9 automations, data warehouse, dashboards' },
+  1259→      { phase: 'Deploy', duration: '1 week', description: 'Training, documentation, monitoring' },
+  1260→      { phase: 'Optimize', duration: '1 week', description: 'Iteration based on real usage data' },
+  1261→    ],
+  1262→    techStack: ['n8n', 'PostgreSQL', 'Metabase', 'HubSpot API', 'QuickBooks API', 'Asana API', 'Google Workspace API'],
+  1263→  },
+  1264→  'crm-sales': {
+  1265→    overview:
+  1266→      'A direct-to-consumer e-commerce brand was generating 3,000+ leads per month from paid social, organic content, and influencer partnerships — but had no automated way to qualify, score, or follow up. Leads sat in a Google Sheet for 24-48 hours before a salesperson reached out, and conversion rates were stuck at 1.8%. We rebuilt the entire lead-to-meeting pipeline end-to-end in six weeks.',
+  1267→    objectives: [
+  1268→      'Triple qualified meetings booked from existing lead volume',
+  1269→      'Reduce time-to-first-response from 24+ hours to under 5 minutes',
+  1270→      'Build a lead scoring system that surfaces sales-ready prospects automatically',
+  1271→      'Create nurture sequences for leads not yet ready to buy',
+  1272→    ],
+  1273→    approach: [
+  1274→      'Stood up HubSpot as the CRM of record, replacing the Google Sheet lead tracker',
+  1275→      'Built automated lead capture from Facebook Lead Ads, Instagram forms, and the website contact form',
+  1276→      'Implemented AI-powered lead scoring based on demographic fit, engagement signals, and source quality',
+  1277→      'Designed 6-step email nurture sequences with branching logic based on lead score and behavior',
+  1278→      'Integrated Calendly for self-serve meeting booking, eliminating the back-and-forth emails',
+  1279→      'Built a sales intelligence dashboard showing pipeline velocity, conversion by source, and rep performance',
+  1280→    ],
+  1281→    resultsBreakdown: [
+  1282→      { metric: '3x', value: '3x', label: 'Increase in qualified meetings' },
+  1283→      { metric: '45%', value: '45%', label: 'Improvement in conversion rate' },
+  1284→      { metric: '<5min', value: '<5min', label: 'Time-to-first-response' },
+  1285→      { metric: '24/7', value: '24/7', label: 'Automated lead nurturing' },
+  1286→    ],
+  1287→    testimonial: {
+  1288→      quote: 'We went from manual lead tracking in spreadsheets to a fully automated sales pipeline. Our conversion rate tripled and our sales team finally focuses on closing, not data entry.',
+  1289→      name: 'Amara Johnson',
+  1290→      title: 'VP Sales, PropertyHub',
+  1291→    },
+  1292→    timeline: [
+  1293→      { phase: 'Discovery', duration: '1 week', description: 'Lead flow audit and CRM requirements' },
+  1294→      { phase: 'Build', duration: '3 weeks', description: 'HubSpot implementation, lead capture, scoring, nurture' },
+  1295→      { phase: 'Integrate', duration: '1 week', description: 'Calendly, dashboards, sales intelligence' },
+  1296→      { phase: 'Deploy', duration: '1 week', description: 'Sales team training and rollout' },
+  1297→    ],
+  1298→    techStack: ['HubSpot', 'n8n', 'Facebook Lead Ads API', 'Calendly', 'SendGrid', 'Metabase'],
+  1299→  },
+  1300→  'ai-chatbot': {
+  1301→    overview:
+  1302→      'A healthcare provider was spending $15K per month on a combination of in-house support staff and an outsourced contact center, with average response times of 48 hours on patient queries. Their knowledge base existed — it was just buried in PDFs and a legacy intranet nobody used. We deployed a HIPAA-aware AI assistant that resolved 80% of queries instantly and escalated the rest with full context.',
+  1303→    objectives: [
+  1304→      'Reduce average response time from 48 hours to under 1 minute',
+  1305→      'Cut monthly support cost by 60% while improving CSAT',
+  1306→      'Provide 24/7 coverage without expanding the support team',
+  1307→      'Maintain HIPAA compliance for all patient-facing AI interactions',
+  1308→    ],
+  1309→    approach: [
+  1310→      'Audited the existing knowledge base (312 documents across 4 systems) and consolidated into a single source of truth',
+  1311→      'Built a RAG pipeline with access-controlled retrieval — patient queries never return staff-only documents',
+  1312→      'Deployed a custom chatbot UI on the patient portal with handoff to live agents when needed',
+  1313→      'Trained the LLM to recognize medical urgency signals and escalate immediately',
+  1314→      'Implemented a feedback loop where every unresolved query became a knowledge base improvement',
+  1315→      'Shipped a staff dashboard showing query volume, resolution rate, and escalation patterns',
+  1316→    ],
+  1317→    resultsBreakdown: [
+  1318→      { metric: '80%', value: '80%', label: 'Queries resolved by AI' },
+  1319→      { metric: '<30s', value: '<30s', label: 'Average response time' },
+  1320→      { metric: '$10K', value: '$10K', label: 'Monthly cost savings' },
+  1321→      { metric: '+18', value: '+18', label: 'CSAT point improvement' },
+  1322→    ],
+  1323→    testimonial: {
+  1324→      quote: 'Their AI chatbot deployment reduced our support costs by 70% and actually improved customer satisfaction scores. The team understood our business before writing a single line of code.',
+  1325→      name: 'David Chen',
+  1326→      title: 'COO, MediCare Plus',
+  1327→    },
+  1328→    timeline: [
+  1329→      { phase: 'Discovery', duration: '1 week', description: 'Knowledge base audit and HIPAA requirements' },
+  1330→      { phase: 'Build', duration: '2 weeks', description: 'RAG pipeline, chatbot UI, escalation logic' },
+  1331→      { phase: 'Deploy', duration: '1 week', description: 'Phased rollout, staff training, monitoring' },
+  1332→    ],
+  1333→    techStack: ['OpenAI GPT-4', 'Pinecone', 'LangChain', 'Next.js', 'Vercel', 'Zendesk API'],
+  1334→  },
+  1335→  'social-lead-automation': {
+  1336→    overview:
+  1337→      'A real estate firm was generating leads from Facebook, Instagram, WhatsApp, and phone calls — but every channel had a different process, a different spreadsheet, and a different person responsible. Leads were falling through the cracks daily, and leadership had no visibility into conversion rates by channel. We unified everything into a single CRM-anchored pipeline in five weeks.',
+  1338→    objectives: [
+  1339→      'Capture 500+ leads per month across all social channels on autopilot',
+  1340→      'Reduce response time on social leads from 24 hours to under 5 minutes',
+  1341→      'Give leadership visibility into conversion rates by channel',
+  1342→      'Automate 80% of lead qualification so agents focus only on warm prospects',
+  1343→    ],
+  1344→    approach: [
+  1345→      'Connected Facebook Lead Ads, Instagram DMs, WhatsApp Business, and web contact form to a single intake webhook',
+  1346→      'Built AI qualification flow: 3-5 questions to assess budget, timeline, and property interest',
+  1347→      'Integrated with the existing Pipedrive CRM with automated pipeline stage progression',
+  1348→      'Designed nurture sequences per channel (WhatsApp for warm leads, email for cold, retargeting for engaged)',
+  1349→      'Built a property-matching automation that suggested relevant listings based on lead preferences',
+  1350→      'Created a leadership dashboard showing lead volume, qualification rate, and conversion by channel',
+  1351→    ],
+  1352→    resultsBreakdown: [
+  1353→      { metric: '500+', value: '500+', label: 'Monthly leads auto-captured' },
+  1354→      { metric: '5x', value: '5x', label: 'Faster response time' },
+  1355→      { metric: '30%', value: '30%', label: 'Increase in qualified showings' },
+  1356→      { metric: '4', value: '4', label: 'Channels unified into one pipeline' },
+  1357→    ],
+  1358→    testimonial: {
+  1359→      quote: 'From strategy to execution, Jabady delivered a complete digital transformation that exceeded every target.',
+  1360→      name: 'Michael Torres',
+  1361→      title: 'Founder, ShopWave',
+  1362→    },
+  1363→    timeline: [
+  1364→      { phase: 'Discovery', duration: '1 week', description: 'Channel audit and CRM requirements' },
+  1365→      { phase: 'Build', duration: '3 weeks', description: 'Multi-channel capture, AI qualification, CRM integration' },
+  1366→      { phase: 'Deploy', duration: '1 week', description: 'Agent training, dashboard rollout' },
+  1367→    ],
+  1368→    techStack: ['Pipedrive', 'n8n', 'Meta Graph API', 'WhatsApp Business API', 'OpenAI', 'Metabase'],
+  1369→  },
+  1370→  'data-platform': {
+  1371→    overview:
+  1372→      'A financial services firm had data scattered across 12 different systems — CRM, ERP, accounting, two different BI tools, and a custom risk management platform. Strategic decisions were made on stale reports compiled manually each month. We built a unified data warehouse with real-time dashboards and predictive analytics models that became the operational nervous system of the company.',
+  1373→    objectives: [
+  1374→      'Achieve 100% data visibility across all 12 source systems',
+  1375→      'Reduce reporting cycle time from 2 weeks to real-time',
+  1376→      'Achieve 85%+ forecast accuracy on revenue and risk metrics',
+  1377→      'Save $200K+ annually in manual reporting and reconciliation costs',
+  1378→    ],
+  1379→    approach: [
+  1380→      'Designed a dimensional data warehouse in Snowflake with conformed dimensions across business units',
+  1381→      'Built 12 ETL pipelines using Airflow with idempotent incremental loading and data quality checks',
+  1382→      'Implemented dbt models for the transformed analytics layer with full lineage and testing',
+  1383→      'Created 23 executive dashboards in Tableau covering revenue, risk, operations, and customer metrics',
+  1384→      'Deployed a predictive model for revenue forecasting with 85% accuracy at 30-day horizon',
+  1385→      'Built a risk-scoring model for loan default with explainability via SHAP values',
+  1386→    ],
+  1387→    resultsBreakdown: [
+  1388→      { metric: '$200K+', value: '$200K+', label: 'Annual savings from eliminated manual reporting' },
+  1389→      { metric: '100%', value: '100%', label: 'Data visibility across all departments' },
+  1390→      { metric: '10x', value: '10x', label: 'Faster reporting cycle' },
+  1391→      { metric: '85%', value: '85%', label: 'Forecast accuracy' },
+  1392→    ],
+  1393→    testimonial: {
+  1394→      quote: 'Their data platform gave us visibility we never had before. We can now make decisions in minutes instead of waiting weeks for reports.',
+  1395→      name: 'Lisa Wang',
+  1396→      title: 'CFO, CapitalCore',
+  1397→    },
+  1398→    timeline: [
+  1399→      { phase: 'Discovery', duration: '2 weeks', description: 'Source system audit and data warehouse design' },
+
+[showing lines 1100-1399 of 1625; use offset=1400 with limit to continue reading]
