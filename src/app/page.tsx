@@ -165,8 +165,10 @@ function WhyJabady() {
   ];
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 bg-[#F8F6F1] relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] -translate-y-1/2 translate-x-1/2" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.05) 0%, transparent 70%)' }} />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection variant="fadeUp">
           <div className="text-center mb-12">
             <SectionLabel>Why Jabady</SectionLabel>
@@ -179,17 +181,23 @@ function WhyJabady() {
           </div>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6">
           {differentiators.map((item, i) => {
             const Icon = item.icon;
             return (
               <AnimatedSection key={i} variant="fadeUp" delay={i * 0.1}>
-                <div className="flex gap-5 p-6 rounded-xl bg-[#F8F6F1] hover:bg-white hover:shadow-lg hover:shadow-black/5 transition-all duration-300 group">
-                  <div className="w-14 h-14 rounded-xl bg-[#0D3B2E] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F5A623] transition-colors duration-300">
-                    <Icon className="w-7 h-7 text-white" />
+                <div className="flex gap-5 p-6 rounded-2xl bg-white border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:shadow-lg hover:shadow-[#F5A623]/5 transition-all duration-300 group h-full">
+                  {/* Numbered icon tile */}
+                  <div className="relative flex-shrink-0">
+                    <div className="w-14 h-14 rounded-xl bg-[#F5A623]/[0.08] flex items-center justify-center group-hover:bg-[#F5A623]/15 transition-all duration-300">
+                      <Icon className="w-7 h-7 text-[#F5A623]" />
+                    </div>
+                    <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#0D3B2E] text-white text-xs font-bold flex items-center justify-center">
+                      {i + 1}
+                    </span>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-2">{item.title}</h3>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-2 group-hover:text-[#F5A623] transition-colors">{item.title}</h3>
                     <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
