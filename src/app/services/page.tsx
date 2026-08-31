@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import Header from '@/components/jabady/Header';
 import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
@@ -208,6 +208,7 @@ function getIcon(name: string): LucideIcon {
 export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const modalBodyRef = useRef<HTMLDivElement>(null);
 
   // Filter categories based on search
   const filteredCategories = useMemo(() => {
@@ -227,18 +228,36 @@ export default function ServicesPage() {
 
   const activeCat = serviceCategories.find((c) => c.id === activeCategory);
 
-  // Lock body scroll when modal is open + ESC to close
+  // Lock body scroll when modal is open + ESC to close + arrow keys to navigate
   useEffect(() => {
     if (activeCategory) {
       document.body.style.overflow = 'hidden';
+
       const onKey = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setActiveCategory(null);
+        if (e.key === 'Escape') {
+          setActiveCategory(null);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          const currentIdx = serviceCategories.findIndex((c) => c.id === activeCategory);
+          if (currentIdx === -1) return;
+          if (e.key === 'ArrowLeft' && currentIdx > 0) {
+            setActiveCategory(serviceCategories[currentIdx - 1].id);
+          } else if (e.key === 'ArrowRight' && currentIdx < serviceCategories.length - 1) {
+            setActiveCategory(serviceCategories[currentIdx + 1].id);
+          }
+        }
       };
       window.addEventListener('keydown', onKey);
       return () => {
         document.body.style.overflow = '';
         window.removeEventListener('keydown', onKey);
       };
+    }
+  }, [activeCategory]);
+
+  // Scroll modal body to top when category changes
+  useEffect(() => {
+    if (modalBodyRef.current) {
+      modalBodyRef.current.scrollTop = 0;
     }
   }, [activeCategory]);
 
@@ -401,7 +420,7 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Modal body — scrollable */}
-                <div className="p-6 sm:p-8 overflow-y-auto flex-1">
+                <div ref={modalBodyRef} className="p-6 sm:p-8 overflow-y-auto flex-1">
                   <p className="text-[#5C6B64] leading-relaxed mb-6 text-sm">
                     {activeCat.desc}
                   </p>
@@ -439,8 +458,42 @@ export default function ServicesPage() {
                     })}
                   </div>
 
+                  {/* Prev/Next category navigation */}
+                  {(() => {
+                    const currentIdx = serviceCategories.findIndex((c) => c.id === activeCat.id);
+                    const prevCat = currentIdx > 0 ? serviceCategories[currentIdx - 1] : null;
+                    const nextCat = currentIdx < serviceCategories.length - 1 ? serviceCategories[currentIdx + 1] : null;
+                    return (
+                      <div className="mt-6 pt-6 border-t border-[#DDD8CE]">
+                        <div className="flex items-center justify-between gap-4">
+                          {prevCat ? (
+                            <button
+                              onClick={() => setActiveCategory(prevCat.id)}
+                              className="flex items-center gap-2 text-sm text-[#5C6B64] hover:text-[#0D3B2E] transition-colors group/prev"
+                            >
+                              <ChevronRight className="w-4 h-4 rotate-180 group-hover/prev:-translate-x-0.5 transition-transform" />
+                              <span className="truncate max-w-[120px]">{prevCat.title}</span>
+                            </button>
+                          ) : <div />}
+                          {nextCat ? (
+                            <button
+                              onClick={() => setActiveCategory(nextCat.id)}
+                              className="flex items-center gap-2 text-sm text-[#5C6B64] hover:text-[#0D3B2E] transition-colors group/next"
+                            >
+                              <span className="truncate max-w-[120px]">{nextCat.title}</span>
+                              <ChevronRight className="w-4 h-4 group-hover/next:translate-x-0.5 transition-transform" />
+                            </button>
+                          ) : <div />}
+                        </div>
+                        <p className="text-[10px] text-[#9CA3AF] text-center mt-3 hidden sm:block">
+                          Use ← → arrow keys to navigate between categories
+                        </p>
+                      </div>
+                    );
+                  })()}
+
                   {/* CTA */}
-                  <div className="mt-6 pt-6 border-t border-[#DDD8CE] flex flex-col sm:flex-row gap-3">
+                  <div className="mt-6 flex flex-col sm:flex-row gap-3">
                     <Link
                       href="/book-consultation"
                       onClick={closeModal}
