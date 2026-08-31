@@ -22,7 +22,7 @@ const defaultIcons = {
  * Use `variant="compact"` for inline empty states (e.g. inside a dropdown),
  * default for full sections.
  */
-export function EmptyState({
+export default function EmptyState({
   icon: Icon,
   title,
   description,

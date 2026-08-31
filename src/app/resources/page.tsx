@@ -31,6 +31,8 @@ import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
 import Breadcrumbs from '@/components/jabady/Breadcrumbs';
 import ConversionCTA from '@/components/jabady/ConversionCTA';
+import NewsletterForm from '@/components/jabady/NewsletterForm';
+import EmptyState from '@/components/jabady/EmptyState';
 import {
   AnimatedSection,
   StaggerContainer,
@@ -233,17 +235,6 @@ function FeaturedResource() {
 /* ------------------------------------------------------------------ */
 
 function NewsletterSignup() {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubmitted(true);
-      setEmail('');
-    }
-  };
-
   return (
     <AnimatedSection variant="fadeUp">
       <section className="py-20 bg-white">
@@ -258,47 +249,12 @@ function NewsletterSignup() {
             </h2>
 
             <p className="text-[#5C6B64] text-lg leading-relaxed mb-8">
-              Subscribe to our newsletter and be the first to receive new guides, tools, templates, and industry reports. Join over 2,000 business leaders who rely on our insights to drive their digital transformation strategies. We publish fresh resources every month, and subscribers get early access before public release.
+              Subscribe to our newsletter and be the first to receive new guides, tools, templates, and industry reports. We publish fresh resources every month, and subscribers get early access before public release.
             </p>
 
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200"
-                >
-                  <div className="flex items-center justify-center gap-2 text-emerald-700 font-semibold">
-                    <Sparkles className="w-5 h-5" />
-                    You&apos;re subscribed! Check your inbox for a welcome package.
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.form
-                  initial={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onSubmit={handleSubmit}
-                  className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-                >
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    required
-                    className="flex-1 px-4 py-3.5 rounded-xl border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all duration-300"
-                  />
-                  <button
-                    type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300 whitespace-nowrap"
-                  >
-                    Subscribe
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </motion.form>
-              )}
-            </AnimatePresence>
+            <div className="max-w-md mx-auto">
+              <NewsletterForm source="resources" variant="light" />
+            </div>
 
             <p className="text-xs text-[#9CA3AF] mt-4">
               No spam, ever. Unsubscribe anytime. We respect your privacy.
@@ -521,21 +477,20 @@ export default function ResourcesPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
-                  className="text-center py-16"
                 >
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#F8F6F1] mb-4">
-                    <Search className="w-8 h-8 text-[#9CA3AF]" />
-                  </div>
-                  <h3 className="text-xl font-bold text-[#0D3B2E] mb-2">No resources found</h3>
-                  <p className="text-[#5C6B64] mb-6">
-                    Try adjusting your search or filter criteria to find what you&apos;re looking for.
-                  </p>
-                  <button
-                    onClick={clearFilters}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300"
-                  >
-                    Clear all filters
-                  </button>
+                  <EmptyState
+                    icon={Search}
+                    title="No resources found"
+                    description="Try adjusting your search or filter criteria to find what you're looking for."
+                    action={
+                      <button
+                        onClick={clearFilters}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300"
+                      >
+                        Clear all filters
+                      </button>
+                    }
+                  />
                 </motion.div>
               )}
             </AnimatePresence>

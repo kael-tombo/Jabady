@@ -9,22 +9,28 @@ import type {
 // ============================================================
 // SITE CONFIG
 // ============================================================
+// Contact info can be overridden via env vars so the same codebase
+// can be deployed with different contact details per environment.
+// Defaults are conservative placeholders — replace NEXT_PUBLIC_*
+// env vars in production with real values.
+const env = (typeof process !== 'undefined' ? process.env : {}) as Record<string, string | undefined>;
+
 export const siteConfig: SiteConfig = {
-  companyName: 'Jabady Consulting',
+  companyName: env.NEXT_PUBLIC_COMPANY_NAME || 'Jabady Consulting',
   companyTagline: 'AI · Automation · Digital Transformation',
   companySlogan: 'Build Smarter. Grow Faster.',
-  phone: '+1 (234) 567-890',
-  phoneHref: 'tel:+1234567890',
-  email: 'contact@jabady.com',
-  whatsapp: 'https://wa.me/1234567890',
+  phone: env.NEXT_PUBLIC_PHONE || '+254 700 000 000',
+  phoneHref: env.NEXT_PUBLIC_PHONE_HREF || 'tel:+254700000000',
+  email: env.NEXT_PUBLIC_EMAIL || 'hello@jabady.com',
+  whatsapp: env.NEXT_PUBLIC_WHATSAPP || 'https://wa.me/254700000000',
   whatsappLabel: 'Chat with us on WhatsApp',
-  address: 'Nairobi, Kenya — Serving clients globally',
+  address: env.NEXT_PUBLIC_ADDRESS || 'Nairobi, Kenya — Serving clients globally',
   social: {
-    linkedin: 'https://linkedin.com/company/jabady',
-    facebook: 'https://facebook.com/jabady',
-    instagram: 'https://instagram.com/jabady',
-    twitter: 'https://twitter.com/jabady',
-    youtube: 'https://youtube.com/@jabady',
+    linkedin: env.NEXT_PUBLIC_LINKEDIN || 'https://www.linkedin.com/company/jabady-consulting',
+    facebook: env.NEXT_PUBLIC_FACEBOOK || '',
+    instagram: env.NEXT_PUBLIC_INSTAGRAM || '',
+    twitter: env.NEXT_PUBLIC_TWITTER || '',
+    youtube: env.NEXT_PUBLIC_YOUTUBE || '',
   },
   stats: {
     businessesServed: 50,

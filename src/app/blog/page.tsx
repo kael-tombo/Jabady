@@ -34,6 +34,7 @@ import {
   SectionLabel,
 } from '@/components/jabady/AnimatedSection';
 import NewsletterForm from '@/components/jabady/NewsletterForm';
+import EmptyState from '@/components/jabady/EmptyState';
 import { blogPosts } from '@/data/content';
 
 /* ------------------------------------------------------------------ */
@@ -461,21 +462,21 @@ export default function BlogPage() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
-                      className="text-center py-16 bg-white rounded-2xl border border-[#DDD8CE]"
+                      className="bg-white rounded-2xl border border-[#DDD8CE]"
                     >
-                      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#F8F6F1] mb-4">
-                        <Search className="w-8 h-8 text-[#9CA3AF]" />
-                      </div>
-                      <h3 className="text-xl font-bold text-[#0D3B2E] mb-2">No articles found</h3>
-                      <p className="text-[#5C6B64] mb-6 max-w-md mx-auto">
-                        We couldn&apos;t find any articles matching your criteria. Try broadening your search or browsing a different category.
-                      </p>
-                      <button
-                        onClick={clearFilters}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300"
-                      >
-                        Clear all filters
-                      </button>
+                      <EmptyState
+                        icon={Search}
+                        title="No articles found"
+                        description="We couldn't find any articles matching your criteria. Try broadening your search or browsing a different category."
+                        action={
+                          <button
+                            onClick={clearFilters}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300"
+                          >
+                            Clear all filters
+                          </button>
+                        }
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>

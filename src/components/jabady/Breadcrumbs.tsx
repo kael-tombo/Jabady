@@ -9,8 +9,28 @@ interface BreadcrumbsProps {
 }
 
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
+  // JSON-LD BreadcrumbList for Google rich results
+  const fullTrail: BreadcrumbItem[] = [
+    { label: 'Home', href: '/' },
+    ...items,
+  ];
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: fullTrail.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.label,
+      item: `https://jabady.com${item.href}`,
+    })),
+  };
+
   return (
     <nav aria-label="Breadcrumb" className="py-3">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ol className="flex items-center flex-wrap gap-1 text-sm">
         <li>
           <Link

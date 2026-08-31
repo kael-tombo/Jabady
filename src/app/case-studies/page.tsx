@@ -14,6 +14,7 @@ import Footer from '@/components/jabady/Footer';
 import PageHero from '@/components/jabady/PageHero';
 import Breadcrumbs from '@/components/jabady/Breadcrumbs';
 import ConversionCTA from '@/components/jabady/ConversionCTA';
+import EmptyState from '@/components/jabady/EmptyState';
 import {
   AnimatedSection, StaggerContainer, StaggerItem, SectionLabel,
 } from '@/components/jabady/AnimatedSection';
@@ -411,23 +412,24 @@ export default function CaseStudiesPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                className="text-center py-20"
               >
-                <BarChart3 className="w-16 h-16 text-[#DDD8CE] mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-[#0D3B2E] mb-2">No matching case studies</h3>
-                <p className="text-[#5C6B64] mb-6">
-                  Try adjusting your filters to find relevant case studies.
-                </p>
-                <button
-                  onClick={() => {
-                    setActiveIndustry(null);
-                    setActiveTag(null);
-                  }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all"
-                >
-                  <X className="w-4 h-4" />
-                  Clear All Filters
-                </button>
+                <EmptyState
+                  icon={BarChart3}
+                  title="No matching case studies"
+                  description="Try adjusting your filters to find relevant case studies."
+                  action={
+                    <button
+                      onClick={() => {
+                        setActiveIndustry(null);
+                        setActiveTag(null);
+                      }}
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all"
+                    >
+                      <X className="w-4 h-4" />
+                      Clear All Filters
+                    </button>
+                  }
+                />
               </motion.div>
             )}
           </AnimatePresence>

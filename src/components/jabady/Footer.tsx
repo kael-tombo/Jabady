@@ -25,7 +25,9 @@ export default function Footer() {
                 { icon: Facebook, href: siteConfig.social.facebook, label: 'Facebook' },
                 { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
                 { icon: MessageSquare, href: siteConfig.whatsapp, label: 'WhatsApp' },
-              ].map((social, i) => {
+              ]
+                .filter((social) => social.href) // Only render social links that have a URL
+                .map((social, i) => {
                 const Icon = social.icon;
                 return (
                   <a

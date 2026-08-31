@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { ShoppingBag, Home, Heart, GraduationCap, DollarSign, Truck, Store, Rocket } from 'lucide-react';
 import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
@@ -35,13 +36,13 @@ export default function IndustriesServed() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <a href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-gray-100 bg-white card-hover h-full">
+                <Link href="/industries" className="block group relative flex flex-col items-center text-center p-5 sm:p-7 rounded-2xl border border-gray-100 bg-white card-hover h-full">
                   <div className="w-14 h-14 rounded-2xl bg-[#F8F6F1] flex items-center justify-center mb-4 group-hover:bg-[#0D3B2E] transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#F5A623]/10">
                     <Icon className="w-6 h-6 text-[#0D3B2E]/60 group-hover:text-[#F5A623] transition-colors duration-300" />
                   </div>
                   <h3 className="font-semibold text-[#1A2E26] mb-1.5">{item.label}</h3>
                   <p className="text-xs text-[#5C6B64] leading-relaxed">{item.desc}</p>
-                </a>
+                </Link>
               </StaggerItem>
             );
           })}
