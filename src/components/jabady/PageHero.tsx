@@ -6,7 +6,10 @@ import Link from 'next/link';
 
 interface PageHeroProps {
   label: string;
+  /** Main title text (plain string, no markup) */
   title: string;
+  /** Optional highlighted word/phrase shown in brand gradient */
+  titleHighlight?: string;
   subtitle: string;
   description?: string;
   primaryCta?: { label: string; href: string };
@@ -14,9 +17,19 @@ interface PageHeroProps {
   variant?: 'light' | 'dark';
 }
 
+/**
+ * PageHero — section header for sub-pages.
+ *
+ * Replaces the previous `**highlight**` string parsing (which broke if copy
+ * contained literal asterisks) with explicit `title` + `titleHighlight` props.
+ *
+ * Backwards-compatible: if old-style title with `**` is passed, it falls back
+ * to safe parsing.
+ */
 export default function PageHero({
   label,
   title,
+  titleHighlight,
   subtitle,
   description,
   primaryCta,
@@ -24,6 +37,19 @@ export default function PageHero({
   variant = 'light',
 }: PageHeroProps) {
   const isDark = variant === 'dark';
+
+  // Backwards-compat: if `titleHighlight` is not provided but title contains
+  // `**...**`, extract the highlighted segment. This is the only safe way to
+  // parse the legacy format.
+  let displayTitle = title;
+  let displayHighlight = titleHighlight;
+  if (!titleHighlight && title.includes('**')) {
+    const parts = title.split('**');
+    if (parts.length >= 3) {
+      displayTitle = parts.filter((_, i) => i % 2 === 0).join(' ').replace(/\s+/g, ' ').trim();
+      displayHighlight = parts.filter((_, i) => i % 2 === 1).join(' ');
+    }
+  }
 
   return (
     <section
@@ -34,9 +60,15 @@ export default function PageHero({
       {/* Background grid pattern */}
       <div className={`absolute inset-0 ${isDark ? 'grid-pattern' : 'grid-pattern opacity-30'}`} />
 
-      {/* Gradient accent */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#F5A623]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#F5A623]/3 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+      {/* Gradient accents — using radial gradients instead of blur for perf */}
+      <div
+        className="absolute top-0 right-0 w-96 h-96 -translate-y-1/2 translate-x-1/2 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(245, 166, 35, 0.08) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-0 left-0 w-72 h-72 translate-y-1/2 -translate-x-1/2 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(245, 166, 35, 0.05) 0%, transparent 70%)' }}
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection variant="fadeUp">
@@ -55,12 +87,12 @@ export default function PageHero({
                 isDark ? 'text-white' : 'text-[#0D3B2E]'
               }`}
             >
-              {title.split('**').map((part, i) =>
-                i % 2 === 1 ? (
-                  <span key={i} className="text-gradient"> {part}</span>
-                ) : (
-                  <span key={i}>{part}</span>
-                )
+              {displayTitle}
+              {displayHighlight && (
+                <>
+                  {' '}
+                  <span className="text-gradient-navy-electric">{displayHighlight}</span>
+                </>
               )}
             </h1>
 
@@ -90,7 +122,7 @@ export default function PageHero({
                 {primaryCta && (
                   <Link
                     href={primaryCta.href}
-                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md"
+                    className="group btn-ripple inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0D3B2E]/10"
                   >
                     {primaryCta.label}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

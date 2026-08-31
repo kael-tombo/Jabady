@@ -175,15 +175,15 @@ export default function HeroSection() {
             <AnimatedSection variant="fadeUp" delay={0.4}>
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
                 <Link
-                  href="/contact"
-                  className="group inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-xl shadow-[#0D3B2E]/15 hover:shadow-[#0D3B2E]/25 hover:-translate-y-0.5 text-sm"
+                  href="/book-consultation"
+                  className="btn-ripple group inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#0D3B2E] text-white font-semibold rounded-xl hover:bg-[#0D3B2E]/90 transition-all duration-300 shadow-xl shadow-[#0D3B2E]/15 hover:shadow-[#0D3B2E]/25 hover:-translate-y-0.5 text-sm"
                 >
                   Book a Free Consultation
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 border-2 border-[#0D3B2E]/10 text-[#0D3B2E] font-semibold rounded-xl hover:border-[#0D3B2E]/20 hover:bg-[#F8F6F1] transition-all duration-300 text-sm"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 border-2 border-[#0D3B2E]/10 text-[#0D3B2E] font-semibold rounded-xl hover:border-[#0D3B2E]/20 hover:bg-[#F8F6F1] hover:-translate-y-0.5 transition-all duration-300 text-sm"
                 >
                   Explore Services
                 </Link>
