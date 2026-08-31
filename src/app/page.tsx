@@ -100,7 +100,7 @@ function SolutionsPreview() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {solutions.slice(0, 3).map((sol, i) => (
             <AnimatedSection key={sol.id} variant="fadeUp" delay={i * 0.1}>
-              <div className="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+              <div className="bg-white rounded-xl p-6 border border-[#E4E4E7] hover:shadow-lg hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
                 <div className="w-12 h-12 rounded-xl bg-[#0A0A0F]/[0.04] flex items-center justify-center mb-4">
                   <Sparkles className="w-6 h-6 text-[#06B6D4]" />
                 </div>
@@ -109,7 +109,7 @@ function SolutionsPreview() {
                 <p className="text-sm text-[#71717A] leading-relaxed mb-4 flex-1">{sol.desc}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {sol.outcomes.slice(0, 2).map((outcome, j) => (
-                    <span key={j} className="text-xs px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full font-medium">
+                    <span key={j} className="text-xs px-2.5 py-1 bg-[#06B6D4]/10 text-[#06B6D4] rounded-full font-medium">
                       {outcome}
                     </span>
                   ))}

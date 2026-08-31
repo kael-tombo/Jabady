@@ -67,7 +67,7 @@ export default function CaseStudies() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative p-7 lg:p-8 rounded-2xl bg-white border border-gray-100/80 card-hover h-full flex flex-col">
+                <div className="group relative p-7 lg:p-8 rounded-2xl bg-white border border-[#E4E4E7]/80 card-hover h-full flex flex-col">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-5">
                     <div className="flex items-center gap-3">

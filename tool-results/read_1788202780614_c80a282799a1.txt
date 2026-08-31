@@ -1,0 +1,499 @@
+     1→     1→'use client';
+     2→     2→
+     3→     3→import { useState } from 'react';
+     4→     4→import { AnimatedSection, SectionLabel } from './AnimatedSection';
+     5→     5→import { Search, ArrowRight, CheckCircle, AlertTriangle, Zap, RotateCcw, Building2, ShoppingCart, Heart, GraduationCap, DollarSign, Truck, Store, Globe, Users, Factory, UtensilsCrossed } from 'lucide-react';
+     6→     6→import Link from 'next/link';
+     7→     7→
+     8→     8→interface AutomationOpportunity {
+     9→     9→  area: string;
+    10→    10→  score: number; // 1-10 impact
+    11→    11→  description: string;
+    12→    12→  automation: string;
+    13→    13→  savings: string;
+    14→    14→  tools: string[];
+    15→    15→}
+    16→    16→
+    17→    17→const industryIcons: Record<string, typeof Building2> = {
+    18→    18→  'E-Commerce': ShoppingCart,
+    19→    19→  'Real Estate': Building2,
+    20→    20→  'Healthcare': Heart,
+    21→    21→  'Education': GraduationCap,
+    22→    22→  'Finance': DollarSign,
+    23→    23→  'Logistics': Truck,
+    24→    24→  'Retail': Store,
+    25→    25→  'Manufacturing': Factory,
+    26→    26→  'Hospitality': UtensilsCrossed,
+    27→    27→  'NGO': Globe,
+    28→    28→  'Other': Users,
+    29→    29→};
+    30→    30→
+    31→    31→const businessProcesses = [
+    32→    32→  { id: 'lead-management', label: 'Lead Capture & Management', category: 'Sales' },
+    33→    33→  { id: 'customer-support', label: 'Customer Support', category: 'Service' },
+    34→    34→  { id: 'invoicing', label: 'Invoicing & Billing', category: 'Finance' },
+    35→    35→  { id: 'reporting', label: 'Reporting & Analytics', category: 'Operations' },
+    36→    36→  { id: 'email-communication', label: 'Email Communication', category: 'Marketing' },
+    37→    37→  { id: 'social-media', label: 'Social Media Management', category: 'Marketing' },
+    38→    38→  { id: 'data-entry', label: 'Data Entry & Transfer', category: 'Operations' },
+    39→    39→  { id: 'scheduling', label: 'Scheduling & Appointments', category: 'Operations' },
+    40→    40→  { id: 'onboarding', label: 'Client/Employee Onboarding', category: 'HR' },
+    41→    41→  { id: 'inventory', label: 'Inventory Management', category: 'Operations' },
+    42→    42→  { id: 'crm-updates', label: 'CRM Data Updates', category: 'Sales' },
+    43→    43→  { id: 'document-processing', label: 'Document Processing', category: 'Operations' },
+    44→    44→  { id: 'payroll', label: 'Payroll & HR Admin', category: 'Finance' },
+    45→    45→  { id: 'compliance', label: 'Compliance & Audit', category: 'Legal' },
+    46→    46→  { id: 'project-management', label: 'Project Management', category: 'Operations' },
+    47→    47→];
+    48→    48→
+    49→    49→function generateOpportunities(
+    50→    50→  industry: string,
+    51→    51→  processes: string[],
+    52→    52→  teamSize: string,
+    53→    53→  currentAutomation: string
+    54→    54→): AutomationOpportunity[] {
+    55→    55→  const automationMap: Record<string, AutomationOpportunity> = {
+    56→    56→    'lead-management': {
+    57→    57→      area: 'Lead Capture & Management',
+    58→    58→      score: 9,
+    59→    59→      description: 'Your lead management process involves manual data entry, delayed follow-ups, and no automated qualification — causing significant lead leakage and lost revenue opportunities.',
+    60→    60→      automation: 'Automated multi-channel lead capture with instant CRM entry, AI-powered lead scoring, and triggered nurture sequences that run 24/7.',
+    61→    61→      savings: '3-5x more qualified leads, 80% faster response time',
+    62→    62→      tools: ['n8n / Make', 'CRM Integration', 'AI Lead Scoring'],
+    63→    63→    },
+    64→    64→    'customer-support': {
+    65→    65→      area: 'Customer Support',
+    66→    66→      score: 8,
+    67→    67→      description: 'Customer support relies on manual ticket handling with slow response times, no self-service options, and inconsistent service quality across channels and team members.',
+    68→    68→      automation: 'AI chatbot for 80% of common queries, intelligent ticket routing, automated escalation, and self-service knowledge base with natural language search.',
+    69→    69→      savings: '70% support cost reduction, < 30s response time',
+    70→    70→      tools: ['AI Chatbot', 'Ticketing System', 'Knowledge Base'],
+    71→    71→    },
+    72→    72→    'invoicing': {
+    73→    73→      area: 'Invoicing & Billing',
+    74→    74→      score: 8,
+    75→    75→      description: 'Manual invoice creation, tracking, and follow-up creates payment delays, errors, and significant administrative overhead that wastes team hours every week.',
+    76→    76→      automation: 'Automated invoice generation from triggers, scheduled follow-ups, payment tracking, and late payment reminders with escalation workflows.',
+    77→    77→      savings: '60% faster invoicing, 40% fewer errors',
+    78→    78→      tools: ['n8n Workflows', 'Accounting API', 'Payment Gateway'],
+    79→    79→    },
+    80→    80→    'reporting': {
+    81→    81→      area: 'Reporting & Analytics',
+    82→    82→      score: 9,
+    83→    83→      description: 'Reports are compiled manually from multiple data sources, resulting in outdated information, inconsistent metrics, and hours of wasted analyst time every reporting cycle.',
+    84→    84→      automation: 'Real-time dashboards with automated data compilation, scheduled report generation, anomaly detection alerts, and executive KPI tracking.',
+    85→    85→      savings: '90% less manual reporting, real-time visibility',
+    86→    86→      tools: ['BI Dashboard', 'ETL Pipeline', 'Automated Reports'],
+    87→    87→    },
+    88→    88→    'email-communication': {
+    89→    89→      area: 'Email Communication',
+    90→    90→      score: 7,
+    91→    91→      description: 'Email campaigns, follow-ups, and responses are handled manually with no personalization, segmentation, or automated sequences — leading to low engagement and missed opportunities.',
+    92→    92→      automation: 'Automated email sequences with AI-personalized content, behavioral triggers, A/B testing, and smart reply suggestions.',
+    93→    93→      savings: '5x email efficiency, 3x engagement rate',
+    94→    94→      tools: ['Email Automation', 'CRM Integration', 'AI Content'],
+    95→    95→    },
+    96→    96→    'social-media': {
+    97→    97→      area: 'Social Media Management',
+    98→    98→      score: 7,
+    99→    99→      description: 'Social media posting, engagement, and lead capture across platforms requires manual effort with no cross-platform coordination or automated response capabilities.',
+   100→   100→      automation: 'Automated posting schedules, AI-powered engagement, cross-platform lead capture, and automated DM responses that qualify prospects.',
+   101→   101→      savings: '10+ hours/week saved, 24/7 engagement',
+   102→   102→      tools: ['Social Automation', 'AI Responses', 'CRM Sync'],
+   103→   103→    },
+   104→   104→    'data-entry': {
+   105→   105→      area: 'Data Entry & Transfer',
+   106→   106→      score: 9,
+   107→   107→      description: 'Manual data entry between systems creates errors, delays, and consumes significant team hours — with data often inconsistent across different tools and platforms.',
+   108→   108→      automation: 'Automated data synchronization between all systems with validation rules, error detection, and real-time cross-platform data consistency.',
+   109→   109→      savings: '95% error reduction, 100% time savings on data transfer',
+   110→   110→      tools: ['n8n / Make', 'API Integration', 'Data Validation'],
+   111→   111→    },
+   112→   112→    'scheduling': {
+   113→   113→      area: 'Scheduling & Appointments',
+   114→   114→      score: 7,
+   115→   115→      description: 'Appointment scheduling involves manual back-and-forth communication, no calendar integration, and frequent conflicts or no-shows that waste valuable time.',
+   116→   116→      automation: 'Self-service booking system with calendar sync, automated reminders, no-show follow-ups, and intelligent time slot optimization.',
+   117→   117→      savings: '90% less scheduling admin, 40% fewer no-shows',
+   118→   118→      tools: ['Booking System', 'Calendar Integration', 'Reminder Automation'],
+   119→   119→    },
+   120→   120→    'onboarding': {
+   121→   121→      area: 'Client/Employee Onboarding',
+   122→   122→      score: 8,
+   123→   123→      description: 'Onboarding is inconsistent, manual, and untracked — new clients or employees experience delays, missing steps, and a poor first impression of your organization.',
+   124→   124→      automation: 'Automated onboarding workflows with task sequences, progress tracking, document collection, and milestone-triggered communications.',
+   125→   125→      savings: '70% faster onboarding, 100% process consistency',
+   126→   126→      tools: ['Workflow Automation', 'Document Management', 'Task Sequences'],
+   127→   127→    },
+   128→   128→    'inventory': {
+   129→   129→      area: 'Inventory Management',
+   130→   130→      score: 8,
+   131→   131→      description: 'Manual inventory tracking leads to stock-outs, overstocking, and inability to forecast demand — directly impacting revenue and customer satisfaction.',
+   132→   132→      automation: 'Real-time inventory tracking with automated reorder points, demand forecasting, and multi-location synchronization.',
+   133→   133→      savings: '60% fewer stock-outs, 30% lower carrying costs',
+   134→   134→      tools: ['Inventory API', 'ML Forecasting', 'Auto-Reorder'],
+   135→   135→    },
+   136→   136→    'crm-updates': {
+   137→   137→      area: 'CRM Data Updates',
+   138→   138→      score: 7,
+   139→   139→      description: 'CRM data becomes outdated quickly because updates rely on manual entry — leading to poor pipeline visibility, missed follow-ups, and inaccurate forecasts.',
+   140→   140→      automation: 'Automatic CRM updates from email, calls, meetings, and website activity with AI-powered data enrichment and deduplication.',
+   141→   141→      savings: '95% CRM accuracy, zero manual data entry',
+   142→   142→      tools: ['CRM Automation', 'Activity Sync', 'AI Enrichment'],
+   143→   143→    },
+   144→   144→    'document-processing': {
+   145→   145→      area: 'Document Processing',
+   146→   146→      score: 8,
+   147→   147→      description: 'Documents are processed manually — reading, extracting data, classifying, and filing — consuming enormous amounts of time with high error rates.',
+   148→   148→      automation: 'AI document intelligence that automatically reads, extracts, classifies, and routes documents with human-in-the-loop for edge cases.',
+   149→   149→      savings: '80% faster processing, 95% accuracy',
+   150→   150→      tools: ['AI Document Intel', 'OCR', 'Classification Engine'],
+   151→   151→    },
+   152→   152→    'payroll': {
+   153→   153→      area: 'Payroll & HR Admin',
+   154→   154→      score: 6,
+   155→   155→      description: 'Payroll processing and HR administration involves manual calculations, compliance checks, and reporting — with high risk of errors and regulatory penalties.',
+   156→   156→      automation: 'Automated payroll calculations, compliance validation, tax filings, and HR reporting with audit trails and exception alerts.',
+   157→   157→      savings: '50% HR admin reduction, zero payroll errors',
+   158→   158→      tools: ['Payroll Integration', 'Compliance Engine', 'Auto-Reporting'],
+   159→   159→    },
+   160→   160→    'compliance': {
+   161→   161→      area: 'Compliance & Audit',
+   162→   162→      score: 7,
+   163→   163→      description: 'Compliance tracking and audit preparation is manual and reactive — creating risk of violations, penalties, and reputational damage.',
+   164→   164→      automation: 'Automated compliance monitoring, document retention, audit trail generation, and proactive violation alerts with remediation workflows.',
+   165→   165→      savings: '90% faster audit prep, zero compliance gaps',
+   166→   166→      tools: ['Compliance Automation', 'Audit Trails', 'Alert Engine'],
+   167→   167→    },
+   168→   168→    'project-management': {
+   169→   169→      area: 'Project Management',
+   170→   170→      score: 6,
+   171→   171→      description: 'Project tracking, status updates, and resource allocation are manual — leading to missed deadlines, scope creep, and poor visibility across projects.',
+   172→   172→      automation: 'Automated status tracking, milestone alerts, resource optimization, and client communication triggered by project events.',
+   173→   173→      savings: '30% faster delivery, real-time project visibility',
+   174→   174→      tools: ['Project Automation', 'Status Sync', 'Alert Workflows'],
+   175→   175→    },
+   176→   176→  };
+   177→   177→
+   178→   178→  // Filter to selected processes and adjust scores based on inputs
+   179→   179→  const baseScoreMultiplier = currentAutomation === 'none' ? 1.2 : currentAutomation === 'some' ? 1.0 : 0.7;
+   180→   180→  const teamMultiplier = teamSize === '1-10' ? 0.9 : teamSize === '11-50' ? 1.0 : teamSize === '51-200' ? 1.1 : 1.2;
+   181→   181→
+   182→   182→  return processes
+   183→   183→    .map(pid => automationMap[pid])
+   184→   184→    .filter(Boolean)
+   185→   185→    .map(opp => ({
+   186→   186→      ...opp,
+   187→   187→      score: Math.min(10, Math.round(opp.score * baseScoreMultiplier * teamMultiplier)),
+   188→   188→    }))
+   189→   189→    .sort((a, b) => b.score - a.score);
+   190→   190→}
+   191→   191→
+   192→   192→export default function AutomationScanner() {
+   193→   193→  const [step, setStep] = useState<'input' | 'results'>('input');
+   194→   194→  const [industry, setIndustry] = useState('');
+   195→   195→  const [teamSize, setTeamSize] = useState('');
+   196→   196→  const [currentAutomation, setCurrentAutomation] = useState('');
+   197→   197→  const [selectedProcesses, setSelectedProcesses] = useState<string[]>([]);
+   198→   198→  const [results, setResults] = useState<AutomationOpportunity[]>([]);
+   199→   199→
+   200→   200→  const handleScan = () => {
+   201→   201→    const opportunities = generateOpportunities(industry, selectedProcesses, teamSize, currentAutomation);
+   202→   202→    setResults(opportunities);
+   203→   203→    setStep('results');
+   204→   204→  };
+   205→   205→
+   206→   206→  const handleReset = () => {
+   207→   207→    setStep('input');
+   208→   208→    setIndustry('');
+   209→   209→    setTeamSize('');
+   210→   210→    setCurrentAutomation('');
+   211→   211→    setSelectedProcesses([]);
+   212→   212→    setResults([]);
+   213→   213→  };
+   214→   214→
+   215→   215→  const toggleProcess = (id: string) => {
+   216→   216→    setSelectedProcesses(prev =>
+   217→   217→      prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]
+   218→   218→    );
+   219→   219→  };
+   220→   220→
+   221→   221→  const highImpactCount = results.filter(r => r.score >= 8).length;
+   222→   222→  const totalPotentialSavings = results.length * 15; // rough hours/week estimate
+   223→   223→
+   224→   224→  return (
+   225→   225→    <section id="automation-scanner" className="py-20 bg-white relative overflow-hidden">
+   226→   226→      <div className="absolute inset-0 grid-pattern opacity-15" />
+   227→   227→      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+   228→   228→        <AnimatedSection variant="fadeUp">
+   229→   229→          <div className="text-center mb-12">
+   230→   230→            <SectionLabel>Free Tool</SectionLabel>
+   231→   231→            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0F] tracking-tight mb-4">
+   232→   232→              Automation Opportunity <span className="text-gradient">Scanner</span>
+   233→   233→            </h2>
+   234→   234→            <p className="text-lg text-[#71717A] max-w-2xl mx-auto">
+   235→   235→              Discover which business processes you should automate first for maximum impact. Select your manual processes and get a prioritized automation roadmap.
+   236→   236→            </p>
+   237→   237→          </div>
+   238→   238→        </AnimatedSection>
+   239→   239→
+   240→   240→        {step === 'input' ? (
+   241→   241→          <AnimatedSection variant="fadeUp" delay={0.1}>
+   242→   242→            <div className="bg-[#FAFAFA] rounded-2xl p-6 lg:p-10 max-w-4xl mx-auto">
+   243→   243→              {/* Step 1: Industry */}
+   244→   244→              <div className="mb-8">
+   245→   245→                <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">1. What industry are you in?</h3>
+   246→   246→                <div className="flex flex-wrap gap-2">
+   247→   247→                  {Object.entries(industryIcons).map(([name, IconComp]) => {
+   248→   248→                    const Icon = IconComp;
+   249→   249→                    return (
+   250→   250→                      <button
+   251→   251→                        key={name}
+   252→   252→                        onClick={() => setIndustry(name)}
+   253→   253→                        className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+   254→   254→                          industry === name
+   255→   255→                            ? 'bg-[#0A0A0F] text-white shadow-md'
+   256→   256→                            : 'bg-white border border-gray-200 text-[#18181B] hover:border-[#06B6D4] hover:shadow-sm'
+   257→   257→                        }`}
+   258→   258→                      >
+   259→   259→                        <Icon className="w-4 h-4" />
+   260→   260→                        {name}
+   261→   261→                      </button>
+   262→   262→                    );
+   263→   263→                  })}
+   264→   264→                </div>
+   265→   265→              </div>
+   266→   266→
+   267→   267→              {/* Step 2: Team Size */}
+   268→   268→              <div className="mb-8">
+   269→   269→                <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">2. How large is your team?</h3>
+   270→   270→                <div className="flex flex-wrap gap-2">
+   271→   271→                  {['1-10', '11-50', '51-200', '200+'].map((size) => (
+   272→   272→                    <button
+   273→   273→                      key={size}
+   274→   274→                      onClick={() => setTeamSize(size)}
+   275→   275→                      className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+   276→   276→                        teamSize === size
+   277→   277→                          ? 'bg-[#0A0A0F] text-white shadow-md'
+   278→   278→                          : 'bg-white border border-gray-200 text-[#18181B] hover:border-[#06B6D4]'
+   279→   279→                      }`}
+   280→   280→                    >
+   281→   281→                      {size} employees
+   282→   282→                    </button>
+   283→   283→                  ))}
+   284→   284→                </div>
+   285→   285→              </div>
+   286→   286→
+   287→   287→              {/* Step 3: Current Automation Level */}
+   288→   288→              <div className="mb-8">
+   289→   289→                <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">3. How automated are you currently?</h3>
+   290→   290→                <div className="flex flex-wrap gap-2">
+   291→   291→                  {[
+   292→   292→                    { value: 'none', label: 'No automation yet', desc: 'Everything is manual' },
+   293→   293→                    { value: 'some', label: 'Some automation', desc: 'A few workflows automated' },
+   294→   294→                    { value: 'moderate', label: 'Moderately automated', desc: 'Several key processes automated' },
+   295→   295→                  ].map((opt) => (
+   296→   296→                    <button
+   297→   297→                      key={opt.value}
+   298→   298→                      onClick={() => setCurrentAutomation(opt.value)}
+   299→   299→                      className={`px-5 py-3 rounded-lg text-left transition-all duration-200 ${
+   300→   300→                        currentAutomation === opt.value
+   301→   301→                          ? 'bg-[#0A0A0F] text-white shadow-md'
+   302→   302→                          : 'bg-white border border-gray-200 hover:border-[#06B6D4]'
+   303→   303→                      }`}
+   304→   304→                    >
+   305→   305→                      <div className="text-sm font-medium">{opt.label}</div>
+   306→   306→                      <div className={`text-xs mt-0.5 ${currentAutomation === opt.value ? 'text-white/70' : 'text-[#71717A]'}`}>
+   307→   307→                        {opt.desc}
+   308→   308→                      </div>
+   309→   309→                    </button>
+   310→   310→                  ))}
+   311→   311→                </div>
+   312→   312→              </div>
+   313→   313→
+   314→   314→              {/* Step 4: Manual Processes */}
+   315→   315→              <div className="mb-8">
+   316→   316→                <h3 className="text-lg font-bold text-[#0A0A0F] mb-2">4. Which processes are currently manual?</h3>
+   317→   317→                <p className="text-sm text-[#71717A] mb-4">Select all that apply — these are your automation opportunities.</p>
+   318→   318→                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+   319→   319→                  {businessProcesses.map((proc) => {
+   320→   320→                    const isSelected = selectedProcesses.includes(proc.id);
+   321→   321→                    return (
+   322→   322→                      <button
+   323→   323→                        key={proc.id}
+   324→   324→                        onClick={() => toggleProcess(proc.id)}
+   325→   325→                        className={`flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 ${
+   326→   326→                          isSelected
+   327→   327→                            ? 'bg-[#06B6D4]/10 border-2 border-[#06B6D4]'
+   328→   328→                            : 'bg-white border border-gray-200 hover:border-[#06B6D4]/50'
+   329→   329→                        }`}
+   330→   330→                      >
+   331→   331→                        <div className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${
+   332→   332→                          isSelected ? 'bg-[#06B6D4]' : 'border border-gray-300'
+   333→   333→                        }`}>
+   334→   334→                          {isSelected && <CheckCircle className="w-3.5 h-3.5 text-white" />}
+   335→   335→                        </div>
+   336→   336→                        <div>
+   337→   337→                          <div className="text-sm font-medium text-[#0A0A0F]">{proc.label}</div>
+   338→   338→                          <div className="text-xs text-[#71717A]">{proc.category}</div>
+   339→   339→                        </div>
+   340→   340→                      </button>
+   341→   341→                    );
+   342→   342→                  })}
+   343→   343→                </div>
+   344→   344→              </div>
+   345→   345→
+   346→   346→              {/* Scan Button */}
+   347→   347→              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-gray-200">
+   348→   348→                <div>
+   349→   349→                  <span className="text-sm text-[#71717A]">
+   350→   350→                    {selectedProcesses.length} process{selectedProcesses.length !== 1 ? 'es' : ''} selected
+   351→   351→                  </span>
+   352→   352→                  {(!industry || !teamSize || !currentAutomation || selectedProcesses.length === 0) && (
+   353→   353→                    <p className="text-xs text-[#71717A]/70 mt-1">
+   354→   354→                      {!industry ? 'Select your industry' : !teamSize ? 'Choose team size' : !currentAutomation ? 'Select automation level' : 'Select at least one process'} to scan
+   355→   355→                    </p>
+   356→   356→                  )}
+   357→   357→                </div>
+   358→   358→                <button
+   359→   359→                  onClick={handleScan}
+   360→   360→                  disabled={!industry || !teamSize || !currentAutomation || selectedProcesses.length === 0}
+   361→   361→                  className="group inline-flex items-center gap-2 px-8 py-3.5 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#0A0A0F]"
+   362→   362→                >
+   363→   363→                  <Search className="w-4 h-4" />
+   364→   364→                  Scan for Opportunities
+   365→   365→                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+   366→   366→                </button>
+   367→   367→              </div>
+   368→   368→            </div>
+   369→   369→          </AnimatedSection>
+   370→   370→        ) : (
+   371→   371→          /* Results View */
+   372→   372→          <AnimatedSection variant="fadeUp">
+   373→   373→            <div className="max-w-5xl mx-auto">
+   374→   374→              {/* Summary Bar */}
+   375→   375→              <div className="grid grid-cols-3 gap-4 mb-8">
+   376→   376→                <div className="bg-[#0A0A0F] rounded-xl p-5 text-center">
+   377→   377→                  <div className="text-3xl font-bold text-[#06B6D4]">{results.length}</div>
+   378→   378→                  <div className="text-sm text-white/70 mt-1">Opportunities Found</div>
+   379→   379→                </div>
+   380→   380→                <div className="bg-[#0A0A0F] rounded-xl p-5 text-center">
+   381→   381→                  <div className="text-3xl font-bold text-[#06B6D4]">{highImpactCount}</div>
+   382→   382→                  <div className="text-sm text-white/70 mt-1">High Impact</div>
+   383→   383→                </div>
+   384→   384→                <div className="bg-[#0A0A0F] rounded-xl p-5 text-center">
+   385→   385→                  <div className="text-3xl font-bold text-[#06B6D4]">{totalPotentialSavings}+</div>
+   386→   386→                  <div className="text-sm text-white/70 mt-1">Hrs/Wk Saved</div>
+   387→   387→                </div>
+   388→   388→              </div>
+   389→   389→
+   390→   390→              {/* Prioritized Opportunities */}
+   391→   391→              <div className="space-y-4">
+   392→   392→                {results.map((opp, i) => (
+   393→   393→                  <div
+   394→   394→                    key={opp.area}
+   395→   395→                    className={`bg-white rounded-xl border-2 p-6 transition-all duration-300 hover:shadow-lg ${
+   396→   396→                      opp.score >= 8 ? 'border-[#06B6D4]/30' : opp.score >= 6 ? 'border-amber-200' : 'border-gray-100'
+   397→   397→                    }`}
+   398→   398→                  >
+   399→   399→                    <div className="flex items-start gap-4">
+   400→   400→                      {/* Priority Badge */}
+   401→   401→                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+   402→   402→                        opp.score >= 8 ? 'bg-[#06B6D4]/10' : opp.score >= 6 ? 'bg-amber-50' : 'bg-gray-50'
+   403→   403→                      }`}>
+   404→   404→                        <span className={`text-sm font-bold ${
+   405→   405→                          opp.score >= 8 ? 'text-[#06B6D4]' : opp.score >= 6 ? 'text-amber-600' : 'text-gray-400'
+   406→   406→                        }`}>
+   407→   407→                          #{i + 1}
+   408→   408→                        </span>
+   409→   409→                      </div>
+   410→   410→
+   411→   411→                      <div className="flex-1 min-w-0">
+   412→   412→                        <div className="flex items-center justify-between mb-2">
+   413→   413→                          <h4 className="text-lg font-bold text-[#0A0A0F]">{opp.area}</h4>
+   414→   414→                          <div className="flex items-center gap-2">
+   415→   415→                            <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
+   416→   416→                              opp.score >= 8 ? 'bg-[#06B6D4]/10 text-[#06B6D4]' : opp.score >= 6 ? 'bg-amber-50 text-amber-600' : 'bg-gray-50 text-gray-400'
+   417→   417→                            }`}>
+   418→   418→                              {opp.score >= 8 ? 'HIGH IMPACT' : opp.score >= 6 ? 'MEDIUM' : 'LOW'}
+   419→   419→                            </span>
+   420→   420→                            <div className="flex gap-0.5">
+   421→   421→                              {Array.from({ length: 10 }).map((_, s) => (
+   422→   422→                                <div
+   423→   423→                                  key={s}
+   424→   424→                                  className={`w-2 h-4 rounded-sm ${
+   425→   425→                                    s < opp.score
+   426→   426→                                      ? opp.score >= 8 ? 'bg-[#06B6D4]' : 'bg-amber-400'
+   427→   427→                                      : 'bg-gray-100'
+   428→   428→                                  }`}
+   429→   429→                                />
+   430→   430→                              ))}
+   431→   431→                            </div>
+   432→   432→                          </div>
+   433→   433→                        </div>
+   434→   434→
+   435→   435→                        <div className="grid md:grid-cols-2 gap-4 mt-4">
+   436→   436→                          <div>
+   437→   437→                            <div className="flex items-center gap-1.5 mb-2">
+   438→   438→                              <AlertTriangle className="w-3.5 h-3.5 text-red-400" />
+   439→   439→                              <span className="text-xs font-semibold text-red-400 uppercase">Current Problem</span>
+   440→   440→                            </div>
+   441→   441→                            <p className="text-sm text-[#71717A] leading-relaxed">{opp.description}</p>
+   442→   442→                          </div>
+   443→   443→                          <div>
+   444→   444→                            <div className="flex items-center gap-1.5 mb-2">
+   445→   445→                              <Zap className="w-3.5 h-3.5 text-[#06B6D4]" />
+   446→   446→                              <span className="text-xs font-semibold text-[#06B6D4] uppercase">Automated Solution</span>
+   447→   447→                            </div>
+   448→   448→                            <p className="text-sm text-[#71717A] leading-relaxed">{opp.automation}</p>
+   449→   449→                          </div>
+   450→   450→                        </div>
+   451→   451→
+   452→   452→                        {/* Savings & Tools */}
+   453→   453→                        <div className="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-gray-100">
+   454→   454→                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full text-xs font-semibold">
+   455→   455→                            <CheckCircle className="w-3 h-3" />
+   456→   456→                            {opp.savings}
+   457→   457→                          </span>
+   458→   458→                          {opp.tools.map((tool) => (
+   459→   459→                            <span key={tool} className="px-3 py-1.5 bg-[#FAFAFA] text-[#71717A] rounded-full text-xs font-medium">
+   460→   460→                              {tool}
+   461→   461→                            </span>
+   462→   462→                          ))}
+   463→   463→                        </div>
+   464→   464→                      </div>
+   465→   465→                    </div>
+   466→   466→                  </div>
+   467→   467→                ))}
+   468→   468→              </div>
+   469→   469→
+   470→   470→              {/* CTA */}
+   471→   471→              <div className="mt-10 text-center">
+   472→   472→                <p className="text-[#71717A] mb-6 max-w-xl mx-auto">
+   473→   473→                  These opportunities are just the beginning. Our team can build a detailed automation roadmap tailored to your specific business, tools, and goals.
+   474→   474→                </p>
+   475→   475→                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+   476→   476→                  <Link
+   477→   477→                    href="/book-consultation"
+   478→   478→                    className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all duration-300 shadow-lg"
+   479→   479→                  >
+   480→   480→                    Get Custom Automation Plan
+   481→   481→                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+   482→   482→                  </Link>
+   483→   483→                  <button
+   484→   484→                    onClick={handleReset}
+   485→   485→                    className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-gray-200 text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors"
+   486→   486→                  >
+   487→   487→                    <RotateCcw className="w-4 h-4" />
+   488→   488→                    Scan Again
+   489→   489→                  </button>
+   490→   490→                </div>
+   491→   491→              </div>
+   492→   492→            </div>
+   493→   493→          </AnimatedSection>
+   494→   494→        )}
+   495→   495→      </div>
+   496→   496→    </section>
+   497→   497→  );
+   498→   498→}
+   499→   499→

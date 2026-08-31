@@ -16,12 +16,12 @@ const categoryLabels: Record<Partner['category'], string> = {
 };
 
 const categoryColors: Record<Partner['category'], string> = {
-  automation: 'text-emerald-600 bg-emerald-50',
-  cloud: 'text-blue-600 bg-blue-50',
-  ai: 'text-purple-600 bg-purple-50',
-  crm: 'text-amber-600 bg-amber-50',
-  data: 'text-cyan-600 bg-cyan-50',
-  dev: 'text-rose-600 bg-rose-50',
+  automation: 'text-[#06B6D4] bg-[#06B6D4]/10',
+  cloud: 'text-[#06B6D4] bg-[#06B6D4]/10',
+  ai: 'text-[#8B5CF6] bg-[#8B5CF6]/10',
+  crm: 'text-[#8B5CF6] bg-[#8B5CF6]/10',
+  data: 'text-[#06B6D4] bg-[#06B6D4]/10',
+  dev: 'text-[#8B5CF6] bg-[#8B5CF6]/10',
 };
 
 export default function PartnersSection() {

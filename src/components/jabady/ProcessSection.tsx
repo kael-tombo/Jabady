@@ -66,10 +66,10 @@ export default function ProcessSection() {
                   <div className="group relative text-center">
                     {/* Step number circle */}
                     <div className="relative mx-auto mb-6">
-                      <div className="w-[84px] h-[84px] rounded-2xl bg-white border-2 border-gray-100 group-hover:border-[#06B6D4]/30 flex items-center justify-center mx-auto transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/10">
-                        <Icon className="w-7 h-7 text-[#0A0A0F] group-hover:text-[#06B6D4] transition-colors duration-300" />
+                      <div className="w-[84px] h-[84px] rounded-2xl bg-gradient-to-br from-[#06B6D4]/10 to-[#8B5CF6]/10 border-2 border-[#06B6D4]/20 group-hover:border-[#06B6D4]/40 group-hover:from-[#06B6D4]/20 group-hover:to-[#8B5CF6]/20 flex items-center justify-center mx-auto transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[#06B6D4]/15">
+                        <Icon className="w-7 h-7 text-[#06B6D4] transition-colors duration-300" />
                       </div>
-                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#0A0A0F] text-[#06B6D4] text-xs font-bold flex items-center justify-center shadow-sm">
+                      <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-gradient-to-br from-[#06B6D4] to-[#8B5CF6] text-white text-xs font-bold flex items-center justify-center shadow-sm">
                         {item.step}
                       </span>
                     </div>
@@ -91,7 +91,7 @@ export default function ProcessSection() {
               <AnimatedSection key={i} delay={i * 0.1}>
                 <div className="flex gap-5">
                   <div className="flex flex-col items-center">
-                    <div className="w-12 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-white border border-[#E4E4E7] flex items-center justify-center shrink-0 shadow-sm">
                       <Icon className="w-5 h-5 text-[#0A0A0F]" />
                     </div>
                     {i < steps.length - 1 && (

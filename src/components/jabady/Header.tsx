@@ -156,7 +156,7 @@ export default function Header() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 8, scale: 0.98 }}
                             transition={{ duration: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
-                            className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-xl shadow-2xl shadow-black/10 border border-gray-100/80 overflow-hidden"
+                            className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[640px] bg-white rounded-xl shadow-2xl shadow-black/10 border border-[#E4E4E7]/80 overflow-hidden"
                             onMouseEnter={() => openMegaMenu(link.label)}
                             onMouseLeave={() => closeMegaMenu()}
                           >
@@ -188,7 +188,7 @@ export default function Header() {
                               </div>
                             </div>
                             {/* Mega Menu Footer */}
-                            <div className="border-t border-gray-100 px-4 py-3 bg-[#FAFAFA]/50">
+                            <div className="border-t border-[#E4E4E7] px-4 py-3 bg-[#FAFAFA]/50">
                               <Link
                                 href={link.href}
                                 className="flex items-center gap-1.5 text-xs font-semibold text-[#06B6D4] hover:text-[#0A0A0F] transition-colors group/footer"
@@ -264,7 +264,7 @@ export default function Header() {
               <SheetContent side="right" className="w-80 sm:w-96 bg-white p-0 overflow-y-auto">
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between gap-2.5 p-6 border-b border-gray-100">
+                  <div className="flex items-center justify-between gap-2.5 p-6 border-b border-[#E4E4E7]">
                     <JabadyLogoFull />
                     <button
                       onClick={() => setMobileOpen(false)}
@@ -343,7 +343,7 @@ export default function Header() {
                       );
                     })}
                   </nav>
-                  <div className="p-6 border-t border-gray-100 space-y-3 bg-[#FAFAFA]/30">
+                  <div className="p-6 border-t border-[#E4E4E7] space-y-3 bg-[#FAFAFA]/30">
                     <Link
                       href="/book-consultation"
                       onClick={() => setMobileOpen(false)}
@@ -354,7 +354,7 @@ export default function Header() {
                     </Link>
                     <a
                       href={siteConfig.phoneHref}
-                      className="flex items-center justify-center gap-2 w-full px-5 py-3 border border-gray-200 text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors text-sm"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 border border-[#E4E4E7] text-[#0A0A0F] font-medium rounded-lg hover:bg-[#FAFAFA] transition-colors text-sm"
                     >
                       <Phone className="w-4 h-4" />
                       {siteConfig.phone}

@@ -275,7 +275,7 @@ export default function AboutPage() {
         />
 
         {/* ── Breadcrumbs ── */}
-        <div className="bg-white border-b border-gray-100">
+        <div className="bg-white border-b border-[#E4E4E7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
           </div>
@@ -342,7 +342,7 @@ export default function AboutPage() {
                   <div className="relative bg-[#FAFAFA] rounded-2xl p-8 lg:p-10">
                     {/* Mission & Vision cards */}
                     <div className="space-y-6">
-                      <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                      <div className="bg-white rounded-xl p-6 shadow-sm border border-[#E4E4E7]">
                         <div className="flex items-center gap-3 mb-3">
                           <div className="w-10 h-10 rounded-lg bg-[#0A0A0F] flex items-center justify-center">
                             <Target className="w-5 h-5 text-[#06B6D4]" />
@@ -356,7 +356,7 @@ export default function AboutPage() {
                           costs dramatically, and unlock sustainable growth.
                         </p>
                       </div>
-                      <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                      <div className="bg-white rounded-xl p-6 shadow-sm border border-[#E4E4E7]">
                         <div className="flex items-center gap-3 mb-3">
                           <div className="w-10 h-10 rounded-lg bg-[#06B6D4]/10 flex items-center justify-center">
                             <Lightbulb className="w-5 h-5 text-[#06B6D4]" />
@@ -417,7 +417,7 @@ export default function AboutPage() {
                 const Icon = pillar.icon;
                 return (
                   <StaggerItem key={pillar.title}>
-                    <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-gray-100 card-hover gradient-border group">
+                    <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-[#E4E4E7] card-hover gradient-border group">
                       {/* Icon */}
                       <div
                         className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
@@ -532,7 +532,7 @@ export default function AboutPage() {
                 const Icon = value.icon;
                 return (
                   <StaggerItem key={value.title}>
-                    <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-gray-100 card-hover gradient-border group">
+                    <div className="bg-white rounded-2xl p-6 lg:p-8 h-full shadow-sm border border-[#E4E4E7] card-hover gradient-border group">
                       <div className="w-12 h-12 rounded-xl bg-[#0A0A0F]/[0.04] flex items-center justify-center mb-5 group-hover:bg-[#06B6D4]/10 transition-colors duration-300">
                         <Icon className="w-6 h-6 text-[#06B6D4]" />
                       </div>
@@ -606,7 +606,7 @@ export default function AboutPage() {
                       {member.specialties.map((specialty) => (
                         <span
                           key={specialty}
-                          className="inline-block px-2.5 py-1 text-xs font-medium bg-white rounded-md text-[#0A0A0F] border border-gray-100"
+                          className="inline-block px-2.5 py-1 text-xs font-medium bg-white rounded-md text-[#0A0A0F] border border-[#E4E4E7]"
                         >
                           {specialty}
                         </span>

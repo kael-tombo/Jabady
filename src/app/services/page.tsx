@@ -202,25 +202,25 @@ const differentiators = [
     icon: Lightbulb,
     title: 'End-to-End Capability',
     desc: 'From strategy and architecture to deployment and optimization, we handle every stage of your transformation — no fragmented vendor handoffs, no gaps in accountability.',
-    accent: 'from-amber-500 to-orange-500',
+    accent: 'from-[#06B6D4] to-[#22D3EE]',
   },
   {
     icon: CircuitBoard,
     title: 'Integrated Systems, Not Silos',
     desc: 'Every solution we build connects with the rest. AI feeds automation, automation feeds analytics, analytics feeds strategy — creating compounding value across your business.',
-    accent: 'from-emerald-500 to-green-600',
+    accent: 'from-[#8B5CF6] to-[#A78BFA]',
   },
   {
     icon: Timer,
     title: 'Speed to Value',
     desc: 'We prioritize quick wins and phased rollouts so you see measurable ROI within weeks, not months. Our agile delivery ensures continuous value delivery from day one.',
-    accent: 'from-violet-500 to-purple-600',
+    accent: 'from-[#06B6D4] to-[#8B5CF6]',
   },
   {
     icon: CheckCircle2,
     title: 'Proven at Scale',
     desc: 'With 200+ automations deployed, 120+ projects delivered, and a 95% client retention rate, our track record speaks for itself. We deliver results, not promises.',
-    accent: 'from-pink-500 to-rose-600',
+    accent: 'from-[#8B5CF6] to-[#06B6D4]',
   },
 ];
 
@@ -258,7 +258,7 @@ export default function ServicesPage() {
         {/* ── Hero ──────────────────────────────────────────────── */}
         <PageHero
           label="Our Services"
-          title="**11 Service Categories**. One Transformation Partner."
+          title="**25 Service Categories**. One Transformation Partner."
           subtitle="From AI and automation to cloud infrastructure and industry-specific solutions — we deliver end-to-end capabilities that turn your operations into intelligent, self-improving systems."
           description="Every service is designed to integrate seamlessly, compound in value, and scale with your ambition. Explore our full spectrum of expertise below."
           primaryCta={{ label: 'Book Free Consultation', href: '/book-consultation' }}
@@ -274,7 +274,7 @@ export default function ServicesPage() {
         <section className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
           {/* Background decorations */}
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#06B6D4]/[0.02] rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-500/[0.02] rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#8B5CF6]/[0.03] rounded-full blur-[100px]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mb-12">
@@ -283,7 +283,7 @@ export default function ServicesPage() {
                 Find the Right Service for Your Challenge
               </h2>
               <p className="text-lg text-[#71717A] leading-relaxed">
-                Browse our 11 service categories or search for a specific capability. Click any category to explore its sub-services in detail.
+                Browse our 25 service categories or search for a specific capability. Click any category to explore its sub-services in detail.
               </p>
             </AnimatedSection>
 
@@ -296,7 +296,7 @@ export default function ServicesPage() {
                   placeholder="Search services — e.g. AI assistants, data pipelines, automation..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all shadow-sm"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all shadow-sm"
                   aria-label="Search services"
                 />
                 {searchQuery && (
@@ -335,7 +335,7 @@ export default function ServicesPage() {
                       className={`w-full text-left relative p-6 rounded-2xl border bg-white transition-all duration-300 group h-full flex flex-col ${
                         isSelected
                           ? 'border-[#06B6D4] shadow-lg shadow-[#06B6D4]/10 ring-1 ring-[#06B6D4]/20'
-                          : 'border-gray-100 hover:border-gray-200 hover:shadow-md card-hover'
+                          : 'border-[#E4E4E7] hover:border-[#E4E4E7] hover:shadow-md card-hover'
                       }`}
                       aria-pressed={isSelected}
                       aria-label={`${cat.title} — ${cat.tagline}`}
@@ -393,7 +393,7 @@ export default function ServicesPage() {
                   transition={{ duration: 0.4, ease: [0.25, 0.4, 0.25, 1] }}
                   className="mt-10 overflow-hidden"
                 >
-                  <div className="bg-white rounded-2xl border border-gray-100 shadow-lg overflow-hidden">
+                  <div className="bg-white rounded-2xl border border-[#E4E4E7] shadow-lg overflow-hidden">
                     {/* Header */}
                     <div
                       className={`bg-gradient-to-r ${selectedCat.color} p-8 sm:p-10`}
@@ -437,7 +437,7 @@ export default function ServicesPage() {
                               initial={{ opacity: 0, y: 15 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: i * 0.05 }}
-                              className="group relative p-5 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-300"
+                              className="group relative p-5 rounded-xl border border-[#E4E4E7] hover:border-[#E4E4E7] hover:shadow-md transition-all duration-300"
                             >
                               <div className="flex items-start gap-3.5">
                                 <div
@@ -460,7 +460,7 @@ export default function ServicesPage() {
                       </div>
 
                       {/* CTA */}
-                      <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 pt-6 border-t border-gray-100">
+                      <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 pt-6 border-t border-[#E4E4E7]">
                         <Link
                           href={`/book-consultation`}
                           className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0A0A0F] text-white font-semibold rounded-lg hover:bg-[#0A0A0F]/90 transition-all shadow-sm hover:shadow-md"
@@ -485,14 +485,23 @@ export default function ServicesPage() {
         </section>
 
         {/* ── Service Categories Detail ──────────────────────────── */}
-        <section className="py-20 lg:py-28 bg-white relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 lg:py-28 bg-[#0A0A0F] relative overflow-hidden">
+          <div className="absolute inset-0 grid-pattern opacity-30" />
+          <div
+            className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.06) 0%, transparent 60%)' }}
+          />
+          <div
+            className="absolute bottom-0 left-0 w-[400px] h-[400px] pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(139, 92, 246, 0.04) 0%, transparent 60%)' }}
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-20">
               <SectionLabel>Service Categories</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A0A0F] tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">
                 Deep Dive into Every Capability
               </h2>
-              <p className="text-lg text-[#71717A] leading-relaxed">
+              <p className="text-lg text-white/60 leading-relaxed">
                 Each category is a complete practice area with specialized tools, frameworks, and delivery methodologies. Explore the services within each to understand the full scope of what we can build together.
               </p>
             </AnimatedSection>
@@ -510,7 +519,7 @@ export default function ServicesPage() {
                     className="mb-20 last:mb-0"
                   >
                     <div
-                      className={`relative rounded-2xl overflow-hidden border border-gray-100 bg-white shadow-sm`}
+                      className={`relative rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-sm`}
                     >
                       {/* Top gradient accent */}
                       <div
@@ -557,7 +566,7 @@ export default function ServicesPage() {
                                 className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg border transition-all ${
                                   isExpanded
                                     ? 'border-[#06B6D4] text-[#06B6D4] bg-[#06B6D4]/5'
-                                    : 'border-gray-200 text-[#0A0A0F] hover:bg-[#FAFAFA]'
+                                    : 'border-[#E4E4E7] text-[#0A0A0F] hover:bg-[#FAFAFA]'
                                 }`}
                                 aria-expanded={isExpanded}
                                 aria-controls={`services-${cat.id}`}
@@ -591,7 +600,7 @@ export default function ServicesPage() {
                                   <motion.div
                                     key={service.title}
                                     initial={false}
-                                    className="group relative p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-300 bg-white"
+                                    className="group relative p-4 rounded-xl border border-[#E4E4E7] hover:border-[#E4E4E7] hover:shadow-md transition-all duration-300 bg-white"
                                   >
                                     <div className="flex items-start gap-3">
                                       <div
@@ -637,7 +646,7 @@ export default function ServicesPage() {
           {/* Background decorations */}
           <div className="absolute inset-0 grid-pattern opacity-20" />
           <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#06B6D4]/[0.03] rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-500/[0.03] rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#8B5CF6]/[0.04] rounded-full blur-[100px]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -694,8 +703,8 @@ export default function ServicesPage() {
 
         {/* ── Why Choose Us ──────────────────────────────────────── */}
         <section className="py-20 lg:py-28 bg-[#FAFAFA] relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-emerald-500/[0.02] rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-amber-500/[0.02] rounded-full blur-[100px]" />
+          <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#06B6D4]/[0.03] rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#06B6D4]/[0.03] rounded-full blur-[100px]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -713,7 +722,7 @@ export default function ServicesPage() {
                 const DiffIcon = diff.icon;
                 return (
                   <StaggerItem key={diff.title}>
-                    <div className="group relative p-8 rounded-2xl border border-gray-100 bg-white card-hover gradient-border h-full">
+                    <div className="group relative p-8 rounded-2xl border border-[#E4E4E7] bg-white card-hover gradient-border h-full">
                       {/* Top accent */}
                       <div className={`h-1 w-16 rounded-full bg-gradient-to-r ${diff.accent} mb-6`} />
 

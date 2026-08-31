@@ -248,7 +248,7 @@ export default function ContactPage() {
                               onChange={(e) => updateField('name', e.target.value)}
                               placeholder="John Doe"
                               className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all ${
-                                errors.name ? 'border-red-400' : 'border-gray-200'
+                                errors.name ? 'border-red-400' : 'border-[#E4E4E7]'
                               }`}
                             />
                           </div>
@@ -276,7 +276,7 @@ export default function ContactPage() {
                               onChange={(e) => updateField('email', e.target.value)}
                               placeholder="john@company.com"
                               className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all ${
-                                errors.email ? 'border-red-400' : 'border-gray-200'
+                                errors.email ? 'border-red-400' : 'border-[#E4E4E7]'
                               }`}
                             />
                           </div>
@@ -307,7 +307,7 @@ export default function ContactPage() {
                               value={form.company}
                               onChange={(e) => updateField('company', e.target.value)}
                               placeholder="Acme Inc."
-                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
+                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
                             />
                           </div>
                         </div>
@@ -327,7 +327,7 @@ export default function ContactPage() {
                               value={form.phone}
                               onChange={(e) => updateField('phone', e.target.value)}
                               placeholder="+1 (234) 567-890"
-                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
+                              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all"
                             />
                           </div>
                         </div>
@@ -348,7 +348,7 @@ export default function ContactPage() {
                               id="contact-service"
                               value={form.service_interest}
                               onChange={(e) => updateField('service_interest', e.target.value)}
-                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none"
+                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none"
                             >
                               <option value="">Select a service</option>
                               {serviceCategories.map((cat) => (
@@ -373,7 +373,7 @@ export default function ContactPage() {
                               id="contact-budget"
                               value={form.budget_range}
                               onChange={(e) => updateField('budget_range', e.target.value)}
-                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-gray-200 bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none"
+                              className="w-full pl-10 pr-10 py-3 rounded-lg border border-[#E4E4E7] bg-white text-[#0A0A0F] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all appearance-none"
                             >
                               <option value="">Select budget range</option>
                               {budgetOptions.map((b) => (
@@ -402,7 +402,7 @@ export default function ContactPage() {
                           onChange={(e) => updateField('message', e.target.value)}
                           placeholder="Tell us about your project, challenges, and goals..."
                           className={`w-full px-4 py-3 rounded-lg border bg-white text-[#0A0A0F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all resize-none ${
-                            errors.message ? 'border-red-400' : 'border-gray-200'
+                            errors.message ? 'border-red-400' : 'border-[#E4E4E7]'
                           }`}
                         />
                         {errors.message && (
@@ -449,7 +449,7 @@ export default function ContactPage() {
                 <AnimatedSection variant="fadeRight" delay={0.2}>
                   <div className="sticky top-28 space-y-6">
                     {/* Quick Contact Card */}
-                    <div className="rounded-2xl border border-gray-100 bg-[#FAFAFA]/50 p-6 space-y-5">
+                    <div className="rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA]/50 p-6 space-y-5">
                       <h3 className="text-lg font-bold text-[#0A0A0F]">Quick Contact</h3>
 
                       {/* Email */}
@@ -525,7 +525,7 @@ export default function ContactPage() {
                     </div>
 
                     {/* Social Links Card */}
-                    <div className="rounded-2xl border border-gray-100 bg-white p-6">
+                    <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6">
                       <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">Follow Us</h3>
                       <div className="grid grid-cols-2 gap-3">
                         {[
@@ -541,7 +541,7 @@ export default function ContactPage() {
                               href={social.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-gray-100 text-[#71717A] hover:text-[#06B6D4] hover:border-[#06B6D4]/20 hover:bg-[#06B6D4]/5 transition-all duration-300"
+                              className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-[#E4E4E7] text-[#71717A] hover:text-[#06B6D4] hover:border-[#06B6D4]/20 hover:bg-[#06B6D4]/5 transition-all duration-300"
                             >
                               <Icon className="w-4 h-4" />
                               <span className="text-xs font-medium">{social.label}</span>
@@ -588,7 +588,7 @@ export default function ContactPage() {
             <div className="max-w-3xl space-y-3">
               {contactFaqs.map((faq, i) => (
                 <AnimatedSection key={i} variant="fadeUp" delay={i * 0.1}>
-                  <div className="rounded-xl border border-gray-100 bg-white overflow-hidden">
+                  <div className="rounded-xl border border-[#E4E4E7] bg-white overflow-hidden">
                     <button
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}
                       className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
@@ -640,7 +640,7 @@ export default function ContactPage() {
             <div className="grid lg:grid-cols-2 gap-8">
               {/* Map Placeholder */}
               <AnimatedSection variant="fadeLeft">
-                <div className="rounded-2xl overflow-hidden border border-gray-100 bg-[#FAFAFA] aspect-[4/3] lg:aspect-auto lg:min-h-[400px] relative">
+                <div className="rounded-2xl overflow-hidden border border-[#E4E4E7] bg-[#FAFAFA] aspect-[4/3] lg:aspect-auto lg:min-h-[400px] relative">
                   <div className="absolute inset-0 grid-pattern-dense" />
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
                     <div className="w-16 h-16 rounded-full bg-[#06B6D4]/10 flex items-center justify-center mb-4">
@@ -668,7 +668,7 @@ export default function ContactPage() {
               {/* Office Info */}
               <AnimatedSection variant="fadeRight" delay={0.15}>
                 <div className="space-y-6">
-                  <div className="rounded-2xl border border-gray-100 p-6">
+                  <div className="rounded-2xl border border-[#E4E4E7] p-6">
                     <h3 className="text-lg font-bold text-[#0A0A0F] mb-4">Office Details</h3>
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
