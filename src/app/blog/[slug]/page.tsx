@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { blogPosts, blogAuthors } from '@/data/content';
-import { ArrowLeft, Calendar, Clock, ChevronRight, Tag } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, ChevronRight, Tag, Edit3 } from 'lucide-react';
 import ShareButtons from '@/components/jabady/ShareButtons';
+import ReadingProgress from '@/components/jabady/ReadingProgress';
+import ArticleFeedback from '@/components/jabady/ArticleFeedback';
 
 export const dynamicParams = false;
 
@@ -145,6 +147,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   return (
+    <>
+    <ReadingProgress />
     <article className="pt-28 pb-20">
       <script
         type="application/ld+json"
@@ -203,6 +207,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <Clock className="w-3.5 h-3.5" />
               {post.readTime}
             </span>
+            <span className="hidden sm:flex items-center gap-1.5 text-[#9CA3AF]">
+              <Edit3 className="w-3.5 h-3.5" />
+              Updated {formattedDate}
+            </span>
           </div>
         </div>
       </header>
@@ -251,6 +259,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </div>
 
+      {/* Article feedback */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <ArticleFeedback articleId={post.id} />
+      </div>
+
       {/* Related posts */}
       {relatedPosts.length > 0 && (
         <section className="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -290,5 +303,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Link>
       </div>
     </article>
+    </>
   );
 }
