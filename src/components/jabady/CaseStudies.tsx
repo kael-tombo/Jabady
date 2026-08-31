@@ -1,6 +1,7 @@
 'use client';
 
-import { Building2, Users, Bot, Share2, ArrowUpRight, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Building2, Users, Bot, Share2, ArrowRight } from 'lucide-react';
 import { AnimatedSection, StaggerContainer, StaggerItem, SectionLabel } from './AnimatedSection';
 
 const caseStudies = [
@@ -13,6 +14,7 @@ const caseStudies = [
     tags: ['Automation', 'CRM Integration', 'Reporting'],
     metric: '65%',
     metricLabel: 'Less Manual Work',
+    href: '/case-studies/sme-automation',
   },
   {
     icon: Users,
@@ -23,6 +25,7 @@ const caseStudies = [
     tags: ['Sales Automation', 'CRM', 'Lead Scoring'],
     metric: '3x',
     metricLabel: 'More Qualified Leads',
+    href: '/case-studies/crm-sales',
   },
   {
     icon: Bot,
@@ -33,6 +36,7 @@ const caseStudies = [
     tags: ['AI Chatbot', 'Customer Support', 'NLP'],
     metric: '80%',
     metricLabel: 'AI Resolution Rate',
+    href: '/case-studies/ai-chatbot',
   },
   {
     icon: Share2,
@@ -43,6 +47,7 @@ const caseStudies = [
     tags: ['Social Automation', 'Lead Capture', 'WhatsApp'],
     metric: '500+',
     metricLabel: 'Monthly Leads Auto-Captured',
+    href: '/case-studies/social-lead-automation',
   },
 ];
 
@@ -50,6 +55,10 @@ export default function CaseStudies() {
   return (
     <section className="py-20 lg:py-28 bg-[#F8F6F1] relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-30" />
+      <div
+        className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.05) 0%, transparent 70%)' }}
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
@@ -67,63 +76,72 @@ export default function CaseStudies() {
             const Icon = item.icon;
             return (
               <StaggerItem key={i}>
-                <div className="group relative p-7 lg:p-8 rounded-2xl bg-white border border-[#DDD8CE]/80 card-hover h-full flex flex-col">
+                <Link
+                  href={item.href}
+                  className="group block relative p-7 lg:p-8 rounded-2xl bg-white border border-[#DDD8CE] card-hover gradient-border h-full flex flex-col"
+                >
                   {/* Header */}
                   <div className="flex items-start justify-between mb-5">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl bg-[#0D3B2E] flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-xl bg-[#F5A623]/[0.08] flex items-center justify-center group-hover:bg-[#F5A623]/15 transition-all duration-300">
                         <Icon className="w-5 h-5 text-[#F5A623]" />
                       </div>
-                      <h3 className="font-semibold text-[#1A2E26] text-lg">{item.title}</h3>
+                      <h3 className="font-semibold text-[#1A2E26] text-lg group-hover:text-[#0D3B2E] transition-colors">{item.title}</h3>
                     </div>
                     {/* Metric badge */}
-                    <div className="text-right shrink-0 ml-4">
+                    <div className="text-right shrink-0 ml-4 bg-[#0D3B2E] px-3 py-2 rounded-xl">
                       <p className="text-2xl font-bold text-[#F5A623]">{item.metric}</p>
-                      <p className="text-[10px] text-[#5C6B64] font-medium leading-tight">{item.metricLabel}</p>
+                      <p className="text-[9px] text-white/60 font-medium leading-tight">{item.metricLabel}</p>
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="space-y-4 flex-1">
                     <div>
-                      <span className="text-[10px] font-bold text-[#5C6B64] uppercase tracking-[0.15em]">Challenge</span>
-                      <p className="text-sm text-[#5C6B64] leading-relaxed mt-1">{item.challenge}</p>
+                      <span className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.15em]">Challenge</span>
+                      <p className="text-sm text-[#5C6B64] leading-relaxed mt-1 line-clamp-2">{item.challenge}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-[#5C6B64] uppercase tracking-[0.15em]">Solution</span>
-                      <p className="text-sm text-[#5C6B64] leading-relaxed mt-1">{item.solution}</p>
+                      <span className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.15em]">Solution</span>
+                      <p className="text-sm text-[#5C6B64] leading-relaxed mt-1 line-clamp-2">{item.solution}</p>
                     </div>
                     <div className="p-3 rounded-xl bg-[#F5A623]/[0.04] border border-[#F5A623]/10">
                       <span className="text-[10px] font-bold text-[#F5A623] uppercase tracking-[0.15em]">Result</span>
-                      <p className="text-sm text-[#1A2E26] font-medium leading-relaxed mt-1">{item.result}</p>
+                      <p className="text-sm text-[#1A2E26] font-medium leading-relaxed mt-1 line-clamp-2">{item.result}</p>
                     </div>
                   </div>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-gray-50">
-                    {item.tags.map((tag, j) => (
-                      <span
-                        key={j}
-                        className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[#F8F6F1] text-[#5C6B64]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Tags + Read More */}
+                  <div className="flex items-center justify-between mt-5 pt-5 border-t border-[#F8F6F1]">
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map((tag, j) => (
+                        <span
+                          key={j}
+                          className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-[#F8F6F1] text-[#5C6B64]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F5A623] group-hover:translate-x-0.5 transition-transform">
+                      Read
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
                   </div>
-                </div>
+                </Link>
               </StaggerItem>
             );
           })}
         </StaggerContainer>
 
         <AnimatedSection className="text-center mt-10">
-          <a
+          <Link
             href="/case-studies"
             className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0D3B2E] text-[#0D3B2E] font-semibold rounded-lg hover:bg-[#0D3B2E] hover:text-white transition-all duration-300"
           >
             View All Case Studies
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </a>
+          </Link>
         </AnimatedSection>
       </div>
     </section>

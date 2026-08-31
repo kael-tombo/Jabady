@@ -943,3 +943,74 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+/* ==========================================
+   RANGE SLIDER STYLING — Custom thumbs for ROI calculator
+   ========================================== */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F5A623;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(245, 166, 35, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-snap), box-shadow 0.2s var(--ease-jabady);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(245, 166, 35, 0.4);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.25);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F5A623;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(245, 166, 35, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-snap);
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #DDD8CE;
+}
+
+/* ==========================================
+   PROGRESS BAR UTILITY — for quiz/assessment
+   ========================================== */
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #DDD8CE;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #F5A623, #FFD166);
+  transition: width 0.5s var(--ease-observe);
+}
