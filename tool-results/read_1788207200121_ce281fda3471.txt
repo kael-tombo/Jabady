@@ -1,0 +1,1128 @@
+     1→'use client';
+     2→
+     3→import { useState } from 'react';
+     4→import { toast } from 'sonner';
+     5→import Header from '@/components/jabady/Header';
+     6→import Footer from '@/components/jabady/Footer';
+     7→import PageHero from '@/components/jabady/PageHero';
+     8→import Breadcrumbs from '@/components/jabady/Breadcrumbs';
+     9→import CalendlyEmbed from '@/components/jabady/CalendlyEmbed';
+    10→import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSection';
+    11→import { motion, AnimatePresence } from 'framer-motion';
+    12→import Link from 'next/link';
+    13→import { siteConfig, testimonials } from '@/data/content';
+    14→import {
+    15→  User,
+    16→  Mail,
+    17→  Building2,
+    18→  Phone,
+    19→  ChevronDown,
+    20→  ChevronRight,
+    21→  ChevronLeft,
+    22→  Users,
+    23→  Wrench,
+    24→  MessageSquare,
+    25→  Gauge,
+    26→  Target,
+    27→  Clock,
+    28→  DollarSign,
+    29→  Calendar,
+    30→  FileText,
+    31→  Loader2,
+    32→  CheckCircle2,
+    33→  AlertCircle,
+    34→  Shield,
+    35→  Sparkles,
+    36→  ArrowRight,
+    37→  Star,
+    38→  Quote,
+    39→  Home,
+    40→} from 'lucide-react';
+    41→
+    42→// ── Step definitions ──
+    43→const STEPS = [
+    44→  { id: 1, title: 'Business Info', desc: 'Tell us about yourself and your company' },
+    45→  { id: 2, title: 'Current State', desc: 'Help us understand where you are today' },
+    46→  { id: 3, title: 'Goals', desc: 'What outcomes are you looking for?' },
+    47→  { id: 4, title: 'Schedule', desc: 'Pick a time for your consultation' },
+    48→];
+    49→
+    50→// ── Dropdown options ──
+    51→const industryOptions = [
+    52→  'E-Commerce',
+    53→  'Real Estate',
+    54→  'Healthcare',
+    55→  'Education',
+    56→  'Finance',
+    57→  'Logistics & Supply Chain',
+    58→  'Manufacturing',
+    59→  'Retail',
+    60→  'Hospitality',
+    61→  'NGOs & Non-Profits',
+    62→  'SaaS / Technology',
+    63→  'Other',
+    64→];
+    65→
+    66→const teamSizeOptions = [
+    67→  '1-5 employees',
+    68→  '6-20 employees',
+    69→  '21-50 employees',
+    70→  '51-100 employees',
+    71→  '101-500 employees',
+    72→  '500+ employees',
+    73→];
+    74→
+    75→const automationLevels = [
+    76→  { value: 1, label: '1 — Very Manual', desc: 'Most processes are done by hand' },
+    77→  { value: 2, label: '2 — Basic Tools', desc: 'Some tools, lots of manual work' },
+    78→  { value: 3, label: '3 — Moderate', desc: 'Mix of automated and manual' },
+    79→  { value: 4, label: '4 — Mostly Automated', desc: 'Most processes automated' },
+    80→  { value: 5, label: '5 — Advanced', desc: 'Highly automated, looking to optimize' },
+    81→];
+    82→
+    83→const outcomeOptions = [
+    84→  'Reduce operational costs',
+    85→  'Automate repetitive workflows',
+    86→  'Improve data-driven decisions',
+    87→  'Scale operations efficiently',
+    88→  'Enhance customer experience',
+    89→  'Accelerate growth',
+    90→  'Streamline team collaboration',
+    91→  'Implement AI / ML solutions',
+    92→];
+    93→
+    94→const timelineOptions = [
+    95→  'Immediately (within 2 weeks)',
+    96→  'Within 1 month',
+    97→  'Within 2-3 months',
+    98→  'Within 3-6 months',
+    99→  'Just exploring — no rush',
+   100→];
+   101→
+   102→const budgetOptions = [
+   103→  'Under $5,000',
+   104→  '$5,000 – $15,000',
+   105→  '$15,000 – $50,000',
+   106→  '$50,000 – $100,000',
+   107→  '$100,000+',
+   108→  'Not sure yet',
+   109→];
+   110→
+   111→const timeOptions = [
+   112→  '8:00 AM – 10:00 AM',
+   113→  '10:00 AM – 12:00 PM',
+   114→  '12:00 PM – 2:00 PM',
+   115→  '2:00 PM – 4:00 PM',
+   116→  '4:00 PM – 6:00 PM',
+   117→];
+   118→
+   119→// ── Form state ──
+   120→interface WizardForm {
+   121→  // Step 1
+   122→  name: string;
+   123→  email: string;
+   124→  company: string;
+   125→  phone: string;
+   126→  industry: string;
+   127→  // Step 2
+   128→  teamSize: string;
+   129→  currentTools: string;
+   130→  biggestChallenge: string;
+   131→  automationLevel: number;
+   132→  // Step 3
+   133→  desiredOutcomes: string[];
+   134→  timeline: string;
+   135→  budget: string;
+   136→  // Step 4
+   137→  preferredDate: string;
+   138→  preferredTime: string;
+   139→  additionalNotes: string;
+   140→}
+   141→
+   142→interface StepErrors {
+   143→  [key: string]: string;
+   144→}
+   145→
+   146→const initialForm: WizardForm = {
+   147→  name: '',
+   148→  email: '',
+   149→  company: '',
+   150→  phone: '',
+   151→  industry: '',
+   152→  teamSize: '',
+   153→  currentTools: '',
+   154→  biggestChallenge: '',
+   155→  automationLevel: 0,
+   156→  desiredOutcomes: [],
+   157→  timeline: '',
+   158→  budget: '',
+   159→  preferredDate: '',
+   160→  preferredTime: '',
+   161→  additionalNotes: '',
+   162→};
+   163→
+   164→// ── Animation variants ──
+   165→const slideVariants = {
+   166→  enter: (direction: number) => ({
+   167→    x: direction > 0 ? 80 : -80,
+   168→    opacity: 0,
+   169→  }),
+   170→  center: {
+   171→    x: 0,
+   172→    opacity: 1,
+   173→  },
+   174→  exit: (direction: number) => ({
+   175→    x: direction > 0 ? -80 : 80,
+   176→    opacity: 0,
+   177→  }),
+   178→};
+   179→
+   180→export default function BookConsultationPage() {
+   181→  const [currentStep, setCurrentStep] = useState(0);
+   182→  const [direction, setDirection] = useState(1);
+   183→  const [form, setForm] = useState<WizardForm>(initialForm);
+   184→  const [errors, setErrors] = useState<StepErrors>({});
+   185→  const [submitting, setSubmitting] = useState(false);
+   186→  const [submitted, setSubmitted] = useState(false);
+   187→  const [submitError, setSubmitError] = useState('');
+   188→
+   189→  // ── Field update helper ──
+   190→  const updateField = <K extends keyof WizardForm>(field: K, value: WizardForm[K]) => {
+   191→    setForm((prev) => ({ ...prev, [field]: value }));
+   192→    if (errors[field]) {
+   193→      setErrors((prev) => {
+   194→        const next = { ...prev };
+   195→        delete next[field];
+   196→        return next;
+   197→      });
+   198→    }
+   199→  };
+   200→
+   201→  // ── Outcome toggle ──
+   202→  const toggleOutcome = (outcome: string) => {
+   203→    const current = form.desiredOutcomes;
+   204→    if (current.includes(outcome)) {
+   205→      updateField(
+   206→        'desiredOutcomes',
+   207→        current.filter((o) => o !== outcome)
+   208→      );
+   209→    } else {
+   210→      updateField('desiredOutcomes', [...current, outcome]);
+   211→    }
+   212→  };
+   213→
+   214→  // ── Step validation ──
+   215→  const validateStep = (step: number): boolean => {
+   216→    const newErrors: StepErrors = {};
+   217→
+   218→    if (step === 0) {
+   219→      if (!form.name.trim()) newErrors.name = 'Name is required';
+   220→      if (!form.email.trim()) {
+   221→        newErrors.email = 'Email is required';
+   222→      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+   223→        newErrors.email = 'Please enter a valid email';
+   224→      }
+   225→      if (!form.company.trim()) newErrors.company = 'Company is required';
+   226→    }
+   227→
+   228→    if (step === 1) {
+   229→      if (!form.teamSize) newErrors.teamSize = 'Please select your team size';
+   230→      if (!form.biggestChallenge.trim())
+   231→        newErrors.biggestChallenge = 'Please describe your biggest challenge';
+   232→      if (!form.automationLevel) newErrors.automationLevel = 'Please select an automation level';
+   233→    }
+   234→
+   235→    if (step === 2) {
+   236→      if (form.desiredOutcomes.length === 0)
+   237→        newErrors.desiredOutcomes = 'Please select at least one outcome';
+   238→      if (!form.timeline) newErrors.timeline = 'Please select a timeline';
+   239→      if (!form.budget) newErrors.budget = 'Please select a budget range';
+   240→    }
+   241→
+   242→    if (step === 3) {
+   243→      if (!form.preferredDate.trim()) newErrors.preferredDate = 'Please enter a preferred date';
+   244→      if (!form.preferredTime) newErrors.preferredTime = 'Please select a preferred time';
+   245→    }
+   246→
+   247→    setErrors(newErrors);
+   248→    return Object.keys(newErrors).length === 0;
+   249→  };
+   250→
+   251→  // ── Navigation ──
+   252→  const goNext = () => {
+   253→    if (!validateStep(currentStep)) return;
+   254→    if (currentStep < STEPS.length - 1) {
+   255→      setDirection(1);
+   256→      setCurrentStep((prev) => prev + 1);
+   257→    }
+   258→  };
+   259→
+   260→  const goBack = () => {
+   261→    if (currentStep > 0) {
+   262→      setDirection(-1);
+   263→      setCurrentStep((prev) => prev - 1);
+   264→    }
+   265→  };
+   266→
+   267→  // ── Submit ──
+   268→  const handleSubmit = async () => {
+   269→    if (!validateStep(currentStep)) return;
+   270→
+   271→    setSubmitting(true);
+   272→    setSubmitError('');
+   273→
+   274→    try {
+   275→      const res = await fetch('/api/contact', {
+   276→        method: 'POST',
+   277→        headers: { 'Content-Type': 'application/json' },
+   278→        body: JSON.stringify({
+   279→          name: form.name,
+   280→          email: form.email,
+   281→          company: form.company,
+   282→          phone: form.phone,
+   283→          message: `Consultation Request\n\nIndustry: ${form.industry || 'N/A'}\nTeam Size: ${form.teamSize}\nCurrent Tools: ${form.currentTools || 'N/A'}\nBiggest Challenge: ${form.biggestChallenge}\nAutomation Level: ${form.automationLevel}/5\nDesired Outcomes: ${form.desiredOutcomes.join(', ')}\nTimeline: ${form.timeline}\nBudget: ${form.budget}\nPreferred Date: ${form.preferredDate}\nPreferred Time: ${form.preferredTime}\nNotes: ${form.additionalNotes || 'N/A'}`,
+   284→        }),
+   285→      });
+   286→      const data = await res.json();
+   287→
+   288→      if (res.ok) {
+   289→        setSubmitted(true);
+   290→        toast.success('Consultation booked!', {
+   291→          description: "We'll confirm your session within 24 hours.",
+   292→        });
+   293→      } else {
+   294→        setSubmitError(data.error || 'Something went wrong. Please try again.');
+   295→        toast.error('Booking failed', {
+   296→          description: data.error || 'Please try again.',
+   297→        });
+   298→      }
+   299→    } catch {
+   300→      setSubmitError('Network error. Please check your connection and try again.');
+   301→      toast.error('Network error', {
+   302→        description: 'Please check your connection and try again.',
+   303→      });
+   304→    } finally {
+   305→      setSubmitting(false);
+   306→    }
+   307→  };
+   308→
+   309→  // ── Picked testimonials (first 3) ──
+   310→  const pickedTestimonials = testimonials.slice(0, 3);
+   311→
+   312→  return (
+   313→    <>
+   314→      <Header />
+   315→      <main id="main-content" className="min-h-screen flex flex-col">
+   316→        {/* ── Hero (dark variant) ── */}
+   317→        <PageHero
+   318→          label="Book Consultation"
+   319→          title="Book Your **Free Consultation**"
+   320→          subtitle="Schedule a complimentary 30-minute session with our team. No obligation, no pressure — just expert insight tailored to your business."
+   321→          variant="dark"
+   322→        />
+   323→
+   324→        {/* ── Breadcrumbs ── */}
+   325→        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+   326→          <Breadcrumbs items={[{ label: 'Book Consultation', href: '/book-consultation' }]} />
+   327→        </div>
+   328→
+   329→        {/* ── Wizard + Trust Indicators ── */}
+   330→        <section className="py-16 lg:py-24 bg-white">
+   331→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   332→            <AnimatePresence mode="wait">
+   333→              {submitted ? (
+   334→                /* ════════════════════════════════════════
+   335→                   SUCCESS STATE
+   336→                   ════════════════════════════════════════ */
+   337→                <motion.div
+   338→                  key="success"
+   339→                  initial={{ opacity: 0, scale: 0.95 }}
+   340→                  animate={{ opacity: 1, scale: 1 }}
+   341→                  exit={{ opacity: 0 }}
+   342→                  transition={{ duration: 0.5 }}
+   343→                  className="max-w-2xl mx-auto text-center"
+   344→                >
+   345→                  <div className="w-20 h-20 rounded-full bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-8">
+   346→                    <CheckCircle2 className="w-10 h-10 text-[#F5A623]" />
+   347→                  </div>
+   348→
+   349→                  <h2 className="text-3xl lg:text-4xl font-bold text-[#0D3B2E] mb-4">
+   350→                    Consultation Booked!
+   351→                  </h2>
+   352→                  <p className="text-lg text-[#5C6B64] mb-10 max-w-lg mx-auto">
+   353→                    Thank you, {form.name.split(' ')[0]}! We&apos;ve received your consultation
+   354→                    request and will confirm your session within 24 hours.
+   355→                  </p>
+   356→
+   357→                  {/* What to expect next */}
+   358→                  <div className="text-left max-w-md mx-auto space-y-4 mb-10">
+   359→                    <h3 className="text-lg font-bold text-[#0D3B2E]">What to expect next</h3>
+   360→                    {[
+   361→                      {
+   362→                        step: '1',
+   363→                        title: 'Confirmation Email',
+   364→                        desc: 'You\'ll receive an email confirming your consultation date and time.',
+   365→                      },
+   366→                      {
+   367→                        step: '2',
+   368→                        title: 'Pre-Session Prep',
+   369→                        desc: 'We may send a brief questionnaire to make the session more productive.',
+   370→                      },
+   371→                      {
+   372→                        step: '3',
+   373→                        title: 'Your Session',
+   374→                        desc: 'Join the 30-minute video call with our expert. We\'ll discuss your challenges and outline next steps.',
+   375→                      },
+   376→                    ].map((item) => (
+   377→                      <div
+   378→                        key={item.step}
+   379→                        className="flex items-start gap-4 p-4 rounded-xl border border-[#DDD8CE] bg-[#F8F6F1]/50"
+   380→                      >
+   381→                        <div className="w-8 h-8 rounded-full bg-[#F5A623]/10 flex items-center justify-center flex-shrink-0">
+   382→                          <span className="text-sm font-bold text-[#F5A623]">{item.step}</span>
+   383→                        </div>
+   384→                        <div>
+   385→                          <p className="font-semibold text-[#0D3B2E] text-sm">{item.title}</p>
+   386→                          <p className="text-sm text-[#5C6B64]">{item.desc}</p>
+   387→                        </div>
+   388→                      </div>
+   389→                    ))}
+   390→                  </div>
+   391→
+   392→                  {/* Calendar placeholder — replaced with live Calendly embed if configured */}
+   393→                  <div className="rounded-2xl border border-[#DDD8CE] bg-[#F8F6F1] p-8 mb-8">
+   394→                    <div className="flex flex-col items-center mb-6">
+   395→                      <Calendar className="w-10 h-10 text-[#F5A623] mb-3" />
+   396→                      <h4 className="text-lg font-bold text-[#0D3B2E] mb-1">
+   397→                        Pick a time that works for you
+   398→                      </h4>
+   399→                      <p className="text-sm text-[#5C6B64] mb-2 max-w-sm text-center">
+   400→                        Self-serve booking below, or wait for our team to email you at{' '}
+   401→                        <strong>{form.email}</strong> within 24 hours.
+   402→                      </p>
+   403→                    </div>
+   404→                    <CalendlyEmbed
+   405→                      url={process.env.NEXT_PUBLIC_CALENDLY_URL || ''}
+   406→                      name={form.name}
+   407→                      email={form.email}
+   408→                      notes={`Industry: ${form.industry || 'N/A'} | Team: ${form.teamSize || 'N/A'} | Budget: ${form.budget || 'N/A'} | Timeline: ${form.timeline || 'N/A'}`}
+   409→                      height={560}
+   410→                    />
+   411→                  </div>
+   412→
+   413→                  <Link
+   414→                    href="/"
+   415→                    className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all"
+   416→                  >
+   417→                    <Home className="w-4 h-4" />
+   418→                    Back to Home
+   419→                  </Link>
+   420→                </motion.div>
+   421→              ) : (
+   422→                /* ════════════════════════════════════════
+   423→                   WIZARD + TRUST INDICATORS
+   424→                   ════════════════════════════════════════ */
+   425→                <motion.div
+   426→                  key="wizard"
+   427→                  initial={{ opacity: 0 }}
+   428→                  animate={{ opacity: 1 }}
+   429→                  exit={{ opacity: 0 }}
+   430→                  className="grid lg:grid-cols-3 gap-12 lg:gap-16"
+   431→                >
+   432→                  {/* ── Wizard Column ── */}
+   433→                  <div className="lg:col-span-2">
+   434→                    {/* Progress bar */}
+   435→                    <div className="mb-8">
+   436→                      <div className="flex items-center justify-between mb-3">
+   437→                        {STEPS.map((step, i) => (
+   438→                          <div key={step.id} className="flex items-center gap-2">
+   439→                            <div
+   440→                              className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
+   441→                                i < currentStep
+   442→                                  ? 'bg-[#F5A623] text-white'
+   443→                                  : i === currentStep
+   444→                                  ? 'bg-[#0D3B2E] text-white'
+   445→                                  : 'bg-[#F8F6F1] text-[#9CA3AF]'
+   446→                              }`}
+   447→                            >
+   448→                              {i < currentStep ? (
+   449→                                <CheckCircle2 className="w-4 h-4" />
+   450→                              ) : (
+   451→                                step.id
+   452→                              )}
+   453→                            </div>
+   454→                            <span
+   455→                              className={`hidden sm:inline text-xs font-semibold transition-colors ${
+   456→                                i <= currentStep ? 'text-[#0D3B2E]' : 'text-[#9CA3AF]'
+   457→                              }`}
+   458→                            >
+   459→                              {step.title}
+   460→                            </span>
+   461→                            {i < STEPS.length - 1 && (
+   462→                              <div
+   463→                                className={`hidden sm:block w-8 h-0.5 rounded transition-colors ${
+   464→                                  i < currentStep ? 'bg-[#F5A623]' : 'bg-[#DDD8CE]'
+   465→                                }`}
+   466→                              />
+   467→                            )}
+   468→                          </div>
+   469→                        ))}
+   470→                      </div>
+   471→                      {/* Mobile progress text */}
+   472→                      <p className="sm:hidden text-xs text-[#5C6B64]">
+   473→                        Step {currentStep + 1} of {STEPS.length}: {STEPS[currentStep].title}
+   474→                      </p>
+   475→                      {/* Progress bar */}
+   476→                      <div className="w-full h-1.5 bg-[#F8F6F1] rounded-full overflow-hidden mt-3">
+   477→                        <motion.div
+   478→                          className="h-full bg-gradient-to-r from-[#0D3B2E] to-[#F5A623] rounded-full"
+   479→                          initial={false}
+   480→                          animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }}
+   481→                          transition={{ duration: 0.4, ease: 'easeInOut' }}
+   482→                        />
+   483→                      </div>
+   484→                    </div>
+   485→
+   486→                    {/* Step content */}
+   487→                    <div className="relative overflow-hidden">
+   488→                      <AnimatePresence mode="wait" custom={direction}>
+   489→                        <motion.div
+   490→                          key={currentStep}
+   491→                          custom={direction}
+   492→                          variants={slideVariants}
+   493→                          initial="enter"
+   494→                          animate="center"
+   495→                          exit="exit"
+   496→                          transition={{ duration: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
+   497→                        >
+   498→                          {/* ────── STEP 1: Business Info ────── */}
+   499→                          {currentStep === 0 && (
+   500→                            <div className="space-y-6">
+   501→                              <div>
+   502→                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
+   503→                                  {STEPS[0].title}
+   504→                                </h2>
+   505→                                <p className="text-[#5C6B64]">{STEPS[0].desc}</p>
+   506→                              </div>
+   507→
+   508→                              <div className="grid sm:grid-cols-2 gap-6">
+   509→                                <div>
+   510→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   511→                                    Full Name <span className="text-red-500">*</span>
+   512→                                  </label>
+   513→                                  <div className="relative">
+   514→                                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   515→                                    <input
+   516→                                      type="text"
+   517→                                      value={form.name}
+   518→                                      onChange={(e) => updateField('name', e.target.value)}
+   519→                                      placeholder="John Doe"
+   520→                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
+   521→                                        errors.name ? 'border-red-400' : 'border-[#DDD8CE]'
+   522→                                      }`}
+   523→                                    />
+   524→                                  </div>
+   525→                                  {errors.name && (
+   526→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   527→                                      <AlertCircle className="w-3.5 h-3.5" />
+   528→                                      {errors.name}
+   529→                                    </p>
+   530→                                  )}
+   531→                                </div>
+   532→
+   533→                                <div>
+   534→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   535→                                    Email Address <span className="text-red-500">*</span>
+   536→                                  </label>
+   537→                                  <div className="relative">
+   538→                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   539→                                    <input
+   540→                                      type="email"
+   541→                                      value={form.email}
+   542→                                      onChange={(e) => updateField('email', e.target.value)}
+   543→                                      placeholder="john@company.com"
+   544→                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
+   545→                                        errors.email ? 'border-red-400' : 'border-[#DDD8CE]'
+   546→                                      }`}
+   547→                                    />
+   548→                                  </div>
+   549→                                  {errors.email && (
+   550→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   551→                                      <AlertCircle className="w-3.5 h-3.5" />
+   552→                                      {errors.email}
+   553→                                    </p>
+   554→                                  )}
+   555→                                </div>
+   556→                              </div>
+   557→
+   558→                              <div className="grid sm:grid-cols-2 gap-6">
+   559→                                <div>
+   560→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   561→                                    Company <span className="text-red-500">*</span>
+   562→                                  </label>
+   563→                                  <div className="relative">
+   564→                                    <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   565→                                    <input
+   566→                                      type="text"
+   567→                                      value={form.company}
+   568→                                      onChange={(e) => updateField('company', e.target.value)}
+   569→                                      placeholder="Acme Inc."
+   570→                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
+   571→                                        errors.company ? 'border-red-400' : 'border-[#DDD8CE]'
+   572→                                      }`}
+   573→                                    />
+   574→                                  </div>
+   575→                                  {errors.company && (
+   576→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   577→                                      <AlertCircle className="w-3.5 h-3.5" />
+   578→                                      {errors.company}
+   579→                                    </p>
+   580→                                  )}
+   581→                                </div>
+   582→
+   583→                                <div>
+   584→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   585→                                    Phone Number
+   586→                                  </label>
+   587→                                  <div className="relative">
+   588→                                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   589→                                    <input
+   590→                                      type="tel"
+   591→                                      value={form.phone}
+   592→                                      onChange={(e) => updateField('phone', e.target.value)}
+   593→                                      placeholder="+1 (234) 567-890"
+   594→                                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
+   595→                                    />
+   596→                                  </div>
+   597→                                </div>
+   598→                              </div>
+   599→
+   600→                              <div>
+   601→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   602→                                  Industry
+   603→                                </label>
+   604→                                <div className="relative">
+   605→                                  <Gauge className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   606→                                  <select
+   607→                                    value={form.industry}
+   608→                                    onChange={(e) => updateField('industry', e.target.value)}
+   609→                                    className="w-full pl-10 pr-10 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none"
+   610→                                  >
+   611→                                    <option value="">Select your industry</option>
+   612→                                    {industryOptions.map((ind) => (
+   613→                                      <option key={ind} value={ind}>
+   614→                                        {ind}
+   615→                                      </option>
+   616→                                    ))}
+   617→                                  </select>
+   618→                                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   619→                                </div>
+   620→                              </div>
+   621→                            </div>
+   622→                          )}
+   623→
+   624→                          {/* ────── STEP 2: Current State ────── */}
+   625→                          {currentStep === 1 && (
+   626→                            <div className="space-y-6">
+   627→                              <div>
+   628→                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
+   629→                                  {STEPS[1].title}
+   630→                                </h2>
+   631→                                <p className="text-[#5C6B64]">{STEPS[1].desc}</p>
+   632→                              </div>
+   633→
+   634→                              <div>
+   635→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   636→                                  Team Size <span className="text-red-500">*</span>
+   637→                                </label>
+   638→                                <div className="relative">
+   639→                                  <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   640→                                  <select
+   641→                                    value={form.teamSize}
+   642→                                    onChange={(e) => updateField('teamSize', e.target.value)}
+   643→                                    className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
+   644→                                      errors.teamSize ? 'border-red-400' : 'border-[#DDD8CE]'
+   645→                                    }`}
+   646→                                  >
+   647→                                    <option value="">Select team size</option>
+   648→                                    {teamSizeOptions.map((s) => (
+   649→                                      <option key={s} value={s}>
+   650→                                        {s}
+   651→                                      </option>
+   652→                                    ))}
+   653→                                  </select>
+   654→                                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   655→                                </div>
+   656→                                {errors.teamSize && (
+   657→                                  <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   658→                                    <AlertCircle className="w-3.5 h-3.5" />
+   659→                                    {errors.teamSize}
+   660→                                  </p>
+   661→                                )}
+   662→                              </div>
+   663→
+   664→                              <div>
+   665→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   666→                                  Current Tools & Systems
+   667→                                </label>
+   668→                                <div className="relative">
+   669→                                  <Wrench className="absolute left-3 top-3 w-4 h-4 text-[#9CA3AF]" />
+   670→                                  <input
+   671→                                    type="text"
+   672→                                    value={form.currentTools}
+   673→                                    onChange={(e) => updateField('currentTools', e.target.value)}
+   674→                                    placeholder="e.g., Salesforce, HubSpot, Google Workspace, custom ERP..."
+   675→                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
+   676→                                  />
+   677→                                </div>
+   678→                              </div>
+   679→
+   680→                              <div>
+   681→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   682→                                  Biggest Challenge <span className="text-red-500">*</span>
+   683→                                </label>
+   684→                                <div className="relative">
+   685→                                  <MessageSquare className="absolute left-3 top-3 w-4 h-4 text-[#9CA3AF]" />
+   686→                                  <textarea
+   687→                                    rows={4}
+   688→                                    value={form.biggestChallenge}
+   689→                                    onChange={(e) =>
+   690→                                      updateField('biggestChallenge', e.target.value)
+   691→                                    }
+   692→                                    placeholder="What's the single biggest challenge your business faces right now?"
+   693→                                    className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none ${
+   694→                                      errors.biggestChallenge
+   695→                                        ? 'border-red-400'
+   696→                                        : 'border-[#DDD8CE]'
+   697→                                    }`}
+   698→                                  />
+   699→                                </div>
+   700→                                {errors.biggestChallenge && (
+   701→                                  <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   702→                                    <AlertCircle className="w-3.5 h-3.5" />
+   703→                                    {errors.biggestChallenge}
+   704→                                  </p>
+   705→                                )}
+   706→                              </div>
+   707→
+   708→                              <div>
+   709→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   710→                                  Automation Level <span className="text-red-500">*</span>
+   711→                                </label>
+   712→                                <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+   713→                                  {automationLevels.map((level) => (
+   714→                                    <button
+   715→                                      key={level.value}
+   716→                                      type="button"
+   717→                                      onClick={() => updateField('automationLevel', level.value)}
+   718→                                      className={`p-3 rounded-lg border text-center transition-all duration-200 ${
+   719→                                        form.automationLevel === level.value
+   720→                                          ? 'border-[#F5A623] bg-[#F5A623]/5 text-[#0D3B2E]'
+   721→                                          : 'border-[#DDD8CE] bg-white text-[#5C6B64] hover:border-gray-300 hover:bg-[#F8F6F1]/50'
+   722→                                      }`}
+   723→                                    >
+   724→                                      <span className="text-lg font-bold block">
+   725→                                        {level.value}
+   726→                                      </span>
+   727→                                      <span className="text-[10px] leading-tight block mt-1">
+   728→                                        {level.desc}
+   729→                                      </span>
+   730→                                    </button>
+   731→                                  ))}
+   732→                                </div>
+   733→                                {errors.automationLevel && (
+   734→                                  <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   735→                                    <AlertCircle className="w-3.5 h-3.5" />
+   736→                                    {errors.automationLevel}
+   737→                                  </p>
+   738→                                )}
+   739→                              </div>
+   740→                            </div>
+   741→                          )}
+   742→
+   743→                          {/* ────── STEP 3: Goals ────── */}
+   744→                          {currentStep === 2 && (
+   745→                            <div className="space-y-6">
+   746→                              <div>
+   747→                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
+   748→                                  {STEPS[2].title}
+   749→                                </h2>
+   750→                                <p className="text-[#5C6B64]">{STEPS[2].desc}</p>
+   751→                              </div>
+   752→
+   753→                              <div>
+   754→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-3">
+   755→                                  Desired Outcomes <span className="text-red-500">*</span>{' '}
+   756→                                  <span className="text-[#9CA3AF] font-normal">
+   757→                                    (select all that apply)
+   758→                                  </span>
+   759→                                </label>
+   760→                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+   761→                                  {outcomeOptions.map((outcome) => {
+   762→                                    const isSelected = form.desiredOutcomes.includes(outcome);
+   763→                                    return (
+   764→                                      <button
+   765→                                        key={outcome}
+   766→                                        type="button"
+   767→                                        onClick={() => toggleOutcome(outcome)}
+   768→                                        className={`flex items-center gap-3 px-4 py-3 rounded-lg border text-left transition-all duration-200 ${
+   769→                                          isSelected
+   770→                                            ? 'border-[#F5A623] bg-[#F5A623]/5 text-[#0D3B2E]'
+   771→                                            : 'border-[#DDD8CE] bg-white text-[#5C6B64] hover:border-gray-300 hover:bg-[#F8F6F1]/50'
+   772→                                        }`}
+   773→                                      >
+   774→                                        <div
+   775→                                          className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+   776→                                            isSelected
+   777→                                              ? 'border-[#F5A623] bg-[#F5A623]'
+   778→                                              : 'border-gray-300'
+   779→                                          }`}
+   780→                                        >
+   781→                                          {isSelected && (
+   782→                                            <CheckCircle2 className="w-3 h-3 text-white" />
+   783→                                          )}
+   784→                                        </div>
+   785→                                        <span className="text-sm font-medium">{outcome}</span>
+   786→                                      </button>
+   787→                                    );
+   788→                                  })}
+   789→                                </div>
+   790→                                {errors.desiredOutcomes && (
+   791→                                  <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   792→                                    <AlertCircle className="w-3.5 h-3.5" />
+   793→                                    {errors.desiredOutcomes}
+   794→                                  </p>
+   795→                                )}
+   796→                              </div>
+   797→
+   798→                              <div className="grid sm:grid-cols-2 gap-6">
+   799→                                <div>
+   800→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   801→                                    Timeline <span className="text-red-500">*</span>
+   802→                                  </label>
+   803→                                  <div className="relative">
+   804→                                    <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   805→                                    <select
+   806→                                      value={form.timeline}
+   807→                                      onChange={(e) => updateField('timeline', e.target.value)}
+   808→                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
+   809→                                        errors.timeline ? 'border-red-400' : 'border-[#DDD8CE]'
+   810→                                      }`}
+   811→                                    >
+   812→                                      <option value="">Select timeline</option>
+   813→                                      {timelineOptions.map((t) => (
+   814→                                        <option key={t} value={t}>
+   815→                                          {t}
+   816→                                        </option>
+   817→                                      ))}
+   818→                                    </select>
+   819→                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   820→                                  </div>
+   821→                                  {errors.timeline && (
+   822→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   823→                                      <AlertCircle className="w-3.5 h-3.5" />
+   824→                                      {errors.timeline}
+   825→                                    </p>
+   826→                                  )}
+   827→                                </div>
+   828→
+   829→                                <div>
+   830→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   831→                                    Budget Range <span className="text-red-500">*</span>
+   832→                                  </label>
+   833→                                  <div className="relative">
+   834→                                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   835→                                    <select
+   836→                                      value={form.budget}
+   837→                                      onChange={(e) => updateField('budget', e.target.value)}
+   838→                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
+   839→                                        errors.budget ? 'border-red-400' : 'border-[#DDD8CE]'
+   840→                                      }`}
+   841→                                    >
+   842→                                      <option value="">Select budget</option>
+   843→                                      {budgetOptions.map((b) => (
+   844→                                        <option key={b} value={b}>
+   845→                                          {b}
+   846→                                        </option>
+   847→                                      ))}
+   848→                                    </select>
+   849→                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   850→                                  </div>
+   851→                                  {errors.budget && (
+   852→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   853→                                      <AlertCircle className="w-3.5 h-3.5" />
+   854→                                      {errors.budget}
+   855→                                    </p>
+   856→                                  )}
+   857→                                </div>
+   858→                              </div>
+   859→                            </div>
+   860→                          )}
+   861→
+   862→                          {/* ────── STEP 4: Schedule ────── */}
+   863→                          {currentStep === 3 && (
+   864→                            <div className="space-y-6">
+   865→                              <div>
+   866→                                <h2 className="text-2xl font-bold text-[#0D3B2E] mb-1">
+   867→                                  {STEPS[3].title}
+   868→                                </h2>
+   869→                                <p className="text-[#5C6B64]">{STEPS[3].desc}</p>
+   870→                              </div>
+   871→
+   872→                              <div className="grid sm:grid-cols-2 gap-6">
+   873→                                <div>
+   874→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   875→                                    Preferred Date <span className="text-red-500">*</span>
+   876→                                  </label>
+   877→                                  <div className="relative">
+   878→                                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   879→                                    <input
+   880→                                      type="date"
+   881→                                      value={form.preferredDate}
+   882→                                      onChange={(e) =>
+   883→                                        updateField('preferredDate', e.target.value)
+   884→                                      }
+   885→                                      min={new Date().toISOString().split('T')[0]}
+   886→                                      className={`w-full pl-10 pr-4 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all ${
+   887→                                        errors.preferredDate
+   888→                                          ? 'border-red-400'
+   889→                                          : 'border-[#DDD8CE]'
+   890→                                      }`}
+   891→                                    />
+   892→                                  </div>
+   893→                                  {errors.preferredDate && (
+   894→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   895→                                      <AlertCircle className="w-3.5 h-3.5" />
+   896→                                      {errors.preferredDate}
+   897→                                    </p>
+   898→                                  )}
+   899→                                </div>
+   900→
+   901→                                <div>
+   902→                                  <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   903→                                    Preferred Time <span className="text-red-500">*</span>
+   904→                                  </label>
+   905→                                  <div className="relative">
+   906→                                    <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+   907→                                    <select
+   908→                                      value={form.preferredTime}
+   909→                                      onChange={(e) =>
+   910→                                        updateField('preferredTime', e.target.value)
+   911→                                      }
+   912→                                      className={`w-full pl-10 pr-10 py-3 rounded-lg border bg-white text-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all appearance-none ${
+   913→                                        errors.preferredTime
+   914→                                          ? 'border-red-400'
+   915→                                          : 'border-[#DDD8CE]'
+   916→                                      }`}
+   917→                                    >
+   918→                                      <option value="">Select time slot</option>
+   919→                                      {timeOptions.map((t) => (
+   920→                                        <option key={t} value={t}>
+   921→                                          {t}
+   922→                                        </option>
+   923→                                      ))}
+   924→                                    </select>
+   925→                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
+   926→                                  </div>
+   927→                                  {errors.preferredTime && (
+   928→                                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
+   929→                                      <AlertCircle className="w-3.5 h-3.5" />
+   930→                                      {errors.preferredTime}
+   931→                                    </p>
+   932→                                  )}
+   933→                                </div>
+   934→                              </div>
+   935→
+   936→                              <div>
+   937→                                <label className="block text-sm font-semibold text-[#0D3B2E] mb-2">
+   938→                                  Additional Notes
+   939→                                </label>
+   940→                                <div className="relative">
+   941→                                  <FileText className="absolute left-3 top-3 w-4 h-4 text-[#9CA3AF]" />
+   942→                                  <textarea
+   943→                                    rows={4}
+   944→                                    value={form.additionalNotes}
+   945→                                    onChange={(e) =>
+   946→                                      updateField('additionalNotes', e.target.value)
+   947→                                    }
+   948→                                    placeholder="Anything else you'd like us to know before the session?"
+   949→                                    className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#DDD8CE] bg-white text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all resize-none"
+   950→                                  />
+   951→                                </div>
+   952→                              </div>
+   953→
+   954→                              {/* Error banner */}
+   955→                              {submitError && (
+   956→                                <div className="flex items-center gap-2 p-4 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm">
+   957→                                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+   958→                                  {submitError}
+   959→                                </div>
+   960→                              )}
+   961→                            </div>
+   962→                          )}
+   963→                        </motion.div>
+   964→                      </AnimatePresence>
+   965→                    </div>
+   966→
+   967→                    {/* ── Navigation Buttons ── */}
+   968→                    <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#DDD8CE]">
+   969→                      <button
+   970→                        type="button"
+   971→                        onClick={goBack}
+   972→                        disabled={currentStep === 0}
+   973→                        className={`inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold transition-all ${
+   974→                          currentStep === 0
+   975→                            ? 'opacity-0 pointer-events-none'
+   976→                            : 'text-[#0D3B2E] border border-[#DDD8CE] hover:bg-[#F8F6F1]'
+   977→                        }`}
+   978→                      >
+   979→                        <ChevronLeft className="w-4 h-4" />
+   980→                        Back
+   981→                      </button>
+   982→
+   983→                      {currentStep < STEPS.length - 1 ? (
+   984→                        <button
+   985→                          type="button"
+   986→                          onClick={goNext}
+   987→                          className="group inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all shadow-sm hover:shadow-md"
+   988→                        >
+   989→                          Next
+   990→                          <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+   991→                        </button>
+   992→                      ) : (
+   993→                        <button
+   994→                          type="button"
+   995→                          onClick={handleSubmit}
+   996→                          disabled={submitting}
+   997→                          className="group inline-flex items-center gap-2 px-8 py-3 bg-[#F5A623] text-white font-semibold rounded-lg hover:bg-[#F5A623]/90 transition-all shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+   998→                        >
+   999→                          {submitting ? (
+  1000→                            <>
+  1001→                              <Loader2 className="w-4 h-4 animate-spin" />
+  1002→                              Submitting...
+  1003→                            </>
+  1004→                          ) : (
+  1005→                            <>
+  1006→                              <Sparkles className="w-4 h-4" />
+  1007→                              Book My Consultation
+  1008→                            </>
+  1009→                          )}
+  1010→                        </button>
+  1011→                      )}
+  1012→                    </div>
+  1013→                  </div>
+  1014→
+  1015→                  {/* ── Trust Indicators Column ── */}
+  1016→                  <div className="lg:col-span-1">
+  1017→                    <div className="sticky top-28 space-y-6">
+  1018→                      {/* Badges */}
+  1019→                      <div className="space-y-3">
+  1020→                        {[
+  1021→                          {
+  1022→                            icon: Shield,
+  1023→                            label: '100% Free, No Obligation',
+  1024→                            color: 'text-[#F5A623]',
+  1025→                            bg: 'bg-[#F5A623]/10',
+  1026→                          },
+  1027→                          {
+  1028→                            icon: Clock,
+  1029→                            label: '30-Minute Session',
+  1030→                            color: 'text-[#F5A623]',
+  1031→                            bg: 'bg-[#F5A623]/5',
+  1032→                          },
+  1033→                          {
+  1034→                            icon: MessageSquare,
+  1035→                            label: 'Response Within 24 Hours',
+  1036→                            color: 'text-[#F5A623]',
+  1037→                            bg: 'bg-[#F5A623]/10',
+  1038→                          },
+  1039→                        ].map((badge) => {
+  1040→                          const Icon = badge.icon;
+  1041→                          return (
+  1042→                            <div
+  1043→                              key={badge.label}
+  1044→                              className="flex items-center gap-3 p-4 rounded-xl border border-[#DDD8CE] bg-white"
+  1045→                            >
+  1046→                              <div
+  1047→                                className={`w-10 h-10 rounded-lg ${badge.bg} flex items-center justify-center flex-shrink-0`}
+  1048→                              >
+  1049→                                <Icon className={`w-5 h-5 ${badge.color}`} />
+  1050→                              </div>
+  1051→                              <span className="text-sm font-semibold text-[#0D3B2E]">
+  1052→                                {badge.label}
+  1053→                              </span>
+  1054→                            </div>
+  1055→                          );
+  1056→                        })}
+  1057→                      </div>
+  1058→
+  1059→                      {/* Testimonials */}
+  1060→                      <div>
+  1061→                        <h3 className="text-sm font-bold uppercase tracking-wider text-[#5C6B64] mb-4">
+  1062→                          What Clients Say
+  1063→                        </h3>
+  1064→                        <div className="space-y-4">
+  1065→                          {pickedTestimonials.map((t, i) => (
+  1066→                            <div
+  1067→                              key={i}
+  1068→                              className="rounded-xl border border-[#DDD8CE] bg-[#F8F6F1]/50 p-5"
+  1069→                            >
+  1070→                              <Quote className="w-5 h-5 text-[#F5A623]/30 mb-2" />
+  1071→                              <p className="text-sm text-[#0D3B2E] leading-relaxed mb-3 line-clamp-3">
+  1072→                                &ldquo;{t.quote}&rdquo;
+  1073→                              </p>
+  1074→                              <div className="flex items-center gap-2">
+  1075→                                <div className="w-8 h-8 rounded-full bg-[#0D3B2E] flex items-center justify-center flex-shrink-0">
+  1076→                                  <span className="text-xs font-bold text-white">
+  1077→                                    {t.name
+  1078→                                      .split(' ')
+  1079→                                      .map((n) => n[0])
+  1080→                                      .join('')}
+  1081→                                  </span>
+  1082→                                </div>
+  1083→                                <div>
+  1084→                                  <p className="text-xs font-semibold text-[#0D3B2E]">
+  1085→                                    {t.name}
+  1086→                                  </p>
+  1087→                                  <p className="text-[10px] text-[#5C6B64]">
+  1088→                                    {t.title}, {t.company || t.industry}
+  1089→                                  </p>
+  1090→                                </div>
+  1091→                                <div className="ml-auto flex gap-0.5">
+  1092→                                  {Array.from({ length: t.rating }).map((_, si) => (
+  1093→                                    <Star
+  1094→                                      key={si}
+  1095→                                      className="w-3 h-3 text-amber-400 fill-amber-400"
+  1096→                                    />
+  1097→                                  ))}
+  1098→                                </div>
+  1099→                              </div>
+  1100→                            </div>
+  1101→                          ))}
+  1102→                        </div>
+  1103→                      </div>
+  1104→
+  1105→                      {/* Contact link */}
+  1106→                      <div className="rounded-xl bg-[#0D3B2E] p-5 text-white">
+  1107→                        <p className="text-sm text-white/60 mb-2">Prefer to talk now?</p>
+  1108→                        <a
+  1109→                          href={`mailto:${siteConfig.email}`}
+  1110→                          className="inline-flex items-center gap-2 text-[#F5A623] font-semibold text-sm hover:text-[#F5A623]/80 transition-colors"
+  1111→                        >
+  1112→                          <Mail className="w-4 h-4" />
+  1113→                          {siteConfig.email}
+  1114→                        </a>
+  1115→                      </div>
+  1116→                    </div>
+  1117→                  </div>
+  1118→                </motion.div>
+  1119→              )}
+  1120→            </AnimatePresence>
+  1121→          </div>
+  1122→        </section>
+  1123→      </main>
+  1124→      <Footer />
+  1125→    </>
+  1126→  );
+  1127→}
+  1128→

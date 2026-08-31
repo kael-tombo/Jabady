@@ -239,7 +239,7 @@ export default function MaturityAssessment() {
                         >
                           <div className="flex items-center gap-3">
                             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                              isSelected ? 'border-[#F5A623] bg-[#F5A623]' : 'border-gray-300'
+                              isSelected ? 'border-[#F5A623] bg-[#F5A623]' : 'border-[#9CA3AF]'
                             }`}>
                               {isSelected && <CheckCircle className="w-3.5 h-3.5 text-white" />}
                             </div>
