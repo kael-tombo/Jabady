@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
-import { Menu, ArrowRight, Phone, ChevronDown, ChevronRight, X, Sparkles } from 'lucide-react';
+import { Menu, ArrowRight, Phone, ChevronDown, ChevronRight, X, Sparkles, Search } from 'lucide-react';
 import { navLinks, siteConfig } from '@/data/content';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -353,13 +353,35 @@ export default function Header() {
                       <X className="w-5 h-5" />
                     </button>
                   </div>
+
+                  {/* Quick search */}
+                  <div className="px-4 py-3 border-b border-[#F8F6F1]">
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+                      <input
+                        type="text"
+                        placeholder="Search pages..."
+                        onChange={(e) => {
+                          const q = e.target.value.toLowerCase();
+                          const items = document.querySelectorAll('[data-nav-item]');
+                          items.forEach((item) => {
+                            const text = item.textContent?.toLowerCase() || '';
+                            (item as HTMLElement).style.display = text.includes(q) ? '' : 'none';
+                          });
+                        }}
+                        className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-[#DDD8CE] bg-[#F8F6F1] text-sm text-[#0D3B2E] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#F5A623]/30 focus:border-[#F5A623] transition-all"
+                        aria-label="Search navigation"
+                      />
+                    </div>
+                  </div>
+
                   <nav className="flex-1 py-2" aria-label="Mobile navigation">
                     {navLinks.map((link, i) => {
                       const hasChildren = link.children && link.children.length > 0;
                       const isSubmenuOpen = mobileSubmenuOpen === link.label;
 
                       return (
-                        <div key={link.label}>
+                        <div key={link.label} data-nav-item>
                           <div className="flex items-center">
                             <motion.div
                               initial={{ opacity: 0, x: -20 }}
