@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { rateLimit, getClientIP } from '@/lib/rate-limit';
 import { notifyNewLead } from '@/lib/email';
 import { verifyTurnstile } from '@/lib/turnstile';
+import { createRequestLogger } from '@/lib/logger';
 
 interface ContactPayload {
   name?: string;
@@ -32,6 +33,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_MESSAGE_LEN = 10_000;
 
 export async function POST(request: NextRequest) {
+  const log = createRequestLogger(request);
   try {
     // ── Rate limit: 5 submissions per IP per 10 minutes ──
     const ip = getClientIP(request);
@@ -149,7 +151,7 @@ export async function POST(request: NextRequest) {
         preferredDate ? `Preferred Date: ${preferredDate}` : null,
         preferredTime ? `Preferred Time: ${preferredTime}` : null,
       ].filter(Boolean).join('\n'),
-    }).catch((err) => console.error('notifyNewLead failed:', err));
+    }).catch((err) => log.error('notifyNewLead failed', { error: err.message }));
 
     return NextResponse.json(
       {
@@ -159,7 +161,7 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     );
   } catch (err) {
-    console.error('Contact API error:', err);
+    log.error('Contact API error', { error: err instanceof Error ? err.message : String(err) });
     return NextResponse.json(
       { error: 'Something went wrong. Please try again.' },
       { status: 500 }
