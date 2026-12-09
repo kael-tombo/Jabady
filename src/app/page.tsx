@@ -1,294 +1,257 @@
-import Header from '@/components/jabady/Header';
-import HeroSection from '@/components/jabady/HeroSection';
-import TrustStrip from '@/components/jabady/TrustStrip';
-import ProblemStatement from '@/components/jabady/ProblemStatement';
-import ValueProposition from '@/components/jabady/ValueProposition';
-import ServicesGrid from '@/components/jabady/ServicesGrid';
-import AutomationShowcase from '@/components/jabady/AutomationShowcase';
-import AICapabilities from '@/components/jabady/AICapabilities';
-import Testimonials from '@/components/jabady/Testimonials';
-import IndustriesServed from '@/components/jabady/IndustriesServed';
-import ProcessSection from '@/components/jabady/ProcessSection';
-import BusinessImpact from '@/components/jabady/BusinessImpact';
-import CaseStudies from '@/components/jabady/CaseStudies';
-import ROICalculator from '@/components/jabady/ROICalculator';
-import MaturityAssessment from '@/components/jabady/MaturityAssessment';
-import AutomationScanner from '@/components/jabady/AutomationScanner';
-import FAQSection from '@/components/jabady/FAQSection';
-import ConversionCTA from '@/components/jabady/ConversionCTA';
-import Footer from '@/components/jabady/Footer';
-import WhatsAppButton from '@/components/jabady/WhatsAppButton';
-import BackToTop from '@/components/jabady/BackToTop';
-import { AnimatedSection, SectionLabel } from '@/components/jabady/AnimatedSection';
-import { siteConfig, serviceCategories, solutions } from '@/data/content';
-import { ArrowRight, ArrowUpRight, Sparkles, Users, Zap, TrendingUp, Globe, Shield, Brain } from 'lucide-react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { site } from '@/config/site';
+import { positioningPillars, challenges, methodology, evolution } from '@/content/company';
+import { capabilities } from '@/content/capabilities';
+import { solutions } from '@/content/solutions';
+import { industries } from '@/content/industries';
+import { demonstrations } from '@/content/labs';
+import HeroDiagram from '@/components/site/HeroDiagram';
+import CtaBand from '@/components/site/CtaBand';
+import { Icon } from '@/components/site/icons';
+import { ButtonLink, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 
-function JsonLd() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: siteConfig.companyName,
-    description: 'AI, Automation & Digital Transformation Consulting. We help companies transform operations using AI, automation, data, and modern software systems.',
-    url: 'https://jabady.com',
-    logo: 'https://jabady.com/logo.svg',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: siteConfig.phone,
-      contactType: 'sales',
-      availableLanguage: ['English'],
-    },
-    sameAs: [
-      siteConfig.social.linkedin,
-      siteConfig.social.facebook,
-      siteConfig.social.instagram,
-    ],
-  };
+export const metadata: Metadata = {
+  title: { absolute: `${site.name} — Engineering the Intelligent Future` },
+  description: `${site.valueProposition} Enterprise AI, data intelligence, industrial intelligence and technology engineering.`,
+  alternates: { canonical: '/' },
+};
 
-  const serviceData = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    serviceType: 'Digital Transformation Consulting',
-    provider: {
-      '@type': 'Organization',
-      name: siteConfig.companyName,
-    },
-    areaServed: 'Worldwide',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Digital Transformation Services',
-      itemListElement: serviceCategories.slice(0, 8).map(cat => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: cat.title },
-      })),
-    },
-  };
-
+export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData) }}
-      />
-    </>
-  );
-}
-
-/* Quick Solutions Preview Section */
-function SolutionsPreview() {
-  return (
-    <section className="py-20 bg-[#F8F6F1]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="fadeUp">
-          <div className="text-center mb-12">
-            <SectionLabel>Solutions</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
-              Complete Transformation <span className="text-gradient">Solutions</span>
-            </h2>
-            <p className="text-lg text-[#5C6B64] max-w-2xl mx-auto">
-              End-to-end transformation systems — not just consulting, but fully engineered solutions that deliver measurable results from day one.
-            </p>
+      {/* 1 — Hero */}
+      <section aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-ink text-white">
+        <div aria-hidden className="grid-lines absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
+        <div className="container-x relative grid gap-14 pb-20 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-28">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-accent">Technology &amp; intelligence company</p>
+            <h1 id="hero-title" className="mt-6 text-display text-white">
+              Engineering the <span className="text-accent">Intelligent</span> Future.
+            </h1>
+            <p className="mt-8 max-w-xl text-lead text-white/85">{site.valueProposition}</p>
+            <p className="mt-4 max-w-xl text-white/60 leading-relaxed">{site.narrative}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact" variant="onDark">Discuss your project</ButtonLink>
+              <ButtonLink href="/capabilities" variant="ghostDark">Explore our capabilities</ButtonLink>
+            </div>
           </div>
-        </AnimatedSection>
+          <div className="lg:col-span-5 lg:pl-4">
+            <div className="rounded-[4px] border border-line-dark bg-ink-2/60 p-5 sm:p-7">
+              <HeroDiagram />
+              <p className="mt-4 border-t border-line-dark pt-4 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-white/55">
+                Operations → Data → Intelligence → Decisions
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-line-dark">
+          <ul className="container-x grid grid-cols-2 lg:grid-cols-4">
+            {positioningPillars.map((p, i) => (
+              <li key={p.title} className="border-line-dark py-6 pr-4 text-sm text-white/70 [&:not(:last-child)]:lg:border-r lg:px-6 lg:first:pl-0">
+                <span className="mr-2 font-mono text-xs text-accent">0{i + 1}</span>{p.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {solutions.slice(0, 3).map((sol, i) => (
-            <AnimatedSection key={sol.id} variant="fadeUp" delay={i * 0.1}>
-              <div className="bg-white rounded-xl p-6 border border-[#DDD8CE] hover:shadow-lg hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-                <div className="w-12 h-12 rounded-xl bg-[#0D3B2E]/[0.04] flex items-center justify-center mb-4">
-                  <Sparkles className="w-6 h-6 text-[#F5A623]" />
-                </div>
-                <span className="text-xs font-semibold text-[#F5A623] uppercase tracking-wider mb-2">{sol.category}</span>
-                <h3 className="text-xl font-bold text-[#0D3B2E] mb-3">{sol.title}</h3>
-                <p className="text-sm text-[#5C6B64] leading-relaxed mb-4 flex-1">{sol.desc}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {sol.outcomes.slice(0, 2).map((outcome, j) => (
-                    <span key={j} className="text-xs px-2.5 py-1 bg-[#F5A623]/10 text-[#F5A623] rounded-full font-medium">
-                      {outcome}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href={`/solutions#${sol.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D3B2E] hover:text-[#F5A623] transition-colors"
-                >
-                  Learn more <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </AnimatedSection>
+      {/* 2 — Positioning */}
+      <Section tone="paper" bordered={false} labelledBy="positioning-title">
+        <SectionHeader
+          index="01" label="Positioning" id="positioning-title"
+          title={<>Technology is not the transformation. <span className="text-slate">Intelligence is.</span></>}
+          intro="Software, data, AI and operations create value only when they work as one system. We engineer that system end to end, from the data on a sensor or in an ERP to the decision a person makes with it."
+        />
+        <div className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+          {positioningPillars.map((p, i) => (
+            <div key={p.title} data-reveal className="border-b border-line py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
+              <p className="font-mono text-xs text-accent-ink">0{i + 1}</p>
+              <h3 className="mt-4 text-h3">{p.title}</h3>
+              <p className="mt-3 leading-relaxed text-slate">{p.text}</p>
+            </div>
           ))}
         </div>
+      </Section>
 
-        <div className="text-center mt-10">
-          <Link
-            href="/solutions"
-            className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0D3B2E] text-[#0D3B2E] font-semibold rounded-lg hover:bg-[#0D3B2E] hover:text-white transition-all duration-300"
-          >
-            View All Solutions
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* Why Jabady Section */
-function WhyJabady() {
-  const differentiators = [
-    {
-      icon: Brain,
-      title: 'Strategy + Technology + Execution',
-      desc: 'We don\'t just advise — we architect, build, deploy, and optimize. Every engagement delivers working systems, not just slide decks and recommendations that gather dust on shelves.',
-    },
-    {
-      icon: Users,
-      title: 'Not an Agency. Not Freelancers.',
-      desc: 'We are a transformation partner with a dedicated team of AI specialists, automation architects, data engineers, and software developers who collaborate to deliver integrated solutions.',
-    },
-    {
-      icon: Zap,
-      title: 'Speed to Value',
-      desc: 'Our 5-phase methodology delivers measurable results in weeks, not months. Most clients see ROI within the first 1-3 months, with full transformation completed in 4-10 weeks.',
-    },
-    {
-      icon: TrendingUp,
-      title: 'Proven at Scale',
-      desc: '50+ businesses transformed, 200+ automations deployed, 40-70% cost reductions delivered. Our track record speaks for itself — every project is designed for measurable outcomes.',
-    },
-  ];
-
-  return (
-    <section className="py-20 bg-[#F8F6F1] relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] -translate-y-1/2 translate-x-1/2" style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.05) 0%, transparent 70%)' }} />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="fadeUp">
-          <div className="text-center mb-12">
-            <SectionLabel>Why Jabady</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
-              Your Transformation <span className="text-gradient">Partner</span>
-            </h2>
-            <p className="text-lg text-[#5C6B64] max-w-2xl mx-auto">
-              We combine the strategic depth of McKinsey with the technical execution of a world-class engineering team. Not just advice — real, working systems.
-            </p>
+      {/* 3 — Challenges */}
+      <Section tone="white" labelledBy="challenges-title">
+        <SectionHeader
+          index="02" label="Business challenges" id="challenges-title"
+          title="Complex challenges require integrated intelligence."
+          intro="The problems we are asked to solve rarely belong to a single technology. Each one maps to an engineering discipline."
+        />
+        <div className="border-t border-line-strong">
+          <div aria-hidden className="hidden grid-cols-12 gap-6 border-b border-line py-3 md:grid md:px-2">
+            <span className="eyebrow col-span-5">Challenge</span>
+            <span className="eyebrow col-span-7">How we address it</span>
           </div>
-        </AnimatedSection>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {differentiators.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <AnimatedSection key={i} variant="fadeUp" delay={i * 0.1}>
-                <div className="flex gap-5 p-6 rounded-2xl bg-white border border-[#DDD8CE] hover:border-[#F5A623]/30 hover:shadow-lg hover:shadow-[#F5A623]/5 transition-all duration-300 group h-full">
-                  {/* Numbered icon tile */}
-                  <div className="relative flex-shrink-0">
-                    <div className="w-14 h-14 rounded-xl bg-[#F5A623]/[0.08] flex items-center justify-center group-hover:bg-[#F5A623]/15 transition-all duration-300">
-                      <Icon className="w-7 h-7 text-[#F5A623]" />
-                    </div>
-                    <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#0D3B2E] text-white text-xs font-bold flex items-center justify-center">
-                      {i + 1}
+          <ul>
+            {challenges.map((c) => {
+              const cap = capabilities.find((x) => x.slug === c.capability)!;
+              return (
+                <li key={c.problem}>
+                  <Link
+                    href={`/capabilities/${cap.slug}`}
+                    className="group grid gap-1 border-b border-line py-5 transition-colors hover:bg-paper md:grid-cols-12 md:gap-6 md:px-2"
+                  >
+                    <span className="font-medium text-ink md:col-span-5">{c.problem}</span>
+                    <span className="flex items-start justify-between gap-4 text-slate md:col-span-7">
+                      <span>{c.response} <span className="whitespace-nowrap font-mono text-xs text-mist">· {cap.code} {cap.title}</span></span>
+                      <ArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0 text-mist transition-colors group-hover:text-accent-ink" />
                     </span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-bold text-[#0D3B2E] mb-2 group-hover:text-[#F5A623] transition-colors">{item.title}</h3>
-                    <p className="text-sm text-[#5C6B64] leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              </AnimatedSection>
-            );
-          })}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
-    </section>
-  );
-}
+      </Section>
 
-/* Explore Pages CTA Section */
-function ExploreMore() {
-  const pages = [
-    { label: 'About Us', desc: 'Our story, team & values', href: '/about', icon: Users },
-    { label: 'Services', desc: '12 service categories', href: '/services', icon: Brain },
-    { label: 'Industries', desc: '10 industry verticals', href: '/industries', icon: Globe },
-    { label: 'Solutions', desc: '6 transformation solutions', href: '/solutions', icon: Zap },
-    { label: 'Case Studies', desc: 'Real results & impact', href: '/case-studies', icon: TrendingUp },
-    { label: 'Resources', desc: 'Guides, tools & templates', href: '/resources', icon: Shield },
-  ];
+      {/* 4 — Capabilities */}
+      <Section tone="paper" labelledBy="capabilities-title">
+        <SectionHeader
+          index="03" label="Capabilities" id="capabilities-title"
+          title="Six engineering domains. One integrated practice."
+          action={<TextLink href="/capabilities">All capabilities</TextLink>}
+        />
+        <div className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/capabilities/${c.slug}`}
+              data-reveal
+              className="group flex min-h-64 flex-col border-b border-r border-line bg-paper p-7 transition-colors hover:bg-white"
+            >
+              <div className="flex items-center justify-between">
+                <Icon name={c.icon} className="size-6 text-ink" />
+                <span className="font-mono text-xs text-mist">{c.code}</span>
+              </div>
+              <h3 className="mt-10 text-h3">{c.title}</h3>
+              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate">{c.summary}</p>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink">
+                Explore <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
 
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="fadeUp">
-          <div className="text-center mb-12">
-            <SectionLabel>Explore</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0D3B2E] tracking-tight mb-4">
-              Dive <span className="text-gradient">Deeper</span>
-            </h2>
+      {/* 5 — Solutions */}
+      <Section tone="ink" labelledBy="solutions-title">
+        <SectionHeader
+          dark index="04" label="Solutions" id="solutions-title"
+          title="Built around business outcomes, not technologies."
+          intro="Each solution family is an engineered approach to a recurring business problem. We define the measures of success before we build."
+          action={<TextLink dark href="/solutions">All solutions</TextLink>}
+        />
+        <ol className="border-t border-line-dark">
+          {solutions.map((s, i) => (
+            <li key={s.slug} data-reveal>
+              <Link href={`/solutions/${s.slug}`} className="group grid gap-3 border-b border-line-dark py-7 md:grid-cols-12 md:gap-8">
+                <span className="font-mono text-xs text-accent md:col-span-1 md:pt-1.5">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="text-h3 text-white md:col-span-4">{s.title}</h3>
+                <p className="leading-relaxed text-white/60 md:col-span-6">{s.summary}</p>
+                <ArrowUpRight aria-hidden className="hidden size-5 text-white/40 transition-colors group-hover:text-accent md:col-span-1 md:block md:justify-self-end" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* 6 — Industries */}
+      <Section tone="paper" bordered={false} labelledBy="industries-title">
+        <SectionHeader
+          index="05" label="Industries" id="industries-title"
+          title="Where intelligent systems change operations."
+          intro="We focus on environments where the stakes are operational: enterprises running complex processes, and industrial operations where downtime, quality and visibility determine performance."
+          action={<TextLink href="/industries">Industries we serve</TextLink>}
+        />
+        <div className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-3">
+          {industries.map((f) => (
+            <div key={f.id} data-reveal className={f.id === 'industrial-infrastructure' ? 'on-dark bg-ink p-8 text-white' : 'bg-paper p-8'}>
+              <Icon name={f.icon} className={f.id === 'industrial-infrastructure' ? 'size-6 text-accent' : 'size-6 text-ink'} />
+              <h3 className={`mt-8 text-h3 ${f.id === 'industrial-infrastructure' ? 'text-white' : ''}`}>{f.title}</h3>
+              <p className={`mt-3 text-[0.9375rem] leading-relaxed ${f.id === 'industrial-infrastructure' ? 'text-white/65' : 'text-slate'}`}>{f.summary}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {f.sectors.map((s) => <li key={s.name}><Tag tone={f.id === 'industrial-infrastructure' ? 'dark' : 'neutral'}>{s.name}</Tag></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* 7 — Methodology */}
+      <Section tone="white" labelledBy="method-title">
+        <SectionHeader
+          index="06" label="Engineering methodology" id="method-title"
+          title="A disciplined path from objective to operation."
+          intro="Every engagement follows the same five stages. Each stage ends with explicit decisions, so you can continue, change course or stop with full information."
+        />
+        <ol className="grid gap-px bg-line md:grid-cols-5">
+          {methodology.map((m) => (
+            <li key={m.step} data-reveal className="bg-white py-6 md:px-6 md:first:pl-0">
+              <p className="font-mono text-sm text-accent-ink">{m.step}</p>
+              <h3 className="mt-6 text-h3">{m.title}</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{m.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* 8 — Proof: engineering demonstrations */}
+      <Section tone="paper" labelledBy="proof-title">
+        <SectionHeader
+          index="07" label="Engineering demonstrations" id="proof-title"
+          title="How we approach the work, shown openly."
+          intro={<>We do not publish client results we cannot verify. These reference architectures show our engineering approach, and each one is labelled with exactly what it is.</>}
+          action={<TextLink href="/products-labs#demonstrations">All demonstrations</TextLink>}
+        />
+        <div className="grid gap-6 lg:grid-cols-3">
+          {demonstrations.map((d) => (
+            <article key={d.slug} data-reveal className="flex flex-col rounded-[4px] border border-line bg-white p-7">
+              <div className="flex flex-wrap gap-2"><Tag tone="accent">{d.kind}</Tag><Tag>{d.domain}</Tag></div>
+              <h3 className="mt-6 text-h3">{d.title}</h3>
+              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate">{d.summary}</p>
+              <ul className="mt-6 space-y-1.5 border-t border-line pt-5 font-mono text-xs text-slate">
+                {d.architecture.slice(0, 4).map((a) => <li key={a}>→ {a}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* 9 — Products & Labs */}
+      <Section tone="white" labelledBy="labs-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="eyebrow flex items-center gap-3"><span className="text-accent-ink">08</span><span aria-hidden className="h-px w-8 bg-line-strong" />Products &amp; Labs</p>
+            <h2 id="labs-title" className="mt-6 text-h2">Engineering today. Building tomorrow’s platforms.</h2>
+            <p className="mt-5 text-lead text-slate">
+              Client engineering shows us which problems recur across organizations. JABADY Labs turns the most important of them into reusable software and research. Every product is labelled with its real status.
+            </p>
+            <div className="mt-8"><ButtonLink href="/products-labs" variant="secondary">Visit Products &amp; Labs</ButtonLink></div>
           </div>
-        </AnimatedSection>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {pages.map((page, i) => {
-            const Icon = page.icon;
-            return (
-              <AnimatedSection key={page.href} variant="fadeUp" delay={i * 0.05}>
-                <Link
-                  href={page.href}
-                  className="group flex flex-col items-center text-center p-6 rounded-xl bg-[#F8F6F1] hover:bg-[#0D3B2E] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#0D3B2E]/[0.06] group-hover:bg-[#F5A623]/20 flex items-center justify-center mb-3 transition-colors duration-300">
-                    <Icon className="w-6 h-6 text-[#0D3B2E] group-hover:text-[#F5A623] transition-colors duration-300" />
-                  </div>
-                  <span className="text-sm font-bold text-[#0D3B2E] group-hover:text-white transition-colors duration-300 mb-1">
-                    {page.label}
-                  </span>
-                  <span className="text-xs text-[#5C6B64] group-hover:text-white/50 transition-colors duration-300">
-                    {page.desc}
-                  </span>
-                </Link>
-              </AnimatedSection>
-            );
-          })}
+          <ol className="lg:col-span-7 lg:pl-8">
+            {evolution.map((e) => (
+              <li key={e.phase} data-reveal className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line py-6 first:border-t">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-mist pt-1">{e.phase}</span>
+                <div>
+                  <h3 className="flex flex-wrap items-center gap-3 text-h3">
+                    {e.title}
+                    {e.current ? <Tag tone="accent">Current</Tag> : <Tag>Ambition</Tag>}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-slate">{e.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-    </section>
-  );
-}
+      </Section>
 
-export default function Home() {
-  return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden">
-      <JsonLd />
-      <Header />
-      <main id="main-content" className="flex-1 relative z-10" role="main">
-        <div id="hero"><HeroSection /></div>
-        <div id="trust"><TrustStrip /></div>
-        <div id="problem"><ProblemStatement /></div>
-        <div id="value"><ValueProposition /></div>
-        <ServicesGrid />
-        <AutomationShowcase />
-        <AICapabilities />
-        <div id="solutions"><SolutionsPreview /></div>
-        <div id="testimonials"><Testimonials /></div>
-        <IndustriesServed />
-        <ProcessSection />
-        <BusinessImpact />
-        <WhyJabady />
-        <div id="case-studies"><CaseStudies /></div>
-        <ROICalculator />
-        <AutomationScanner />
-        <MaturityAssessment />
-        <FAQSection />
-        <ExploreMore />
-        <div id="conversion"><ConversionCTA /></div>
-      </main>
-      <Footer />
-      <WhatsAppButton />
-      <BackToTop />
-    </div>
+      {/* 10 — Final CTA */}
+      <CtaBand />
+    </>
   );
 }

@@ -1,94 +1,71 @@
 /**
- * Email helper — currently logs to console in dev, no-ops in production unless
- * RESEND_API_KEY is set. When set, will send via Resend.
+ * Transactional email via Resend's HTTP API (no SDK dependency).
  *
- * Configure in .env:
- *   RESEND_API_KEY=re_xxx
- *   CONTACT_EMAIL_TO=founders@jabady.com
+ * Env:
+ *   RESEND_API_KEY   — enables sending
+ *   EMAIL_FROM       — verified sender, e.g. "JABADY <no-reply@your-verified-domain>"
+ *   CONTACT_EMAIL_TO — inbox that receives lead notifications
+ *
+ * When not configured, sendEmail returns { success: false, skipped: true }.
+ * It never pretends a message was sent.
  */
 
 interface EmailPayload {
   to: string | string[];
   subject: string;
   text: string;
-  html?: string;
   replyTo?: string;
-  from?: string;
 }
 
-const DEFAULT_FROM = 'Jabady Consulting <no-reply@jabady.com>';
+export interface EmailResult {
+  success: boolean;
+  skipped?: boolean;
+  message?: string;
+}
 
-export async function sendEmail(payload: EmailPayload): Promise<{ success: boolean; message?: string }> {
+export function isEmailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+}
+
+export async function sendEmail(payload: EmailPayload): Promise<EmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = Array.isArray(payload.to) ? payload.to : [payload.to];
-
-  // No API key configured — log in dev, fail silently in prod (caller persists to DB)
-  if (!apiKey) {
-    if (process.env.NODE_ENV !== 'production') {
-      console.log('📧 [EMAIL — dev mode]', {
-        to,
-        subject: payload.subject,
-        text: payload.text.slice(0, 500),
-      });
-    }
-    return { success: true, message: 'Email logged (no API key configured)' };
+  const from = process.env.EMAIL_FROM;
+  if (!apiKey || !from) {
+    return { success: false, skipped: true, message: 'Email provider not configured' };
   }
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: payload.from || DEFAULT_FROM,
-        to,
+        from,
+        to: Array.isArray(payload.to) ? payload.to : [payload.to],
         reply_to: payload.replyTo,
         subject: payload.subject,
         text: payload.text,
-        html: payload.html,
       }),
     });
-
-    if (!res.ok) {
-      const err = await res.text();
-      console.error('Resend API error:', err);
-      return { success: false, message: 'Email provider returned an error' };
-    }
-
+    if (!res.ok) return { success: false, message: `Email provider returned ${res.status}` };
     return { success: true };
-  } catch (err) {
-    console.error('Email send failed:', err);
+  } catch {
     return { success: false, message: 'Network error while sending email' };
   }
 }
 
-/** Convenience: send a notification email when a new lead is captured */
-export async function notifyNewLead(payload: {
+/** Notify the team of a new lead. Returns whether delivery succeeded. */
+export async function notifyNewLead(lead: {
   name: string;
   email: string;
   type: string;
-  message?: string;
-  summary?: string;
-}): Promise<void> {
-  const to = process.env.CONTACT_EMAIL_TO || 'founders@jabady.com';
-  const subject = `New ${payload.type} lead: ${payload.name}`;
-  const text = [
-    `New ${payload.type} lead received.`,
-    '',
-    `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
-    payload.summary ? `\n${payload.summary}` : '',
-    payload.message ? `\nMessage:\n${payload.message}` : '',
-    '',
-    `— Jabady Consulting website`,
-  ].join('\n');
-
-  await sendEmail({
+  summary: string;
+}): Promise<EmailResult> {
+  const to = process.env.CONTACT_EMAIL_TO;
+  if (!to) return { success: false, skipped: true, message: 'CONTACT_EMAIL_TO not set' };
+  return sendEmail({
     to,
-    subject,
-    text,
-    replyTo: payload.email,
+    subject: `New ${lead.type} inquiry: ${lead.name}`,
+    text: `New ${lead.type} inquiry from the JABADY website.\n\nName: ${lead.name}\nEmail: ${lead.email}\n\n${lead.summary}\n`,
+    replyTo: lead.email,
   });
 }

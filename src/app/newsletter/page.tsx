@@ -1,57 +1,26 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { CheckCircle2, AlertCircle, Mail } from 'lucide-react';
-import Header from '@/components/jabady/Header';
-import Footer from '@/components/jabady/Footer';
+import PageHero from '@/components/site/PageHero';
+import { ButtonLink } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'Newsletter Status',
-  description: 'Your newsletter subscription status.',
+  title: 'Newsletter',
   robots: { index: false, follow: false },
   alternates: { canonical: '/newsletter' },
 };
 
-export default function NewsletterStatusPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ status?: string }>;
-}) {
-  return (
-    <>
-      <Header />
-      <main id="main-content" role="main" className="min-h-screen flex items-center justify-center bg-[#F8F6F1] pt-20">
-        <div className="max-w-md w-full mx-auto px-4 sm:px-6">
-          <NewsletterContent />
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
-}
+const messages: Record<string, { title: string; text: string }> = {
+  unsubscribed: { title: 'You have been unsubscribed.', text: 'You will not receive further newsletter emails from us.' },
+  already: { title: 'You were already unsubscribed.', text: 'No further action is needed.' },
+  invalid: { title: 'This link is not valid.', text: 'The unsubscribe link may be incomplete or out of date.' },
+  error: { title: 'Something went wrong.', text: 'We could not process your request. Please try again later or contact us.' },
+};
 
-// Client-safe content — reads status from URL at render time
-function NewsletterContent() {
-  // This is a Server Component — we can't use useSearchParams
-  // But since searchParams is passed as prop, we need to handle it differently
-  // For simplicity, we render all states and let the URL hash determine visibility
+export default async function NewsletterPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  const { status } = await searchParams;
+  const m = (status && messages[status]) || { title: 'JABADY Insights', text: 'Subscribe from any page footer to receive engineering notes by email.' };
   return (
-    <div className="bg-white rounded-2xl border border-[#DDD8CE] shadow-lg p-8 sm:p-10 text-center">
-      <div className="w-16 h-16 rounded-full bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-6">
-        <Mail className="w-8 h-8 text-[#F5A623]" />
-      </div>
-      <h1 className="text-2xl font-bold text-[#0D3B2E] mb-3">
-        Newsletter Status
-      </h1>
-      <p className="text-[#5C6B64] leading-relaxed mb-8">
-        Check your email for the current status of your subscription. If you have any questions,
-        feel free to contact us.
-      </p>
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all"
-      >
-        Back to Home
-      </Link>
-    </div>
+    <PageHero crumbs={[{ label: 'Newsletter', href: '/newsletter' }]} eyebrow="Newsletter" title={m.title} intro={m.text}>
+      <ButtonLink href="/insights" variant="onDark">Read Insights</ButtonLink>
+    </PageHero>
   );
 }

@@ -1,0 +1,144 @@
+/**
+ * Content model for the JABADY site.
+ *
+ * All copy lives in src/content/*. Pages render content, they do not own it.
+ * Strings are plain English today; the shape is locale-ready: when a French
+ * edition is added, each module can export a `Record<Locale, T>` without
+ * changing the page components that consume `T`.
+ */
+
+export type Locale = 'en' | 'fr';
+
+export type IconName =
+  | 'brain' | 'database' | 'code' | 'workflow' | 'server' | 'factory'
+  | 'layers' | 'shield' | 'chart' | 'network' | 'users' | 'message'
+  | 'compass' | 'gauge' | 'cpu' | 'file' | 'flask' | 'building' | 'globe';
+
+export interface CapabilityDomain {
+  slug: string;
+  code: string; // A–F index used in the visual system
+  icon: IconName;
+  title: string;
+  pillar: BrandPillarId;
+  summary: string;
+  description: string;
+  disciplines: { name: string; detail: string }[];
+  problems: string[];
+  deliverables: string[];
+  stack: string[];
+  relatedSolutions: string[]; // solution slugs
+}
+
+export type BrandPillarId = 'consulting' | 'intelligence' | 'technology' | 'labs';
+
+export interface BrandPillar {
+  id: BrandPillarId;
+  name: string;
+  scope: string;
+}
+
+export interface Solution {
+  slug: string;
+  icon: IconName;
+  title: string;
+  summary: string;
+  problem: string;
+  impact: string[];
+  approach: string;
+  architecture: { layer: string; detail: string }[];
+  components: string[];
+  implementation: { phase: string; detail: string }[];
+  outcomes: string[]; // measurable outcome *categories* — never promised numbers
+  engagement: string; // engagement slug
+  capabilities: string[]; // capability slugs
+}
+
+export interface IndustryFamily {
+  id: string;
+  icon: IconName;
+  title: string;
+  summary: string;
+  sectors: { name: string; focus: string }[];
+  challenges: string[];
+  capabilities: string[];
+}
+
+export interface Engagement {
+  slug: string;
+  title: string;
+  audience: string;
+  problem: string;
+  deliverables: string[];
+  boundaries: string[];
+  stages: string[];
+  models: EngagementModel[];
+}
+
+export type EngagementModel =
+  | 'Strategic assessment'
+  | 'Architecture & technical advisory'
+  | 'Proof of concept'
+  | 'MVP development'
+  | 'Production implementation'
+  | 'Dedicated engineering'
+  | 'Managed operations';
+
+export type ProductStatus = 'available' | 'active-development' | 'research' | 'roadmap';
+
+export interface Product {
+  name: string;
+  category: string;
+  description: string;
+  targetCustomer: string;
+  problem: string;
+  status: ProductStatus;
+  capabilities: string[];
+  cta: { label: string; href: string };
+}
+
+export type DemonstrationKind =
+  | 'Client delivery'
+  | 'Internal project'
+  | 'Prototype'
+  | 'Research project'
+  | 'Illustrative scenario';
+
+export interface Demonstration {
+  slug: string;
+  title: string;
+  kind: DemonstrationKind;
+  domain: string;
+  summary: string;
+  architecture: string[];
+  whatItShows: string[];
+}
+
+export interface ArticleBlock {
+  type: 'h2' | 'p' | 'list' | 'note';
+  text?: string;
+  items?: string[];
+}
+
+export interface Article {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: InsightCategory;
+  date: string; // ISO date
+  readingMinutes: number;
+  body: ArticleBlock[];
+}
+
+export type InsightCategory =
+  | 'Engineering'
+  | 'Enterprise AI'
+  | 'Industrial Intelligence'
+  | 'Data & Machine Learning'
+  | 'Technology Strategy'
+  | 'Research'
+  | 'Case Studies';
+
+export interface FAQ {
+  question: string;
+  answer: string;
+}

@@ -1,0 +1,54 @@
+/**
+ * Single source of truth for company identity and contact details.
+ *
+ * FACTUAL INTEGRITY RULES (see docs/CONTENT-INTEGRITY.md):
+ * - Nothing in this file may state a fact the company has not confirmed.
+ * - Contact channels are only rendered when the matching env var is set.
+ *   No placeholder phone numbers, addresses or office locations.
+ * - Company metrics (clients, projects, team size, countries) are deliberately
+ *   absent. Add them here only once they are verified.
+ */
+
+const env = process.env;
+
+function clean(value: string | undefined): string | undefined {
+  const v = value?.trim();
+  return v ? v : undefined;
+}
+
+export const site = {
+  name: 'JABADY',
+  legalName: clean(env.NEXT_PUBLIC_LEGAL_NAME), // e.g. registered company name — unset until confirmed
+  tagline: 'Engineering the Intelligent Future.',
+  valueProposition:
+    'We design, build and operate intelligent systems that transform businesses and industries.',
+  narrative:
+    'From enterprise AI and intelligent automation to industrial intelligence and proprietary software, we turn complex challenges into measurable technological advantage.',
+  pillarsLine: 'Enterprise AI. Data Intelligence. Industrial Intelligence. Technology Engineering.',
+  /** Entity definition used for SEO / answer engines. Keep consistent everywhere. */
+  description:
+    'JABADY is a technology and intelligence company that designs, builds and operates intelligent systems: enterprise AI, data and decision intelligence, industrial intelligence, intelligent automation and enterprise software engineering.',
+  url: (clean(env.NEXT_PUBLIC_SITE_URL) ?? 'https://jabady.vercel.app').replace(/\/$/, ''),
+  locale: 'en',
+  /** Languages the content architecture is prepared for. Only `en` is published. */
+  plannedLocales: ['en', 'fr'] as const,
+  contact: {
+    /** Public inbox. Rendered only when configured — the contact form is the primary channel. */
+    email: clean(env.NEXT_PUBLIC_CONTACT_EMAIL),
+    /** Phone / WhatsApp intentionally unsupported until a real number exists. */
+    responseCommitment: 'We reply to every qualified inquiry, usually within two business days.',
+  },
+  social: {
+    linkedin: clean(env.NEXT_PUBLIC_LINKEDIN_URL),
+    github: clean(env.NEXT_PUBLIC_GITHUB_URL),
+    x: clean(env.NEXT_PUBLIC_X_URL),
+  },
+} as const;
+
+export const socialLinks = Object.entries(site.social)
+  .filter((entry): entry is [string, string] => Boolean(entry[1]))
+  .map(([network, href]) => ({ network, href }));
+
+export function absoluteUrl(path = '/'): string {
+  return `${site.url}${path.startsWith('/') ? path : `/${path}`}`;
+}
