@@ -54,7 +54,7 @@ export default function Header() {
           <Logo eager />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
               const active = isActive(item.href);
@@ -64,7 +64,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
-                      className={cn('block rounded-[3px] px-3 py-2 text-sm transition-colors', active ? 'text-white' : 'text-white/70 hover:text-white')}
+                      className={cn('block whitespace-nowrap rounded-[3px] px-3 py-2 text-sm transition-colors', active ? 'text-white' : 'text-white/70 hover:text-white')}
                     >
                       {item.label}
                     </Link>
@@ -80,7 +80,7 @@ export default function Header() {
                     aria-expanded={expanded}
                     aria-controls={`menu-${item.label}`}
                     onClick={() => setOpen(expanded ? null : item.label)}
-                    className={cn('flex items-center gap-1 rounded-[3px] px-3 py-2 text-sm transition-colors', active || expanded ? 'text-white' : 'text-white/70 hover:text-white')}
+                    className={cn('flex items-center gap-1 whitespace-nowrap rounded-[3px] px-3 py-2 text-sm transition-colors', active || expanded ? 'text-white' : 'text-white/70 hover:text-white')}
                   >
                     {item.label}
                     <ChevronDown aria-hidden className={cn('size-3.5 transition-transform', expanded && 'rotate-180')} />
@@ -120,13 +120,13 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="hidden min-h-10 items-center rounded-[3px] bg-accent px-4 text-sm font-medium text-ink transition-colors hover:bg-white sm:inline-flex"
+            className="hidden min-h-10 items-center whitespace-nowrap rounded-[3px] bg-accent px-4 text-sm font-medium text-ink transition-colors hover:bg-white sm:inline-flex"
           >
             Discuss your project
           </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-[3px] text-white lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[3px] text-white xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -138,7 +138,7 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.25rem] overflow-y-auto bg-ink lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.25rem] overflow-y-auto bg-ink xl:hidden">
           <nav aria-label="Mobile" className="container-x pb-10 pt-4">
             <ul className="divide-y divide-white/10 border-b border-line-dark">
               {mainNav.map((item) =>
