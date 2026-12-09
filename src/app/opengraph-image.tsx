@@ -1,74 +1,38 @@
 import { ImageResponse } from 'next/og';
+import { site } from '@/config/site';
 
-export const runtime = 'edge';
-export const alt = 'Jabady Consulting — AI, Automation & Digital Transformation';
+export const alt = `${site.name} — ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default async function OpengraphImage() {
+export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div
         style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          background: 'linear-gradient(135deg, #0D3B2E 0%, #1a5240 60%, #0D3B2E 100%)',
-          padding: '80px',
-          color: 'white',
-          fontFamily: 'sans-serif',
+          width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+          background: '#0a1628', padding: '72px 80px', color: 'white', fontFamily: 'sans-serif',
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 12,
-              background: '#F5A623',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 28,
-              fontWeight: 700,
-              color: '#0D3B2E',
-            }}
-          >
-            J
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, letterSpacing: 8, fontWeight: 600 }}>
+          <div style={{ width: 18, height: 18, background: '#38c6e6' }} />
+          JABADY
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+          <div style={{ display: 'flex', fontSize: 84, fontWeight: 600, lineHeight: 1.02, letterSpacing: -2 }}>
+            Engineering the Intelligent Future.
           </div>
-          <div style={{ fontSize: 24, fontWeight: 500, opacity: 0.7, letterSpacing: 0.5 }}>
-            Jabady Consulting
+          <div style={{ display: 'flex', fontSize: 30, color: 'rgba(255,255,255,0.7)', maxWidth: 940, lineHeight: 1.35 }}>
+            {site.valueProposition}
           </div>
         </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1 }}>
-            Build Smarter.{' '}
-            <span style={{ color: '#F5A623' }}>Grow Faster.</span>
-          </div>
-          <div style={{ fontSize: 30, opacity: 0.85, lineHeight: 1.4, maxWidth: 900 }}>
-            AI · Automation · Digital Transformation consulting for ambitious businesses.
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: 32,
-            fontSize: 22,
-            opacity: 0.7,
-          }}
-        >
-          <span>40-70% cost reduction</span>
-          <span>·</span>
-          <span>3-5x productivity</span>
-          <span>·</span>
-          <span>120+ projects delivered</span>
+        <div style={{ display: 'flex', fontSize: 20, color: 'rgba(255,255,255,0.5)', letterSpacing: 3 }}>
+          ENTERPRISE AI · DATA INTELLIGENCE · INDUSTRIAL INTELLIGENCE · TECHNOLOGY ENGINEERING
         </div>
       </div>
     ),
-    { ...size }
+    { ...size },
   );
 }
