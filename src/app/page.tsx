@@ -16,7 +16,8 @@ import { ButtonLink, Section, SectionEyebrow, SectionHeader, Tag, TextLink } fro
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — Engineering the Intelligent Future` },
-  description: `${site.valueProposition} Enterprise AI, data intelligence, industrial intelligence and technology engineering, extending into robotics, embedded electronics, energy and quantum technologies.`,
+  description:
+    'JABADY engineers intelligent systems: enterprise AI, data, industrial intelligence and software, extending into robotics, electronics, energy and quantum.',
   alternates: { canonical: '/' },
 };
 
