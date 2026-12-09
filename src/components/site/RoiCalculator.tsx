@@ -44,6 +44,9 @@ export default function RoiCalculator() {
     const errs = validateRoiInputs(inputs);
     setErrors(errs);
     setResult(errs.length ? null : calculateRoi(inputs));
+    // The result sits beside the form on desktop (pinned only on tall screens) and
+    // below it on phones, so bring it into view. Focus scrolls only when needed.
+    if (!errs.length) requestAnimationFrame(() => document.getElementById('roi-result')?.focus());
   }
 
   return (
@@ -87,7 +90,7 @@ export default function RoiCalculator() {
             <p className="mt-4 max-w-sm leading-relaxed">Enter your own figures to see an estimate. Nothing is pre-filled, because a result based on our assumptions would not describe your process.</p>
           </div>
         ) : (
-          <div className="on-dark rounded-[4px] bg-ink p-7 text-white sm:p-9">
+          <div id="roi-result" tabIndex={-1} className="on-dark scroll-mt-24 rounded-[4px] bg-ink p-7 text-white focus:outline-none sm:p-9">
             <p className="eyebrow">Indicative estimate, per year</p>
             <dl className="mt-6 grid grid-cols-2 gap-px bg-white/10">
               <div className="bg-ink py-4 pr-4"><dt className="text-sm text-white/60">Current operating cost</dt><dd className="mt-1 text-2xl font-semibold">{fmt(result.currentAnnualCost)}</dd><dd className="text-xs text-white/50">{fmt(result.annualHours)} hours</dd></div>
