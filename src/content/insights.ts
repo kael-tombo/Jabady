@@ -16,6 +16,38 @@ export const insightCategories: InsightCategory[] = [
  */
 export const articles: Article[] = [
   {
+    slug: 'sensing-designed-for-models',
+    title: 'Design the sensing before the model: data worth learning from',
+    excerpt:
+      'Most industrial AI projects inherit sensors chosen for alarms and dashboards. When devices are designed with the model in mind, from sampling rate to timestamps, the data becomes far more useful.',
+    category: 'Engineering',
+    date: '2026-12-10',
+    readingMinutes: 6,
+    capabilities: ['applied-industrial-intelligence'],
+    solutions: ['predictive-decision-intelligence'],
+    frontier: ['embedded-systems-electronics', 'edge-physical-ai'],
+    body: [
+      { type: 'p', text: 'A model can only learn from what the sensor captured. Many installations were specified to trigger an alarm or draw a trend line, not to support prediction, so the signal that would reveal an early fault was never recorded. When you have the chance to choose or design the sensing, a few decisions make the difference between data that can be modelled and data that cannot.' },
+      { type: 'h2', text: 'Sample fast enough, then filter properly' },
+      { type: 'p', text: 'A signal has to be sampled at more than twice the highest frequency you care about, and frequencies above that limit must be filtered out before sampling or they fold back as false patterns. Bearing defects and electrical faults often show up at frequencies far higher than a once-a-second reading can see. Decide which failure modes matter first, then derive the sampling rate and the anti-aliasing filter from them.' },
+      { type: 'h2', text: 'Put the sensor where the physics is' },
+      { type: 'p', text: 'Placement often matters more than sensor quality. A vibration sensor bolted to a guard measures the guard. Mount close to the load path, keep mounting consistent across identical machines, and record exactly where and how each sensor is installed, because a model trained on one mounting will not transfer cleanly to another.' },
+      { type: 'h2', text: 'Time is a measurement too' },
+      { type: 'list', items: [
+        'Timestamp at the device, at the moment of sampling, not when the data reaches a server.',
+        'Synchronize clocks across devices, so signals from different machines can be compared.',
+        'Record gaps explicitly; a missing value and a zero mean very different things.',
+        'Keep operating context, such as speed, load and product, alongside the signal; a change in vibration can simply mean a different product.',
+      ] },
+      { type: 'h2', text: 'Decide what to compute on the device' },
+      { type: 'p', text: 'Sending raw high-frequency data everywhere is expensive in power and bandwidth. Computing features on the device, such as spectra or statistics over a window, saves both, but discards information you may want later. A common compromise is to send features continuously and keep short raw snapshots, triggered on a schedule or on anomalies, for retraining and diagnosis.' },
+      { type: 'note', text: 'Store calibration data and the sensor’s identity with every reading. When a sensor is replaced, the model needs to know, or it will treat the new sensor’s offset as a change in the machine.' },
+      { type: 'h2', text: 'Plan for the device’s whole life' },
+      { type: 'p', text: 'Industrial devices stay in service for years. Secure provisioning, remote configuration and over-the-air updates turn a fixed instrument into one whose sampling, features and models can evolve as you learn. Without them, every improvement means a site visit.' },
+      { type: 'note', text: 'Sensor integration and telemetry are part of our industrial work today. Designing devices and electronics is a research direction at JABADY, which we intend to pursue with hardware partners.' },
+    ],
+  },
+  {
     slug: 'post-quantum-cryptography-inventory',
     title: 'Post-quantum readiness starts with a cryptography inventory',
     excerpt:
