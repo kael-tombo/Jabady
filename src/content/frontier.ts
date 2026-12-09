@@ -95,8 +95,8 @@ export const frontierAreas: FrontierArea[] = [
     buildsOn: ['applied-industrial-intelligence', 'enterprise-ai-engineering', 'enterprise-software-integration'],
     industries: ['industrial-infrastructure', 'enterprise-operations'],
     path: {
-      now: 'A research direction. We are building knowledge and looking for hardware and research partners.',
-      next: 'A reference integration between a robot fleet and enterprise systems, published in Labs.',
+      now: 'A research direction. We are building knowledge and looking for hardware and research partners. A reference design for connecting robot fleets to enterprise systems is published in Labs.',
+      next: 'A working version of that integration in simulation, built with a robotics partner.',
       later: 'Robotics integration and perception offered as a capability, once delivered with a partner.',
     },
   },

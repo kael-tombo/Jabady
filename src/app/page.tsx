@@ -239,7 +239,7 @@ export default function HomePage() {
           action={<TextLink href="/products-labs#demonstrations">All demonstrations</TextLink>}
         />
         <div className="grid gap-6 lg:grid-cols-3">
-          {demonstrations.map((d) => (
+          {demonstrations.filter((d) => !d.frontier).map((d) => (
             <article key={d.slug} data-reveal className="flex flex-col rounded-[4px] border border-line bg-white p-7">
               <div className="flex flex-wrap gap-2"><Tag tone="accent">{d.kind}</Tag><Tag>{d.domain}</Tag></div>
               <h3 className="mt-6 text-h3">{d.title}</h3>
