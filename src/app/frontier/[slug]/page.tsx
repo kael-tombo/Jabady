@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { frontierAreas, frontierStatus, getFrontierArea } from '@/content/frontier';
 import { getCapability } from '@/content/capabilities';
 import { industries } from '@/content/industries';
+import { getArticlesFor } from '@/content/insights';
+import RelatedReading from '@/components/site/RelatedReading';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import FrontierStatusTag from '@/components/site/FrontierStatusTag';
@@ -99,6 +101,7 @@ export default async function FrontierAreaPage({ params }: Props) {
             <p className="mt-5 leading-relaxed text-slate">
               Frontier areas build on capabilities we deliver today, so the engineering discipline carries over even where the technology is new to us.
             </p>
+            <RelatedReading articles={getArticlesFor('frontier', a.slug)} className="mt-12" />
           </div>
           <div className="lg:col-span-6 lg:col-start-7" data-reveal>
             <p className="eyebrow">Builds on</p>

@@ -7,6 +7,8 @@ import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
 import { Tag, TextLink } from '@/components/site/ui';
 import { formatDate } from '@/lib/utils';
+import { getFrontierArea } from '@/content/frontier';
+import FrontierLinks from '@/components/site/FrontierLinks';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -67,6 +69,13 @@ export default async function ArticlePage({ params }: Props) {
               return <p key={i}>{b.text}</p>;
             })}
           </div>
+          {a.frontier && (
+            <FrontierLinks
+              areas={a.frontier.flatMap((slug) => getFrontierArea(slug) ?? [])}
+              label="Frontier area"
+              className="mx-auto mt-16 max-w-[68ch]"
+            />
+          )}
           {others.length > 0 && (
             <div className="mx-auto mt-20 max-w-[68ch] border-t border-line pt-8">
               <p className="eyebrow">Continue reading</p>
