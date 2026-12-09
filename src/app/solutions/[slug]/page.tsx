@@ -90,9 +90,9 @@ export default async function SolutionPage({ params }: Props) {
 
       <Section tone="white" labelledBy="impl-title">
         <SectionHeader index="06" label="Implementation approach" id="impl-title" title="Staged, with a decision at every step." />
-        <ol className="grid gap-px bg-line md:grid-cols-4">
+        <ol data-reveal className="grid gap-px bg-line md:grid-cols-4">
           {s.implementation.map((p, i) => (
-            <li key={p.phase} className="bg-white py-6 md:px-6 md:first:pl-0" data-reveal>
+            <li key={p.phase} className="bg-white py-6 md:px-6 md:first:pl-0">
               <p className="font-mono text-xs text-accent-ink">{String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-5 text-h3">{p.phase}</h3>
               <p className="mt-2 leading-relaxed text-slate">{p.detail}</p>

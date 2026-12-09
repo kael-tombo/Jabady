@@ -190,9 +190,9 @@ export default function HomePage() {
           intro="We focus on environments where the stakes are operational: enterprises running complex processes, and industrial operations where downtime, quality and visibility determine performance."
           action={<TextLink href="/industries">Industries we serve</TextLink>}
         />
-        <div className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-3">
+        <div data-reveal className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-3">
           {industries.map((f) => (
-            <div key={f.id} data-reveal className={f.id === 'industrial-infrastructure' ? 'on-dark bg-ink p-8 text-white' : 'bg-paper p-8'}>
+            <div key={f.id} className={f.id === 'industrial-infrastructure' ? 'on-dark bg-ink p-8 text-white' : 'bg-paper p-8'}>
               <Icon name={f.icon} className={f.id === 'industrial-infrastructure' ? 'size-6 text-accent' : 'size-6 text-ink'} />
               <h3 className={`mt-8 text-h3 ${f.id === 'industrial-infrastructure' ? 'text-white' : ''}`}>{f.title}</h3>
               <p className={`mt-3 text-[0.9375rem] leading-relaxed ${f.id === 'industrial-infrastructure' ? 'text-white/65' : 'text-slate'}`}>{f.summary}</p>
@@ -289,9 +289,9 @@ export default function HomePage() {
           action={<TextLink href="/frontier">All frontier technologies</TextLink>}
           layout="inline"
         />
-        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {frontierAreas.map((a) => (
-            <li key={a.slug} className="bg-paper" data-reveal>
+            <li key={a.slug} className="bg-paper">
               <Link href={`/frontier/${a.slug}`} className="group flex h-full items-start gap-4 p-6">
                 <Icon name={a.icon} className="mt-0.5 size-6 shrink-0 text-accent-ink" />
                 <span className="flex flex-1 flex-col gap-2">

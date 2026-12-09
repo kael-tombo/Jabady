@@ -51,11 +51,11 @@ export default function ProductsLabsPage() {
       {hasProducts && (
       <Section tone="paper" bordered={false} labelledBy="products-title">
         <SectionHeader index="01" label="Products" id="products-title" title="Products by status." intro="Available means usable today. Everything else is labelled as development, research or roadmap." />
-        <div className="grid gap-px border border-line bg-line md:grid-cols-2">
+        <div data-reveal className="grid gap-px border border-line bg-line md:grid-cols-2">
           {groups.map((g) => {
             const items = products.filter((p) => p.status === g.status);
             return (
-              <div key={g.status} className="bg-paper p-7" data-reveal>
+              <div key={g.status} className="bg-paper p-7">
                 <div className="flex items-center justify-between">
                   <h3 className="text-h3">{g.title}</h3>
                   <Tag tone={g.status === 'available' ? 'accent' : 'neutral'}>{productStatusLabel[g.status]}</Tag>
@@ -90,9 +90,9 @@ export default function ProductsLabsPage() {
         <SectionHeader index={n(idx.research)} label="Research directions" id="research-title" title="What Labs is exploring." intro="These are areas of research and experimentation. They are not products, and we make no claims about results until there is evidence to share."
           action={<TextLink href="/frontier">Longer-term frontier technologies</TextLink>}
         />
-        <dl className="grid gap-px border border-line bg-line sm:grid-cols-2">
+        <dl data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {researchAreas.map((r) => (
-            <div key={r.title} className={hasProducts ? 'bg-white p-7' : 'bg-paper p-7'} data-reveal>
+            <div key={r.title} className={hasProducts ? 'bg-white p-7' : 'bg-paper p-7'}>
               <dt className="flex items-center justify-between gap-4 font-medium text-ink">{r.title}<Tag>Research</Tag></dt>
               <dd className="mt-2 leading-relaxed text-slate">{r.text}</dd>
             </div>

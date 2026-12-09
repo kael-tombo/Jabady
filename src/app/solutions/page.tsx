@@ -28,9 +28,9 @@ export default function SolutionsPage() {
 
       <Section tone="paper" bordered={false} labelledBy="solutions-list">
         <h2 id="solutions-list" className="sr-only">Solution families</h2>
-        <div className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2">
+        <div data-reveal className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2">
           {solutions.map((s, i) => (
-            <Link key={s.slug} href={`/solutions/${s.slug}`} data-reveal className="group flex flex-col bg-paper p-8 transition-colors hover:bg-white sm:p-10">
+            <Link key={s.slug} href={`/solutions/${s.slug}`} className="group flex flex-col bg-paper p-8 transition-colors hover:bg-white sm:p-10">
               <div className="flex items-center justify-between">
                 <Icon name={s.icon} className="size-6 text-ink" />
                 <span className="font-mono text-xs text-mist">{String(i + 1).padStart(2, '0')}</span>

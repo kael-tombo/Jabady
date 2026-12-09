@@ -135,6 +135,7 @@ export const articles: Article[] = [
     readingMinutes: 8,
     capabilities: ['enterprise-ai-engineering', 'data-intelligence-engineering'],
     solutions: ['enterprise-data-knowledge-intelligence', 'customer-experience-intelligence'],
+    frontier: ['next-generation-ai-data'],
     body: [
       { type: 'p', text: 'Retrieval-augmented generation (RAG) gives a language model the relevant passages from your own documents at the moment it answers. Done well, the model answers from current, authoritative sources, cites them, and says when the answer is not available. Done poorly, it produces fluent answers that nobody can verify.' },
       { type: 'h2', text: 'Retrieval, not the model, decides quality' },
