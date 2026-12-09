@@ -173,3 +173,9 @@ export const capabilities: CapabilityDomain[] = [
 export function getCapability(slug: string) {
   return capabilities.find((c) => c.slug === slug);
 }
+
+/** Search description: the summary plus the description's first sentence when that still fits in 160 characters. */
+export function capabilityMetaDescription(c: CapabilityDomain) {
+  const long = `${c.summary} ${c.description.split('. ')[0]}.`;
+  return long.length <= 160 ? long : c.summary;
+}

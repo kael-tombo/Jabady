@@ -8,7 +8,8 @@ import { RuleList, Section, SectionHeader, Tag, TextLink } from '@/components/si
 
 export const metadata: Metadata = {
   title: 'Company — About JABADY',
-  description: site.description,
+  description:
+    'About JABADY: a technology and intelligence company that designs, builds and operates intelligent systems, and how it intends to grow over the next decade.',
   alternates: { canonical: '/company' },
 };
 

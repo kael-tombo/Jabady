@@ -20,6 +20,8 @@ export const articles: Article[] = [
     title: 'Energy load forecasting: beat the simple baseline first',
     excerpt:
       'Forecasting demand for a site, a feeder or a fleet of assets is a classic machine learning problem with a classic trap: models that look accurate but do no better than "same time last week". Start there.',
+    description:
+      'Load forecasts often look accurate yet do no better than “same time last week”. How to set baselines, avoid data traps and forecast a range you can check.',
     category: 'Data & Machine Learning',
     date: '2026-12-10',
     readingMinutes: 6,
@@ -58,6 +60,8 @@ export const articles: Article[] = [
     title: 'Design the sensing before the model: data worth learning from',
     excerpt:
       'Most industrial AI projects inherit sensors chosen for alarms and dashboards. When devices are designed with the model in mind, from sampling rate to timestamps, the data becomes far more useful.',
+    description:
+      'Design sensors for the model, not only the alarm: sampling rates, placement, timestamps, calibration and on-device features that make industrial data learnable.',
     category: 'Engineering',
     date: '2026-12-10',
     readingMinutes: 6,
@@ -90,6 +94,8 @@ export const articles: Article[] = [
     title: 'Post-quantum readiness starts with a cryptography inventory',
     excerpt:
       'Quantum computers that can break today’s public-key encryption do not exist yet, but data recorded now can be decrypted later. The first practical step is knowing where your cryptography is.',
+    description:
+      'Data recorded today could be decrypted by future quantum computers. A practical method for inventorying your cryptography and planning post-quantum migration.',
     category: 'Research',
     date: '2026-12-10',
     readingMinutes: 7,
@@ -130,6 +136,8 @@ export const articles: Article[] = [
     title: 'Enterprise RAG: from convincing demo to dependable system',
     excerpt:
       'Retrieval-augmented generation is how language models become useful inside organizations. Here are the engineering decisions that separate a demo from a system people can rely on.',
+    description:
+      'The engineering decisions that turn a retrieval-augmented generation demo into a dependable enterprise system: retrieval, access control, evaluation, citations.',
     category: 'Enterprise AI',
     date: '2026-12-09',
     readingMinutes: 8,
@@ -163,6 +171,8 @@ export const articles: Article[] = [
     title: 'How to estimate automation ROI without fooling yourself',
     excerpt:
       'Most automation business cases overstate savings because they ignore supervision, exceptions and operating costs. A transparent model is less exciting and far more useful.',
+    description:
+      'Automation business cases overstate savings by ignoring supervision, exceptions and running costs. A transparent way to estimate ROI you can defend.',
     category: 'Technology Strategy',
     date: '2026-12-09',
     readingMinutes: 6,

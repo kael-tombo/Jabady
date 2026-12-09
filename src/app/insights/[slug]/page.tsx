@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return {};
   return {
     title: a.title,
-    description: a.excerpt,
+    description: a.description ?? a.excerpt,
     alternates: { canonical: `/insights/${a.slug}`, types: { 'application/rss+xml': '/insights/feed.xml' } },
-    openGraph: { type: 'article', title: a.title, description: a.excerpt, publishedTime: a.date, url: `/insights/${a.slug}` },
+    openGraph: { type: 'article', title: a.title, description: a.description ?? a.excerpt, publishedTime: a.date, url: `/insights/${a.slug}` },
   };
 }
 
@@ -40,7 +40,7 @@ export default async function ArticlePage({ params }: Props) {
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: a.title,
-          description: a.excerpt,
+          description: a.description ?? a.excerpt,
           datePublished: a.date,
           image: absoluteUrl(`/insights/${a.slug}/opengraph-image`),
           articleSection: a.category,
