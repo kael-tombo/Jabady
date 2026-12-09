@@ -4,6 +4,7 @@ import { articles, insightCategories } from '@/content/insights';
 import PageHero from '@/components/site/PageHero';
 import NewsletterForm from '@/components/site/NewsletterForm';
 import { Section, Tag, TextLink } from '@/components/site/ui';
+import { formatDate } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Insights — Engineering, Enterprise AI & Industrial Intelligence',
@@ -11,9 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/insights' },
 };
 
-function formatDate(iso: string) {
-  return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-}
 
 export default function InsightsPage() {
   const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));

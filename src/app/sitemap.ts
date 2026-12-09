@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/engagements', 0.7],
     ['/products-labs', 0.7],
     ['/insights', 0.7],
+    ['/newsletter', 0.4],
     ['/tools/roi-calculator', 0.6],
     ['/tools/maturity-assessment', 0.6],
     ['/contact', 0.8],

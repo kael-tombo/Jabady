@@ -2,7 +2,10 @@
 
 import { useState, type FormEvent } from 'react';
 
-export default function NewsletterForm({ source = 'footer' }: { source?: string }) {
+export default function NewsletterForm({
+  source = 'footer',
+  label = 'Engineering notes, occasionally. No spam.',
+}: { source?: string; label?: string }) {
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
@@ -32,7 +35,7 @@ export default function NewsletterForm({ source = 'footer' }: { source?: string 
 
   return (
     <form onSubmit={onSubmit} className="w-full max-w-md" noValidate={false}>
-      <label htmlFor={`nl-${source}`} className="mb-2 block text-sm text-white/70">Engineering notes, occasionally. No spam.</label>
+      <label htmlFor={`nl-${source}`} className="mb-2 block text-sm text-white/70">{label}</label>
       <div className="flex gap-2">
         <input
           id={`nl-${source}`}
