@@ -52,6 +52,7 @@ describe('demonstration links', () => {
     for (const d of demonstrations) {
       if (d.article) expect(articleSlugs, `${d.slug} → ${d.article}`).toContain(d.article);
       if (d.solution) expect(solutionSlugs, `${d.slug} → ${d.solution}`).toContain(d.solution);
+      if (d.frontier) expect(frontierAreas.map((f) => f.slug), `${d.slug} → ${d.frontier}`).toContain(d.frontier);
     }
   });
 });

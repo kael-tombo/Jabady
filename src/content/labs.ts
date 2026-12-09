@@ -25,6 +25,8 @@ export const researchAreas = [
   { title: 'Industrial signals at the edge', text: 'Lightweight anomaly detection for equipment telemetry under limited connectivity.' },
   { title: 'Language technology for under-resourced languages', text: 'Speech and text processing for languages that large commercial models serve poorly.' },
   { title: 'Decision intelligence patterns', text: 'Reusable patterns that connect predictions, decision thresholds and human accountability.' },
+  { title: 'Robot fleets and enterprise systems', text: 'How robots can take tasks from, and report status to, the systems that already plan operations.' },
+  { title: 'Post-quantum migration', text: 'Practical methods and tooling for finding and replacing cryptography that quantum computers could break.' },
 ];
 
 /**
@@ -71,5 +73,16 @@ export const demonstrations: Demonstration[] = [
     whatItShows: ['How a model is validated in shadow mode before it influences maintenance plans', 'How to proceed when failure history is sparse'],
     article: 'predictive-maintenance-data-readiness',
     solution: 'predictive-decision-intelligence',
+  },
+  {
+    slug: 'robot-fleet-enterprise-integration',
+    title: 'Robot fleet connected to enterprise systems',
+    kind: 'Illustrative scenario',
+    domain: 'Robotics · Frontier',
+    summary:
+      'Reference design for connecting a fleet of mobile robots to warehouse and maintenance systems, so robots take tasks from the systems that already plan the work and report their status back to the people who run the site. It is a design, not a build: robotics is a research direction for JABADY.',
+    architecture: ['Task bridge from warehouse or ERP systems to the fleet manager', 'Vendor-neutral fleet API over ROS 2', 'Simulation for layout and load testing', 'Robot health telemetry into the maintenance system', 'Operator console with override and audit log'],
+    whatItShows: ['How robots can take work from existing planning systems rather than a separate tool', 'Where people supervise, override and audit what robots do'],
+    frontier: 'robotics-autonomous-systems',
   },
 ];

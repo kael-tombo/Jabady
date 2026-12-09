@@ -6,6 +6,7 @@ import { getCapability } from '@/content/capabilities';
 import { industries } from '@/content/industries';
 import { getArticlesFor } from '@/content/insights';
 import RelatedReading from '@/components/site/RelatedReading';
+import { demonstrations } from '@/content/labs';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import FrontierStatusTag from '@/components/site/FrontierStatusTag';
@@ -36,6 +37,7 @@ export default async function FrontierAreaPage({ params }: Props) {
   const next = frontierAreas[(idx + 1) % frontierAreas.length];
   const status = frontierStatus[a.status];
   const offered = a.status !== 'exploring';
+  const labsWork = demonstrations.filter((d) => d.frontier === a.slug);
   const path = [
     { label: 'Now', text: a.path.now },
     { label: 'Next', text: a.path.next },
@@ -102,6 +104,14 @@ export default async function FrontierAreaPage({ params }: Props) {
               Frontier areas build on capabilities we deliver today, so the engineering discipline carries over even where the technology is new to us.
             </p>
             <RelatedReading articles={getArticlesFor('frontier', a.slug)} className="mt-12" />
+            {labsWork.length > 0 && (
+              <div className="mt-12">
+                <p className="eyebrow">In Labs</p>
+                <ul className="mt-4 space-y-2">
+                  {labsWork.map((d) => <li key={d.slug}><TextLink href={`/products-labs#${d.slug}`}>{d.title} ({d.kind.toLowerCase()})</TextLink></li>)}
+                </ul>
+              </div>
+            )}
           </div>
           <div className="lg:col-span-6 lg:col-start-7" data-reveal>
             <p className="eyebrow">Builds on</p>

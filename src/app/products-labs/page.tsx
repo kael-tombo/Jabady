@@ -8,6 +8,7 @@ import CtaBand from '@/components/site/CtaBand';
 import { RuleList, Section, SectionEyebrow, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 import { getArticle } from '@/content/insights';
 import { getSolution } from '@/content/solutions';
+import { getFrontierArea } from '@/content/frontier';
 
 export const metadata: Metadata = {
   title: 'Products & Labs — Research, Prototypes and Proprietary Software',
@@ -112,7 +113,7 @@ export default function ProductsLabsPage() {
                 <div className="flex flex-wrap gap-2"><Tag tone="accent">{d.kind}</Tag><Tag>{d.domain}</Tag></div>
                 <h3 className="mt-5 text-h3 sm:text-2xl">{d.title}</h3>
                 <p className="mt-3 leading-relaxed text-slate">{d.summary}</p>
-                <DemonstrationLinks article={d.article} solution={d.solution} />
+                <DemonstrationLinks article={d.article} solution={d.solution} frontier={d.frontier} />
               </div>
               <div className="lg:col-span-4">
                 <p className="eyebrow mb-3">Architecture</p>
@@ -168,14 +169,16 @@ export default function ProductsLabsPage() {
 }
 
 /** "Read the engineering notes" and "related solution" links under a demonstration. */
-function DemonstrationLinks({ article, solution }: { article?: string; solution?: string }) {
+function DemonstrationLinks({ article, solution, frontier }: { article?: string; solution?: string; frontier?: string }) {
   const a = article ? getArticle(article) : undefined;
   const s = solution ? getSolution(solution) : undefined;
-  if (!a && !s) return null;
+  const f = frontier ? getFrontierArea(frontier) : undefined;
+  if (!a && !s && !f) return null;
   return (
     <ul className="mt-6 space-y-2">
       {a && <li><TextLink href={`/insights/${a.slug}`}>Read the engineering notes</TextLink></li>}
       {s && <li><TextLink href={`/solutions/${s.slug}`}>Solution: {s.title}</TextLink></li>}
+      {f && <li><TextLink href={`/frontier/${f.slug}`}>Frontier: {f.title}</TextLink></li>}
     </ul>
   );
 }

@@ -116,6 +116,8 @@ export interface Demonstration {
   article?: string;
   /** Solution slug this scenario illustrates. */
   solution?: string;
+  /** Frontier area slug, for scenarios that explore a direction we do not yet offer. */
+  frontier?: string;
 }
 
 export interface ArticleBlock {
