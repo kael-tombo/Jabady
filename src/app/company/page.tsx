@@ -68,9 +68,9 @@ export default function CompanyPage() {
 
       <Section tone="white" labelledBy="principles-title">
         <SectionHeader index="03" label="Strategic principles" id="principles-title" title="How we intend to grow." />
-        <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <dl data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((p) => (
-            <div key={p.title} className="bg-white p-7" data-reveal>
+            <div key={p.title} className="bg-white p-7">
               <dt className="font-medium text-ink">{p.title}</dt>
               <dd className="mt-2 leading-relaxed text-slate">{p.text}</dd>
             </div>

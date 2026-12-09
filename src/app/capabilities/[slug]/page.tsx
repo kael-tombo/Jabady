@@ -60,9 +60,9 @@ export default async function CapabilityPage({ params }: Props) {
 
       <Section tone="paper" bordered={false} labelledBy="disciplines-title">
         <SectionHeader index="01" label="Disciplines" id="disciplines-title" title="What this domain covers." />
-        <dl className="grid gap-px border border-line bg-line md:grid-cols-2">
+        <dl data-reveal className="grid gap-px border border-line bg-line md:grid-cols-2">
           {c.disciplines.map((d) => (
-            <div key={d.name} className="bg-paper p-6 sm:p-7" data-reveal>
+            <div key={d.name} className="bg-paper p-6 sm:p-7">
               <dt className="font-medium text-ink">{d.name}</dt>
               <dd className="mt-2 leading-relaxed text-slate">{d.detail}</dd>
             </div>

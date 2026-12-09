@@ -27,9 +27,9 @@ export default function CapabilitiesPage() {
 
       <Section tone="paper" bordered={false} labelledBy="domains-title">
         <h2 id="domains-title" className="sr-only">Capability domains</h2>
-        <div className="space-y-px overflow-hidden border border-line bg-line">
+        <div data-reveal className="space-y-px overflow-hidden border border-line bg-line">
           {capabilities.map((c) => (
-            <Link key={c.slug} href={`/capabilities/${c.slug}`} data-reveal className="group grid gap-6 bg-paper p-7 transition-colors hover:bg-white sm:p-10 lg:grid-cols-12 lg:gap-10">
+            <Link key={c.slug} href={`/capabilities/${c.slug}`} className="group grid gap-6 bg-paper p-7 transition-colors hover:bg-white sm:p-10 lg:grid-cols-12 lg:gap-10">
               <div className="flex items-start gap-5 lg:col-span-5">
                 <span className="font-mono text-sm text-accent-ink">{c.code}</span>
                 <div>
@@ -55,9 +55,9 @@ export default function CapabilitiesPage() {
           title="One company, four pillars."
           intro="Our capabilities are delivered through four strategic pillars of a single company. They describe how we organize expertise, not separate legal entities."
         />
-        <dl className="grid gap-px border border-line bg-line sm:grid-cols-2">
+        <dl data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {brandPillars.map((p) => (
-            <div key={p.id} className="bg-white p-7" data-reveal>
+            <div key={p.id} className="bg-white p-7">
               <dt className="font-medium text-ink">{p.name}</dt>
               <dd className="mt-2 leading-relaxed text-slate">{p.scope}</dd>
             </div>

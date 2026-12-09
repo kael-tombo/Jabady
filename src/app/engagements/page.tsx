@@ -35,9 +35,9 @@ export default function EngagementsPage() {
           ].map((row) => (
             <div key={row.label}>
               <p className="eyebrow mb-4">{row.label}</p>
-              <dl className={`grid gap-px border border-line bg-line sm:grid-cols-2 ${row.cols}`}>
+              <dl data-reveal className={`grid gap-px border border-line bg-line sm:grid-cols-2 ${row.cols}`}>
                 {row.items.map((m) => (
-                  <div key={m.model} className="bg-paper p-6 sm:last:odd:col-span-2 lg:last:odd:col-span-1" data-reveal>
+                  <div key={m.model} className="bg-paper p-6 sm:last:odd:col-span-2 lg:last:odd:col-span-1">
                     <dt className="font-medium text-ink">{m.model}</dt>
                     <dd className="mt-2 text-[0.9375rem] leading-relaxed text-slate">{m.text}</dd>
                   </div>

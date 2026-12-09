@@ -74,9 +74,9 @@ export default async function FrontierAreaPage({ params }: Props) {
 
       <Section tone="white" labelledBy="focus-title">
         <SectionHeader index="02" label="Focus" id="focus-title" title="Where the work concentrates." />
-        <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
+        <ul data-reveal className="grid gap-px border border-line bg-line md:grid-cols-2">
           {a.focus.map((f) => (
-            <li key={f.name} className="bg-white p-7" data-reveal>
+            <li key={f.name} className="bg-white p-7">
               <h3 className="font-medium text-ink">{f.name}</h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate">{f.detail}</p>
             </li>
