@@ -98,7 +98,10 @@ export default function HomePage() {
                   >
                     <span className="font-medium text-ink md:col-span-5">{c.problem}</span>
                     <span className="flex items-start justify-between gap-4 text-slate md:col-span-7">
-                      <span>{c.response} <span className="whitespace-nowrap font-mono text-xs text-mist">· {cap.code} {cap.title}</span></span>
+                      <span>
+                        {c.response}
+                        <span className="mt-1.5 block font-mono text-xs text-mist">{cap.code} · {cap.title}</span>
+                      </span>
                       <ArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0 text-mist transition-colors group-hover:text-accent-ink" />
                     </span>
                   </Link>

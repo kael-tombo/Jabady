@@ -47,7 +47,7 @@ export default function Header() {
   const hoverClose = () => { closeTimer.current = setTimeout(() => setOpen(null), 140); };
 
   return (
-    <header className="on-dark sticky top-0 z-50 border-b border-line-dark bg-ink/95 text-white backdrop-blur supports-[backdrop-filter]:bg-ink/85">
+    <header className="on-dark sticky top-0 z-50 border-b border-line-dark bg-ink text-white">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div ref={navRef} className="container-x flex h-[4.25rem] items-center justify-between gap-6">
         <Link href="/" aria-label="JABADY home" className="shrink-0">

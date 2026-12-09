@@ -35,7 +35,7 @@ export default function HeroDiagram() {
       {layers.map((layer) => (
         <g key={layer.label}>
           <line x1="20" x2="580" y1={layer.y} y2={layer.y} stroke="white" strokeOpacity="0.06" />
-          <text x="20" y={layer.y - 12} fill="white" fillOpacity="0.38" fontSize="9" letterSpacing="1.6" style={{ fontFamily: 'var(--font-mono)' }}>
+          <text x="20" y={layer.y - 12} fill="white" fillOpacity="0.55" fontSize="14" letterSpacing="1.4" style={{ fontFamily: 'var(--font-mono)' }}>
             {layer.label}
           </text>
         </g>
