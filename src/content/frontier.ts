@@ -118,7 +118,7 @@ export const frontierAreas: FrontierArea[] = [
     buildsOn: ['applied-industrial-intelligence', 'ai-infrastructure-operations'],
     industries: ['industrial-infrastructure', 'specialized-ecosystems'],
     path: {
-      now: 'Sensor integration and telemetry pipelines are part of today’s Industrial IoT work. Device and electronics design are a research direction, not yet offered.',
+      now: 'Sensor integration and telemetry pipelines are part of today’s Industrial IoT work. Device and electronics design are a research direction, not yet offered. Our notes on designing sensing for useful data are published in Insights.',
       next: 'Prototype sensing devices in Labs, built with hardware partners.',
       later: 'End-to-end connected product engineering, from circuit board to cloud.',
     },
