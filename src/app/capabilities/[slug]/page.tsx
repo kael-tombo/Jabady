@@ -51,7 +51,7 @@ export default async function CapabilityPage({ params }: Props) {
         title={c.title}
         intro={c.description}
       >
-        <ButtonLink href="/contact" variant="onDark">Discuss a {c.title.toLowerCase()} project</ButtonLink>
+        <ButtonLink href="/contact" variant="onDark">Talk to us about {c.title}</ButtonLink>
       </PageHero>
 
       <Section tone="paper" bordered={false} labelledBy="disciplines-title">

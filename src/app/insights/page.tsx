@@ -50,15 +50,13 @@ export default function InsightsPage() {
             <ul className="border-t border-line-strong">
               {sorted.map((a) => (
                 <li key={a.slug} data-reveal>
-                  <Link href={`/insights/${a.slug}`} className="group grid gap-3 border-b border-line py-8 sm:grid-cols-12 sm:gap-8">
-                    <div className="sm:col-span-3">
+                  <Link href={`/insights/${a.slug}`} className="group block border-b border-line py-8">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Tag tone="accent">{a.category}</Tag>
-                      <p className="mt-3 font-mono text-xs text-mist"><time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min</p>
+                      <p className="font-mono text-xs text-mist"><time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min</p>
                     </div>
-                    <div className="sm:col-span-9">
-                      <h3 className="text-2xl font-semibold tracking-tight text-ink group-hover:text-accent-ink">{a.title}</h3>
-                      <p className="mt-3 leading-relaxed text-slate">{a.excerpt}</p>
-                    </div>
+                    <h3 className="mt-4 max-w-3xl text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-ink">{a.title}</h3>
+                    <p className="mt-3 max-w-2xl leading-relaxed text-slate">{a.excerpt}</p>
                   </Link>
                 </li>
               ))}

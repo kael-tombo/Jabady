@@ -13,16 +13,16 @@ const groups: { title: string; fields: FieldDef[] }[] = [
       { key: 'people', label: 'People involved', hint: 'Employees who perform this process' },
       { key: 'hoursPerOccurrence', label: 'Hours per occurrence', hint: 'Time one person spends each time', step: 0.25 },
       { key: 'occurrencesPerMonth', label: 'Occurrences per month', hint: 'How often each person does it' },
-      { key: 'hourlyCost', label: 'Average labour cost per hour', hint: 'Fully loaded, in your currency', step: 0.5 },
+      { key: 'hourlyCost', label: 'Labour cost per hour', hint: 'Fully loaded, in your currency', step: 0.5 },
     ],
   },
   {
     title: 'Automation assumptions',
     fields: [
-      { key: 'coverageLow', label: 'Automation coverage, conservative', hint: 'Share of the work automated', suffix: '%', max: 100 },
-      { key: 'coverageHigh', label: 'Automation coverage, expected', hint: 'Share of the work automated', suffix: '%', max: 100 },
+      { key: 'coverageLow', label: 'Coverage, conservative', hint: 'Share of the work automated', suffix: '%', max: 100 },
+      { key: 'coverageHigh', label: 'Coverage, expected', hint: 'Share of the work automated', suffix: '%', max: 100 },
       { key: 'implementationCost', label: 'Implementation cost (one-off)', hint: 'Design, build, integration, testing' },
-      { key: 'monthlyOperatingCost', label: 'Recurring operating cost per month', hint: 'Hosting, licences, model usage, maintenance' },
+      { key: 'monthlyOperatingCost', label: 'Operating cost per month', hint: 'Hosting, licences, model usage, maintenance' },
       { key: 'monthlySupervisionHours', label: 'Supervision hours per month', hint: 'Exception handling and monitoring', step: 0.5 },
     ],
   },
@@ -78,9 +78,11 @@ export default function RoiCalculator() {
         </button>
       </form>
 
-      <div className="lg:col-span-6" aria-live="polite">
+      {/* Sticky so the estimate stays in view while inputs are adjusted — only on
+          screens tall enough to show the whole result (about 720px) below the header. */}
+      <div className="self-start lg:col-span-6 lg:[@media(min-height:56rem)]:sticky lg:[@media(min-height:56rem)]:top-28" aria-live="polite">
         {!result ? (
-          <div className="flex h-full min-h-72 flex-col justify-center rounded-[4px] border border-dashed border-line-strong p-8 text-slate">
+          <div className="flex min-h-72 flex-col justify-center rounded-[4px] border border-dashed border-line-strong p-8 text-slate">
             <p className="eyebrow">Your estimate</p>
             <p className="mt-4 max-w-sm leading-relaxed">Enter your own figures to see an estimate. Nothing is pre-filled, because a result based on our assumptions would not describe your process.</p>
           </div>
