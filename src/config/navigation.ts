@@ -71,3 +71,15 @@ export const footerNav = [
     ],
   },
 ];
+
+/**
+ * Links for a group in the mobile menu. The section's own page comes first: as the
+ * existing link to it when there is one (e.g. "All capabilities"), otherwise as a
+ * generated "<Section> overview" link, so no page is listed twice.
+ */
+export function mobileGroupLinks(item: NavItem): NavChild[] {
+  const links = [...(item.children ?? []), ...(item.footer ? [item.footer] : [])];
+  const own = links.find((l) => l.href === item.href);
+  const rest = links.filter((l) => l !== own);
+  return [own ?? { label: `${item.label} overview`, href: item.href }, ...rest];
+}

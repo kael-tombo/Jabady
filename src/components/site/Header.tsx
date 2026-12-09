@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
-import { mainNav } from '@/config/navigation';
+import { mainNav, mobileGroupLinks } from '@/config/navigation';
 import { Logo } from './Logo';
 import { cn } from '@/lib/utils';
 
@@ -150,7 +150,7 @@ export default function Header() {
                         <ChevronDown aria-hidden className="size-5 text-white/60 transition-transform group-open:rotate-180" />
                       </summary>
                       <ul className="pb-4">
-                        {[{ label: `${item.label} overview`, href: item.href }, ...item.children, ...(item.footer ? [item.footer] : [])].map((child) => (
+                        {mobileGroupLinks(item).map((child) => (
                           <li key={child.href + child.label}>
                             <Link href={child.href} className="block py-2.5 pl-3 text-[0.9375rem] text-white/70 hover:text-white">
                               {child.label}
