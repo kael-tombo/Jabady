@@ -22,6 +22,7 @@ const profiles = [
   'Data engineers who build pipelines that others can trust',
   'Software engineers who enjoy integration and production reliability',
   'Engineers with industrial, IoT or edge-computing experience',
+  'Robotics, embedded-systems or quantum engineers who want to help build our frontier areas',
 ];
 
 export default function CareersPage() {

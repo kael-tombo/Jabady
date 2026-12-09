@@ -4,7 +4,7 @@ import { rateLimit, getClientIP } from '@/lib/rate-limit';
 import { notifyNewLead } from '@/lib/email';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { createRequestLogger } from '@/lib/logger';
-import { validateContact } from '@/lib/contact-schema';
+import { partnershipProjectTypes, validateContact } from '@/lib/contact-schema';
 
 /**
  * Project inquiry endpoint.
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
   try {
     await db.lead.create({
       data: {
-        type: d.projectType === 'Partnership inquiry' ? 'partnership' : 'project',
+        type: (partnershipProjectTypes as readonly string[]).includes(d.projectType) ? 'partnership' : 'project',
         name: d.name,
         email: d.email,
         company: d.company,
