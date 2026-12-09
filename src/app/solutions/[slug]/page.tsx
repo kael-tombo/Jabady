@@ -9,6 +9,8 @@ import RelatedReading from '@/components/site/RelatedReading';
 import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
+import JsonLd from '@/components/site/JsonLd';
+import { absoluteUrl, site } from '@/config/site';
 import { ButtonLink, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
 
 export const dynamicParams = false;
@@ -31,6 +33,17 @@ export default async function SolutionPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: s.title,
+          description: s.summary,
+          serviceType: s.title,
+          provider: { '@id': absoluteUrl('/#organization'), name: site.name },
+          url: absoluteUrl(`/solutions/${s.slug}`),
+        }}
+      />
       <PageHero
         crumbs={[{ label: 'Solutions', href: '/solutions' }, { label: s.title, href: `/solutions/${s.slug}` }]}
         eyebrow="Solution"
