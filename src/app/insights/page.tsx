@@ -9,9 +9,8 @@ import { formatDate } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Insights — Engineering, Enterprise AI & Industrial Intelligence',
   description: 'Technical notes and strategy articles on enterprise AI, data and machine learning, industrial intelligence and technology strategy.',
-  alternates: { canonical: '/insights' },
+  alternates: { canonical: '/insights', types: { 'application/rss+xml': '/insights/feed.xml' } },
 };
-
 
 export default function InsightsPage() {
   const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
@@ -40,6 +39,13 @@ export default function InsightsPage() {
               <ul className="mt-4 space-y-3">
                 <li><TextLink href="/tools/roi-calculator">ROI calculator</TextLink></li>
                 <li><TextLink href="/tools/maturity-assessment">Maturity assessment</TextLink></li>
+              </ul>
+            </div>
+            <div className="mt-10 border-t border-line pt-8">
+              <p className="eyebrow">Follow</p>
+              <ul className="mt-4 space-y-3">
+                <li><TextLink href="/newsletter">Email newsletter</TextLink></li>
+                <li><a href="/insights/feed.xml" className="text-sm font-medium text-accent-ink underline-offset-4 hover:underline">RSS feed</a></li>
               </ul>
             </div>
           </aside>

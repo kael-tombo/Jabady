@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/site/Breadcrumbs';
 import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
 import { Tag, TextLink } from '@/components/site/ui';
+import { formatDate } from '@/lib/utils';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: a.title,
     description: a.excerpt,
-    alternates: { canonical: `/insights/${a.slug}` },
+    alternates: { canonical: `/insights/${a.slug}`, types: { 'application/rss+xml': '/insights/feed.xml' } },
     openGraph: { type: 'article', title: a.title, description: a.excerpt, publishedTime: a.date, url: `/insights/${a.slug}` },
   };
 }
@@ -39,6 +40,7 @@ export default async function ArticlePage({ params }: Props) {
           headline: a.title,
           description: a.excerpt,
           datePublished: a.date,
+          image: absoluteUrl(`/insights/${a.slug}/opengraph-image`),
           articleSection: a.category,
           author: { '@type': 'Organization', name: `${site.name} Engineering`, url: site.url },
           publisher: { '@id': absoluteUrl('/#organization') },
@@ -48,8 +50,8 @@ export default async function ArticlePage({ params }: Props) {
       <header className="on-dark bg-ink text-white">
         <div className="container-x pb-14 pt-10 sm:pb-20">
           <Breadcrumbs items={[{ label: 'Insights', href: '/insights' }, { label: a.title, href: `/insights/${a.slug}` }]} />
-          <div className="mx-auto mt-12 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3"><Tag tone="dark">{a.category}</Tag><span className="font-mono text-xs text-white/55"><time dateTime={a.date}>{a.date}</time> · {a.readingMinutes} min read · {site.name} Engineering</span></div>
+          <div className="mx-auto mt-12 max-w-[68ch]">
+            <div className="flex flex-wrap items-center gap-3"><Tag tone="dark">{a.category}</Tag><span className="font-mono text-xs text-white/55"><time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min read · {site.name} Engineering</span></div>
             <h1 className="mt-6 text-h1 text-white">{a.title}</h1>
             <p className="mt-6 text-lead text-white/70">{a.excerpt}</p>
           </div>
