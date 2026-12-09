@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHero from '@/components/site/PageHero';
-import { ButtonLink } from '@/components/site/ui';
+import { ButtonLink, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
+import NewsletterForm from '@/components/site/NewsletterForm';
+import { articles } from '@/content/insights';
+import { formatDate } from '@/lib/utils';
 
-export const metadata: Metadata = {
-  title: 'Newsletter',
-  robots: { index: false, follow: false },
-  alternates: { canonical: '/newsletter' },
-};
+type Props = { searchParams: Promise<{ status?: string }> };
 
 const messages: Record<string, { title: string; text: string }> = {
   unsubscribed: { title: 'You have been unsubscribed.', text: 'You will not receive further newsletter emails from us.' },
@@ -15,12 +15,62 @@ const messages: Record<string, { title: string; text: string }> = {
   error: { title: 'Something went wrong.', text: 'We could not process your request. Please try again later or contact us.' },
 };
 
-export default async function NewsletterPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { status } = await searchParams;
-  const m = (status && messages[status]) || { title: 'JABADY Insights', text: 'Subscribe from any page footer to receive engineering notes by email.' };
+  return {
+    title: 'Newsletter',
+    description: 'JABADY Insights by email: notes on the engineering decisions behind intelligent systems.',
+    alternates: { canonical: '/newsletter' },
+    // Unsubscribe outcomes are personal, one-off pages; only the signup page belongs in search.
+    ...(status ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+export default async function NewsletterPage({ searchParams }: Props) {
+  const { status } = await searchParams;
+  const m = status ? messages[status] : undefined;
+  if (m) {
+    return (
+      <PageHero crumbs={[{ label: 'Newsletter', href: '/newsletter' }]} eyebrow="Newsletter" title={m.title} intro={m.text}>
+        <ButtonLink href="/insights" variant="onDark">Read Insights</ButtonLink>
+      </PageHero>
+    );
+  }
+
+  const recent = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
-    <PageHero crumbs={[{ label: 'Newsletter', href: '/newsletter' }]} eyebrow="Newsletter" title={m.title} intro={m.text}>
-      <ButtonLink href="/insights" variant="onDark">Read Insights</ButtonLink>
-    </PageHero>
+    <>
+      <PageHero
+        crumbs={[{ label: 'Newsletter', href: '/newsletter' }]}
+        eyebrow="Newsletter"
+        title="JABADY Insights"
+        intro="Notes on the engineering decisions behind intelligent systems, sent when there is something worth reading. One click to unsubscribe."
+      >
+        <NewsletterForm source="newsletter-page" label="Work email" />
+      </PageHero>
+      <Section tone="paper" labelledBy="recent-title">
+        <SectionHeader
+          id="recent-title"
+          label="Recent notes"
+          title="What the newsletter covers."
+          layout="inline"
+          intro="Each issue links to a new article like these: architecture, evaluation, data and operations."
+          action={<TextLink href="/insights">All insights</TextLink>}
+        />
+        <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+          {recent.map((a) => (
+            <li key={a.slug} className="bg-paper">
+              <Link href={`/insights/${a.slug}`} className="group flex h-full flex-col items-start p-7">
+                <Tag tone="accent">{a.category}</Tag>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-ink">{a.title}</h3>
+                <p className="mt-auto pt-6 font-mono text-xs text-mist">
+                  <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
   );
 }

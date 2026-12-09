@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import PageHero from './PageHero';
 
@@ -15,10 +16,11 @@ export default function LegalPage({
           <div className="prose-body mx-auto max-w-[68ch]">
             <p className="font-mono text-xs uppercase tracking-[0.1em] !text-mist">Last updated: {updated}</p>
             {sections.map((s, i) => (
-              <div key={s.heading}>
+              // A fragment, not a wrapper: .prose-body spaces its direct children only.
+              <Fragment key={s.heading}>
                 <h2>{i + 1}. {s.heading}</h2>
                 {s.body.map((p) => <p key={p}>{p}</p>)}
-              </div>
+              </Fragment>
             ))}
             <p>
               Questions about this policy can be sent through our <Link href="/contact" className="text-accent-ink underline">contact form</Link>.

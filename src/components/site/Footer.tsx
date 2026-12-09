@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { footerNav } from '@/config/navigation';
 import { site, socialLinks } from '@/config/site';
 import { Logo } from './Logo';
-import NewsletterForm from './NewsletterForm';
+import FooterNewsletter from './FooterNewsletter';
 
 const socialLabel: Record<string, string> = { linkedin: 'LinkedIn', github: 'GitHub', x: 'X' };
 
@@ -15,7 +15,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{site.valueProposition}</p>
-            <div className="mt-8"><NewsletterForm source="footer" /></div>
+            <FooterNewsletter />
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">
             {footerNav.map((group) => (
