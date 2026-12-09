@@ -4,6 +4,7 @@ import { methodology } from '@/content/company';
 import PageHero from '@/components/site/PageHero';
 import ContactForm from '@/components/site/ContactForm';
 import { RuleList } from '@/components/site/ui';
+import { parseProjectType } from '@/lib/contact-schema';
 
 export const metadata: Metadata = {
   title: 'Contact — Discuss Your Project',
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
 };
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+  // Links from engagement, solution and careers pages pass ?type= to pre-select the project type.
+  const defaultProjectType = parseProjectType((await searchParams).type);
+
   return (
     <>
       <PageHero
@@ -22,7 +26,7 @@ export default function ContactPage() {
       />
       <section className="bg-paper py-16 sm:py-24" aria-label="Project inquiry">
         <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7 relative"><ContactForm /></div>
+          <div className="lg:col-span-7 relative"><ContactForm key={defaultProjectType ?? "none"} defaultProjectType={defaultProjectType} /></div>
           <aside className="lg:col-span-4 lg:col-start-9">
             <h2 className="eyebrow">What happens next</h2>
             <div className="mt-5">
