@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { frontierAreas, frontierStatus, getFrontierArea, getFrontierFor } from './frontier';
 import { capabilities } from './capabilities';
 import { industries } from './industries';
+import { faqs } from './company';
 
 describe('frontier areas', () => {
   it('have unique slugs and a known status', () => {
@@ -50,5 +51,11 @@ describe('frontier areas', () => {
     expect(forIndustrial).not.toContain('quantum-technologies');
     expect(getFrontierFor('industry', 'industrial-infrastructure').length).toBeGreaterThan(0);
     expect(getFrontierFor('industry', 'nope')).toEqual([]);
+  });
+
+  it('the company FAQ names every area under its current status', () => {
+    const faq = faqs.find((f) => f.link?.href === '/frontier');
+    expect(faq).toBeDefined();
+    for (const a of frontierAreas) expect(faq!.answer).toContain(a.title);
   });
 });
