@@ -27,7 +27,7 @@ export const site = {
   pillarsLine: 'Enterprise AI. Data Intelligence. Industrial Intelligence. Technology Engineering.',
   /** Entity definition used for SEO / answer engines. Keep consistent everywhere. */
   description:
-    'JABADY is a technology and intelligence company that designs, builds and operates intelligent systems: enterprise AI, data and decision intelligence, industrial intelligence, intelligent automation and enterprise software engineering.',
+    'JABADY is a technology and intelligence company that designs, builds and operates intelligent systems: enterprise AI, data and decision intelligence, industrial intelligence, intelligent automation and enterprise software engineering. It is extending into edge and physical AI, energy technology, robotics, embedded electronics and quantum technologies.',
   url: (clean(env.NEXT_PUBLIC_SITE_URL) ?? 'https://jabady.vercel.app').replace(/\/$/, ''),
   locale: 'en',
   /** Languages the content architecture is prepared for. Only `en` is published. */

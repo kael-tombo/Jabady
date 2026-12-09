@@ -86,7 +86,9 @@ export default function ProductsLabsPage() {
       )}
 
       <Section tone={hasProducts ? 'white' : 'paper'} bordered={hasProducts} labelledBy="research-title">
-        <SectionHeader index={n(idx.research)} label="Research directions" id="research-title" title="What Labs is exploring." intro="These are areas of research and experimentation. They are not products, and we make no claims about results until there is evidence to share." />
+        <SectionHeader index={n(idx.research)} label="Research directions" id="research-title" title="What Labs is exploring." intro="These are areas of research and experimentation. They are not products, and we make no claims about results until there is evidence to share."
+          action={<TextLink href="/frontier">Longer-term frontier technologies</TextLink>}
+        />
         <dl className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {researchAreas.map((r) => (
             <div key={r.title} className={hasProducts ? 'bg-white p-7' : 'bg-paper p-7'} data-reveal>

@@ -1,5 +1,6 @@
 import { capabilities } from '@/content/capabilities';
 import { solutions } from '@/content/solutions';
+import { frontierAreas } from '@/content/frontier';
 
 export interface NavChild { label: string; href: string; desc?: string }
 export interface NavItem { label: string; href: string; children?: NavChild[]; footer?: NavChild }
@@ -30,6 +31,12 @@ export const mainNav: NavItem[] = [
   },
   { label: 'Products & Labs', href: '/products-labs' },
   {
+    label: 'Frontier',
+    href: '/frontier',
+    children: frontierAreas.map((a) => ({ label: a.title, href: `/frontier/${a.slug}`, desc: a.summary })),
+    footer: { label: 'All frontier technologies', href: '/frontier' },
+  },
+  {
     label: 'Insights',
     href: '/insights',
     children: [
@@ -47,6 +54,7 @@ export const footerNav = [
       { label: 'About', href: '/company' },
       { label: 'Careers', href: '/company/careers' },
       { label: 'Products & Labs', href: '/products-labs' },
+      { label: 'Frontier technologies', href: '/frontier' },
       { label: 'Contact', href: '/contact' },
     ],
   },

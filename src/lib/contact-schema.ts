@@ -9,11 +9,18 @@ export const projectTypes = [
   'Data & industrial intelligence',
   'Managed AI & technology operations',
   'Software or platform development',
+  'Frontier technology or research partnership',
   'Partnership inquiry',
   'Other',
 ] as const;
 
 export type ProjectType = (typeof projectTypes)[number];
+
+/** Pre-selected from Frontier pages: robotics, electronics, quantum and other horizon areas. */
+export const FRONTIER_PROJECT_TYPE: ProjectType = 'Frontier technology or research partnership';
+
+/** Project types recorded as partnership leads rather than client projects. */
+export const partnershipProjectTypes: readonly ProjectType[] = ['Partnership inquiry', FRONTIER_PROJECT_TYPE];
 
 /** Engagement family slug → the project type it pre-selects on the contact form. */
 export const projectTypeForEngagement: Record<string, ProjectType> = {

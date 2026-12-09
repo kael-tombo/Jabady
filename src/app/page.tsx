@@ -7,6 +7,8 @@ import { capabilities } from '@/content/capabilities';
 import { solutions } from '@/content/solutions';
 import { industries } from '@/content/industries';
 import { demonstrations } from '@/content/labs';
+import { frontierAreas } from '@/content/frontier';
+import FrontierStatusTag from '@/components/site/FrontierStatusTag';
 import HeroDiagram from '@/components/site/HeroDiagram';
 import CtaBand from '@/components/site/CtaBand';
 import { Icon } from '@/components/site/icons';
@@ -14,7 +16,7 @@ import { ButtonLink, Section, SectionEyebrow, SectionHeader, Tag, TextLink } fro
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — Engineering the Intelligent Future` },
-  description: `${site.valueProposition} Enterprise AI, data intelligence, industrial intelligence and technology engineering.`,
+  description: `${site.valueProposition} Enterprise AI, data intelligence, industrial intelligence and technology engineering, extending into robotics, embedded electronics, energy and quantum technologies.`,
   alternates: { canonical: '/' },
 };
 
@@ -278,7 +280,32 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 10 — Final CTA */}
+      {/* 10 — Frontier: the five-to-ten-year direction */}
+      <Section tone="paper" labelledBy="frontier-title">
+        <SectionHeader
+          index="09" label="Frontier" id="frontier-title"
+          title="Where we are heading in the next decade."
+          intro="Edge AI, energy systems, robotics, embedded electronics and quantum technologies. Each frontier area is labelled with how far along it is, and none of them is presented as past client work."
+          action={<TextLink href="/frontier">All frontier technologies</TextLink>}
+          layout="inline"
+        />
+        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {frontierAreas.map((a) => (
+            <li key={a.slug} className="bg-paper" data-reveal>
+              <Link href={`/frontier/${a.slug}`} className="group flex h-full items-start gap-4 p-6">
+                <Icon name={a.icon} className="mt-0.5 size-6 shrink-0 text-accent-ink" />
+                <span className="flex flex-1 flex-col gap-2">
+                  <span className="font-medium text-ink group-hover:text-accent-ink">{a.title}</span>
+                  <span className="text-sm leading-relaxed text-slate">{a.summary}</span>
+                  <span className="mt-1"><FrontierStatusTag status={a.status} /></span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* 11 — Final CTA */}
       <CtaBand />
     </>
   );

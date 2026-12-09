@@ -12,7 +12,8 @@ export type Locale = 'en' | 'fr';
 export type IconName =
   | 'brain' | 'database' | 'code' | 'workflow' | 'server' | 'factory'
   | 'layers' | 'shield' | 'chart' | 'network' | 'users' | 'message'
-  | 'compass' | 'gauge' | 'cpu' | 'file' | 'flask' | 'building' | 'globe';
+  | 'compass' | 'gauge' | 'cpu' | 'file' | 'flask' | 'building' | 'globe'
+  | 'bot' | 'atom' | 'zap' | 'radar' | 'sparkles';
 
 export interface CapabilityDomain {
   slug: string;
@@ -148,4 +149,31 @@ export type InsightCategory =
 export interface FAQ {
   question: string;
   answer: string;
+}
+
+/**
+ * How far a frontier area is from being something a client can buy.
+ * - delivering: offered today, by people who have done it.
+ * - extending: a direct extension of capabilities delivered today; parts are available now.
+ * - exploring: a research direction; not offered as a service.
+ * Change a status only when it becomes true (see content/frontier.ts).
+ */
+export type FrontierStatus = 'delivering' | 'extending' | 'exploring';
+
+export interface FrontierArea {
+  slug: string;
+  icon: IconName;
+  title: string;
+  summary: string;
+  status: FrontierStatus;
+  /** Why this matters over the next five to ten years. No market statistics. */
+  whyItMatters: string;
+  /** Where the work concentrates. */
+  focus: { name: string; detail: string }[];
+  /** Capability slugs this area grows out of. */
+  buildsOn: string[];
+  /** Industry family ids where it applies. */
+  industries: string[];
+  /** Stated intentions, not promises: what is true now, the next step, the longer-term goal. */
+  path: { now: string; next: string; later: string };
 }

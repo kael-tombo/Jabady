@@ -19,7 +19,7 @@ export const brandPillars: BrandPillar[] = [
   {
     id: 'labs',
     name: 'JABADY Labs',
-    scope: 'Research, experimentation, prototypes, proprietary intellectual property and future products.',
+    scope: 'Research, experimentation, prototypes, proprietary intellectual property and future products, including the frontier areas: robotics, embedded electronics, edge AI, energy and quantum technologies.',
   },
 ];
 
