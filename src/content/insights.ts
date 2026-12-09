@@ -16,6 +16,46 @@ export const insightCategories: InsightCategory[] = [
  */
 export const articles: Article[] = [
   {
+    slug: 'post-quantum-cryptography-inventory',
+    title: 'Post-quantum readiness starts with a cryptography inventory',
+    excerpt:
+      'Quantum computers that can break today’s public-key encryption do not exist yet, but data recorded now can be decrypted later. The first practical step is knowing where your cryptography is.',
+    category: 'Research',
+    date: '2026-12-10',
+    readingMinutes: 7,
+    capabilities: ['ai-infrastructure-operations'],
+    frontier: ['quantum-technologies'],
+    body: [
+      { type: 'p', text: 'Most of the public-key cryptography that protects networks, software updates and stored data relies on RSA or elliptic curves. A sufficiently large quantum computer could break both. Nobody can say with confidence when such a machine will exist, but that uncertainty is not a reason to wait, because the migration itself takes years.' },
+      { type: 'h2', text: 'Why it is an engineering task today' },
+      { type: 'p', text: 'Encrypted traffic and backups can be recorded now and decrypted once the capability arrives, which is often called "harvest now, decrypt later". If information must stay confidential for ten years and a migration takes five, the work has to start well before anyone announces a working quantum computer.' },
+      { type: 'p', text: 'The replacement algorithms are no longer hypothetical. NIST published its first post-quantum standards in August 2024: ML-KEM for key establishment (FIPS 203), and ML-DSA and SLH-DSA for digital signatures (FIPS 204 and FIPS 205). Major browsers and TLS libraries already support hybrid key exchange that combines a classical algorithm with ML-KEM.' },
+      { type: 'note', text: 'A useful test: add how long your data must stay secret to how long your migration will take. If the total reaches into the period when quantum attacks become plausible, you are already exposed.' },
+      { type: 'h2', text: 'What a cryptography inventory records' },
+      { type: 'p', text: 'You cannot migrate what you cannot find. Cryptography is buried in libraries, protocols, hardware and vendor products, usually without a single owner. An inventory makes it visible. For each use, record:' },
+      { type: 'list', items: [
+        'Where it is: system, component, library or device, and who owns it.',
+        'What it does: key exchange, signatures, certificates, data at rest, code signing or authentication tokens.',
+        'Which algorithms and key sizes are used, and whether they are configurable or hard-coded.',
+        'How long the protected data must stay confidential, or how long a signature must remain trustworthy.',
+        'Who controls the change: your team, a library upgrade, a vendor roadmap or a hardware replacement.',
+      ] },
+      { type: 'h2', text: 'How to build it' },
+      { type: 'list', items: [
+        'Scan the network: TLS and SSH endpoints reveal negotiated algorithms and certificates.',
+        'Scan the code: dependency manifests and source code show which cryptographic libraries and calls are in use.',
+        'Read the certificate stores and key management systems: they hold the long-lived keys.',
+        'Ask the vendors: for products you cannot inspect, request their post-quantum roadmap in writing.',
+        'Include the devices: embedded and industrial equipment often has the longest life and the least ability to be updated.',
+      ] },
+      { type: 'h2', text: 'From inventory to priorities' },
+      { type: 'p', text: 'Rank each entry by two things: how long its data must stay secret, and how hard it is to change. Long-lived secrets in systems you control are the first candidates for hybrid key exchange. Hard-coded cryptography in products with long lifetimes needs a different answer: replacement plans and procurement requirements, starting now.' },
+      { type: 'h2', text: 'The real goal is crypto-agility' },
+      { type: 'p', text: 'The post-quantum algorithms are new, and some will be revised. The lasting benefit of this work is crypto-agility: systems where algorithms are configuration rather than code, so the next change takes weeks instead of years. Symmetric encryption and hashing are much less affected; using sufficiently long keys, such as AES-256, is generally considered adequate.' },
+      { type: 'note', text: 'Quantum Technologies is a research direction at JABADY, not yet a service. This article sets out the method we are developing; we will publish more as the work matures.' },
+    ],
+  },
+  {
     slug: 'enterprise-rag-from-demo-to-production',
     title: 'Enterprise RAG: from convincing demo to dependable system',
     excerpt:
@@ -120,8 +160,8 @@ export function getRelatedArticles(slug: string, limit = 2) {
     .slice(0, limit);
 }
 
-/** Articles tagged with a capability or solution slug, newest first. */
-export function getArticlesFor(kind: 'capabilities' | 'solutions', slug: string) {
+/** Articles tagged with a capability, solution or frontier slug, newest first. */
+export function getArticlesFor(kind: 'capabilities' | 'solutions' | 'frontier', slug: string) {
   return articles
     .filter((a) => a[kind]?.includes(slug))
     .sort((a, b) => b.date.localeCompare(a.date));

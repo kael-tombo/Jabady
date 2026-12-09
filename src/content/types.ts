@@ -134,6 +134,8 @@ export interface Article {
   /** Capability and solution slugs this article is relevant to; it is listed as related reading on those pages. */
   capabilities?: string[];
   solutions?: string[];
+  /** Frontier area slugs; listed as related reading on those area pages. */
+  frontier?: string[];
   body: ArticleBlock[];
 }
 

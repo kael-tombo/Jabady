@@ -140,8 +140,8 @@ export const frontierAreas: FrontierArea[] = [
     buildsOn: ['ai-infrastructure-operations', 'data-intelligence-engineering'],
     industries: ['enterprise-operations', 'industrial-infrastructure', 'specialized-ecosystems'],
     path: {
-      now: 'A research direction, focused on post-quantum migration and quantum-inspired optimization.',
-      next: 'A practical method for post-quantum cryptography inventories, published in Insights.',
+      now: 'A research direction, focused on post-quantum migration and quantum-inspired optimization. Our method for post-quantum cryptography inventories is published in Insights.',
+      next: 'Tooling that automates parts of a cryptography inventory, prototyped in Labs.',
       later: 'Quantum readiness and optimization engagements, where the evidence supports them.',
     },
   },

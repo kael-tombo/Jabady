@@ -3,6 +3,7 @@ import { articles, getArticlesFor, getRelatedArticles } from './insights';
 import { capabilities } from './capabilities';
 import { solutions } from './solutions';
 import { demonstrations } from './labs';
+import { frontierAreas } from './frontier';
 
 describe('getRelatedArticles', () => {
   it('never includes the current article and respects the limit', () => {
@@ -29,7 +30,9 @@ describe('article topic links', () => {
   it('only reference capabilities and solutions that exist', () => {
     const capabilitySlugs = new Set(capabilities.map((c) => c.slug));
     const solutionSlugs = new Set(solutions.map((s) => s.slug));
+    const frontierSlugs = new Set(frontierAreas.map((f) => f.slug));
     for (const a of articles) {
+      for (const slug of a.frontier ?? []) expect(frontierSlugs, `${a.slug} → ${slug}`).toContain(slug);
       for (const slug of a.capabilities ?? []) expect(capabilitySlugs, `${a.slug} → ${slug}`).toContain(slug);
       for (const slug of a.solutions ?? []) expect(solutionSlugs, `${a.slug} → ${slug}`).toContain(slug);
     }
