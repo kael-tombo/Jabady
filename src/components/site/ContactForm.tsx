@@ -5,7 +5,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import Turnstile from '@/components/jabady/Turnstile';
 import {
-  budgetRanges, projectTypes, timelines, validateContact, type ContactErrors, type ContactInput, LIMITS,
+  budgetRanges, projectTypes, timelines, validateContact, type ContactErrors, type ContactInput, type ProjectType, LIMITS,
 } from '@/lib/contact-schema';
 import { cn } from '@/lib/utils';
 
@@ -29,7 +29,7 @@ function Field({
   );
 }
 
-export default function ContactForm({ defaultProjectType }: { defaultProjectType?: string }) {
+export default function ContactForm({ defaultProjectType }: { defaultProjectType?: ProjectType }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<ContactErrors>({});
   const [serverError, setServerError] = useState('');

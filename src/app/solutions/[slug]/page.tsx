@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { solutions, getSolution } from '@/content/solutions';
 import { getCapability } from '@/content/capabilities';
 import { engagements } from '@/content/engagements';
+import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { ButtonLink, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
@@ -34,7 +35,7 @@ export default async function SolutionPage({ params }: Props) {
         title={s.title}
         intro={s.summary}
       >
-        <ButtonLink href="/contact" variant="onDark">Discuss this solution</ButtonLink>
+        <ButtonLink href={contactHref(engagement && projectTypeForEngagement[engagement.slug])} variant="onDark">Discuss this solution</ButtonLink>
       </PageHero>
 
       <Section tone="paper" bordered={false} labelledBy="problem-title">

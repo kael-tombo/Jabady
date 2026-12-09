@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { validateContact } from './contact-schema';
+import { validateContact, parseProjectType, projectTypes, projectTypeForEngagement, contactHref } from './contact-schema';
+import { engagements } from '@/content/engagements';
 
 const valid = {
   name: '  Ada Lovelace ',
@@ -39,5 +40,23 @@ describe('validateContact', () => {
   it('rejects invalid emails and non-string values', () => {
     expect(validateContact({ ...valid, email: 'a@b' }).ok).toBe(false);
     expect(validateContact({ ...valid, name: { $ne: 1 } as unknown as string }).ok).toBe(false);
+  });
+});
+
+describe('project type prefill', () => {
+  it('accepts only known project types', () => {
+    expect(parseProjectType('Enterprise AI system')).toBe('Enterprise AI system');
+    expect(parseProjectType('<script>')).toBeUndefined();
+    expect(parseProjectType(['Other'])).toBeUndefined();
+    expect(parseProjectType(undefined)).toBeUndefined();
+  });
+
+  it('maps every engagement family to a project type', () => {
+    for (const e of engagements) expect(projectTypes).toContain(projectTypeForEngagement[e.slug]);
+  });
+
+  it('builds an encoded contact link', () => {
+    expect(contactHref('AI & enterprise transformation')).toBe('/contact?type=AI%20%26%20enterprise%20transformation');
+    expect(contactHref()).toBe('/contact');
   });
 });

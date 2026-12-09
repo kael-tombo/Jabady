@@ -3,6 +3,7 @@ import { engagements, engagementModels } from '@/content/engagements';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { ButtonLink, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
+import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 
 export const metadata: Metadata = {
   title: 'Engagement Models — How We Work With You',
@@ -23,14 +24,26 @@ export default function EngagementsPage() {
 
       <Section tone="paper" bordered={false} labelledBy="models-title">
         <SectionHeader index="01" label="Engagement models" id="models-title" title="Ways to start, and ways to continue." intro="Most organizations begin with an assessment or a proof of concept and continue only when the evidence supports it." />
-        <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {engagementModels.map((m) => (
-            <div key={m.model} className="bg-paper p-6" data-reveal>
-              <dt className="font-medium text-ink">{m.model}</dt>
-              <dd className="mt-2 text-[0.9375rem] leading-relaxed text-slate">{m.text}</dd>
+        {/* The first four models are entry points, the last three are how work continues;
+            showing them as two rows says so, and avoids an empty eighth cell in a 4-column grid. */}
+        <div className="space-y-10">
+          {[
+            { label: 'Ways to start', items: engagementModels.slice(0, 4), cols: 'lg:grid-cols-4' },
+            { label: 'Ways to continue', items: engagementModels.slice(4), cols: 'lg:grid-cols-3' },
+          ].map((row) => (
+            <div key={row.label}>
+              <p className="eyebrow mb-4">{row.label}</p>
+              <dl className={`grid gap-px border border-line bg-line sm:grid-cols-2 ${row.cols}`}>
+                {row.items.map((m) => (
+                  <div key={m.model} className="bg-paper p-6 sm:last:odd:col-span-2 lg:last:odd:col-span-1" data-reveal>
+                    <dt className="font-medium text-ink">{m.model}</dt>
+                    <dd className="mt-2 text-[0.9375rem] leading-relaxed text-slate">{m.text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
-        </dl>
+        </div>
       </Section>
 
       {engagements.map((e, i) => (
@@ -44,7 +57,7 @@ export default function EngagementsPage() {
               <p className="eyebrow mt-6">Customer problem</p>
               <p className="mt-2 leading-relaxed text-graphite">{e.problem}</p>
               <ul className="mt-6 flex flex-wrap gap-2">{e.models.map((m) => <li key={m}><Tag tone="accent">{m}</Tag></li>)}</ul>
-              <div className="mt-8"><ButtonLink href="/contact" variant="secondary">Discuss this engagement</ButtonLink></div>
+              <div className="mt-8"><ButtonLink href={contactHref(projectTypeForEngagement[e.slug])} variant="secondary">Discuss this engagement</ButtonLink></div>
             </div>
             <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7" data-reveal>
               <div><p className="eyebrow mb-4">Deliverables</p><RuleList items={e.deliverables} /></div>

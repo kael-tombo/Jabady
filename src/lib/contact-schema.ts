@@ -13,6 +13,27 @@ export const projectTypes = [
   'Other',
 ] as const;
 
+export type ProjectType = (typeof projectTypes)[number];
+
+/** Engagement family slug → the project type it pre-selects on the contact form. */
+export const projectTypeForEngagement: Record<string, ProjectType> = {
+  'ai-enterprise-transformation': 'AI & enterprise transformation',
+  'enterprise-ai-systems': 'Enterprise AI system',
+  'data-industrial-intelligence': 'Data & industrial intelligence',
+  'managed-ai-technology-operations': 'Managed AI & technology operations',
+  'proprietary-software-platforms': 'Software or platform development',
+};
+
+/** Accepts only a known project type, so a crafted ?type= can never inject a value. */
+export function parseProjectType(value: unknown): ProjectType | undefined {
+  return typeof value === 'string' && (projectTypes as readonly string[]).includes(value) ? (value as ProjectType) : undefined;
+}
+
+/** Link to the contact form, pre-selecting a project type when one applies. */
+export function contactHref(type?: ProjectType): string {
+  return type ? `/contact?type=${encodeURIComponent(type)}` : '/contact';
+}
+
 export const timelines = ['Exploring options', 'Within 3 months', '3–6 months', 'More than 6 months'] as const;
 
 export const budgetRanges = [
