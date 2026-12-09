@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { capabilities, getCapability } from '@/content/capabilities';
+import { capabilities, capabilityMetaDescription, getCapability } from '@/content/capabilities';
 import { getSolution } from '@/content/solutions';
 import { getArticlesFor } from '@/content/insights';
 import RelatedReading from '@/components/site/RelatedReading';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   return {
     title: c.title,
-    description: `${c.summary} ${c.description.split('. ')[0]}.`,
+    description: capabilityMetaDescription(c),
     alternates: { canonical: `/capabilities/${c.slug}` },
   };
 }

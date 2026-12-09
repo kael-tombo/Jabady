@@ -8,7 +8,7 @@ import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 export const metadata: Metadata = {
   title: 'Engagement Models — How We Work With You',
   description:
-    'Five engagement families, from strategic assessment and proof of concept to production implementation and managed operations, each with clear deliverables and scope boundaries.',
+    'Five engagement families, from assessment and proof of concept to production delivery and managed operations, each with clear deliverables and scope.',
   alternates: { canonical: '/engagements' },
 };
 

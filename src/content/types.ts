@@ -130,6 +130,8 @@ export interface Article {
   slug: string;
   title: string;
   excerpt: string;
+  /** Search-result description, at most 160 characters. Falls back to the excerpt when it is short enough. */
+  description?: string;
   category: InsightCategory;
   date: string; // ISO date
   readingMinutes: number;

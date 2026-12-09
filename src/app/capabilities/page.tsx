@@ -11,7 +11,7 @@ import { Section, SectionHeader } from '@/components/site/ui';
 export const metadata: Metadata = {
   title: 'Capabilities — Enterprise AI, Data, Automation & Industrial Intelligence',
   description:
-    'Six engineering domains: enterprise AI engineering, data & intelligence engineering, enterprise software & integration, intelligent automation, AI infrastructure & operations, and applied & industrial intelligence.',
+    'Six engineering domains: enterprise AI, data, software and integration, intelligent automation, AI infrastructure, and applied industrial intelligence.',
   alternates: { canonical: '/capabilities' },
 };
 
