@@ -23,6 +23,8 @@ export const articles: Article[] = [
     category: 'Enterprise AI',
     date: '2026-12-09',
     readingMinutes: 8,
+    capabilities: ['enterprise-ai-engineering', 'data-intelligence-engineering'],
+    solutions: ['enterprise-data-knowledge-intelligence', 'customer-experience-intelligence'],
     body: [
       { type: 'p', text: 'Retrieval-augmented generation (RAG) gives a language model the relevant passages from your own documents at the moment it answers. Done well, the model answers from current, authoritative sources, cites them, and says when the answer is not available. Done poorly, it produces fluent answers that nobody can verify.' },
       { type: 'h2', text: 'Retrieval, not the model, decides quality' },
@@ -53,6 +55,8 @@ export const articles: Article[] = [
     category: 'Technology Strategy',
     date: '2026-12-09',
     readingMinutes: 6,
+    capabilities: ['intelligent-automation'],
+    solutions: ['enterprise-workflow-intelligence'],
     body: [
       { type: 'p', text: 'An automation business case has to survive contact with reality. The usual mistake is to multiply hours spent by an hourly rate and call the result a saving. Real automation rarely covers every case, it needs supervision, and it has running costs.' },
       { type: 'h2', text: 'Start from a measured baseline' },
@@ -78,6 +82,8 @@ export const articles: Article[] = [
     category: 'Industrial Intelligence',
     date: '2026-12-09',
     readingMinutes: 7,
+    capabilities: ['applied-industrial-intelligence', 'data-intelligence-engineering'],
+    solutions: ['predictive-decision-intelligence'],
     body: [
       { type: 'p', text: 'Predictive maintenance promises fewer unplanned stops and better-planned interventions. Whether it can deliver depends less on the model than on the data available about the equipment and its failures.' },
       { type: 'h2', text: 'Four readiness questions' },
@@ -99,4 +105,24 @@ export const articles: Article[] = [
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);
+}
+
+/** Other articles to read next: same category first, then newest. */
+export function getRelatedArticles(slug: string, limit = 2) {
+  const current = getArticle(slug);
+  return articles
+    .filter((a) => a.slug !== slug)
+    .sort((a, b) => {
+      const sameA = a.category === current?.category ? 1 : 0;
+      const sameB = b.category === current?.category ? 1 : 0;
+      return sameB - sameA || b.date.localeCompare(a.date);
+    })
+    .slice(0, limit);
+}
+
+/** Articles tagged with a capability or solution slug, newest first. */
+export function getArticlesFor(kind: 'capabilities' | 'solutions', slug: string) {
+  return articles
+    .filter((a) => a[kind]?.includes(slug))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }

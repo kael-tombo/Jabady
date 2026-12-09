@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { articles, getArticle } from '@/content/insights';
+import { articles, getArticle, getRelatedArticles } from '@/content/insights';
 import { absoluteUrl, site } from '@/config/site';
 import Breadcrumbs from '@/components/site/Breadcrumbs';
 import CtaBand from '@/components/site/CtaBand';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArticlePage({ params }: Props) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
-  const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
+  const others = getRelatedArticles(a.slug);
 
   return (
     <>

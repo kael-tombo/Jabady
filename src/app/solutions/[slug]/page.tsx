@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { solutions, getSolution } from '@/content/solutions';
 import { getCapability } from '@/content/capabilities';
 import { engagements } from '@/content/engagements';
+import { getArticlesFor } from '@/content/insights';
+import RelatedReading from '@/components/site/RelatedReading';
 import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
@@ -95,6 +97,7 @@ export default async function SolutionPage({ params }: Props) {
               We agree baselines and targets for these indicators during discovery. Results depend on your starting point, so we do not quote generic percentages.
             </p>
             <div className="mt-8"><RuleList items={s.outcomes} /></div>
+            <RelatedReading articles={getArticlesFor('solutions', s.slug)} className="mt-12" />
           </div>
           <div data-reveal>
             <p className="eyebrow"><span className="text-accent-ink">08</span> · Engagement model</p>
