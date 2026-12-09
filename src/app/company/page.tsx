@@ -108,6 +108,7 @@ export default function CompanyPage() {
                 <span aria-hidden className="font-mono text-xl text-mist transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="max-w-3xl pb-6 leading-relaxed text-slate">{f.answer}</p>
+              {f.link && <div className="-mt-2 pb-6"><TextLink href={f.link.href}>{f.link.label}</TextLink></div>}
             </details>
           ))}
         </div>

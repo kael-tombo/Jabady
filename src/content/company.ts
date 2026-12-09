@@ -1,4 +1,6 @@
 import type { BrandPillar, FAQ } from './types';
+import { frontierAreas } from './frontier';
+import type { FrontierStatus } from './types';
 
 export const brandPillars: BrandPillar[] = [
   {
@@ -66,7 +68,7 @@ export const methodology = [
 export const evolution = [
   { phase: 'Phase 1', title: 'Engineering & Consulting', text: 'Enterprise software, AI engineering, automation and technology consulting. This is what JABADY does today.', current: true },
   { phase: 'Phase 2', title: 'Intelligence Products', text: 'Turn problems we solve repeatedly into reusable software, platforms and intellectual property.', current: false },
-  { phase: 'Phase 3', title: 'Technology Ventures', text: 'Develop independent technology products and specialized business units.', current: false },
+  { phase: 'Phase 3', title: 'Technology Ventures', text: 'Develop independent technology products and specialized business units, including in frontier areas such as edge AI, robotics, embedded electronics and quantum technologies once real demand and delivery experience support them.', current: false },
   { phase: 'Phase 4', title: 'Global Technology Group', text: 'A structured ecosystem of technology companies and products, with a holding structure only when operationally and financially justified.', current: false },
 ];
 
@@ -89,6 +91,12 @@ export const faqs: FAQ[] = [
     question: 'Is JABADY a consultancy or a software company?',
     answer:
       'Both, deliberately. Today most of our work is consulting and engineering for clients. Our Labs develop reusable software and research. Every product is labelled with its real status, so it is always clear what is available now and what is still in development.',
+  },
+  {
+    question: 'Does JABADY work on robotics, electronics or quantum technologies?',
+    answer:
+      frontierAnswer(),
+    link: { label: 'See the frontier areas and their status', href: '/frontier' },
   },
   {
     question: 'How does an engagement usually start?',
@@ -116,3 +124,18 @@ export const faqs: FAQ[] = [
       'We work under confidentiality agreements, follow least-privilege access, prefer deploying inside your own cloud or infrastructure, and design AI systems with evaluation, logging and access controls from the start.',
   },
 ];
+
+/** Built from content/frontier.ts so the answer always matches each area's current status. */
+function frontierAnswer() {
+  const names = (status: FrontierStatus) => {
+    const list = frontierAreas.filter((a) => a.status === status).map((a) => a.title);
+    return list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : (list[0] ?? '');
+  };
+  const many = (status: FrontierStatus) => frontierAreas.filter((a) => a.status === status).length > 1;
+  const parts = ['They are part of our five-to-ten-year direction, and we label each one honestly.'];
+  if (names('delivering')) parts.push(`We now deliver ${names('delivering')}.`);
+  if (names('extending')) parts.push(`${names('extending')} ${many('extending') ? 'grow' : 'grows'} directly out of work we deliver today, so parts of ${many('extending') ? 'them' : 'it'} ${many('extending') ? 'are' : 'is'} available now.`);
+  if (names('exploring')) parts.push(`${names('exploring')} ${many('exploring') ? 'are research directions' : 'is a research direction'}: we publish our thinking and reference designs and look for research and hardware partners, but we do not offer ${many('exploring') ? 'them as services' : 'it as a service'} yet.`);
+  parts.push('The Frontier page shows the current status of each area.');
+  return parts.join(' ');
+}

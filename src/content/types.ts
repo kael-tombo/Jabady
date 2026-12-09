@@ -155,6 +155,8 @@ export type InsightCategory =
 export interface FAQ {
   question: string;
   answer: string;
+  /** Optional page to read next; shown under the answer. */
+  link?: { label: string; href: string };
 }
 
 /**
