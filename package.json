@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:site": "node scripts/check-site.mjs",
     "analyze": "ANALYZE=true next build",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
