@@ -1,11 +1,13 @@
 import { ImageResponse } from 'next/og';
 import { site } from '@/config/site';
+import { FOSSA_MARK_RATIO, fossaMarkDataUrl } from '@/lib/og-brand';
 
 export const alt = `${site.name} — ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const mark = await fossaMarkDataUrl();
   return new ImageResponse(
     (
       <div
@@ -17,7 +19,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, letterSpacing: 8, fontWeight: 600 }}>
-          <div style={{ width: 18, height: 18, background: '#38c6e6' }} />
+          <img src={mark} width={Math.round(56 * FOSSA_MARK_RATIO)} height={56} alt="" />
           JABADY
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>

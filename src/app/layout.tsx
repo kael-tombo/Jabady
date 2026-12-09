@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import './globals.css';
 import Header from '@/components/site/Header';
-import { APPLE_ICON_SIZE } from '@/lib/app-icons';
 import Footer from '@/components/site/Footer';
 import Reveal from '@/components/site/Reveal';
 import JsonLd from '@/components/site/JsonLd';
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title, description: site.valueProposition },
   robots: { index: true, follow: true },
-  icons: { icon: '/logo.svg', apple: `/app-icon/${APPLE_ICON_SIZE}` },
+  icons: { icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-icon.png' },
 };
 
 export const viewport: Viewport = {
@@ -48,7 +47,7 @@ const organizationLd = {
   name: site.name,
   ...(site.legalName ? { legalName: site.legalName } : {}),
   url: site.url,
-  logo: absoluteUrl('/logo.svg'),
+  logo: absoluteUrl('/brand/fossa-mark.png'),
   slogan: site.tagline,
   description: site.description,
   knowsAbout: [

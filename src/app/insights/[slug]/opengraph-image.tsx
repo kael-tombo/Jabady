@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { articles, getArticle } from '@/content/insights';
 import { site } from '@/config/site';
+import { FOSSA_MARK_RATIO, fossaMarkDataUrl } from '@/lib/og-brand';
 import { formatDate } from '@/lib/utils';
 
 export const alt = `${site.name} Insights article`;
@@ -14,6 +15,7 @@ export function generateStaticParams() {
 /** Share card for an article: its title, category and date on the site's grid background. */
 export default async function ArticleOpengraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const a = getArticle((await params).slug);
+  const mark = await fossaMarkDataUrl();
   const title = a?.title ?? `${site.name} Insights`;
   // Long titles step down a size so they stay within three lines.
   const titleSize = title.length > 60 ? 60 : 72;
@@ -29,7 +31,7 @@ export default async function ArticleOpengraphImage({ params }: { params: Promis
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, letterSpacing: 8, fontWeight: 600 }}>
-          <div style={{ width: 18, height: 18, background: '#38c6e6' }} />
+          <img src={mark} width={Math.round(56 * FOSSA_MARK_RATIO)} height={56} alt="" />
           {site.name}
           <div style={{ display: 'flex', marginLeft: 12, fontSize: 22, letterSpacing: 4, color: 'rgba(255,255,255,0.5)' }}>INSIGHTS</div>
         </div>

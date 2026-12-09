@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageHero from '@/components/site/PageHero';
 import { ButtonLink, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 import NewsletterForm from '@/components/site/NewsletterForm';
+import Mascot from '@/components/site/Mascot';
 import { articles } from '@/content/insights';
 import { formatDate } from '@/lib/utils';
 
@@ -45,6 +46,7 @@ export default async function NewsletterPage({ searchParams }: Props) {
         eyebrow="Newsletter"
         title="JABADY Insights"
         intro="Notes on the engineering decisions behind intelligent systems, sent when there is something worth reading. One click to unsubscribe."
+        aside={<Mascot />}
       >
         <NewsletterForm source="newsletter-page" label="Work email" />
       </PageHero>

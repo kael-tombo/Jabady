@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/config/site';
-import { MANIFEST_ICON_SIZES } from '@/lib/app-icons';
 
+/** Icons are built from the brand artwork by scripts/build-brand-assets.mjs. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${site.name} — ${site.tagline}`,
@@ -12,8 +12,9 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#0a1628',
     theme_color: '#0a1628',
     icons: [
-      { src: '/logo.svg', sizes: 'any', type: 'image/svg+xml' },
-      ...MANIFEST_ICON_SIZES.map((s) => ({ src: `/app-icon/${s}`, sizes: `${s}x${s}`, type: 'image/png' })),
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
 }
