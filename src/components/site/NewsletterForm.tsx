@@ -44,7 +44,7 @@ export default function NewsletterForm({
           required
           autoComplete="email"
           placeholder="you@company.com"
-          className="min-h-11 w-full rounded-[3px] border border-white/20 bg-white/5 px-3 text-sm text-white placeholder:text-white/55 focus:border-accent focus:outline-none"
+          className="min-h-11 w-full rounded-[3px] border border-white/20 bg-white/5 px-3 text-sm text-white placeholder:text-white/55 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
         {/* Honeypot */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
