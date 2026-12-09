@@ -25,22 +25,64 @@ export function Section({
   );
 }
 
-/** Indexed section header: mono index + rule + title, asymmetric layout. */
-export function SectionHeader({
-  index, label, title, intro, id, dark = false, action,
-}: { index?: string; label: string; title: ReactNode; intro?: ReactNode; id?: string; dark?: boolean; action?: ReactNode }) {
+export function SectionEyebrow({ index, label, dark = false }: { index?: string; label: string; dark?: boolean }) {
   return (
-    <div className="mb-12 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:gap-10" data-reveal>
-      <div className="lg:col-span-4">
-        <p className="eyebrow flex items-center gap-3">
-          {index && <span className={dark ? 'text-accent' : 'text-accent-ink'}>{index}</span>}
-          <span aria-hidden className={cn('h-px w-8', dark ? 'bg-white/25' : 'bg-line-strong')} />
-          <span>{label}</span>
-        </p>
+    <p className="eyebrow flex items-center gap-3">
+      {index && <span className={dark ? 'text-accent' : 'text-accent-ink'}>{index}</span>}
+      <span aria-hidden className={cn('h-px w-8', dark ? 'bg-white/25' : 'bg-line-strong')} />
+      <span>{label}</span>
+    </p>
+  );
+}
+
+/**
+ * Indexed section header. Three layouts so consecutive sections don't repeat:
+ * - split:   eyebrow in a left column, title/intro in the right 8 columns
+ * - inline:  eyebrow + title on the left, intro + action on the right, bottom-aligned
+ * - stacked: everything in one column (for sidebars and narrow rails)
+ */
+export function SectionHeader({
+  index, label, title, intro, id, dark = false, action, layout = 'split', className,
+}: {
+  index?: string; label: string; title: ReactNode; intro?: ReactNode; id?: string; dark?: boolean;
+  action?: ReactNode; layout?: 'split' | 'inline' | 'stacked'; className?: string;
+}) {
+  const eyebrow = <SectionEyebrow index={index} label={label} dark={dark} />;
+  const heading = <h2 id={id} className={cn('text-h2', dark && 'text-white')}>{title}</h2>;
+  const introEl = intro && <div className={cn('text-lead', dark ? 'text-white/70' : 'text-slate')}>{intro}</div>;
+
+  if (layout === 'inline') {
+    return (
+      <div className={cn('mb-12 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:items-end lg:gap-10', className)} data-reveal>
+        <div className="lg:col-span-7">
+          {eyebrow}
+          <div className="mt-6">{heading}</div>
+        </div>
+        <div className="lg:col-span-5 lg:pb-1">
+          {introEl}
+          {action && <div className="mt-6">{action}</div>}
+        </div>
       </div>
+    );
+  }
+
+  if (layout === 'stacked') {
+    return (
+      <div className={cn('mb-12', className)} data-reveal>
+        {eyebrow}
+        <div className="mt-6">{heading}</div>
+        {introEl && <div className="mt-5 max-w-xl">{introEl}</div>}
+        {action && <div className="mt-7">{action}</div>}
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn('mb-12 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:gap-10', className)} data-reveal>
+      <div className="lg:col-span-4">{eyebrow}</div>
       <div className="lg:col-span-8">
-        <h2 id={id} className={cn('text-h2', dark && 'text-white')}>{title}</h2>
-        {intro && <div className={cn('mt-5 max-w-2xl text-lead', dark ? 'text-white/70' : 'text-slate')}>{intro}</div>}
+        {heading}
+        {introEl && <div className="mt-5 max-w-2xl">{introEl}</div>}
         {action && <div className="mt-7">{action}</div>}
       </div>
     </div>

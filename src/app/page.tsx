@@ -10,7 +10,7 @@ import { demonstrations } from '@/content/labs';
 import HeroDiagram from '@/components/site/HeroDiagram';
 import CtaBand from '@/components/site/CtaBand';
 import { Icon } from '@/components/site/icons';
-import { ButtonLink, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
+import { ButtonLink, Section, SectionEyebrow, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — Engineering the Intelligent Future` },
@@ -59,12 +59,19 @@ export default function HomePage() {
 
       {/* 2 — Positioning */}
       <Section tone="paper" bordered={false} labelledBy="positioning-title">
-        <SectionHeader
-          index="01" label="Positioning" id="positioning-title"
-          title={<>Technology is not the transformation. <span className="text-slate">Intelligence is.</span></>}
-          intro="Software, data, AI and operations create value only when they work as one system. We engineer that system end to end, from the data on a sensor or in an ERP to the decision a person makes with it."
-        />
-        <div className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        {/* Statement layout: the thesis runs full width at H1 scale. */}
+        <div className="mb-16 sm:mb-20" data-reveal>
+          <SectionEyebrow index="01" label="Positioning" />
+          <h2 id="positioning-title" className="mt-8 max-w-[16ch] text-h1 text-ink lg:max-w-[22ch]">
+            Technology is not the transformation. <span className="text-accent-ink">Intelligence is.</span>
+          </h2>
+          <div className="mt-8 lg:grid lg:grid-cols-12 lg:gap-10">
+            <p className="max-w-2xl text-lead text-slate lg:col-span-8 lg:col-start-5">
+              Software, data, AI and operations create value only when they work as one system. We engineer that system end to end, from the data on a sensor or in an ERP to the decision a person makes with it.
+            </p>
+          </div>
+        </div>
+        <div className="grid border-t border-line-strong sm:grid-cols-2 lg:grid-cols-4">
           {positioningPillars.map((p, i) => (
             <div key={p.title} data-reveal className="border-b border-line py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
               <p className="font-mono text-xs text-accent-ink">0{i + 1}</p>
@@ -115,8 +122,10 @@ export default function HomePage() {
       {/* 4 — Capabilities */}
       <Section tone="paper" labelledBy="capabilities-title">
         <SectionHeader
+          layout="inline"
           index="03" label="Capabilities" id="capabilities-title"
           title="Six engineering domains. One integrated practice."
+          intro="Intelligent systems fail at the seams between disciplines, so these six are delivered together."
           action={<TextLink href="/capabilities">All capabilities</TextLink>}
         />
         <div className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
@@ -143,24 +152,32 @@ export default function HomePage() {
 
       {/* 5 — Solutions */}
       <Section tone="ink" labelledBy="solutions-title">
-        <SectionHeader
-          dark index="04" label="Solutions" id="solutions-title"
-          title="Built around business outcomes, not technologies."
-          intro="Each solution family is an engineered approach to a recurring business problem. We define the measures of success before we build."
-          action={<TextLink dark href="/solutions">All solutions</TextLink>}
-        />
-        <ol className="border-t border-line-dark">
-          {solutions.map((s, i) => (
-            <li key={s.slug} data-reveal>
-              <Link href={`/solutions/${s.slug}`} className="group grid gap-3 border-b border-line-dark py-7 md:grid-cols-12 md:gap-8">
-                <span className="font-mono text-xs text-accent md:col-span-1 md:pt-1.5">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="text-h3 text-white md:col-span-4">{s.title}</h3>
-                <p className="leading-relaxed text-white/60 md:col-span-6">{s.summary}</p>
-                <ArrowUpRight aria-hidden className="hidden size-5 text-white/40 transition-colors group-hover:text-accent md:col-span-1 md:block md:justify-self-end" />
-              </Link>
-            </li>
-          ))}
-        </ol>
+        {/* Sticky rail: the header holds while the six solutions scroll past it. */}
+        <div className="grid gap-4 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              layout="stacked" className="lg:sticky lg:top-28 lg:mb-0"
+              dark index="04" label="Solutions" id="solutions-title"
+              title="Built around business outcomes, not technologies."
+              intro="Each solution family is an engineered approach to a recurring business problem. We define the measures of success before we build."
+              action={<TextLink dark href="/solutions">All solutions</TextLink>}
+            />
+          </div>
+          <ol className="border-t border-line-dark lg:col-span-7">
+            {solutions.map((s, i) => (
+              <li key={s.slug} data-reveal>
+                <Link href={`/solutions/${s.slug}`} className="group grid grid-cols-[2.5rem_1fr_auto] gap-x-4 border-b border-line-dark py-8">
+                  <span className="pt-1.5 font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="text-h3 text-white transition-colors group-hover:text-accent">{s.title}</h3>
+                    <p className="mt-2 leading-relaxed text-white/60">{s.summary}</p>
+                  </div>
+                  <ArrowUpRight aria-hidden className="mt-1 size-5 text-white/40 transition-colors group-hover:text-accent" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       {/* 6 — Industries */}
@@ -188,15 +205,23 @@ export default function HomePage() {
       {/* 7 — Methodology */}
       <Section tone="white" labelledBy="method-title">
         <SectionHeader
+          layout="inline"
           index="06" label="Engineering methodology" id="method-title"
           title="A disciplined path from objective to operation."
           intro="Every engagement follows the same five stages. Each stage ends with explicit decisions, so you can continue, change course or stop with full information."
         />
-        <ol className="grid gap-px bg-line md:grid-cols-5">
+        {/* Timeline: one rule, a node per stage. Vertical on mobile, horizontal from md. */}
+        <ol className="relative grid gap-10 border-l border-line-strong pl-8 md:grid-cols-5 md:gap-8 md:border-l-0 md:border-t md:pl-0 md:pt-10">
           {methodology.map((m) => (
-            <li key={m.step} data-reveal className="bg-white py-6 md:px-6 md:first:pl-0">
+            <li key={m.step} data-reveal className="relative">
+              <span
+                aria-hidden
+                className="absolute -left-8 top-1 grid size-4 -translate-x-1/2 place-items-center rounded-full border border-accent-ink bg-white md:-top-10 md:left-0 md:-translate-y-1/2 md:translate-x-0"
+              >
+                <span className="size-1.5 rounded-full bg-accent-ink" />
+              </span>
               <p className="font-mono text-sm text-accent-ink">{m.step}</p>
-              <h3 className="mt-6 text-h3">{m.title}</h3>
+              <h3 className="mt-3 text-h3">{m.title}</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{m.text}</p>
             </li>
           ))}
