@@ -9,6 +9,17 @@ type Result = ReturnType<typeof scoreMaturity>;
 export default function MaturityAssessment() {
   const [result, setResult] = useState<Result | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
+  // Dimension ids answered so far, for the progress count and to clear "missing" marks as they are fixed.
+  const [answered, setAnswered] = useState<ReadonlySet<string>>(new Set());
+  // True when an answer changed after the result was shown, so the result no longer matches the form.
+  const [stale, setStale] = useState(false);
+
+  function onChange(e: FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name;
+    if (!name) return;
+    if (result) setStale(true);
+    if (!answered.has(name)) setAnswered(new Set(answered).add(name));
+  }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,19 +34,25 @@ export default function MaturityAssessment() {
     setMissing(miss);
     if (miss.length) { setResult(null); return; }
     setResult(scoreMaturity(answers));
+    setStale(false);
     requestAnimationFrame(() => document.getElementById('maturity-result')?.focus());
   }
 
+  const stillMissing = dimensions.filter((d) => missing.includes(d.title) && !answered.has(d.id)).map((d) => d.title);
+
   return (
     <div className="space-y-10">
-      <form onSubmit={onSubmit} className="space-y-px overflow-hidden rounded-[4px] border border-line bg-line" aria-label="Maturity assessment">
-        {dimensions.map((d, i) => (
-          <fieldset key={d.id} className="bg-white p-6 sm:p-8">
-            <legend className="sr-only">{d.title}: {d.question}</legend>
+      <form id="maturity-form" onSubmit={onSubmit} onChange={onChange} className="space-y-px overflow-hidden rounded-[4px] border border-line bg-line" aria-label="Maturity assessment">
+        {dimensions.map((d, i) => {
+          const flagged = missing.includes(d.title) && !answered.has(d.id);
+          return (
+          <fieldset key={d.id} className={`bg-white p-6 sm:p-8 ${flagged ? 'shadow-[inset_3px_0_0_var(--color-danger)]' : ''}`}>
+            <legend className="sr-only">{d.title}: {d.question}{flagged ? ' (not answered yet)' : ''}</legend>
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="lg:col-span-4" aria-hidden>
                 <p className="font-mono text-xs text-accent-ink">{String(i + 1).padStart(2, '0')} · {d.title}</p>
                 <p className="mt-3 text-lg font-medium text-ink">{d.question}</p>
+                {flagged && <p className="mt-2 text-sm text-danger">Not answered yet</p>}
               </div>
               <div className="grid gap-2 sm:grid-cols-2 lg:col-span-8">
                 {d.options.map((opt, oi) => (
@@ -47,21 +64,32 @@ export default function MaturityAssessment() {
               </div>
             </div>
           </fieldset>
-        ))}
+          );
+        })}
         <div className="flex flex-col gap-4 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <p className="text-sm text-slate">Your answers stay in your browser. Nothing is sent or stored.</p>
-          <button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-[3px] bg-ink px-7 font-medium text-white hover:bg-ink-3">See my results</button>
+          <div className="flex items-center gap-5">
+            <p className="font-mono text-xs text-mist">{answered.size} of {dimensions.length} answered</p>
+            <button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-[3px] bg-ink px-7 font-medium text-white hover:bg-ink-3">See my results</button>
+          </div>
         </div>
       </form>
 
-      {missing.length > 0 && (
+      {stillMissing.length > 0 && (
         <p role="alert" className="rounded-[3px] border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
-          Please answer every dimension. Missing: {missing.join(', ')}.
+          Please answer every dimension. Missing: {stillMissing.join(', ')}.
         </p>
       )}
 
       {result && (
         <section id="maturity-result" tabIndex={-1} aria-labelledby="result-title" className="on-dark rounded-[4px] bg-ink p-7 text-white outline-none sm:p-10">
+          {stale && (
+            <div role="status" className="mb-8 flex flex-col gap-3 rounded-[3px] border border-accent/40 bg-white/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-white/80">You changed an answer. This result reflects your previous answers.</p>
+              <button type="submit" form="maturity-form" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-[3px] bg-accent px-4 text-sm font-medium text-ink hover:bg-white">Update results</button>
+            </div>
+          )}
+          <div className={stale ? 'opacity-50 transition-opacity' : 'transition-opacity'}>
           <p className="eyebrow">Your result</p>
           <h2 id="result-title" className="mt-4 text-h2 text-white">{result.level.name} <span className="font-mono text-lg text-white/55">{result.average.toFixed(1)} / 4</span></h2>
           <p className="mt-4 max-w-2xl text-lead text-white/75">{result.level.text}</p>
@@ -98,6 +126,7 @@ export default function MaturityAssessment() {
           {result.strengths.length > 0 && (
             <p className="mt-8 text-sm text-white/60">Strengths to build on: {result.strengths.map((s) => s.title).join(', ')}.</p>
           )}
+          </div>
           <div className="mt-10 flex flex-col gap-4 border-t border-line-dark pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-md text-sm text-white/60">This self-assessment is a starting point. A structured assessment with your team gives a more reliable picture.</p>
             <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-[3px] bg-accent px-5 text-sm font-medium text-ink hover:bg-white">Discuss your results</Link>
