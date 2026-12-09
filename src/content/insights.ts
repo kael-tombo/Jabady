@@ -16,6 +16,44 @@ export const insightCategories: InsightCategory[] = [
  */
 export const articles: Article[] = [
   {
+    slug: 'energy-load-forecasting-baselines',
+    title: 'Energy load forecasting: beat the simple baseline first',
+    excerpt:
+      'Forecasting demand for a site, a feeder or a fleet of assets is a classic machine learning problem with a classic trap: models that look accurate but do no better than "same time last week". Start there.',
+    category: 'Data & Machine Learning',
+    date: '2026-12-10',
+    readingMinutes: 6,
+    capabilities: ['data-intelligence-engineering', 'applied-industrial-intelligence'],
+    solutions: ['predictive-decision-intelligence'],
+    frontier: ['energy-climate-technology'],
+    body: [
+      { type: 'p', text: 'Electricity demand has strong, regular patterns: time of day, day of week, season, weather and operating schedules. That makes load forecasting look easy, and it is why a sophisticated model can report an impressive error figure while adding little over a rule a spreadsheet could apply. The first job is to know what "good" means for your forecast.' },
+      { type: 'h2', text: 'Define the decision before the model' },
+      { type: 'p', text: 'A forecast exists to support a decision: buying energy a day ahead, scheduling storage, planning maintenance outages or sizing a connection. The decision sets the horizon (minutes, a day, a season), the resolution (fifteen minutes or a month) and which errors are expensive. Under-forecasting a peak usually costs far more than over-forecasting a quiet night, and the evaluation should reflect that.' },
+      { type: 'h2', text: 'Always compare against baselines' },
+      { type: 'list', items: [
+        'Persistence: the next interval looks like the last one. Hard to beat at very short horizons.',
+        'Seasonal naive: the same interval yesterday, or the same interval last week.',
+        'A simple regression on calendar and temperature features.',
+      ] },
+      { type: 'p', text: 'Report every model’s error next to these baselines, on the same test period. If a complex model does not clearly beat seasonal naive, the extra complexity is not yet earning its keep.' },
+      { type: 'note', text: 'Evaluate on a period the model has never seen, in time order. Randomly shuffled test sets leak the future into training and make every model look better than it is.' },
+      { type: 'h2', text: 'The data problems are the real problems' },
+      { type: 'list', items: [
+        'Meter gaps and resets that look like sudden drops or spikes.',
+        'Daylight-saving changes that create a missing hour in spring and a duplicated hour in autumn.',
+        'Weather data from a station far from the site, or forecasts replaced by observed values in training.',
+        'Operational changes such as a new line, a closed building or added solar generation that make old history misleading.',
+      ] },
+      { type: 'p', text: 'Using observed weather to train but forecast weather in production is a common, quiet error: the model learns from information it will not have when it runs. Train on what will actually be available at forecast time.' },
+      { type: 'h2', text: 'Forecast a range, not a number' },
+      { type: 'p', text: 'Decisions about reserves, storage and purchasing depend on how wrong the forecast might be. Probabilistic forecasts, such as the levels demand will stay below nine times out of ten, are more useful than a single line, and they can be checked: across many days, actual demand should fall below the 90% level about 90% of the time.' },
+      { type: 'h2', text: 'Plan for a changing system' },
+      { type: 'p', text: 'Rooftop solar, electric vehicles, heat pumps and batteries are changing demand profiles. Monitor forecast error continuously, retrain on a schedule, and record known changes to the system so that the model is not blamed for a new building it was never told about.' },
+      { type: 'note', text: 'Asset monitoring and load forecasting draw on our current industrial and data work. Storage, microgrid and energy-system optimization are part of the Energy & Climate Technology direction, which we are extending into.' },
+    ],
+  },
+  {
     slug: 'sensing-designed-for-models',
     title: 'Design the sensing before the model: data worth learning from',
     excerpt:
