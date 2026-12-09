@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { capabilities, getCapability } from '@/content/capabilities';
 import { getSolution } from '@/content/solutions';
+import { getArticlesFor } from '@/content/insights';
+import RelatedReading from '@/components/site/RelatedReading';
 import { absoluteUrl, site } from '@/config/site';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
@@ -90,6 +92,7 @@ export default async function CapabilityPage({ params }: Props) {
             <ul className="mt-6 flex flex-wrap gap-2">
               {c.stack.map((s) => <li key={s}><Tag>{s}</Tag></li>)}
             </ul>
+            <RelatedReading articles={getArticlesFor('capabilities', c.slug)} className="mt-12" />
           </div>
           <div className="lg:col-span-6 lg:col-start-7" data-reveal>
             <p className="eyebrow">Related solutions</p>

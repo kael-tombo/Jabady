@@ -126,6 +126,9 @@ export interface Article {
   category: InsightCategory;
   date: string; // ISO date
   readingMinutes: number;
+  /** Capability and solution slugs this article is relevant to; it is listed as related reading on those pages. */
+  capabilities?: string[];
+  solutions?: string[];
   body: ArticleBlock[];
 }
 
