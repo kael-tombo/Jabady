@@ -51,7 +51,7 @@ export default function Header() {
       <a href="#main-content" className="skip-link">Skip to content</a>
       <div ref={navRef} className="container-x flex h-[4.25rem] items-center justify-between gap-6">
         <Link href="/" aria-label="JABADY home" className="shrink-0">
-          <Logo />
+          <Logo eager />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
