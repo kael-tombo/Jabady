@@ -160,3 +160,14 @@ export function RuleList({ items, dark = false }: { items: ReactNode[]; dark?: b
     </ul>
   );
 }
+
+/** In-page jump links for a dark page header, e.g. to each section of a long page. */
+export function JumpNav({ label, items }: { label: string; items: { id: string; title: string }[] }) {
+  return (
+    <nav aria-label={label} className="flex flex-wrap gap-2">
+      {items.map((it) => (
+        <a key={it.id} href={`#${it.id}`} className="rounded-[3px] border border-white/20 px-3 py-2 text-sm text-white/80 hover:border-white hover:text-white">{it.title}</a>
+      ))}
+    </nav>
+  );
+}
