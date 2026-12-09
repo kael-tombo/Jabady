@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { engagements, engagementModels } from '@/content/engagements';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
-import { ButtonLink, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
+import { ButtonLink, JumpNav, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
 import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 
 export const metadata: Metadata = {
@@ -20,7 +20,9 @@ export default function EngagementsPage() {
         eyebrow="Commercial architecture"
         title="Clear scope. Clear deliverables. Decisions at every stage."
         intro="We do not publish fixed prices or promise returns before we understand your context. We do make the shape of every engagement explicit: who it is for, what you receive and where it stops."
-      />
+      >
+        <JumpNav label="Engagement families" items={engagements.map((e) => ({ id: e.slug, title: e.title }))} />
+      </PageHero>
 
       <Section tone="paper" bordered={false} labelledBy="models-title">
         <SectionHeader index="01" label="Engagement models" id="models-title" title="Ways to start, and ways to continue." intro="Most organizations begin with an assessment or a proof of concept and continue only when the evidence supports it." />

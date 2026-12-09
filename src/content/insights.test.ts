@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { articles, getArticlesFor, getRelatedArticles } from './insights';
 import { capabilities } from './capabilities';
 import { solutions } from './solutions';
+import { demonstrations } from './labs';
 
 describe('getRelatedArticles', () => {
   it('never includes the current article and respects the limit', () => {
@@ -38,5 +39,16 @@ describe('article topic links', () => {
     const rag = getArticlesFor('capabilities', 'enterprise-ai-engineering').map((a) => a.slug);
     expect(rag).toContain('enterprise-rag-from-demo-to-production');
     expect(getArticlesFor('solutions', 'no-such-solution')).toEqual([]);
+  });
+});
+
+describe('demonstration links', () => {
+  it('only reference articles and solutions that exist', () => {
+    const articleSlugs = new Set(articles.map((a) => a.slug));
+    const solutionSlugs = new Set(solutions.map((s) => s.slug));
+    for (const d of demonstrations) {
+      if (d.article) expect(articleSlugs, `${d.slug} → ${d.article}`).toContain(d.article);
+      if (d.solution) expect(solutionSlugs, `${d.slug} → ${d.solution}`).toContain(d.solution);
+    }
   });
 });

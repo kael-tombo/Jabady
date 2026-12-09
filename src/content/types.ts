@@ -111,6 +111,10 @@ export interface Demonstration {
   summary: string;
   architecture: string[];
   whatItShows: string[];
+  /** Insights article slug that explains the engineering behind this scenario. */
+  article?: string;
+  /** Solution slug this scenario illustrates. */
+  solution?: string;
 }
 
 export interface ArticleBlock {

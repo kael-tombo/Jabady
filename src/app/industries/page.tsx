@@ -5,7 +5,7 @@ import { getCapability } from '@/content/capabilities';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { Icon } from '@/components/site/icons';
-import { RuleList, Section } from '@/components/site/ui';
+import { JumpNav, RuleList, Section } from '@/components/site/ui';
 
 export const metadata: Metadata = {
   title: 'Industries — Enterprise Operations, Industrial Intelligence & Specialized Ecosystems',
@@ -23,11 +23,7 @@ export default function IndustriesPage() {
         title="Three market families where intelligence changes operations."
         intro="We concentrate on environments where operational stakes are high. The sectors below show where our capabilities apply. They are not a list of past clients."
       >
-        <nav aria-label="Industry families" className="flex flex-wrap gap-2">
-          {industries.map((f) => (
-            <a key={f.id} href={`#${f.id}`} className="rounded-[3px] border border-white/20 px-3 py-2 text-sm text-white/80 hover:border-white hover:text-white">{f.title}</a>
-          ))}
-        </nav>
+        <JumpNav label="Industry families" items={industries} />
       </PageHero>
 
       {industries.map((f, i) => {

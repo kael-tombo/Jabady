@@ -45,6 +45,8 @@ export const demonstrations: Demonstration[] = [
       'Reference architecture for an assistant that answers employee questions from internal documents. It cites its sources and never retrieves a document the user is not allowed to open.',
     architecture: ['Source connectors with ACL sync', 'Hybrid keyword + vector retrieval', 'Reranking and citation enforcement', 'Evaluation set with faithfulness scoring', 'Usage and quality telemetry'],
     whatItShows: ['How access control is enforced at query time, not just at ingestion', 'How answer quality is measured before and after each change'],
+    article: 'enterprise-rag-from-demo-to-production',
+    solution: 'enterprise-data-knowledge-intelligence',
   },
   {
     slug: 'invoice-workflow-orchestration',
@@ -55,6 +57,8 @@ export const demonstrations: Demonstration[] = [
       'Reference design for processing supplier invoices. Extraction runs with confidence scores, rules validate against purchase orders, and an approval queue handles exceptions before anything reaches the ERP.',
     architecture: ['Inbox and upload intake', 'Document extraction with per-field confidence', 'Three-way matching rules', 'Exception and approval console', 'ERP posting with audit trail'],
     whatItShows: ['Where automation stops and accountable human approval starts', 'How cycle time and exception rate are instrumented from day one'],
+    article: 'honest-automation-roi',
+    solution: 'enterprise-workflow-intelligence',
   },
   {
     slug: 'predictive-maintenance-pipeline',
@@ -65,5 +69,7 @@ export const demonstrations: Demonstration[] = [
       'Reference pipeline from vibration and temperature telemetry to maintenance alerts, designed for sites with intermittent connectivity.',
     architecture: ['Edge gateway with local buffering', 'Time-series store and feature pipeline', 'Anomaly and degradation models', 'Alert thresholds tied to maintenance cost', 'Feedback loop from work orders'],
     whatItShows: ['How a model is validated in shadow mode before it influences maintenance plans', 'How to proceed when failure history is sparse'],
+    article: 'predictive-maintenance-data-readiness',
+    solution: 'predictive-decision-intelligence',
   },
 ];
