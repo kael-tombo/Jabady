@@ -157,3 +157,8 @@ export const frontierStatus: Record<FrontierStatus, { label: string; meaning: st
 export function getFrontierArea(slug: string) {
   return frontierAreas.find((a) => a.slug === slug);
 }
+
+/** Frontier areas that grow out of a capability, or that apply to an industry family. */
+export function getFrontierFor(kind: 'capability' | 'industry', id: string) {
+  return frontierAreas.filter((a) => (kind === 'capability' ? a.buildsOn : a.industries).includes(id));
+}

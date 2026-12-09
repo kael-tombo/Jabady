@@ -8,6 +8,8 @@ import FrontierStatusTag from '@/components/site/FrontierStatusTag';
 import { Icon } from '@/components/site/icons';
 import { ButtonLink, RuleList, Section, SectionHeader, TextLink } from '@/components/site/ui';
 import { contactHref, FRONTIER_PROJECT_TYPE } from '@/lib/contact-schema';
+import JsonLd from '@/components/site/JsonLd';
+import { absoluteUrl } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Frontier Technologies — Robotics, Electronics, Quantum, Edge AI and Energy',
@@ -37,6 +39,14 @@ export default function FrontierPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Frontier technologies',
+          itemListElement: frontierAreas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: absoluteUrl(`/frontier/${a.slug}`) })),
+        }}
+      />
       <PageHero
         crumbs={[{ label: 'Frontier', href: '/frontier' }]}
         eyebrow="Frontier technologies"

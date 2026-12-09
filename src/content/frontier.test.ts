@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { frontierAreas, frontierStatus, getFrontierArea } from './frontier';
+import { frontierAreas, frontierStatus, getFrontierArea, getFrontierFor } from './frontier';
 import { capabilities } from './capabilities';
 import { industries } from './industries';
 
@@ -42,5 +42,13 @@ describe('frontier areas', () => {
   it('getFrontierArea finds by slug', () => {
     expect(getFrontierArea('quantum-technologies')?.title).toBe('Quantum Technologies');
     expect(getFrontierArea('nope')).toBeUndefined();
+  });
+
+  it('getFrontierFor matches capabilities and industries', () => {
+    const forIndustrial = getFrontierFor('capability', 'applied-industrial-intelligence').map((a) => a.slug);
+    expect(forIndustrial).toContain('robotics-autonomous-systems');
+    expect(forIndustrial).not.toContain('quantum-technologies');
+    expect(getFrontierFor('industry', 'industrial-infrastructure').length).toBeGreaterThan(0);
+    expect(getFrontierFor('industry', 'nope')).toEqual([]);
   });
 });
