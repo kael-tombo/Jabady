@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { industries } from '@/content/industries';
 import { getCapability } from '@/content/capabilities';
+import { getFrontierFor } from '@/content/frontier';
+import FrontierLinks from '@/components/site/FrontierLinks';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { Icon } from '@/components/site/icons';
@@ -65,6 +67,7 @@ export default function IndustriesPage() {
                     ) : null;
                   })}
                 </ul>
+                <FrontierLinks areas={getFrontierFor('industry', f.id)} label="On the horizon" dark={dark} className="mt-10" />
               </div>
             </div>
           </Section>

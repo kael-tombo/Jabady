@@ -5,6 +5,8 @@ import { capabilities, getCapability } from '@/content/capabilities';
 import { getSolution } from '@/content/solutions';
 import { getArticlesFor } from '@/content/insights';
 import RelatedReading from '@/components/site/RelatedReading';
+import FrontierLinks from '@/components/site/FrontierLinks';
+import { getFrontierFor } from '@/content/frontier';
 import { absoluteUrl, site } from '@/config/site';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
@@ -110,6 +112,7 @@ export default async function CapabilityPage({ params }: Props) {
                 );
               })}
             </ul>
+            <FrontierLinks areas={getFrontierFor('capability', c.slug)} className="mt-12" />
             <div className="mt-8"><TextLink href={`/capabilities/${next.slug}`}>Next domain: {next.title}</TextLink></div>
           </div>
         </div>
