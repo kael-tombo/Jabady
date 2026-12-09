@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateContact, parseProjectType, projectTypes, projectTypeForEngagement, contactHref } from './contact-schema';
+import { validateContact, parseProjectType, projectTypes, projectTypeForEngagement, contactHref, FRONTIER_PROJECT_TYPE, partnershipProjectTypes } from './contact-schema';
 import { engagements } from '@/content/engagements';
 
 const valid = {
@@ -58,5 +58,15 @@ describe('project type prefill', () => {
   it('builds an encoded contact link', () => {
     expect(contactHref('AI & enterprise transformation')).toBe('/contact?type=AI%20%26%20enterprise%20transformation');
     expect(contactHref()).toBe('/contact');
+  });
+});
+
+describe('frontier enquiries', () => {
+  it('use a selectable project type that is stored as a partnership lead', () => {
+    expect(projectTypes).toContain(FRONTIER_PROJECT_TYPE);
+    expect(parseProjectType(FRONTIER_PROJECT_TYPE)).toBe(FRONTIER_PROJECT_TYPE);
+    expect(partnershipProjectTypes).toContain(FRONTIER_PROJECT_TYPE);
+    expect(partnershipProjectTypes).toContain('Partnership inquiry');
+    expect(contactHref(FRONTIER_PROJECT_TYPE)).toBe('/contact?type=Frontier%20technology%20or%20research%20partnership');
   });
 });

@@ -14,7 +14,7 @@ import { absoluteUrl } from '@/config/site';
 export const metadata: Metadata = {
   title: 'Frontier Technologies — Robotics, Electronics, Quantum, Edge AI and Energy',
   description:
-    'Where JABADY is heading over the next five to ten years: edge and physical AI, next-generation AI and data, energy technology, robotics, embedded electronics and quantum technologies, each with an honest status.',
+    'Where JABADY is heading next: edge AI, energy, robotics, embedded electronics and quantum technologies, each labelled with an honest status.',
   alternates: { canonical: '/frontier' },
 };
 
