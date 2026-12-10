@@ -16,7 +16,7 @@
  * background tint subtracted, so no pale fringe shows on the dark header.
  */
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -110,6 +110,64 @@ async function tile(mark, size, { background, padding }) {
     .toBuffer();
 }
 
+const ACCENT = '#38c6e6'; // --color-accent
+
+/**
+ * Small icon for browser tabs (16–48px). The full head with its neck and mane
+ * turns to mush at this size, so the face is cropped tight, saturation is lifted
+ * and edges sharpened. A rounded navy tile with a thin accent edge keeps it
+ * visible on both light and dark tab bars.
+ */
+async function tabIcon(mark, size) {
+  const { width: w, height: h } = await sharp(mark).metadata();
+  // The face sits in the upper right of the mark: ears to chin, eye to snout.
+  const face = await sharp(mark)
+    .extract({ left: Math.round(w * 0.22), top: 0, width: Math.round(w * 0.78), height: Math.round(h * 0.74) })
+    .toBuffer();
+  const inner = Math.round(size * 0.82);
+  const fitted = await sharp(face)
+    .resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, kernel: 'lanczos3' })
+    .modulate({ saturation: 1.2, brightness: 1.06 })
+    .sharpen({ sigma: size <= 32 ? 0.6 : 0.9 })
+    .toBuffer();
+  const r = Math.round(size * 0.22);
+  const stroke = Math.max(1, Math.round(size / 32));
+  const base = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
+      `<rect x="${stroke / 2}" y="${stroke / 2}" width="${size - stroke}" height="${size - stroke}" rx="${r}" ` +
+      `fill="rgb(${NAVY.r},${NAVY.g},${NAVY.b})" stroke="${ACCENT}" stroke-opacity="0.55" stroke-width="${stroke}"/></svg>`,
+  );
+  // Clip the art to the rounded tile so nothing spills past the corners.
+  const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}"/></svg>`);
+  return sharp(base)
+    .composite([
+      { input: fitted, gravity: 'centre' },
+      { input: mask, blend: 'dest-in' },
+    ])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
+/** A .ico file holding PNG images, which every current browser reads. */
+function ico(pngs) {
+  const header = Buffer.alloc(6 + 16 * pngs.length);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(pngs.length, 4);
+  let offset = header.length;
+  pngs.forEach(({ size, data }, i) => {
+    const e = 6 + 16 * i;
+    header.writeUInt8(size >= 256 ? 0 : size, e);
+    header.writeUInt8(size >= 256 ? 0 : size, e + 1);
+    header.writeUInt16LE(1, e + 4); // colour planes
+    header.writeUInt16LE(32, e + 6); // bits per pixel
+    header.writeUInt32LE(data.length, e + 8);
+    header.writeUInt32LE(offset, e + 12);
+    offset += data.length;
+  });
+  return Buffer.concat([header, ...pngs.map((p) => p.data)]);
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const mark = await cutout(SOURCES.mark);
@@ -122,7 +180,10 @@ async function main() {
 
   // Icons: the mark on the site navy, matching the manifest theme colour.
   const navy = { ...NAVY, alpha: 1 };
-  await sharp(await tile(mark, 32, { background: navy, padding: 0.04 })).toFile(join(ROOT, 'public/favicon-32.png'));
+  // Tab icons: a face-only crop built for small sizes, as PNG and as a multi-size .ico.
+  const tabs = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await tabIcon(mark, size) })));
+  await writeFile(join(ROOT, 'public/favicon-32.png'), tabs[1].data);
+  await writeFile(join(ROOT, 'public/favicon.ico'), ico(tabs));
   await sharp(await tile(mark, 180, { background: navy, padding: 0.1 })).toFile(join(ROOT, 'public/apple-icon.png'));
   for (const s of [192, 512]) {
     await sharp(await tile(mark, s, { background: navy, padding: 0.1 })).toFile(join(ROOT, `public/icon-${s}.png`));

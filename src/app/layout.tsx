@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title, description: site.valueProposition },
   robots: { index: true, follow: true },
-  icons: { icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-icon.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }, { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-icon.png' },
 };
 
 export const viewport: Viewport = {
