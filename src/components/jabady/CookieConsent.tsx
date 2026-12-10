@@ -15,20 +15,20 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed inset-x-4 bottom-4 z-[60] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
+      className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
     >
-      <div className="rounded-[4px] border border-line bg-white p-5 shadow-[0_24px_48px_-16px_rgb(10_22_40/0.35)]">
+      <div className="rounded-[4px] border border-line bg-white p-4 sm:p-5 shadow-[0_24px_48px_-16px_rgb(10_22_40/0.35)]">
         <div className="flex items-start justify-between gap-4">
           <p className="text-sm font-medium text-ink">Optional analytics</p>
           <button onClick={() => decide('rejected')} aria-label="Dismiss and decline optional analytics" className="-m-1 p-1 text-mist hover:text-ink">
             <X aria-hidden className="size-4" />
           </button>
         </div>
-        <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate">
-          We would like to use privacy-friendly analytics to understand how the site is used. Nothing is used for advertising.{' '}
+        <p className="mt-1.5 text-[0.8125rem] leading-snug text-slate sm:mt-2 sm:leading-relaxed">
+          Privacy-friendly analytics help us see how the site is used. Never for advertising.{' '}
           <Link href="/legal/cookies" className="text-accent-ink underline">Cookie policy</Link>
         </p>
-        <div className="mt-4 flex gap-2">
+        <div className="mt-3 flex gap-2 sm:mt-4">
           <button onClick={() => decide('rejected')} className="min-h-10 flex-1 rounded-[3px] border border-line-strong text-sm text-ink hover:border-ink">
             Decline
           </button>
