@@ -4,6 +4,7 @@ import { solutions } from '@/content/solutions';
 import { industries } from '@/content/industries';
 import { frontierAreas, frontierStatus } from '@/content/frontier';
 import { articles } from '@/content/insights';
+import { offers } from '@/content/offers';
 
 type Link = { title: string; path: string; note: string };
 
@@ -24,6 +25,8 @@ export function buildLlmsTxt() {
     '',
     'Delivered today: the capability domains and solutions below. Frontier areas are where the company is heading over the next five to ten years; each is labelled with its status, and areas marked "Exploring" are research directions, not services. JABADY does not publish client case studies yet; the demonstrations in Labs are labelled reference designs.',
     '',
+    section('Starter offers (fixed scope, available now)', offers.map((o) => ({ title: o.title, path: `/offers#${o.slug}`, note: `${o.duration}. ${o.summary}` }))),
+    '',
     section('Capabilities (delivered today)', capabilities.map((c) => ({ title: c.title, path: `/capabilities/${c.slug}`, note: c.summary }))),
     '',
     section('Solutions', solutions.map((s) => ({ title: s.title, path: `/solutions/${s.slug}`, note: s.summary }))),
@@ -39,7 +42,7 @@ export function buildLlmsTxt() {
     '',
     section('Company', [
       { title: 'About JABADY', path: '/company', note: 'Positioning, principles and how the company intends to grow.' },
-      { title: 'Products & Labs', path: '/products-labs', note: 'Research directions and labelled reference designs.' },
+      { title: 'Products & Labs', path: '/products-labs', note: 'Free tools available now, research directions and labelled reference designs.' },
       { title: 'Engagement models', path: '/engagements', note: 'How projects are scoped and delivered.' },
       { title: 'Contact', path: '/contact', note: 'Project and partnership enquiries.' },
     ]),

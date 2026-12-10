@@ -8,14 +8,36 @@ export const productStatusLabel: Record<ProductStatus, string> = {
 };
 
 /**
- * PRODUCTS — OWNER INPUT REQUIRED.
+ * PRODUCTS — OWNER INPUT REQUIRED for anything beyond the free tools.
  *
- * The owner has confirmed that some JABADY products exist but has not yet
- * supplied names or statuses. Add each real product here with its true status.
- * Never add a product, user count or traction figure that is not real.
- * Sections with no products render an honest empty state.
+ * The two tools below are real and usable on this site today, so they are
+ * listed as available. The owner has confirmed that other JABADY products
+ * exist but has not yet supplied names or statuses: add each one here with
+ * its true status. Never add a product, user count or traction figure that
+ * is not real.
  */
-export const products: Product[] = [];
+export const products: Product[] = [
+  {
+    name: 'Automation ROI Calculator',
+    category: 'Free tool',
+    description: 'Estimates the net annual impact and payback of automating a process, including the operating and supervision costs most calculators leave out. Every assumption is visible and editable.',
+    targetCustomer: 'Operations and finance leads building a business case',
+    problem: 'Automation business cases that count the savings and ignore the running costs',
+    status: 'available',
+    capabilities: ['Intelligent automation', 'Business case'],
+    cta: { label: 'Use the calculator', href: '/tools/roi-calculator' },
+  },
+  {
+    name: 'Digital & AI Maturity Assessment',
+    category: 'Free tool',
+    description: 'Six questions across data, architecture, automation, AI readiness, governance and operational visibility. Returns a maturity level, the main gaps and the next steps worth taking.',
+    targetCustomer: 'Leadership teams deciding where to start',
+    problem: 'No shared, honest picture of readiness before investing in AI',
+    status: 'available',
+    capabilities: ['AI strategy', 'Readiness'],
+    cta: { label: 'Take the assessment', href: '/tools/maturity-assessment' },
+  },
+];
 
 /**
  * Research directions — areas of exploration, explicitly NOT products.

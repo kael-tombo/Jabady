@@ -101,7 +101,8 @@ export const faqs: FAQ[] = [
   {
     question: 'How does an engagement usually start?',
     answer:
-      'Usually with a short strategic assessment or a technical discovery. We look at your objectives, systems, data and constraints, then recommend a path. That path can be a proof of concept, an MVP or a production implementation. You can stop after any stage.',
+      'With one of four starter offers: a two-week AI Opportunity Sprint, or a fixed-scope pilot for a knowledge assistant, document automation or equipment health. Each has a fixed duration, a named deliverable and a point where you can stop. A successful pilot then moves to production implementation.',
+    link: { label: 'Compare the starter offers', href: '/offers' },
   },
   {
     question: 'Can you guarantee a return on investment?',
@@ -111,7 +112,7 @@ export const faqs: FAQ[] = [
   {
     question: 'Do you publish prices?',
     answer:
-      'Not fixed prices. Scope, integration complexity and operational requirements vary too much between organizations. After a first conversation we give you a scoped proposal with clear deliverables and boundaries.',
+      'Not on the site. Each starter offer has one price, agreed after a 30-minute scoping call and before any work starts. Larger engagements get a scoped proposal with clear deliverables and boundaries.',
   },
   {
     question: 'Do you work internationally?',
