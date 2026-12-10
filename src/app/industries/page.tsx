@@ -11,7 +11,7 @@ import { Icon } from '@/components/site/icons';
 import { JumpNav, RuleList, Section } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'Industries — Enterprise Operations, Industrial Intelligence & Specialized Ecosystems',
+  title: 'Industries — Enterprise and Industrial Operations',
   description:
     'Where JABADY applies intelligent systems: business operations; mining, manufacturing, energy, logistics and infrastructure; and specialized digital ecosystems.',
   alternates: { canonical: '/industries' },

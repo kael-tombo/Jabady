@@ -8,7 +8,7 @@ import { Icon } from '@/components/site/icons';
 import { Section, TextLink } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'Solutions — Workflow, Customer, Knowledge, Modernization, Revenue & Predictive Intelligence',
+  title: 'Solutions — Intelligence Built Around Outcomes',
   description:
     'Six engineered solution families for recurring business problems, each with a defined architecture, implementation approach and measurable outcomes.',
   alternates: { canonical: '/solutions' },
