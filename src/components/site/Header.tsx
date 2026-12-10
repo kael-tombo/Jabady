@@ -13,6 +13,8 @@ export default function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Close menus on navigation (state adjustment during render, per React guidance).
@@ -23,10 +25,18 @@ export default function Header() {
     setMobileOpen(false);
   }
 
-  // Escape closes; click outside closes.
+  // Escape closes, returning focus to the control that opened the menu so it is
+  // not lost when the menu unmounts or hides. Click outside closes.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpen(null); setMobileOpen(false); }
+      if (e.key !== 'Escape') return;
+      const active = document.activeElement;
+      if (active && mobileMenuRef.current?.contains(active)) toggleRef.current?.focus();
+      else if (active instanceof HTMLElement && active.closest('[data-dropdown]')) {
+        active.closest('[data-dropdown]')?.querySelector<HTMLButtonElement>('button')?.focus();
+      }
+      setOpen(null);
+      setMobileOpen(false);
     };
     const onClick = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(null);
@@ -36,10 +46,16 @@ export default function Header() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
   }, []);
 
-  // Lock scroll behind the mobile menu.
+  // Lock scroll behind the mobile menu, and make the page behind it inert so
+  // Tab cannot move focus into content the menu covers.
   useEffect(() => {
+    const behind = [document.getElementById('main-content'), document.querySelector('body > footer')];
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    behind.forEach((el) => el?.toggleAttribute('inert', mobileOpen));
+    return () => {
+      document.body.style.overflow = '';
+      behind.forEach((el) => el?.removeAttribute('inert'));
+    };
   }, [mobileOpen]);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
@@ -74,7 +90,15 @@ export default function Header() {
               const expanded = open === item.label;
               const wide = item.children.length > 4;
               return (
-                <li key={item.label} className="relative" onMouseEnter={() => hoverOpen(item.label)} onMouseLeave={hoverClose}>
+                <li
+                  key={item.label}
+                  data-dropdown
+                  className="relative"
+                  onMouseEnter={() => hoverOpen(item.label)}
+                  onMouseLeave={hoverClose}
+                  // Close when keyboard focus leaves the item and its dropdown.
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((cur) => (cur === item.label ? null : cur)); }}
+                >
                   <button
                     type="button"
                     aria-expanded={expanded}
@@ -125,6 +149,7 @@ export default function Header() {
             Discuss your project
           </Link>
           <button
+            ref={toggleRef}
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-[3px] text-white xl:hidden"
             aria-expanded={mobileOpen}
@@ -138,7 +163,7 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.25rem] overflow-y-auto bg-ink xl:hidden">
+        <div ref={mobileMenuRef} id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.25rem] overflow-y-auto bg-ink xl:hidden">
           <nav aria-label="Mobile" className="container-x pb-10 pt-4">
             <ul className="divide-y divide-white/10 border-b border-line-dark">
               {mainNav.map((item) =>
