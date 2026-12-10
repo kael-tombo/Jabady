@@ -1,36 +1,16 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect, useState } from 'react';
-
-const CONSENT_KEY = 'jabady:cookie-consent';
+import { useConsent } from '@/lib/consent';
 
 /**
  * Loads third-party analytics only after the user accepts cookies.
- * - Vercel Analytics (always on, anonymized, no PII)
- * - Plausible (loaded only after consent)
- * - Sentry error tracking (always on — error tracking does not require consent under GDPR)
+ * - Vercel Analytics (always on, cookieless, aggregated — mounted in layout)
+ * - Plausible (loaded only after consent, if NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set)
+ * - Sentry error tracking (only if NEXT_PUBLIC_SENTRY_DSN is set)
  */
 export default function Analytics() {
-  const [consent, setConsent] = useState<'accepted' | 'rejected' | null>(null);
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(CONSENT_KEY);
-      if (stored === 'accepted' || stored === 'rejected') {
-        setConsent(stored);
-      }
-    } catch {
-      // ignore
-    }
-
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<'accepted' | 'rejected'>).detail;
-      setConsent(detail);
-    };
-    window.addEventListener('jabady:cookie-consent', handler);
-    return () => window.removeEventListener('jabady:cookie-consent', handler);
-  }, []);
+  const consent = useConsent();
 
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;

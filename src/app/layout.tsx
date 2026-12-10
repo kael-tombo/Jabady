@@ -1,133 +1,90 @@
-import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import ScrollProgress from "@/components/jabady/ScrollProgress";
-import Analytics from "@/components/jabady/Analytics";
-import CookieBanner from "@/components/jabady/CookieConsent";
-import PageTransition from "@/components/jabady/PageTransition";
-import StickyCTA from "@/components/jabady/StickyCTA";
-import ExitIntentPopup from "@/components/jabady/ExitIntentPopup";
-import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
-import { Toaster as SonnerToaster } from "sonner";
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
+import './globals.css';
+import Header from '@/components/site/Header';
+import Footer from '@/components/site/Footer';
+import Reveal from '@/components/site/Reveal';
+import JsonLd from '@/components/site/JsonLd';
+import CookieConsent from '@/components/jabady/CookieConsent';
+import Analytics from '@/components/jabady/Analytics';
+import { site, socialLinks, absoluteUrl } from '@/config/site';
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
+
+const title = `${site.name} — ${site.tagline.replace(/\.$/, '')}`;
 
 export const metadata: Metadata = {
-  title: {
-    default: "Jabady Consulting — AI, Automation & Digital Transformation",
-    template: "%s | Jabady Consulting",
-  },
-  description:
-    "We help companies transform operations using AI, automation, data, and modern software systems. Build intelligent systems that automate your business. 40-70% cost reduction. 3-5x productivity gains.",
-  keywords: [
-    "AI consulting",
-    "automation",
-    "digital transformation",
-    "business intelligence",
-    "machine learning",
-    "data engineering",
-    "software engineering",
-    "SaaS platforms",
-    "DevOps",
-    "workflow automation",
-    "Jabady Consulting",
-    "AI automation",
-    "n8n automation",
-    "generative AI",
-    "predictive analytics",
-    "cloud infrastructure",
-    "business automation Africa",
-  ],
-  authors: [{ name: "Jabady Consulting" }],
-  creator: "Jabady Consulting",
-  publisher: "Jabady Consulting",
-  metadataBase: new URL("https://jabady.com"),
-  alternates: {
-    canonical: "/",
-  },
-  icons: {
-    icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
-  manifest: "/manifest.webmanifest",
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: `${site.valueProposition} Enterprise AI, data intelligence, industrial intelligence and technology engineering.`,
+  applicationName: site.name,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: "Jabady Consulting — AI, Automation & Digital Transformation",
-    description:
-      "Build intelligent systems that automate your business. End-to-end digital transformation for SMEs and enterprises. 40-70% cost reduction.",
-    siteName: "Jabady Consulting",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Jabady Consulting — AI, Automation & Digital Transformation",
-      },
-    ],
+    type: 'website',
+    siteName: site.name,
+    title,
+    description: site.valueProposition,
+    locale: 'en_US',
+    url: '/',
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Jabady Consulting — AI, Automation & Digital Transformation",
-    description:
-      "Build intelligent systems that automate your business. AI, automation, and digital transformation consulting.",
-    images: ["/opengraph-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  twitter: { card: 'summary_large_image', title, description: site.valueProposition },
+  robots: { index: true, follow: true },
+  icons: { icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-icon.png' },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D3B2E" },
-  ],
-  width: "device-width",
+  themeColor: '#0a1628',
+  width: 'device-width',
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': absoluteUrl('/#organization'),
+  name: site.name,
+  ...(site.legalName ? { legalName: site.legalName } : {}),
+  url: site.url,
+  logo: absoluteUrl('/brand/fossa-mark.png'),
+  slogan: site.tagline,
+  description: site.description,
+  knowsAbout: [
+    'Enterprise AI engineering', 'Retrieval-augmented generation', 'AI agents', 'Data engineering',
+    'Machine learning', 'Decision intelligence', 'Intelligent automation', 'Industrial AI',
+    'Predictive maintenance', 'Enterprise software engineering', 'MLOps', 'AI governance',
+  ],
+  ...(site.contact.email ? { email: site.contact.email } : {}),
+  ...(socialLinks.length ? { sameAs: socialLinks.map((s) => s.href) } : {}),
+};
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.url,
+  inLanguage: 'en',
+  publisher: { '@id': absoluteUrl('/#organization') },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} antialiased bg-background text-foreground font-sans`}
-      >
-        <ScrollProgress />
-        <PageTransition>{children}</PageTransition>
-        <SonnerToaster
-          position="bottom-right"
-          toastOptions={{
-            style: {
-              background: '#0D3B2E',
-              color: 'white',
-              border: '1px solid rgba(6, 182, 212, 0.2)',
-              borderRadius: '0.75rem',
-            },
-          }}
-        />
-        <CookieBanner />
-        <StickyCTA />
-        <ExitIntentPopup />
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Enables scroll-reveal styles only when JS runs; content is visible without JS. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        <JsonLd data={organizationLd} />
+        <JsonLd data={websiteLd} />
+        <Header />
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+        <Reveal />
+        <CookieConsent />
         <Analytics />
         <VercelAnalytics />
       </body>
