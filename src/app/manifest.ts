@@ -1,18 +1,20 @@
 import type { MetadataRoute } from 'next';
+import { site } from '@/config/site';
 
+/** Icons are built from the brand artwork by scripts/build-brand-assets.mjs. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Jabady Consulting — AI, Automation & Digital Transformation',
-    short_name: 'Jabady',
-    description:
-      'Build intelligent systems that automate your business. AI, automation, and digital transformation consulting.',
+    name: `${site.name} — ${site.tagline}`,
+    short_name: site.name,
+    description: site.valueProposition,
     start_url: '/',
     display: 'standalone',
-    background_color: '#0D3B2E',
-    theme_color: '#0D3B2E',
+    background_color: '#0a1628',
+    theme_color: '#0a1628',
     icons: [
-      { src: '/logo.svg', sizes: 'any', type: 'image/svg+xml' },
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
-    categories: ['business', 'productivity', 'developer'],
   };
 }

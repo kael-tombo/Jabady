@@ -57,7 +57,8 @@ export default function Turnstile({
 }: TurnstileProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  // Not rendered, only gates the render effect — safe to initialize from window on the client.
+  const [loaded, setLoaded] = useState(() => typeof window !== 'undefined' && Boolean(window.turnstile));
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   // Keep stable callback refs so we don't tear down/rebuild the widget on
@@ -81,11 +82,8 @@ export default function Turnstile({
       'script[src*="challenges.cloudflare.com/turnstile"]'
     );
     if (existing) {
-      if (window.turnstile) {
-        setLoaded(true);
-      } else {
-        existing.addEventListener('load', () => setLoaded(true), { once: true });
-      }
+      // If window.turnstile already exists, `loaded` was initialized to true.
+      if (!window.turnstile) existing.addEventListener('load', () => setLoaded(true), { once: true });
       return;
     }
 

@@ -1,57 +1,78 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CheckCircle2, AlertCircle, Mail } from 'lucide-react';
-import Header from '@/components/jabady/Header';
-import Footer from '@/components/jabady/Footer';
+import PageHero from '@/components/site/PageHero';
+import { ButtonLink, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
+import NewsletterForm from '@/components/site/NewsletterForm';
+import Mascot from '@/components/site/Mascot';
+import { articles } from '@/content/insights';
+import { formatDate } from '@/lib/utils';
 
-export const metadata: Metadata = {
-  title: 'Newsletter Status',
-  description: 'Your newsletter subscription status.',
-  robots: { index: false, follow: false },
-  alternates: { canonical: '/newsletter' },
+type Props = { searchParams: Promise<{ status?: string }> };
+
+const messages: Record<string, { title: string; text: string }> = {
+  unsubscribed: { title: 'You have been unsubscribed.', text: 'You will not receive further newsletter emails from us.' },
+  already: { title: 'You were already unsubscribed.', text: 'No further action is needed.' },
+  invalid: { title: 'This link is not valid.', text: 'The unsubscribe link may be incomplete or out of date.' },
+  error: { title: 'Something went wrong.', text: 'We could not process your request. Please try again later or contact us.' },
 };
 
-export default function NewsletterStatusPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ status?: string }>;
-}) {
-  return (
-    <>
-      <Header />
-      <main id="main-content" role="main" className="min-h-screen flex items-center justify-center bg-[#F8F6F1] pt-20">
-        <div className="max-w-md w-full mx-auto px-4 sm:px-6">
-          <NewsletterContent />
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { status } = await searchParams;
+  return {
+    title: 'Newsletter',
+    description: 'JABADY Insights by email: notes on the engineering decisions behind intelligent systems.',
+    alternates: { canonical: '/newsletter' },
+    // Unsubscribe outcomes are personal, one-off pages; only the signup page belongs in search.
+    ...(status ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
-// Client-safe content — reads status from URL at render time
-function NewsletterContent() {
-  // This is a Server Component — we can't use useSearchParams
-  // But since searchParams is passed as prop, we need to handle it differently
-  // For simplicity, we render all states and let the URL hash determine visibility
+export default async function NewsletterPage({ searchParams }: Props) {
+  const { status } = await searchParams;
+  const m = status ? messages[status] : undefined;
+  if (m) {
+    return (
+      <PageHero crumbs={[{ label: 'Newsletter', href: '/newsletter' }]} eyebrow="Newsletter" title={m.title} intro={m.text}>
+        <ButtonLink href="/insights" variant="onDark">Read Insights</ButtonLink>
+      </PageHero>
+    );
+  }
+
+  const recent = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
-    <div className="bg-white rounded-2xl border border-[#DDD8CE] shadow-lg p-8 sm:p-10 text-center">
-      <div className="w-16 h-16 rounded-full bg-[#F5A623]/10 flex items-center justify-center mx-auto mb-6">
-        <Mail className="w-8 h-8 text-[#F5A623]" />
-      </div>
-      <h1 className="text-2xl font-bold text-[#0D3B2E] mb-3">
-        Newsletter Status
-      </h1>
-      <p className="text-[#5C6B64] leading-relaxed mb-8">
-        Check your email for the current status of your subscription. If you have any questions,
-        feel free to contact us.
-      </p>
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D3B2E] text-white font-semibold rounded-lg hover:bg-[#0D3B2E]/90 transition-all"
+    <>
+      <PageHero
+        crumbs={[{ label: 'Newsletter', href: '/newsletter' }]}
+        eyebrow="Newsletter"
+        title="JABADY Insights"
+        intro="Notes on the engineering decisions behind intelligent systems, sent when there is something worth reading. One click to unsubscribe."
+        aside={<Mascot />}
       >
-        Back to Home
-      </Link>
-    </div>
+        <NewsletterForm source="newsletter-page" label="Work email" />
+      </PageHero>
+      <Section tone="paper" labelledBy="recent-title">
+        <SectionHeader
+          id="recent-title"
+          label="Recent notes"
+          title="What the newsletter covers."
+          layout="inline"
+          intro="Each issue links to a new article like these: architecture, evaluation, data and operations."
+          action={<TextLink href="/insights">All insights</TextLink>}
+        />
+        <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+          {recent.map((a) => (
+            <li key={a.slug} className="bg-paper">
+              <Link href={`/insights/${a.slug}`} className="group flex h-full flex-col items-start p-7">
+                <Tag tone="accent">{a.category}</Tag>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-ink">{a.title}</h3>
+                <p className="mt-auto pt-6 font-mono text-xs text-mist">
+                  <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
   );
 }

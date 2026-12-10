@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { rateLimit, getClientIP } from '@/lib/rate-limit';
 import { sendEmail } from '@/lib/email';
+import { absoluteUrl } from '@/config/site';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -63,25 +64,30 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Send welcome email (non-blocking)
-    void sendEmail({
+    // Welcome email — the visitor is told about it only if it was actually sent.
+    const welcome = await sendEmail({
       to: email,
-      subject: 'Welcome to the Jabady Consulting newsletter',
+      subject: 'Welcome to JABADY Insights',
       text: [
-        `Hi${body.name ? ` ${body.name}` : ''},`,
+        `Hi${body.name ? ` ${body.name.trim()}` : ''},`,
         '',
-        'Thanks for subscribing to the Jabady Consulting newsletter.',
-        'You will receive our latest insights on AI, automation, and digital transformation — usually one email per week.',
+        'Thank you for subscribing to JABADY Insights: engineering notes on enterprise AI,',
+        'data and industrial intelligence. We write when we have something useful to share.',
         '',
-        'If you ever want to unsubscribe, just click here:',
-        `https://jabady.com/api/newsletter/unsubscribe?token=${token}`,
+        'Unsubscribe at any time:',
+        absoluteUrl(`/api/newsletter/unsubscribe?token=${token}`),
         '',
-        '— The Jabady team',
+        'JABADY',
       ].join('\n'),
-    }).catch((err) => console.error('Welcome email failed:', err));
+    });
 
     return NextResponse.json(
-      { success: true, message: 'You are subscribed! Check your inbox for a welcome email.' },
+      {
+        success: true,
+        message: welcome.success
+          ? 'You are subscribed. A confirmation email is on its way.'
+          : 'You are subscribed.',
+      },
       { status: 200 }
     );
   } catch (err) {
