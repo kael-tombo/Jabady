@@ -5,6 +5,7 @@ import { evolution } from '@/content/company';
 import type { ProductStatus } from '@/content/types';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
+import OnThisPage from '@/components/site/OnThisPage';
 import { RuleList, Section, SectionEyebrow, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 import { getArticle } from '@/content/insights';
 import { getSolution } from '@/content/solutions';
@@ -46,6 +47,15 @@ export default function ProductsLabsPage() {
         eyebrow="JABADY Labs"
         title="Engineering today. Building tomorrow’s platforms."
         intro="Our client engineering shows us which problems recur across organizations. Labs is where we turn the most important of them into reusable software, prototypes and research. Every item here carries its true status."
+      />
+      <OnThisPage
+        items={[
+          ...(hasProducts ? [{ id: 'products-title', title: 'Products' }] : []),
+          { id: 'research-title', title: 'Research directions' },
+          { id: 'demos-title', title: 'Engineering demonstrations' },
+          ...(hasProducts ? [] : [{ id: 'status-title', title: 'How Labs labels its work' }]),
+          { id: 'model-title', title: 'The model' },
+        ]}
       />
 
       {hasProducts && (
