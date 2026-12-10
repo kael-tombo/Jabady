@@ -27,15 +27,15 @@ export default function HomePage() {
       {/* 1 — Hero */}
       <section aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-ink text-white">
         <div aria-hidden className="grid-lines absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
-        <div className="container-x relative grid gap-14 pb-20 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-28">
+        <div className="container-x relative grid gap-14 pb-16 pt-10 sm:pb-20 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-28">
           <div className="lg:col-span-7">
             <p className="eyebrow text-accent">Technology &amp; intelligence company</p>
-            <h1 id="hero-title" className="mt-6 text-display text-white">
+            <h1 id="hero-title" className="mt-5 text-display text-white sm:mt-6">
               Engineering the <span className="text-accent">Intelligent</span> Future.
             </h1>
-            <p className="mt-8 max-w-xl text-lead text-white/85">{site.valueProposition}</p>
+            <p className="mt-6 max-w-xl text-lead text-white/85 sm:mt-8">{site.valueProposition}</p>
             <p className="mt-4 max-w-xl text-white/60 leading-relaxed">{site.narrative}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
               <ButtonLink href="/contact" variant="onDark">Discuss your project</ButtonLink>
               <ButtonLink href="/capabilities" variant="ghostDark">Explore our capabilities</ButtonLink>
             </div>
@@ -49,7 +49,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="border-t border-line-dark">
+        <div className="hidden border-t border-line-dark lg:block">
           <ul className="container-x grid grid-cols-2 lg:grid-cols-4">
             {positioningPillars.map((p, i) => (
               <li key={p.title} className="border-line-dark py-6 pr-4 text-sm text-white/70 [&:not(:last-child)]:lg:border-r lg:px-6 lg:first:pl-0">
@@ -137,13 +137,13 @@ export default function HomePage() {
               key={c.slug}
               href={`/capabilities/${c.slug}`}
               data-reveal
-              className="group flex min-h-64 flex-col border-b border-r border-line bg-paper p-7 transition-colors hover:bg-white"
+              className="group flex flex-col border-b border-r border-line bg-paper p-6 sm:min-h-64 sm:p-7 transition-colors hover:bg-white"
             >
               <div className="flex items-center justify-between">
                 <Icon name={c.icon} className="size-6 text-ink" />
                 <span className="font-mono text-xs text-mist">{c.code}</span>
               </div>
-              <h3 className="mt-10 text-h3">{c.title}</h3>
+              <h3 className="mt-6 text-h3 sm:mt-10">{c.title}</h3>
               <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate">{c.summary}</p>
               <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink">
                 Explore <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
