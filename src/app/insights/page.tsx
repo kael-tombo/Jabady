@@ -25,7 +25,7 @@ export default function InsightsPage() {
       />
       <Section tone="paper" bordered={false} labelledBy="articles-title">
         <div className="grid gap-12 lg:grid-cols-12">
-          <aside className="lg:col-span-3">
+          <div className="lg:col-span-3">
             <h2 className="eyebrow">Topics</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {insightCategories.map((c) => (
@@ -48,7 +48,7 @@ export default function InsightsPage() {
                 <li><a href="/insights/feed.xml" className="text-sm font-medium text-accent-ink underline-offset-4 hover:underline">RSS feed</a></li>
               </ul>
             </div>
-          </aside>
+          </div>
           <div className="lg:col-span-9">
             <h2 id="articles-title" className="sr-only">Articles</h2>
             <ul className="border-t border-line-strong">
