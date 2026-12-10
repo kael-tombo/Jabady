@@ -11,7 +11,7 @@ import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
 import { absoluteUrl, site } from '@/config/site';
-import { ButtonLink, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
+import { ButtonLink, RuleList, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -119,7 +119,7 @@ export default async function SolutionPage({ params }: Props) {
                 <h3 className="text-h3">{engagement.title}</h3>
                 <p className="mt-2 leading-relaxed text-slate">{engagement.audience}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">{engagement.models.map((m) => <li key={m}><Tag tone="accent">{m}</Tag></li>)}</ul>
-                <Link href={`/engagements#${engagement.slug}`} className="mt-6 inline-block text-sm font-medium text-accent-ink hover:underline">How this engagement works</Link>
+                <TextLink href={`/engagements#${engagement.slug}`} className="mt-6">How this engagement works</TextLink>
               </div>
             )}
             <p className="eyebrow mt-10">Capabilities involved</p>
