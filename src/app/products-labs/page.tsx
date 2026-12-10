@@ -146,7 +146,7 @@ export default function ProductsLabsPage() {
           <div className="lg:col-span-5" data-reveal>
             <SectionEyebrow index="05" label="The model" />
             <h2 id="model-title" className="mt-6 text-h2">From services to intellectual property.</h2>
-            <p className="mt-5 leading-relaxed text-slate">Services fund the company and keep us close to real problems. Products capture what we learn. Research keeps our engineering ahead. Only Phase 1 describes what JABADY does today.</p>
+            <p className="mt-5 leading-relaxed text-slate">Services fund the company and keep us close to real problems. Products capture what we learn. Research keeps our engineering ahead. Only Horizon 1 describes what JABADY does today.</p>
           </div>
           <div className="lg:col-span-7" data-reveal>
             <RuleList items={evolution.map((e) => <span key={e.phase}><strong className="font-medium text-ink">{e.phase}: {e.title}.</strong> {e.text}{e.current ? '' : ' (Ambition)'}</span>)} />

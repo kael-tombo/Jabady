@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { site } from '@/config/site';
 import { brandPillars, evolution, faqs, principles } from '@/content/company';
+import { purpose, vision } from '@/content/vision';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
@@ -44,27 +45,27 @@ export default function CompanyPage() {
       </Section>
 
       <Section id="vision" tone="ink" labelledBy="vision-title">
-        <SectionHeader dark index="02" label="Vision & mission" id="vision-title" title={site.tagline} />
+        <SectionHeader dark index="02" label="Purpose & vision" id="vision-title" title={site.tagline} />
         <div className="grid gap-px border border-line-dark bg-white/10 md:grid-cols-2">
           <div className="bg-ink p-8" data-reveal>
-            <p className="eyebrow text-accent">Mission</p>
-            <p className="mt-4 text-lead text-white">{site.valueProposition}</p>
+            <p className="eyebrow text-accent">Purpose</p>
+            <p className="mt-4 text-lead text-white">{purpose}</p>
           </div>
           <div className="bg-ink p-8" data-reveal>
             <p className="eyebrow text-accent">Vision</p>
-            <p className="mt-4 text-lead text-white">To build JABADY into a global technology group: a structured ecosystem of engineering services, intelligence products and technology ventures.</p>
+            <p className="mt-4 text-lead text-white">{vision}</p>
           </div>
         </div>
         <ol className="mt-14 border-t border-line-dark">
           {evolution.map((e) => (
             <li key={e.phase} className="grid gap-2 border-b border-line-dark py-6 md:grid-cols-12 md:gap-8" data-reveal>
-              <span className="font-mono text-xs uppercase tracking-[0.08em] text-white/55 md:col-span-2 md:pt-1">{e.phase}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-white/55 md:col-span-2 md:pt-1">{e.phase} · {e.timeframe}</span>
               <span className="flex flex-wrap items-center gap-3 font-medium text-white md:col-span-4">{e.title}{e.current ? <Tag tone="dark">Today</Tag> : null}</span>
               <span className="leading-relaxed text-white/65 md:col-span-6">{e.text}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-sm text-white/55">Phases 2–4 describe our long-term direction, not current operations.</p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-white/55">Horizons 2–4 describe our long-term direction, not current operations.</p><TextLink dark href="/company/vision">Read the full vision and philosophy</TextLink></div>
       </Section>
 
       <Section tone="white" labelledBy="principles-title">

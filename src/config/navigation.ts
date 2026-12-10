@@ -50,7 +50,7 @@ export const mainNav: NavItem[] = [
     href: '/company',
     children: [
       { label: 'About JABADY', href: '/company', desc: 'Who we are and how we work' },
-      { label: 'Vision & Mission', href: '/company#vision', desc: 'Where the company is going' },
+      { label: 'Vision & philosophy', href: '/company/vision', desc: 'Purpose, beliefs and the long-term path' },
       { label: 'Leadership', href: '/company#leadership', desc: 'How the company is led' },
       { label: 'Careers', href: '/company/careers', desc: 'Work with us' },
     ],
@@ -87,6 +87,7 @@ export const footerNav = [
     title: 'Company',
     links: [
       { label: 'About', href: '/company' },
+      { label: 'Vision & philosophy', href: '/company/vision' },
       { label: 'Industries', href: '/industries' },
       { label: 'Careers', href: '/company/careers' },
       { label: 'Contact', href: '/contact' },

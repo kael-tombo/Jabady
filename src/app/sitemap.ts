@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/', 1],
     ['/offers', 0.9],
     ['/company', 0.8],
+    ['/company/vision', 0.7],
     ['/capabilities', 0.9],
     ['/solutions', 0.9],
     ['/industries', 0.8],
