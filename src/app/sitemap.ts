@@ -11,6 +11,7 @@ const SITE_UPDATED = new Date('2026-12-10');
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number][] = [
     ['/', 1],
+    ['/offers', 0.9],
     ['/company', 0.8],
     ['/capabilities', 0.9],
     ['/solutions', 0.9],

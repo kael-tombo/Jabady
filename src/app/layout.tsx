@@ -18,7 +18,7 @@ const title = `${site.name} — ${site.tagline.replace(/\.$/, '')}`;
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s | ${site.name}` },
-  description: `${site.valueProposition} Enterprise AI, data intelligence, industrial intelligence and technology engineering.`,
+  description: `${site.valueProposition} Start with a fixed-scope pilot.`,
   applicationName: site.name,
   alternates: { canonical: '/' },
   openGraph: {
