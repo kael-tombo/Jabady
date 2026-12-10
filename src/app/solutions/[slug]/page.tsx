@@ -10,7 +10,7 @@ import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
-import { absoluteUrl, site } from '@/config/site';
+import { absoluteUrl, pageTitle, site } from '@/config/site';
 import { ButtonLink, RuleList, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getSolution((await params).slug);
   if (!s) return {};
-  return { title: s.title, description: s.summary, alternates: { canonical: `/solutions/${s.slug}` } };
+  return { title: pageTitle(s.title), description: s.summary, alternates: { canonical: `/solutions/${s.slug}` } };
 }
 
 export default async function SolutionPage({ params }: Props) {

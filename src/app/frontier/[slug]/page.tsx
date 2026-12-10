@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageTitle } from '@/config/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { frontierAreas, frontierStatus, getFrontierArea } from '@/content/frontier';
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getFrontierArea((await params).slug);
   if (!a) return {};
   return {
-    title: `${a.title} — Frontier`,
+    title: pageTitle(`${a.title} — Frontier`),
     description: `${a.summary} Status: ${frontierStatus[a.status].label.toLowerCase()}.`,
     alternates: { canonical: `/frontier/${a.slug}` },
   };

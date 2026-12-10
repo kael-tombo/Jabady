@@ -52,3 +52,15 @@ export const socialLinks = Object.entries(site.social)
 export function absoluteUrl(path = '/'): string {
   return `${site.url}${path.startsWith('/') ? path : `/${path}`}`;
 }
+
+/** Search results cut titles at about 60 characters. */
+export const MAX_TITLE_LENGTH = 60;
+
+/**
+ * A page title for metadata: uses the " | JABADY" template when the result
+ * fits in a search result, and the bare title when the suffix would push it
+ * past the cut-off, so the words that describe the page are not truncated.
+ */
+export function pageTitle(title: string): string | { absolute: string } {
+  return `${title} | ${site.name}`.length > MAX_TITLE_LENGTH ? { absolute: title } : title;
+}

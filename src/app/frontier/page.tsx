@@ -12,7 +12,7 @@ import JsonLd from '@/components/site/JsonLd';
 import { absoluteUrl } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Frontier Technologies — Robotics, Electronics, Quantum, Edge AI and Energy',
+  title: 'Frontier — Robotics, Quantum, Edge AI and Energy',
   description:
     'Where JABADY is heading next: edge AI, energy, robotics, embedded electronics and quantum technologies, each labelled with an honest status.',
   alternates: { canonical: '/frontier' },
