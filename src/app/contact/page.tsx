@@ -27,7 +27,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <section className="bg-paper py-16 sm:py-24" aria-label="Project inquiry">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7 relative"><ContactForm key={defaultProjectType ?? "none"} defaultProjectType={defaultProjectType} /></div>
-          <aside className="lg:col-span-4 lg:col-start-9">
+          <div className="lg:col-span-4 lg:col-start-9">
             <h2 className="eyebrow">What happens next</h2>
             <div className="mt-5">
               <RuleList
@@ -48,7 +48,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <h2 className="eyebrow">How we work</h2>
               <p className="mt-3 text-sm leading-relaxed text-slate">{methodology.map((m) => m.title).join(' → ')}</p>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
     </>
