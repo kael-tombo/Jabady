@@ -30,7 +30,8 @@ export default function NewsletterForm({
   }
 
   if (state === 'done') {
-    return <p role="status" className="text-sm text-white/80">{message}</p>;
+    // Focus moves here because the form that had it no longer exists.
+    return <p role="status" tabIndex={-1} ref={(el) => el?.focus()} className="text-sm text-white/80 outline-none">{message}</p>;
   }
 
   return (

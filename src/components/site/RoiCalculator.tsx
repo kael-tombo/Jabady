@@ -62,7 +62,7 @@ export default function RoiCalculator() {
                   <input
                     id={f.key} name={f.key} type="number" inputMode="decimal" min={0} max={f.max} step={f.step ?? 1} required
                     aria-describedby={`${f.key}-hint`}
-                    className="mt-2 block w-full rounded-[3px] border border-line-strong bg-white px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/30"
+                    className="mt-2 block w-full rounded-[3px] border border-line-strong bg-white px-3 py-2.5 text-ink focus:border-accent-ink focus:outline-none focus:ring-1 focus:ring-accent-ink"
                   />
                   <p id={`${f.key}-hint`} className="mt-1 text-xs text-mist">{f.hint}</p>
                 </div>

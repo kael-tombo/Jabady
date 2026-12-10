@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 const fieldBase =
-  'mt-2 block w-full rounded-[3px] border bg-white px-3.5 py-3 text-[0.9375rem] text-ink placeholder:text-mist focus:outline-none focus:ring-2 focus:ring-accent-ink/30';
+  'mt-2 block w-full rounded-[3px] border bg-white px-3.5 py-3 text-[0.9375rem] text-ink placeholder:text-mist focus:border-accent-ink focus:outline-none focus:ring-1 focus:ring-accent-ink';
 
 function Field({
   id, label, error, optional, children, hint,
@@ -77,7 +77,8 @@ export default function ContactForm({ defaultProjectType }: { defaultProjectType
 
   if (status === 'success') {
     return (
-      <div role="status" className="rounded-[4px] border border-line bg-white p-8 sm:p-10">
+      // Focus moves here because the submit button that had it no longer exists.
+      <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="rounded-[4px] border border-line bg-white p-8 outline-none sm:p-10">
         <CheckCircle2 aria-hidden className="size-8 text-success" />
         <h2 className="mt-5 text-h3">Thank you. Your message has been received.</h2>
         <p className="mt-3 leading-relaxed text-slate">
