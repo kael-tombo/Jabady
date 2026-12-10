@@ -4,7 +4,7 @@ import RoiCalculator from '@/components/site/RoiCalculator';
 import { TextLink } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'Automation ROI Calculator — Transparent, Indicative Estimate',
+  title: 'Automation ROI Calculator — Indicative Estimate',
   description: 'Estimate the net annual impact and payback of automating a process, including operating and supervision costs. Every assumption is shown.',
   alternates: { canonical: '/tools/roi-calculator' },
 };

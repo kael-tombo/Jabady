@@ -7,7 +7,7 @@ import JsonLd from '@/components/site/JsonLd';
 import { RuleList, Section, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'Company — About JABADY',
+  title: 'Company — Who We Are',
   description:
     'About JABADY: a technology and intelligence company that designs, builds and operates intelligent systems, and how it intends to grow over the next decade.',
   alternates: { canonical: '/company' },

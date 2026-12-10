@@ -7,7 +7,7 @@ import { getArticlesFor } from '@/content/insights';
 import RelatedReading from '@/components/site/RelatedReading';
 import FrontierLinks from '@/components/site/FrontierLinks';
 import { getFrontierFor } from '@/content/frontier';
-import { absoluteUrl, site } from '@/config/site';
+import { absoluteUrl, pageTitle, site } from '@/config/site';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCapability((await params).slug);
   if (!c) return {};
   return {
-    title: c.title,
+    title: pageTitle(c.title),
     description: capabilityMetaDescription(c),
     alternates: { canonical: `/capabilities/${c.slug}` },
   };

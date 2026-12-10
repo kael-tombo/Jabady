@@ -9,7 +9,7 @@ import { Icon } from '@/components/site/icons';
 import { Section, SectionHeader } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'Capabilities — Enterprise AI, Data, Automation & Industrial Intelligence',
+  title: 'Capabilities — Enterprise AI, Data & Automation',
   description:
     'Six engineering domains: enterprise AI, data, software and integration, intelligent automation, AI infrastructure, and applied industrial intelligence.',
   alternates: { canonical: '/capabilities' },

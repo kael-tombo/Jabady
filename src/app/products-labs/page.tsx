@@ -12,7 +12,7 @@ import { getSolution } from '@/content/solutions';
 import { getFrontierArea } from '@/content/frontier';
 
 export const metadata: Metadata = {
-  title: 'Products & Labs — Research, Prototypes and Proprietary Software',
+  title: 'Products & Labs — Research and Proprietary Software',
   description:
     'JABADY Labs turns recurring engineering problems into reusable software and research. Every product and project is labelled with its real status.',
   alternates: { canonical: '/products-labs' },
