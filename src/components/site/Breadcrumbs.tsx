@@ -17,7 +17,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
               {i === all.length - 1 ? (
                 <span aria-current="page" className="text-white/80">{c.label}</span>
               ) : (
-                <Link href={c.href} className="hover:text-white">{c.label}</Link>
+                <Link href={c.href} className="inline-flex min-h-6 items-center hover:text-white">{c.label}</Link>
               )}
             </li>
           ))}

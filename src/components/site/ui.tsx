@@ -121,7 +121,7 @@ export function TextLink({ href, children, dark = false, className }: { href: st
     <Link
       href={href}
       className={cn(
-        'group inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline',
+        'group inline-flex min-h-6 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline',
         dark ? 'text-accent' : 'text-accent-ink',
         className,
       )}
