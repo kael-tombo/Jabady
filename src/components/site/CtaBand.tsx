@@ -2,7 +2,7 @@ import { ButtonLink } from './ui';
 
 export default function CtaBand({
   title = 'Let’s engineer what comes next.',
-  text = 'Have a complex business, technology or industrial challenge? Let’s explore how intelligent systems can help.',
+  text = 'Tell us about one process, document flow or asset that costs you too much. We will tell you honestly whether a starter offer fits, and which one.',
   cta = 'Start a conversation',
   href = '/contact',
 }: { title?: string; text?: string; cta?: string; href?: string }) {

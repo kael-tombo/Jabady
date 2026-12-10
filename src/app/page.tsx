@@ -2,42 +2,47 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { site } from '@/config/site';
-import { positioningPillars, challenges, methodology, evolution } from '@/content/company';
+import { positioningPillars, methodology } from '@/content/company';
 import { capabilities } from '@/content/capabilities';
 import { solutions } from '@/content/solutions';
 import { industries } from '@/content/industries';
-import { demonstrations } from '@/content/labs';
+import { demonstrations, products } from '@/content/labs';
 import { frontierAreas } from '@/content/frontier';
+import { offers, offersForIndustry, designPartner } from '@/content/offers';
+import { contactHref } from '@/lib/contact-schema';
 import FrontierStatusTag from '@/components/site/FrontierStatusTag';
 import HeroDiagram from '@/components/site/HeroDiagram';
 import CtaBand from '@/components/site/CtaBand';
+import OfferCard from '@/components/site/OfferCard';
+import Testimonials from '@/components/site/Testimonials';
+import { testimonials } from '@/content/proof';
 import { Icon } from '@/components/site/icons';
 import { ButtonLink, Section, SectionEyebrow, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} — Engineering the Intelligent Future` },
+  title: { absolute: `${site.name} — AI Systems for Real Operations` },
   description:
-    'JABADY engineers intelligent systems: enterprise AI, data, industrial intelligence and software, extending into robotics, electronics, energy and quantum.',
+    'JABADY builds AI, data and automation systems for enterprises and industrial operations. Start with a fixed-scope pilot that has an early exit.',
   alternates: { canonical: '/' },
 };
 
 export default function HomePage() {
   return (
     <>
-      {/* 1 — Hero */}
+      {/* 1 — Hero: what we do, and the first step */}
       <section aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-ink text-white">
         <div aria-hidden className="grid-lines absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
         <div className="container-x relative grid gap-14 pb-16 pt-10 sm:pb-20 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-28">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-accent">Technology &amp; intelligence company</p>
+            <p className="eyebrow text-accent">{site.tagline}</p>
             <h1 id="hero-title" className="mt-5 text-display text-white sm:mt-6">
-              Engineering the <span className="text-accent">Intelligent</span> Future.
+              AI systems that run inside <span className="text-accent">real operations</span>.
             </h1>
             <p className="mt-6 max-w-xl text-lead text-white/85 sm:mt-8">{site.valueProposition}</p>
             <p className="mt-4 max-w-xl text-white/60 leading-relaxed">{site.narrative}</p>
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
-              <ButtonLink href="/contact" variant="onDark">Discuss your project</ButtonLink>
-              <ButtonLink href="/capabilities" variant="ghostDark">Explore our capabilities</ButtonLink>
+              <ButtonLink href="/offers" variant="onDark">See the starter offers</ButtonLink>
+              <ButtonLink href="/contact" variant="ghostDark">Discuss your project</ButtonLink>
             </div>
           </div>
           <div className="lg:col-span-5 lg:pl-4">
@@ -60,109 +65,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2 — Positioning */}
-      <Section tone="paper" bordered={false} labelledBy="positioning-title">
-        {/* Statement layout: the thesis runs full width at H1 scale. */}
-        <div className="mb-16 sm:mb-20" data-reveal>
-          <SectionEyebrow index="01" label="Positioning" />
-          <h2 id="positioning-title" className="mt-8 max-w-[16ch] text-h1 text-ink lg:max-w-[22ch]">
-            Technology is not the transformation. <span className="text-accent-ink">Intelligence is.</span>
-          </h2>
-          <div className="mt-8 lg:grid lg:grid-cols-12 lg:gap-10">
-            <p className="max-w-2xl text-lead text-slate lg:col-span-8 lg:col-start-5">
-              Software, data, AI and operations create value only when they work as one system. We engineer that system end to end, from the data on a sensor or in an ERP to the decision a person makes with it.
-            </p>
-          </div>
-        </div>
-        <div className="grid border-t border-line-strong sm:grid-cols-2 lg:grid-cols-4">
-          {positioningPillars.map((p, i) => (
-            <div key={p.title} data-reveal className="border-b border-line py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
-              <p className="font-mono text-xs text-accent-ink">0{i + 1}</p>
-              <h3 className="mt-4 text-h3">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-slate">{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* 3 — Challenges */}
-      <Section tone="white" labelledBy="challenges-title">
-        <SectionHeader
-          index="02" label="Business challenges" id="challenges-title"
-          title="Complex challenges require integrated intelligence."
-          intro="The problems we are asked to solve rarely belong to a single technology. Each one maps to an engineering discipline."
-        />
-        <div className="border-t border-line-strong">
-          <div aria-hidden className="hidden grid-cols-12 gap-6 border-b border-line py-3 md:grid md:px-2">
-            <span className="eyebrow col-span-5">Challenge</span>
-            <span className="eyebrow col-span-7">How we address it</span>
-          </div>
-          <ul>
-            {challenges.map((c) => {
-              const cap = capabilities.find((x) => x.slug === c.capability)!;
-              return (
-                <li key={c.problem}>
-                  <Link
-                    href={`/capabilities/${cap.slug}`}
-                    className="group grid gap-1 border-b border-line py-5 transition-colors hover:bg-paper md:grid-cols-12 md:gap-6 md:px-2"
-                  >
-                    <span className="font-medium text-ink md:col-span-5">{c.problem}</span>
-                    <span className="flex items-start justify-between gap-4 text-slate md:col-span-7">
-                      <span>
-                        {c.response}
-                        <span className="mt-1.5 block font-mono text-xs text-mist">{cap.code} · {cap.title}</span>
-                      </span>
-                      <ArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0 text-mist transition-colors group-hover:text-accent-ink" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </Section>
-
-      {/* 4 — Capabilities */}
-      <Section tone="paper" labelledBy="capabilities-title">
+      {/* 2 — Starter offers: the front door */}
+      <Section tone="paper" bordered={false} labelledBy="offers-title">
         <SectionHeader
           layout="inline"
-          index="03" label="Capabilities" id="capabilities-title"
-          title="Six engineering domains. One integrated practice."
-          intro="Intelligent systems fail at the seams between disciplines, so these six are delivered together."
-          action={<TextLink href="/capabilities">All capabilities</TextLink>}
+          index="01" label="Starter offers" id="offers-title"
+          title="Four fixed-scope ways to start."
+          intro="Each offer has a fixed duration, a named deliverable and a point where you can stop. No open-ended discovery, no build you cannot exit."
+          action={<TextLink href="/offers">Compare the offers</TextLink>}
         />
-        <div className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-3">
-          {capabilities.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/capabilities/${c.slug}`}
-              data-reveal
-              className="group flex flex-col border-b border-r border-line bg-paper p-4 sm:min-h-64 sm:p-7 transition-colors hover:bg-white"
-            >
-              <div className="flex items-center justify-between">
-                <Icon name={c.icon} className="size-6 text-ink" />
-                <span className="font-mono text-xs text-mist">{c.code}</span>
+        <ul data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {offers.map((o, i) => <li key={o.slug}><OfferCard offer={o} index={i} /></li>)}
+        </ul>
+      </Section>
+
+      {/* 3 — Sectors: broad reach, each with a concrete first step */}
+      <Section tone="white" labelledBy="industries-title">
+        <SectionHeader
+          index="02" label="Sectors" id="industries-title"
+          title="Different sectors. The same recurring problems."
+          intro="Documents that are re-keyed, knowledge nobody can find, equipment that fails without warning. They look different in a mine, a hospital and a bank, but they are engineered the same way. That is why our offers travel across sectors."
+          action={<TextLink href="/industries">Sectors in detail</TextLink>}
+        />
+        <div data-reveal className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-3">
+          {industries.map((f) => {
+            const dark = f.id === 'industrial-infrastructure';
+            return (
+              <div key={f.id} className={dark ? 'on-dark flex flex-col bg-ink p-6 text-white sm:p-8' : 'flex flex-col bg-white p-6 sm:p-8'}>
+                <Icon name={f.icon} className={dark ? 'size-6 text-accent' : 'size-6 text-ink'} />
+                <h3 className={`mt-8 text-h3 ${dark ? 'text-white' : ''}`}>{f.title}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {f.sectors.map((s) => <li key={s.name}><Tag tone={dark ? 'dark' : 'neutral'}>{s.name}</Tag></li>)}
+                </ul>
+                <p className={`eyebrow mt-8 ${dark ? 'text-white/55' : ''}`}>Start with</p>
+                <ul className={`mt-3 flex-1 border-t ${dark ? 'border-line-dark' : 'border-line'}`}>
+                  {offersForIndustry(f.id).map((o) => (
+                    <li key={o.slug}>
+                      <Link href={`/offers#${o.slug}`} className={`group flex items-center justify-between gap-4 border-b py-3 text-[0.9375rem] ${dark ? 'border-line-dark text-white/85 hover:text-accent' : 'border-line text-graphite hover:text-accent-ink'}`}>
+                        <span>{o.title} <span className={`font-mono text-xs ${dark ? 'text-white/50' : 'text-mist'}`}>· {o.duration}</span></span>
+                        <ArrowUpRight aria-hidden className="size-4 shrink-0 opacity-60" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="mt-5 text-base font-medium leading-snug sm:mt-10 sm:text-h3">{c.title}</h3>
-              <p className="mt-3 hidden flex-1 text-[0.9375rem] leading-relaxed text-slate sm:block">{c.summary}</p>
-              <span className="mt-6 hidden items-center gap-1.5 text-sm font-medium text-accent-ink sm:inline-flex">
-                Explore <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       </Section>
 
-      {/* 5 — Solutions */}
+      {/* 4 — Solutions: where a successful pilot leads */}
       <Section tone="ink" labelledBy="solutions-title">
-        {/* Sticky rail: the header holds while the six solutions scroll past it. */}
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionHeader
               layout="stacked" className="lg:sticky lg:top-28 lg:mb-0"
-              dark index="04" label="Solutions" id="solutions-title"
-              title="Built around business outcomes, not technologies."
-              intro="Each solution family is an engineered approach to a recurring business problem. We define the measures of success before we build."
+              dark index="03" label="Solutions" id="solutions-title"
+              title="Where a successful pilot leads."
+              intro="Each solution family is an engineered approach to a recurring business problem. Pilots prove the value on one process; solutions scale it across the organization."
               action={<TextLink dark href="/solutions">All solutions</TextLink>}
             />
           </div>
@@ -183,37 +143,42 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 6 — Industries */}
-      <Section tone="paper" bordered={false} labelledBy="industries-title">
+      {/* 5 — Capabilities, under the thesis that ties them together */}
+      <Section tone="paper" bordered={false} labelledBy="capabilities-title">
         <SectionHeader
-          index="05" label="Industries" id="industries-title"
-          title="Where intelligent systems change operations."
-          intro="We focus on environments where the stakes are operational: enterprises running complex processes, and industrial operations where downtime, quality and visibility determine performance."
-          action={<TextLink href="/industries">Industries we serve</TextLink>}
+          layout="inline"
+          index="04" label="Capabilities" id="capabilities-title"
+          title={<>Technology is not the transformation. <span className="text-accent-ink">Intelligence is.</span></>}
+          intro="Intelligent systems fail at the seams between disciplines, so we deliver these six as one practice: from the data on a sensor or in an ERP to the decision a person makes with it."
+          action={<TextLink href="/capabilities">All capabilities</TextLink>}
         />
-        <div data-reveal className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-3">
-          {industries.map((f) => (
-            <div key={f.id} className={f.id === 'industrial-infrastructure' ? 'on-dark bg-ink p-6 text-white sm:p-8' : 'bg-paper p-6 sm:p-8'}>
-              <Icon name={f.icon} className={f.id === 'industrial-infrastructure' ? 'size-6 text-accent' : 'size-6 text-ink'} />
-              <h3 className={`mt-8 text-h3 ${f.id === 'industrial-infrastructure' ? 'text-white' : ''}`}>{f.title}</h3>
-              <p className={`mt-3 text-[0.9375rem] leading-relaxed ${f.id === 'industrial-infrastructure' ? 'text-white/65' : 'text-slate'}`}>{f.summary}</p>
-              <ul className="mt-6 hidden flex-wrap gap-2 sm:flex">
-                {f.sectors.map((s) => <li key={s.name}><Tag tone={f.id === 'industrial-infrastructure' ? 'dark' : 'neutral'}>{s.name}</Tag></li>)}
-              </ul>
-            </div>
+        <div className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-3">
+          {capabilities.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/capabilities/${c.slug}`}
+              data-reveal
+              className="group flex flex-col border-b border-r border-line bg-paper p-4 sm:min-h-56 sm:p-7 transition-colors hover:bg-white"
+            >
+              <div className="flex items-center justify-between">
+                <Icon name={c.icon} className="size-6 text-ink" />
+                <span className="font-mono text-xs text-mist">{c.code}</span>
+              </div>
+              <h3 className="mt-5 text-base font-medium leading-snug sm:mt-8 sm:text-h3">{c.title}</h3>
+              <p className="mt-3 hidden flex-1 text-[0.9375rem] leading-relaxed text-slate sm:block">{c.summary}</p>
+            </Link>
           ))}
         </div>
       </Section>
 
-      {/* 7 — Methodology */}
+      {/* 6 — Methodology */}
       <Section tone="white" labelledBy="method-title">
         <SectionHeader
           layout="inline"
-          index="06" label="Engineering methodology" id="method-title"
+          index="05" label="Engineering methodology" id="method-title"
           title="A disciplined path from objective to operation."
           intro="Every engagement follows the same five stages. Each stage ends with explicit decisions, so you can continue, change course or stop with full information."
         />
-        {/* Timeline: one rule, a node per stage. Vertical on mobile, horizontal from md. */}
         <ol className="relative grid gap-10 border-l border-line-strong pl-8 md:grid-cols-5 md:gap-8 md:border-l-0 md:border-t md:pl-0 md:pt-10">
           {methodology.map((m) => (
             <li key={m.step} data-reveal className="relative">
@@ -231,82 +196,80 @@ export default function HomePage() {
         </ol>
       </Section>
 
-      {/* 8 — Proof: engineering demonstrations */}
+      {/* 7 — Proof you can check today */}
       <Section tone="paper" labelledBy="proof-title">
         <SectionHeader
-          index="07" label="Engineering demonstrations" id="proof-title"
-          title="How we approach the work, shown openly."
-          intro={<>We do not publish client results we cannot verify. These reference architectures show our engineering approach, and each one is labelled with exactly what it is.</>}
-          action={<TextLink href="/products-labs#demonstrations">All demonstrations</TextLink>}
+          index="06" label="Proof" id="proof-title"
+          title="What you can check today, not just read about."
+          intro="We do not publish client results we cannot verify. Instead: tools you can use now, and the reference designs our offers are built on, each labelled with exactly what it is."
+          action={<TextLink href="/products-labs">Products &amp; Labs</TextLink>}
         />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {demonstrations.filter((d) => !d.frontier).map((d) => (
-            <article key={d.slug} data-reveal className="flex flex-col rounded-[4px] border border-line bg-white p-6 sm:p-7">
-              <div className="flex flex-wrap gap-2"><Tag tone="accent">{d.kind}</Tag><Tag>{d.domain}</Tag></div>
-              <h3 className="mt-6 text-h3">{d.title}</h3>
-              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate">{d.summary}</p>
-              <ul className="mt-6 hidden space-y-1.5 border-t border-line pt-5 font-mono text-xs text-slate sm:block">
-                {d.architecture.slice(0, 4).map((a) => <li key={a}>→ {a}</li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* 9 — Products & Labs */}
-      <Section tone="white" labelledBy="labs-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-reveal>
-            <p className="eyebrow flex items-center gap-3"><span className="text-accent-ink">08</span><span aria-hidden className="h-px w-8 bg-line-strong" />Products &amp; Labs</p>
-            <h2 id="labs-title" className="mt-6 text-h2">Engineering today. Building tomorrow’s platforms.</h2>
-            <p className="mt-5 text-lead text-slate">
-              Client engineering shows us which problems recur across organizations. JABADY Labs turns the most important of them into reusable software and research. Every product is labelled with its real status.
-            </p>
-            <div className="mt-8"><ButtonLink href="/products-labs" variant="secondary">Visit Products &amp; Labs</ButtonLink></div>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-5">
+            {products.filter((p) => p.status === 'available').map((p) => (
+              <Link key={p.name} href={p.cta.href} data-reveal className="group block rounded-[4px] border border-line bg-white p-6 transition-colors hover:border-accent-ink sm:p-7">
+                <div className="flex flex-wrap gap-2"><Tag tone="accent">Available now</Tag><Tag>{p.category}</Tag></div>
+                <h3 className="mt-5 text-h3 group-hover:text-accent-ink">{p.name}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{p.description}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink">{p.cta.label} <ArrowUpRight aria-hidden className="size-3.5" /></span>
+              </Link>
+            ))}
           </div>
-          <ol className="lg:col-span-7 lg:pl-8">
-            {evolution.map((e) => (
-              <li key={e.phase} data-reveal className="grid gap-2 border-b border-line py-6 first:border-t sm:grid-cols-[6.5rem_1fr] sm:gap-4">
-                <span className="font-mono text-xs uppercase tracking-[0.08em] text-mist pt-1">{e.phase}</span>
-                <div>
-                  <h3 className="flex flex-wrap items-center gap-3 text-h3">
-                    {e.title}
-                    {e.current ? <Tag tone="accent">Current</Tag> : <Tag>Ambition</Tag>}
-                  </h3>
-                  <p className="mt-2 leading-relaxed text-slate">{e.text}</p>
-                </div>
+          <ul className="border-t border-line-strong lg:col-span-7" data-reveal>
+            {demonstrations.filter((d) => !d.frontier).map((d) => (
+              <li key={d.slug}>
+                <Link href={`/products-labs#${d.slug}`} className="group block border-b border-line py-6">
+                  <div className="flex flex-wrap gap-2"><Tag tone="accent">{d.kind}</Tag><Tag>{d.domain}</Tag></div>
+                  <h3 className="mt-4 text-h3 group-hover:text-accent-ink">{d.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate">{d.summary}</p>
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
+        </div>
+        <div data-reveal className="on-dark mt-10 grid gap-6 rounded-[4px] bg-ink p-7 text-white sm:p-9 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            <p className="eyebrow text-accent">{designPartner.title}</p>
+            <p className="mt-3 text-lead text-white/80">{designPartner.text}</p>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <ButtonLink href={contactHref('Partnership inquiry')} variant="onDark">Become a design partner</ButtonLink>
+          </div>
         </div>
       </Section>
 
-      {/* 10 — Frontier: the five-to-ten-year direction */}
-      <Section tone="paper" labelledBy="frontier-title">
-        <SectionHeader
-          index="09" label="Frontier" id="frontier-title"
-          title="Where we are heading in the next decade."
-          intro="Edge AI, energy systems, robotics, embedded electronics and quantum technologies. Each frontier area is labelled with how far along it is, and none of them is presented as past client work."
-          action={<TextLink href="/frontier">All frontier technologies</TextLink>}
-          layout="inline"
-        />
-        <ul data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {frontierAreas.map((a) => (
-            <li key={a.slug} className="bg-paper">
-              <Link href={`/frontier/${a.slug}`} className="group flex h-full items-start gap-4 p-5 sm:p-6">
-                <Icon name={a.icon} className="mt-0.5 size-6 shrink-0 text-accent-ink" />
-                <span className="flex flex-1 flex-col gap-2">
-                  <span className="font-medium text-ink group-hover:text-accent-ink">{a.title}</span>
-                  <span className="line-clamp-2 text-sm leading-relaxed text-slate sm:line-clamp-none">{a.summary}</span>
-                  <span className="mt-1"><FrontierStatusTag status={a.status} /></span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <Testimonials index="07" />
+
+      {/* 8 — Labs & Frontier: the long-term direction, kept in proportion */}
+      <Section tone="white" labelledBy="frontier-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4" data-reveal>
+            <SectionEyebrow index={testimonials.length ? '08' : '07'} label="Labs & Frontier" />
+            <h2 id="frontier-title" className="mt-6 text-h2">Where the next decade of work comes from.</h2>
+            <p className="mt-5 leading-relaxed text-slate">
+              Client work funds Labs; Labs turns recurring problems into products and explores what comes next. Each frontier area is labelled with how far along it is. None is presented as past client work.
+            </p>
+            <div className="mt-8 flex flex-col items-start gap-3">
+              <TextLink href="/frontier">All frontier technologies</TextLink>
+              <TextLink href="/products-labs">Products &amp; Labs</TextLink>
+            </div>
+          </div>
+          <ul data-reveal className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+            {frontierAreas.map((a) => (
+              <li key={a.slug} className="bg-white">
+                <Link href={`/frontier/${a.slug}`} className="group flex h-full items-start gap-4 p-5 sm:p-6">
+                  <Icon name={a.icon} className="mt-0.5 size-6 shrink-0 text-accent-ink" />
+                  <span className="flex flex-1 flex-col gap-2">
+                    <span className="font-medium text-ink group-hover:text-accent-ink">{a.title}</span>
+                    <span className="mt-1"><FrontierStatusTag status={a.status} /></span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
-      {/* 11 — Final CTA */}
       <CtaBand />
     </>
   );

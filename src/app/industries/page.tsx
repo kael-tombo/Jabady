@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { industries } from '@/content/industries';
 import { getCapability } from '@/content/capabilities';
 import { getFrontierFor } from '@/content/frontier';
+import { offersForIndustry } from '@/content/offers';
 import FrontierLinks from '@/components/site/FrontierLinks';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
@@ -24,7 +25,7 @@ export default function IndustriesPage() {
         crumbs={[{ label: 'Industries', href: '/industries' }]}
         eyebrow="Industries"
         title="Three market families where intelligence changes operations."
-        intro="We concentrate on environments where operational stakes are high. The sectors below show where our capabilities apply. They are not a list of past clients."
+        intro="The same recurring problems show up in every sector: documents re-keyed by hand, knowledge nobody can find, equipment that fails without warning. Each family below lists where to start. The sectors show where our capabilities apply; they are not a list of past clients."
       >
         <JumpNav label="Industry families" items={industries} />
       </PageHero>
@@ -53,6 +54,17 @@ export default function IndustriesPage() {
                     </div>
                   ))}
                 </dl>
+                <p className="eyebrow mt-10">Where to start</p>
+                <ul className={`mt-4 border-t ${dark ? 'border-line-dark' : 'border-line'}`}>
+                  {offersForIndustry(f.id).map((o) => (
+                    <li key={o.slug}>
+                      <Link href={`/offers#${o.slug}`} className={`flex items-baseline justify-between gap-4 border-b py-3 ${dark ? 'border-line-dark text-white hover:text-accent' : 'border-line text-ink hover:text-accent-ink'}`}>
+                        <span className="font-medium">{o.title}</span>
+                        <span className={`font-mono text-xs ${dark ? 'text-white/55' : 'text-mist'}`}>{o.duration}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
                 <p className="eyebrow mt-10">Relevant capabilities</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {f.capabilities.map((slug) => {

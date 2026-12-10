@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { products, productStatusLabel, researchAreas, demonstrations } from '@/content/labs';
 import { evolution } from '@/content/company';
 import type { ProductStatus } from '@/content/types';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import OnThisPage from '@/components/site/OnThisPage';
-import { RuleList, Section, SectionEyebrow, SectionHeader, Tag, TextLink } from '@/components/site/ui';
+import { ButtonLink, RuleList, Section, SectionEyebrow, SectionHeader, Tag, TextLink } from '@/components/site/ui';
 import { getArticle } from '@/content/insights';
 import { getSolution } from '@/content/solutions';
 import { getFrontierArea } from '@/content/frontier';
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/products-labs' },
 };
 
-/** What each status label promises. Shown as a key while no products are listed. */
+/** What each status label promises. */
 const statusMeaning: Record<ProductStatus, string> = {
   available: 'Usable by customers today.',
   'active-development': 'Being built against a confirmed scope.',
@@ -26,19 +25,17 @@ const statusMeaning: Record<ProductStatus, string> = {
   roadmap: 'Committed for the future, not yet in development.',
 };
 
-const groups: { status: ProductStatus; title: string; empty: string }[] = [
-  { status: 'available', title: 'Available products', empty: 'Product listings are being prepared and will appear here with their confirmed status.' },
-  { status: 'active-development', title: 'Active development', empty: 'Products in active development will be listed here once their scope is confirmed.' },
-  { status: 'research', title: 'Research & experiments', empty: 'See the research directions below.' },
-  { status: 'roadmap', title: 'Future roadmap', empty: 'Roadmap items will be published when they are committed.' },
+const groups: { status: ProductStatus; title: string }[] = [
+  { status: 'available', title: 'Available' },
+  { status: 'active-development', title: 'Active development' },
+  { status: 'research', title: 'Research & experiments' },
+  { status: 'roadmap', title: 'Future roadmap' },
 ];
 
 export default function ProductsLabsPage() {
-  // With no products yet, four empty boxes would lead the page. Show what exists
-  // first (research, demonstrations) and reduce the status grid to a short key.
-  const hasProducts = products.length > 0;
-  const n = (i: number) => String(i).padStart(2, '0');
-  const idx = hasProducts ? { research: 2, demos: 3, model: 4 } : { research: 1, demos: 2, status: 3, model: 4 };
+  // Only groups that have products are shown; the status key explains the other
+  // labels, so the page never leads with empty boxes.
+  const filled = groups.filter((g) => products.some((p) => p.status === g.status));
 
   return (
     <>
@@ -50,75 +47,49 @@ export default function ProductsLabsPage() {
       />
       <OnThisPage
         items={[
-          ...(hasProducts ? [{ id: 'products-title', title: 'Products' }] : []),
-          { id: 'research-title', title: 'Research directions' },
+          { id: 'products-title', title: 'Products' },
           { id: 'demos-title', title: 'Engineering demonstrations' },
-          ...(hasProducts ? [] : [{ id: 'status-title', title: 'How Labs labels its work' }]),
+          { id: 'research-title', title: 'Research directions' },
+          { id: 'status-title', title: 'How Labs labels its work' },
           { id: 'model-title', title: 'The model' },
         ]}
       />
 
-      {hasProducts && (
       <Section tone="paper" bordered={false} labelledBy="products-title">
-        <SectionHeader index="01" label="Products" id="products-title" title="Products by status." intro="Available means usable today. Everything else is labelled as development, research or roadmap." />
-        <div data-reveal className="grid gap-px border border-line bg-line md:grid-cols-2">
-          {groups.map((g) => {
-            const items = products.filter((p) => p.status === g.status);
-            return (
-              <div key={g.status} className="bg-paper p-7">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-h3">{g.title}</h3>
-                  <Tag tone={g.status === 'available' ? 'accent' : 'neutral'}>{productStatusLabel[g.status]}</Tag>
-                </div>
-                {items.length === 0 ? (
-                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate">{g.empty}</p>
-                ) : (
-                  <ul className="mt-5 space-y-5">
-                    {items.map((p) => (
-                      <li key={p.name} className="rounded-[4px] border border-line bg-white p-6">
-                        <div className="flex flex-wrap items-center gap-2"><Tag>{p.category}</Tag><Tag tone="accent">{productStatusLabel[p.status]}</Tag></div>
-                        <h4 className="mt-4 text-lg font-semibold text-ink">{p.name}</h4>
-                        <p className="mt-2 leading-relaxed text-slate">{p.description}</p>
-                        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-                          <div><dt className="eyebrow">For</dt><dd className="mt-1 text-graphite">{p.targetCustomer}</dd></div>
-                          <div><dt className="eyebrow">Problem solved</dt><dd className="mt-1 text-graphite">{p.problem}</dd></div>
-                        </dl>
-                        <ul className="mt-4 flex flex-wrap gap-2">{p.capabilities.map((c) => <li key={c}><Tag>{c}</Tag></li>)}</ul>
-                        <Link href={p.cta.href} className="mt-5 inline-block text-sm font-medium text-accent-ink hover:underline">{p.cta.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </Section>
-      )}
-
-      <Section tone={hasProducts ? 'white' : 'paper'} bordered={hasProducts} labelledBy="research-title">
-        <SectionHeader index={n(idx.research)} label="Research directions" id="research-title" title="What Labs is exploring." intro="These are areas of research and experimentation. They are not products, and we make no claims about results until there is evidence to share."
-          action={<TextLink href="/frontier">Longer-term frontier technologies</TextLink>}
-        />
-        <dl data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2">
-          {researchAreas.map((r) => (
-            <div key={r.title} className={hasProducts ? 'bg-white p-7' : 'bg-paper p-7'}>
-              <dt className="flex items-center justify-between gap-4 font-medium text-ink">{r.title}<Tag>Research</Tag></dt>
-              <dd className="mt-2 leading-relaxed text-slate">{r.text}</dd>
+        <SectionHeader index="01" label="Products" id="products-title" title="Use them today." intro="Available means usable now, by anyone. Other products will be listed here with their real status as they reach that point." />
+        <div className="space-y-10">
+          {filled.map((g) => (
+            <div key={g.status}>
+              <h3 className="eyebrow mb-4">{g.title}</h3>
+              <ul data-reveal className="grid gap-px border border-line bg-line md:grid-cols-2">
+                {products.filter((p) => p.status === g.status).map((p) => (
+                  <li key={p.name} className="flex flex-col bg-white p-7">
+                    <div className="flex flex-wrap items-center gap-2"><Tag>{p.category}</Tag><Tag tone={p.status === 'available' ? 'accent' : 'neutral'}>{productStatusLabel[p.status]}</Tag></div>
+                    <h4 className="mt-5 text-h3">{p.name}</h4>
+                    <p className="mt-3 flex-1 leading-relaxed text-slate">{p.description}</p>
+                    <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+                      <div><dt className="eyebrow">For</dt><dd className="mt-1 text-graphite">{p.targetCustomer}</dd></div>
+                      <div><dt className="eyebrow">Problem solved</dt><dd className="mt-1 text-graphite">{p.problem}</dd></div>
+                    </dl>
+                    <div className="mt-6"><ButtonLink href={p.cta.href} variant="secondary">{p.cta.label}</ButtonLink></div>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
+        </div>
       </Section>
 
-      <Section id="demonstrations" tone={hasProducts ? 'paper' : 'white'} labelledBy="demos-title">
+      <Section id="demonstrations" tone="white" labelledBy="demos-title">
         <SectionHeader
-          index={n(idx.demos)} label="Engineering demonstrations" id="demos-title"
+          index="02" label="Engineering demonstrations" id="demos-title"
           title="Reference implementations, labelled honestly."
-          intro="JABADY does not yet publish client case studies. These reference architectures show how we approach each class of problem. A label changes only when it becomes true, for example when a scenario becomes a working prototype."
+          intro="JABADY does not yet publish client case studies. These reference architectures show how we approach each class of problem, and three of them are the basis of a starter offer. A label changes only when it becomes true, for example when a scenario becomes a working prototype."
+          action={<TextLink href="/offers">Starter offers built on these designs</TextLink>}
         />
         <div className="space-y-6">
           {demonstrations.map((d) => (
-            <article key={d.slug} id={d.slug} className={`grid gap-8 rounded-[4px] border border-line p-7 sm:p-9 lg:grid-cols-12 ${hasProducts ? 'bg-white' : 'bg-paper'}`} data-reveal>
+            <article key={d.slug} id={d.slug} className="grid gap-8 rounded-[4px] border border-line bg-paper p-7 sm:p-9 lg:grid-cols-12" data-reveal>
               <div className="lg:col-span-5">
                 <div className="flex flex-wrap gap-2"><Tag tone="accent">{d.kind}</Tag><Tag>{d.domain}</Tag></div>
                 <h3 className="mt-5 text-h3 sm:text-2xl">{d.title}</h3>
@@ -138,34 +109,44 @@ export default function ProductsLabsPage() {
         </div>
       </Section>
 
-      {!hasProducts && idx.status && (
-        <Section tone="paper" labelledBy="status-title">
-          <div className="grid gap-10 lg:grid-cols-12" data-reveal>
-            <div className="lg:col-span-4">
-              <SectionEyebrow index={n(idx.status)} label="Product status" />
-              <h2 id="status-title" className="mt-6 text-h3 sm:text-2xl">How Labs labels its work.</h2>
-              <p className="mt-4 leading-relaxed text-slate">
-                No products are listed yet. Each one will appear here with one of these four labels, and a label changes only when it becomes true.
-              </p>
+      <Section tone="paper" labelledBy="research-title">
+        <SectionHeader index="03" label="Research directions" id="research-title" title="What Labs is exploring." intro="These are areas of research and experimentation. They are not products, and we make no claims about results until there is evidence to share."
+          action={<TextLink href="/frontier">Longer-term frontier technologies</TextLink>}
+        />
+        <dl data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2">
+          {researchAreas.map((r) => (
+            <div key={r.title} className="bg-paper p-7">
+              <dt className="flex items-center justify-between gap-4 font-medium text-ink">{r.title}<Tag>Research</Tag></dt>
+              <dd className="mt-2 leading-relaxed text-slate">{r.text}</dd>
             </div>
-            <dl className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-8">
-              {groups.map((g) => (
-                <div key={g.status} className="bg-paper p-6">
-                  <dt><Tag tone={g.status === 'available' ? 'accent' : 'neutral'}>{productStatusLabel[g.status]}</Tag></dt>
-                  <dd className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{statusMeaning[g.status]}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Section>
-      )}
+          ))}
+        </dl>
+      </Section>
 
-      <Section tone="white" labelledBy="model-title">
+      <Section tone="white" labelledBy="status-title">
+        <div className="grid gap-10 lg:grid-cols-12" data-reveal>
+          <div className="lg:col-span-4">
+            <SectionEyebrow index="04" label="Product status" />
+            <h2 id="status-title" className="mt-6 text-h3 sm:text-2xl">How Labs labels its work.</h2>
+            <p className="mt-4 leading-relaxed text-slate">Every product carries one of these four labels, and a label changes only when it becomes true.</p>
+          </div>
+          <dl className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+            {groups.map((g) => (
+              <div key={g.status} className="bg-white p-6">
+                <dt><Tag tone={g.status === 'available' ? 'accent' : 'neutral'}>{productStatusLabel[g.status]}</Tag></dt>
+                <dd className="mt-3 text-[0.9375rem] leading-relaxed text-slate">{statusMeaning[g.status]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+
+      <Section tone="paper" labelledBy="model-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5" data-reveal>
-            <SectionEyebrow index={n(idx.model)} label="The model" />
+            <SectionEyebrow index="05" label="The model" />
             <h2 id="model-title" className="mt-6 text-h2">From services to intellectual property.</h2>
-            <p className="mt-5 leading-relaxed text-slate">Services fund the company and keep us close to real problems. Products capture what we learn. Research keeps our engineering ahead. Only Phase 1 describes what JABADY does today.</p>
+            <p className="mt-5 leading-relaxed text-slate">Services fund the company and keep us close to real problems. Products capture what we learn. Research keeps our engineering ahead. Only Horizon 1 describes what JABADY does today.</p>
           </div>
           <div className="lg:col-span-7" data-reveal>
             <RuleList items={evolution.map((e) => <span key={e.phase}><strong className="font-medium text-ink">{e.phase}: {e.title}.</strong> {e.text}{e.current ? '' : ' (Ambition)'}</span>)} />

@@ -20,10 +20,12 @@ export const site = {
   name: 'JABADY',
   legalName: clean(env.NEXT_PUBLIC_LEGAL_NAME), // e.g. registered company name — unset until confirmed
   tagline: 'Engineering the Intelligent Future.',
+  /** The home page headline: what we do, in words a buyer would use. */
+  headline: 'AI systems that run inside real operations.',
   valueProposition:
-    'We design, build and operate intelligent systems that transform businesses and industries.',
+    'We design, build and run AI, data and automation systems for enterprises and industrial operations.',
   narrative:
-    'From enterprise AI and intelligent automation to industrial intelligence and proprietary software, we turn complex challenges into measurable technological advantage.',
+    'Every engagement starts with a fixed-scope offer and an early exit, so you see evidence on your own data before you commit to a build.',
   pillarsLine: 'Enterprise AI. Data Intelligence. Industrial Intelligence. Technology Engineering.',
   /** Entity definition used for SEO / answer engines. Keep consistent everywhere. */
   description:

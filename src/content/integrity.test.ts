@@ -11,6 +11,10 @@ import { capabilities } from './capabilities';
 import { solutions } from './solutions';
 import { demonstrations, products } from './labs';
 import { challenges } from './company';
+import { industries } from './industries';
+import { offers, offersForIndustry } from './offers';
+import { testimonials } from './proof';
+import { projectTypes } from '@/lib/contact-schema';
 
 const ROOT = join(__dirname, '..');
 
@@ -54,6 +58,37 @@ describe('content integrity', () => {
     capabilities.forEach((c) => c.relatedSolutions.forEach((s) => expect(solSlugs.has(s), `${c.slug} → ${s}`).toBe(true)));
     solutions.forEach((s) => s.capabilities.forEach((c) => expect(capSlugs.has(c), `${s.slug} → ${c}`).toBe(true)));
     challenges.forEach((c) => expect(capSlugs.has(c.capability)).toBe(true));
+  });
+
+  it('every offer is fully specified and points at things that exist', () => {
+    const solSlugs = new Set(solutions.map((s) => s.slug));
+    const demoSlugs = new Set(demonstrations.map((d) => d.slug));
+    const industryIds = new Set(industries.map((i) => i.id));
+    expect(new Set(offers.map((o) => o.slug)).size).toBe(offers.length);
+    offers.forEach((o) => {
+      expect(projectTypes, o.slug).toContain(o.projectType);
+      expect(o.exit, `${o.slug} needs an early exit`).toBeTruthy();
+      expect(o.includes.length && o.youProvide.length && o.notIncluded.length, o.slug).toBeTruthy();
+      if (o.solution) expect(solSlugs.has(o.solution), `${o.slug} → ${o.solution}`).toBe(true);
+      if (o.demonstration) expect(demoSlugs.has(o.demonstration), `${o.slug} → ${o.demonstration}`).toBe(true);
+      o.industries.forEach((id) => expect(industryIds.has(id), `${o.slug} → ${id}`).toBe(true));
+    });
+  });
+
+  it('every industry family has at least one offer to start with', () => {
+    industries.forEach((i) => expect(offersForIndustry(i.id).length, i.id).toBeGreaterThan(0));
+  });
+
+  it('offers promise deliverables, not numbers', () => {
+    offers.forEach((o) => expect(`${o.summary} ${o.outcome}`, o.slug).not.toMatch(/\d+\s?%|\d+x\b|guarantee/i));
+  });
+
+  it('testimonials carry an attributable source and an approval date', () => {
+    testimonials.forEach((t) => {
+      expect(t.quote && t.role && t.organization && t.sector, t.quote).toBeTruthy();
+      expect(t.approvedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (t.permission === 'named') expect(t.person).toBeTruthy();
+    });
   });
 
   it('has six capability domains and six solutions', () => {
