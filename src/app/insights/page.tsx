@@ -7,7 +7,7 @@ import { Section, Tag, TextLink } from '@/components/site/ui';
 import { formatDate } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Insights — Engineering, Enterprise AI & Industrial Intelligence',
+  title: 'Insights — Engineering Notes on AI and Industry',
   description: 'Technical notes and strategy articles on enterprise AI, data and machine learning, industrial intelligence and technology strategy.',
   alternates: { canonical: '/insights', types: { 'application/rss+xml': '/insights/feed.xml' } },
 };

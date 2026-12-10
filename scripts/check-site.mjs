@@ -4,6 +4,7 @@
  *  - internal links that do not return 200, and #anchors that do not exist
  *  - pages without exactly one <h1>, or with skipped heading levels
  *  - duplicate ids, images without alt, and links without an accessible name
+ *  - titles longer than a search result shows (60 characters), or no description
  *
  * Usage: npm run check:site            (defaults to http://localhost:3000)
  *        npm run check:site -- https://example.com
@@ -19,8 +20,14 @@ async function get(path) {
   return { status: res.status, html: res.status === 200 ? strip(await res.text()) : '' };
 }
 
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
 function pageIssues(html) {
   const issues = [];
+  const title = decode((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+  if (!title) issues.push('no <title>');
+  else if (title.length > 60) issues.push(`title is ${title.length} characters (max 60): ${title}`);
+  if (!/<meta name="description" content="[^"]+"/.test(html)) issues.push('no meta description');
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) issues.push(`${h1} <h1> elements`);
   const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));

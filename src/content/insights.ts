@@ -57,7 +57,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'sensing-designed-for-models',
-    title: 'Design the sensing before the model: data worth learning from',
+    title: 'Design sensing before the model: data worth learning from',
     excerpt:
       'Most industrial AI projects inherit sensors chosen for alarms and dashboards. When devices are designed with the model in mind, from sampling rate to timestamps, the data becomes far more useful.',
     description:
@@ -197,7 +197,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'predictive-maintenance-data-readiness',
-    title: 'Predictive maintenance starts with data readiness, not models',
+    title: 'Predictive maintenance needs data readiness before models',
     excerpt:
       'Before choosing an algorithm, answer four questions about your equipment data. They decide whether prediction is possible and how much warning it can give.',
     category: 'Industrial Intelligence',

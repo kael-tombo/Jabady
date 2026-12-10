@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { articles, getArticle, getRelatedArticles } from '@/content/insights';
-import { absoluteUrl, site } from '@/config/site';
+import { absoluteUrl, pageTitle, site } from '@/config/site';
 import Breadcrumbs from '@/components/site/Breadcrumbs';
 import CtaBand from '@/components/site/CtaBand';
 import JsonLd from '@/components/site/JsonLd';
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
   return {
-    title: a.title,
+    title: pageTitle(a.title),
     description: a.description ?? a.excerpt,
     alternates: { canonical: `/insights/${a.slug}`, types: { 'application/rss+xml': '/insights/feed.xml' } },
     openGraph: { type: 'article', title: a.title, description: a.description ?? a.excerpt, publishedTime: a.date, url: `/insights/${a.slug}` },
