@@ -55,3 +55,9 @@ server.log
 
 # ShipStudio metadata
 .shipstudio/
+
+# local data and agent scratch files
+/db/*.db
+/upload/
+/tool-results/
+/screenshot*.png

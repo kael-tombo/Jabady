@@ -7,6 +7,8 @@
  * changing the page components that consume `T`.
  */
 
+import type { ProjectType } from '@/lib/contact-schema';
+
 export type Locale = 'en' | 'fr';
 
 export type IconName =
@@ -84,7 +86,44 @@ export type EngagementModel =
   | 'Dedicated engineering'
   | 'Managed operations';
 
-export type ProductStatus = 'available' | 'active-development' | 'research' | 'roadmap';
+/** A fixed-scope, fixed-duration package a buyer can commission after one call. */
+export interface Offer {
+  slug: string;
+  title: string;
+  duration: string;
+  summary: string;
+  forWho: string;
+  /** What exists at the end, stated as a deliverable, never as a promised number. */
+  outcome: string;
+  includes: string[];
+  youProvide: string[];
+  notIncluded: string[];
+  /** The early stopping point, so the buyer never pays for a doomed build. */
+  exit: string;
+  projectType: ProjectType;
+  solution?: string;
+  demonstration?: string;
+  /** Industry family ids where this offer is a natural first step. */
+  industries: string[];
+}
+
+/**
+ * A client statement. Publish only with the client's written permission;
+ * `named` shows the person and organization, `anonymized` shows role and sector only.
+ */
+export interface Testimonial {
+  quote: string;
+  person: string;
+  role: string;
+  organization: string;
+  sector: string;
+  permission: 'named' | 'anonymized';
+  /** ISO date the client approved the wording. */
+  approvedOn: string;
+  offer?: string;
+}
+
+export type ProductStatus ='available' | 'active-development' | 'research' | 'roadmap';
 
 export interface Product {
   name: string;
