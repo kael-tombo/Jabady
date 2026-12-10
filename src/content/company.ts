@@ -64,13 +64,8 @@ export const methodology = [
   { step: '05', title: 'Optimize', text: 'Monitor performance, evaluate outcomes and improve continuously.' },
 ];
 
-/** Long-term model. Phases 2–4 are ambitions, not current operations. */
-export const evolution = [
-  { phase: 'Phase 1', title: 'Engineering & Consulting', text: 'Enterprise software, AI engineering, automation and technology consulting. This is what JABADY does today.', current: true },
-  { phase: 'Phase 2', title: 'Intelligence Products', text: 'Turn problems we solve repeatedly into reusable software, platforms and intellectual property.', current: false },
-  { phase: 'Phase 3', title: 'Technology Ventures', text: 'Develop independent technology products and specialized business units, including in frontier areas such as edge AI, robotics, embedded electronics and quantum technologies once real demand and delivery experience support them.', current: false },
-  { phase: 'Phase 4', title: 'Global Technology Group', text: 'A structured ecosystem of technology companies and products, with a holding structure only when operationally and financially justified.', current: false },
-];
+/** Long-term model, defined in content/vision.ts. Horizons 2–4 are ambitions, not current operations. */
+export { horizons as evolution } from './vision';
 
 export const principles = [
   { title: 'International standards', text: 'Global ambition expressed through engineering quality and professional execution, not claims.' },
@@ -91,6 +86,12 @@ export const faqs: FAQ[] = [
     question: 'Is JABADY a consultancy or a software company?',
     answer:
       'Both, deliberately. Today most of our work is consulting and engineering for clients. Our Labs develop reusable software and research. Every product is labelled with its real status, so it is always clear what is available now and what is still in development.',
+  },
+  {
+    question: 'Where is JABADY going in the long term?',
+    answer:
+      'Over ten years and more: from engineering partner, to intelligence products grown from the problems we solve repeatedly, to sector platforms and ventures, and eventually a technology group. Each step has a stated condition that must be true before we take it, and only the first describes what we do today.',
+    link: { label: 'Read the vision and philosophy', href: '/company/vision' },
   },
   {
     question: 'Does JABADY work on robotics, electronics or quantum technologies?',

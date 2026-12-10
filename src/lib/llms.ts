@@ -41,7 +41,8 @@ export function buildLlmsTxt() {
     section('Insights', articles.map((a) => ({ title: a.title, path: `/insights/${a.slug}`, note: a.excerpt }))),
     '',
     section('Company', [
-      { title: 'About JABADY', path: '/company', note: 'Positioning, principles and how the company intends to grow.' },
+      { title: 'About JABADY', path: '/company', note: 'Who we are, principles and FAQ.' },
+      { title: 'Vision & philosophy', path: '/company/vision', note: 'Purpose, positioning, beliefs, anti-goals and the four long-term horizons, each with the condition for moving on.' },
       { title: 'Products & Labs', path: '/products-labs', note: 'Free tools available now, research directions and labelled reference designs.' },
       { title: 'Engagement models', path: '/engagements', note: 'How projects are scoped and delivered.' },
       { title: 'Contact', path: '/contact', note: 'Project and partnership enquiries.' },
