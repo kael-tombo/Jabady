@@ -53,6 +53,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
+  /* Room for the sticky "On this page" bar below the header (OnThisPage). */
+  @media (max-width: 1023.98px) {
+    html:has(.on-this-page) { scroll-padding-top: 8.5rem; }
+  }
   body {
     background: var(--color-paper);
     color: var(--color-graphite);

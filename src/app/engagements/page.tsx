@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { engagements, engagementModels } from '@/content/engagements';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
+import OnThisPage from '@/components/site/OnThisPage';
 import { ButtonLink, JumpNav, RuleList, Section, SectionHeader, Tag } from '@/components/site/ui';
 import { contactHref, projectTypeForEngagement } from '@/lib/contact-schema';
 
@@ -23,6 +24,7 @@ export default function EngagementsPage() {
       >
         <JumpNav label="Engagement families" items={engagements.map((e) => ({ id: e.slug, title: e.title }))} />
       </PageHero>
+      <OnThisPage items={[{ id: 'models-title', title: 'Engagement models' }, ...engagements.map((e) => ({ id: `${e.slug}-title`, title: e.title }))]} />
 
       <Section tone="paper" bordered={false} labelledBy="models-title">
         <SectionHeader index="01" label="Engagement models" id="models-title" title="Ways to start, and ways to continue." intro="Most organizations begin with an assessment or a proof of concept and continue only when the evidence supports it." />

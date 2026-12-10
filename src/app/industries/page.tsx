@@ -6,6 +6,7 @@ import { getFrontierFor } from '@/content/frontier';
 import FrontierLinks from '@/components/site/FrontierLinks';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
+import OnThisPage from '@/components/site/OnThisPage';
 import { Icon } from '@/components/site/icons';
 import { JumpNav, RuleList, Section } from '@/components/site/ui';
 
@@ -27,6 +28,7 @@ export default function IndustriesPage() {
       >
         <JumpNav label="Industry families" items={industries} />
       </PageHero>
+      <OnThisPage items={industries.map((f) => ({ id: `${f.id}-title`, title: f.title }))} />
 
       {industries.map((f, i) => {
         const dark = f.id === 'industrial-infrastructure';
