@@ -23,11 +23,11 @@
 | Admin access | Password hash (`concierge:hash-password`) and a signed session cookie (`CONCIERGE_ADMIN_SESSION_SECRET`); admin routes are excluded from the enable switch only |
 | Secrets leaking | No secret reaches the browser (only `NEXT_PUBLIC_*`); health never names keys (tested) |
 | Internal-only model terms | No OpenCode path; opencode.ai hosts refused for embeddings (`isInternalOnlyHost`); CENTRAL-BRAIN guards refuse internal-only runtimes for this customer project |
-| Data retention | Visitor deletion endpoint; 90-day expiry on conversations. **The purge job is not scheduled (gap).** |
+| Data retention | Visitor deletion endpoint; 90-day expiry on conversations. The purge job runs daily (`vercel.json` cron, needs `CRON_SECRET`). |
 
 ## Unverified
 
-- **The rate limiter is in-memory** (`src/lib/rate-limit`). On Vercel each instance counts separately, so the limits are per instance, not global.
+- **Rate limits are shared across Vercel instances** through the Postgres `rate_limits` table (fixed window, atomic upsert; 20 concurrent requests against a limit of 5 admit exactly 5 in the integration test). If the database is unreachable a request falls back to a per-instance counter rather than being refused or let through unlimited. Behaviour under real production load is NOT VERIFIED.
 - No external penetration test.
 - The privacy policy does not yet describe the concierge, Anthropic processing, CENTRAL-BRAIN storage or retention (audit C12).
 

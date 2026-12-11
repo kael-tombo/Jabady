@@ -27,6 +27,7 @@
 | `bookings` | Provider, external id, times, status, link, unique idempotency key | Yes | Yes |
 | `audit_logs` | Actor (`visitor:<id>`, `admin:<email>`, `system`), action, target, metadata | Admin email | No |
 | `idempotency_keys` | Key, scope, stored response. Also holds CENTRAL-BRAIN tool results (`brain-tool:*`, scope `brain-run:<run id>`). | Possibly | No; pruned after 7 days by the retention job |
+| `rate_limits` | Limiter key (`concierge:<name>:<ip>`, `contact:<ip>`, …), count, window end (migration `shared_rate_limits`) | IP address in the key | No; expired windows deleted by the retention job |
 
 ## Integrity rules (VERIFIED)
 
@@ -40,7 +41,7 @@ When `CONCIERGE_BRAIN=central-brain`, CENTRAL-BRAIN's Postgres also stores each 
 
 ## Unverified
 
-- Retention in practice: the 90-day purge job exists but is not scheduled (document 21, W7).
+- Retention in practice: the purge job is scheduled daily (W7), but its first production run has not been observed.
 
 ## Open questions
 

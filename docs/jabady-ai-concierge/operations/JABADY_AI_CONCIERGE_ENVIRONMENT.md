@@ -15,7 +15,7 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 
 | Variable | Default | Notes |
 |---|---|---|
-| `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | | Postgres with pgvector |
+| `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | | Postgres with pgvector. `DATABASE_URL_UNPOOLED` is required at build time in production: the build applies migrations with it |
 | `NEXT_PUBLIC_CONCIERGE_ENABLED` | unset (off) | `true` shows the widget; build-time |
 | `NEXT_PUBLIC_SITE_URL` | unset → jabady.vercel.app | Kept unset by decision |
 
@@ -56,8 +56,8 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 | `CONCIERGE_ALLOWED_ORIGINS` | the site only | Comma-separated extra origins |
 | `CONCIERGE_APPROVAL_TTL_MINUTES` | 15 | |
 | `CONCIERGE_RETENTION_DAYS` | 90 | Applied only when the retention job runs |
-| `CONCIERGE_MAX_MESSAGE_CHARS` / `_CHAT_RATE_PER_MINUTE` / `_CHAT_RATE_PER_DAY` / `_CONVERSATION_RATE_PER_HOUR` / `_MAX_MESSAGES_PER_CONVERSATION` | 4000 / 10 / 200 / 20 / 120 | Rate limits are per instance (in memory) |
-| `CRON_SECRET` (**secret**) | | Bearer token for `/api/v1/cron/retention` |
+| `CONCIERGE_MAX_MESSAGE_CHARS` / `_CHAT_RATE_PER_MINUTE` / `_CHAT_RATE_PER_DAY` / `_CONVERSATION_RATE_PER_HOUR` / `_MAX_MESSAGES_PER_CONVERSATION` | 4000 / 10 / 200 / 20 / 120 | Rate limits are shared across instances (Postgres `rate_limits`) |
+| `CRON_SECRET` (**secret**) | | Bearer token for `/api/v1/cron/retention`. Vercel Cron sends it automatically when set; at least 16 random characters. Without it the scheduled job gets 401 |
 | `CONCIERGE_ADMIN_SESSION_SECRET` (**secret**), `CONCIERGE_ADMIN_USERS` | | Admin sign-in (scrypt hashes from `npm run concierge:hash-password`) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (**secret**) | | Bot protection (site forms) |
 

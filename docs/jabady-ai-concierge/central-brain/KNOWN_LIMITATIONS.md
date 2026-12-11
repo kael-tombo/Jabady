@@ -9,7 +9,7 @@
 | L5 | `generateStructured` is not available per call | Structured output needs a separate registered agent | Register a JSON-output agent when a use case appears |
 | L6 | No conversation state in CENTRAL-BRAIN: Jabady sends the history window each turn | Input tokens grow with history (bounded by `CONCIERGE_HISTORY_WINDOW`) | Acceptable |
 | L7 | Turn text is also stored in CENTRAL-BRAIN (run input, and `agent.text` for 30 days) | Privacy disclosure needed | Privacy policy item C12; set `CB_TEXT_RETENTION_DAYS` |
-| L8 | Prices: `config/anthropic-only.example.json` has no `prices`, so CENTRAL-BRAIN reports `costUsd: null` | Cost unknown on the platform side (Jabady prices known models itself) | Add verified prices to the deployment's config |
+| L8 | ~~Prices: the example config had no `prices`~~ Resolved 2026-12-12 (feature/jabady-concierge-brain 5f1d0f8): priced from Anthropic's list, and cost limits fail closed on unknown cost | A deployment config without a model's price defers work under a cost limit until priced | Keep `prices` in step with Anthropic's price list |
 | L9 | The model IDs in the example config (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) are accepted by the config but not yet answered by Anthropic on this route | Check them in the first live test | Part of L1 |
 | L10 | ~~The CENTRAL-BRAIN full regression run after the change was owed~~ | Resolved 2026-12-12: 330 passed, 1 skipped | None |
 | L11 | OpenCode Go cannot serve visitors | By decision (ADR-0002) | Needs written permission from OpenCode and a founder decision |

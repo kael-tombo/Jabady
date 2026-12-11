@@ -18,13 +18,13 @@
 ## Database
 
 - Postgres with pgvector (`DATABASE_URL` pooled, `DATABASE_URL_UNPOOLED` for migrations).
-- Migrations: `20261211194320_init_postgres_concierge`, `20261212000000_agent_run_cost_unknown`.
-- **The build does not run migrations.** Run `npm run db:migrate:deploy` against the production database before (or with) deploying a release that adds one.
+- Migrations: `20261211194320_init_postgres_concierge`, `20261212000000_agent_run_cost_unknown`, `20261212120000_shared_rate_limits`.
+- **Production builds apply migrations.** `vercel.json` sets the build command to `scripts/vercel-build.mjs`: when `VERCEL_ENV=production` it runs `prisma migrate deploy` (over `DATABASE_URL_UNPOOLED`, refusing to build if that is unset), then `npm run build`. Preview builds skip migrations, so previews must not depend on a migration that production has not applied. `buildCommand` in `vercel.json` overrides any build command set in the Vercel dashboard.
 
 ## Release steps
 
 1. Merge `feature/ai-concierge` to `main` through a pull request (CI green).
-2. Apply migrations: `npm run db:migrate:deploy`.
+2. Migrations apply in the production build (above). To apply them ahead of a deploy: `npm run db:migrate:deploy`.
 3. Set the environment (document 33) in Vercel: at least `DATABASE_URL*`, `CONCIERGE_ADMIN_SESSION_SECRET`, `CONCIERGE_ADMIN_USERS`, `CRON_SECRET`, and one brain (`ANTHROPIC_API_KEY`, or the four `CENTRAL_BRAIN_*` values).
 4. Index knowledge: `npm run concierge:ingest`, or admin, then Knowledge sync.
 5. With CENTRAL-BRAIN: `npm run concierge:brain-sync` (JABADY_INTEGRATION_GUIDE.md).
@@ -40,12 +40,12 @@
 ## Unverified
 
 - No production enablement has happened, so steps 2–7 have not been run against production.
-- **Retention cron:** no `vercel.json` schedules `/api/v1/cron/retention` (gap; document 21).
+- **Retention cron:** `vercel.json` schedules `/api/v1/cron/retention` daily at 03:00 UTC. The first scheduled run is NOT VERIFIED.
+- **Migrating build:** verified locally (production mode against the test database: "No pending migrations", then a successful build; and the refusal without `DATABASE_URL_UNPOOLED`). Not yet run on Vercel.
 
 ## Open questions
 
-1. Add `vercel.json` with a daily cron for `/api/v1/cron/retention`?
-2. Run migrations automatically in the deploy pipeline?
+1. None open from the 2026-12-12 findings.
 
 ## Related
 

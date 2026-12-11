@@ -37,8 +37,8 @@ Visitor message → retrieval → model answer with [n] citations → `sources` 
 
 ## W7: visitor deletion and retention
 - `DELETE /api/v1/conversations/:id` (owner token) deletes the conversation and its rows (cascade).
-- Retention: `GET /api/v1/cron/retention` (Bearer `CRON_SECRET`) purges expired conversations (90 days), expires stale approvals and prunes idempotency keys older than 7 days.
-- **Finding: nothing schedules this job.** There is no `vercel.json` cron, so retention is not enforced in production today.
+- Retention: `GET /api/v1/cron/retention` (Bearer `CRON_SECRET`) purges expired conversations (90 days), expires stale approvals, prunes idempotency keys older than 7 days and deletes expired rate-limit windows.
+- **Scheduled** by `vercel.json`: daily at 03:00 UTC, on production deployments. Vercel sends `Authorization: Bearer $CRON_SECRET`; without `CRON_SECRET` set, the job answers 401 and nothing is purged. First scheduled run NOT VERIFIED.
 
 ## W8: CENTRAL-BRAIN turn (when `CONCIERGE_BRAIN=central-brain`)
 The same flows, with the model loop in CENTRAL-BRAIN and tools called back at `/api/v1/brain/tool` (document 27).
@@ -50,8 +50,7 @@ The same flows, with the model loop in CENTRAL-BRAIN and tools called back at `/
 
 ## Open questions
 
-1. Schedule the retention job? This needs a `vercel.json` cron and `CRON_SECRET` in Vercel.
-2. Who owns follow-up after a lead or handoff, and within what delay?
+1. Who owns follow-up after a lead or handoff, and within what delay?
 
 ## Related
 

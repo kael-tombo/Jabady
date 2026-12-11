@@ -26,8 +26,8 @@ On the CENTRAL-BRAIN route, Jabady takes token counts from the run view (`GET /v
 ## Limits
 
 - **Project `dailyAttemptLimit`:** effective.
-- **Project `dailyCostLimitUsd`:** compares today's known cost, treating unknown as 0. **With no `prices` configured (the shipped example), this limit never triggers.** Set `dailyAttemptLimit`, or add verified prices to the deployment's config.
-- **Per run:** `budget.maxTokens` and `budget.maxCostUsd` are available. Jabady sets neither today; it relies on the agent's `maxSteps` and the turn timeout.
+- **Project `dailyCostLimitUsd`:** compares today's cost with the limit. Since CENTRAL-BRAIN feature/jabady-concierge-brain 5f1d0f8 an attempt that used tokens with no known cost makes the limit count as reached: new work is deferred with the reason "Daily cost limit cannot be enforced …" rather than spending past it unseen. `config/anthropic-only.example.json` now prices its three models (Anthropic list prices, Claude API reference dated 2026-11-03: Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20 per million tokens). Haiku 5.5 costs $0.50/$2.50 above 100K-token prompts; the config holds one price per model, so recorded cost for such prompts is low.
+- **Per run:** `budget.maxTokens` and `budget.maxCostUsd` are available (`maxCostUsd` also fails closed on unknown cost). Jabady sets neither today; it relies on the agent's `maxSteps` and the turn timeout.
 - **Jabady side:** rate limits per IP (document 25).
 
 ## Verified

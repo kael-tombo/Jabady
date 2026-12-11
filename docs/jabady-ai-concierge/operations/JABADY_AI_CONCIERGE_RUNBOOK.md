@@ -17,7 +17,7 @@
 | Re-index knowledge after a content change | `/admin`, then Knowledge, then Sync; or `npm run concierge:ingest` |
 | Change the prompt or tools (CENTRAL-BRAIN brain) | Bump `BRAIN_DEFINITION_VERSION`, run `npm run concierge:brain-sync`, then deploy |
 | Add an admin | `npm run concierge:hash-password`, add the hash to `CONCIERGE_ADMIN_USERS`, redeploy |
-| Run retention manually (until scheduled) | `curl -H "Authorization: Bearer $CRON_SECRET" https://jabady.vercel.app/api/v1/cron/retention` |
+| Run retention now (it also runs daily at 03:00 UTC) | `curl -H "Authorization: Bearer $CRON_SECRET" https://jabady.vercel.app/api/v1/cron/retention` |
 | Delete a visitor's data on request | Visitor: delete in the widget (`DELETE /api/v1/conversations/:id`). Team: delete the conversation row (cascades); the lead is kept with a null link and must be deleted separately. |
 | Rotate CENTRAL-BRAIN credentials | `POST /admin/projects/:id/rotate-key` and `rotate-signing-secret` (admin key), then update Vercel and redeploy |
 

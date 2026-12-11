@@ -12,6 +12,11 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **The four recorded findings fixed:**
+  - Retention cron scheduled: `vercel.json`, daily 03:00 UTC; the job also prunes expired rate-limit windows.
+  - Rate limits shared across instances: Postgres `rate_limits` table (migration `shared_rate_limits`), atomic upsert, per-instance fallback if the database fails; all `/api/v1`, contact and newsletter limits use it.
+  - Production builds run `prisma migrate deploy` (`scripts/vercel-build.mjs`); previews skip it.
+  - CENTRAL-BRAIN cost limits fail closed on unknown cost, and the example config is priced (feature/jabady-concierge-brain 5f1d0f8).
 - **Documents 17–37:** AI product (17–26), CENTRAL-BRAIN integration (27–31; 29 updated), operations (32–37).
   - Recorded findings: the retention job is not scheduled; rate limits are per instance; the CENTRAL-BRAIN daily cost limit is inert without prices.
 - **CENTRAL-BRAIN regression run recorded** after disk space was freed: 330 passed, 1 skipped (eb56434).

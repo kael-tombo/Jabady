@@ -4,6 +4,12 @@
 
 ### CENTRAL-BRAIN, branch `feature/jabady-concierge-brain` (from 2257973)
 
+Commit 5f1d0f8: "Make cost limits fail closed when an attempt's cost is unknown"
+- `core/engine.ts`, `core/policy.ts`: a project's daily cost limit and a run's `maxCostUsd` no longer count unknown cost as $0. An attempt with tokens and no known cost makes a set limit count as reached (work deferred with the reason, the run's next step failed, a running attempt stopped).
+- `config/anthropic-only.example.json`: `prices` for Haiku 5.5, Sonnet 5.5 and Opus 5.5 (Anthropic list prices, 2026-11-03).
+- `tests/cost-limits.test.ts`: new (7 tests); `tests/config-examples.test.ts`: every routed model is priced.
+- Full suite: 339 passed.
+
 Commit 5f1cf0c: "docker: no default routing config; commercial example for customer products"
 - `docker-compose.yml`:
   - `CB_CONFIG` is now required; the fake-runtime default is gone.
