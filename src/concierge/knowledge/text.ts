@@ -37,7 +37,7 @@ export function tokenize(text: string): string[] {
     .map(stem);
 }
 
-/** French (accent-stripped, lowercase) → English search terms. Phrases are matched before words. */
+/** French (accent-stripped, lowercase) → English search terms, plus English synonyms for words visitors use that the site does not. */
 const FR_EN: [string, string][] = [
   ['intelligence artificielle', 'artificial intelligence ai'],
   ['apprentissage automatique', 'machine learning'],
@@ -150,6 +150,29 @@ const FR_EN: [string, string][] = [
   ['qui etes', 'who about company'],
   ['qui est', 'who about company'],
   ['que faites', 'what do services'],
+  ['predire', 'predict predictive'],
+  ['pannes', 'failure breakdown downtime'],
+  ['panne', 'failure breakdown downtime'],
+  ['pompes', 'pumps equipment'],
+  ['moteurs', 'motors equipment'],
+  ['commencer', 'start first roadmap opportunity'],
+  ['aider', 'help'],
+  ['moderniser', 'modernize modernization legacy'],
+  ['vieux', 'legacy ageing'],
+  ['ancien', 'legacy ageing'],
+  ['systeme', 'system'],
+  ['integrer', 'integrate integration'],
+  ['partage', 'share stored'],
+  ['retour sur investissement', 'roi return investment'],
+  ['how much', 'price pricing'],
+  ['cost', 'price pricing'],
+  ['start', 'first roadmap opportunity sprint'],
+  ['chat', 'conversations assistant stored'],
+  ['share', 'stored'],
+  ['failures', 'failure downtime equipment'],
+  ['pumps', 'equipment'],
+  ['motors', 'equipment'],
+  ['predict', 'predictive'],
 ];
 
 /** Adds English equivalents for French terms found in the query. */
