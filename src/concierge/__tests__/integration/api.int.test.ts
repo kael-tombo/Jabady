@@ -213,7 +213,7 @@ describe('erasure, retention and health', () => {
     const body = await res.json();
     expect(res.status).toBe(503);
     expect(body.database).toBe('ok');
-    expect(body.llm).toEqual({ configured: [], lastSuccessfulInference: null });
+    expect(body.llm).toEqual({ brain: 'anthropic', configured: [], lastSuccessfulInference: null });
     expect(body.knowledge.embeddings).toMatch(/^not configured/);
     expect(body.booking).toBe('calendly');
     expect(JSON.stringify(body)).not.toMatch(/secret|password|key/i);

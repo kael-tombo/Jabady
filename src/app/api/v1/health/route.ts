@@ -4,6 +4,7 @@ import { json } from '@/concierge/http';
 import { conciergeConfig } from '@/concierge/config';
 import { providerChain } from '@/concierge/llm';
 import { lexicalIndex } from '@/concierge/knowledge/retrieve';
+import { brainClient } from '@/concierge/llm/central-brain';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -34,13 +35,19 @@ export const GET = route(async (_request, { rid }) => {
     const last = await db.agentRun.findFirst({ where: { status: 'succeeded' }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true, provider: true, model: true } }).catch(() => null);
     if (last?.finishedAt) lastSuccessfulInference = { at: last.finishedAt.toISOString(), provider: last.provider, model: last.model };
   }
-  const status = database === 'ok' && configured.length ? 'ok' : 'degraded';
+  // With CENTRAL-BRAIN as the brain, its readiness (database reachable) is a dependency check, not a model call.
+  let centralBrain: { selected: true; configured: boolean; ready: boolean | null } | undefined;
+  if (cfg.llm.provider === 'central-brain') {
+    const client = brainClient();
+    centralBrain = { selected: true, configured: Boolean(client), ready: client ? (await client.healthCheck()).ok : null };
+  }
+  const status = database === 'ok' && configured.length && centralBrain?.ready !== false ? 'ok' : 'degraded';
   return json({
     status,
     backend: 'nextjs',
     enabled: cfg.enabled,
     database,
-    llm: { configured, lastSuccessfulInference },
+    llm: { brain: cfg.llm.provider, configured, lastSuccessfulInference, ...(centralBrain ? { centralBrain } : {}) },
     knowledge: { corpusChunks: lexicalIndex().index.size, indexedChunks, embeddedChunks, embeddings: cfg.embeddings.provider === 'none' ? 'not configured (lexical retrieval)' : cfg.embeddings.model },
     booking: cfg.booking.provider,
     email: Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),

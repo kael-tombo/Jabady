@@ -18,6 +18,7 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "concierge:ingest": "tsx scripts/concierge/ingest.ts",
     "concierge:hash-password": "tsx scripts/concierge/hash-password.ts",
+    "concierge:brain-sync": "tsx scripts/concierge/brain-sync.ts",
     "concierge:eval": "tsx scripts/concierge/eval.ts",
     "db:migrate:deploy": "prisma migrate deploy"
   },

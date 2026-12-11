@@ -5,10 +5,13 @@
  */
 
 /**
- * Real providers only (ADR-0001). There is no mock and no silent substitute: with
- * no Anthropic key the concierge reports itself unavailable instead of answering.
+ * Real providers only (ADR-0001, ADR-0002). There is no mock and no silent substitute:
+ * the brain named by CONCIERGE_BRAIN is the only one used, and when it is not
+ * configured the concierge reports itself unavailable instead of answering.
+ *  - anthropic: Jabady calls the Anthropic API directly (ADR-0001).
+ *  - central-brain: every turn runs as a CENTRAL-BRAIN run on a commercial route (ADR-0002).
  */
-export type LlmProviderId = 'anthropic';
+export type LlmProviderId = 'anthropic' | 'central-brain';
 /** `openai-compatible`: any commercial POST /embeddings endpoint (OpenAI, Voyage AI, …). */
 export type EmbeddingProviderId = 'openai-compatible' | 'none';
 export type BookingProviderId = 'calendly' | 'google' | 'none';
@@ -32,6 +35,28 @@ export function isInternalOnlyHost(url: string): boolean {
   }
 }
 
+/**
+ * CENTRAL-BRAIN connection (ADR-0002). All four values are required together; `problem` says what is missing.
+ * callbackBaseUrl is Jabady's own public origin as CENTRAL-BRAIN can reach it: never guessed, because the right value
+ * depends on where each side runs (container network, host, or the public deployment).
+ */
+function centralBrainConfig(env: NodeJS.ProcessEnv) {
+  const baseUrl = (env.CENTRAL_BRAIN_URL || '').replace(/\/$/, '');
+  const apiKey = env.CENTRAL_BRAIN_API_KEY || '';
+  const signingSecret = env.CENTRAL_BRAIN_SIGNING_SECRET || '';
+  const callbackBaseUrl = (env.CENTRAL_BRAIN_CALLBACK_BASE_URL || '').replace(/\/$/, '');
+  const missing = [
+    !baseUrl && 'CENTRAL_BRAIN_URL',
+    !apiKey && 'CENTRAL_BRAIN_API_KEY',
+    !signingSecret && 'CENTRAL_BRAIN_SIGNING_SECRET',
+    !callbackBaseUrl && 'CENTRAL_BRAIN_CALLBACK_BASE_URL',
+  ].filter(Boolean);
+  return {
+    baseUrl, apiKey, signingSecret, callbackBaseUrl,
+    problem: missing.length ? `not configured: set ${missing.join(', ')}` : null,
+  };
+}
+
 export function conciergeConfig() {
   const env = process.env;
 
@@ -39,7 +64,7 @@ export function conciergeConfig() {
     /** Master switch. The widget renders only when this is "true". */
     enabled: env.NEXT_PUBLIC_CONCIERGE_ENABLED === 'true',
     llm: {
-      provider: 'anthropic' as LlmProviderId,
+      provider: (env.CONCIERGE_BRAIN === 'central-brain' ? 'central-brain' : 'anthropic') as LlmProviderId,
       anthropic: {
         model: env.CONCIERGE_ANTHROPIC_MODEL || 'claude-opus-5-5',
         /** low | medium | high | xhigh | max. Chat answers do well at low. */
@@ -55,6 +80,7 @@ export function conciergeConfig() {
       /** History window sent to the model, in messages. Older turns are summarized. */
       historyWindow: int('CONCIERGE_HISTORY_WINDOW', 16),
     },
+    centralBrain: centralBrainConfig(env),
     embeddings: embeddingsConfig(env),
     retrieval: {
       topK: int('CONCIERGE_RETRIEVAL_TOP_K', 6),

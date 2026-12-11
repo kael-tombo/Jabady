@@ -20,7 +20,7 @@ import { fenceUntrusted, screenInput } from '../security';
 import { appendMessage, audit, history } from '../repo';
 import { formatPassages, retrieve, type Passage } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
-import { ProviderUnavailableError, type LlmProvider, type StepResult, type ToolResult } from '../llm/types';
+import { ProviderUnavailableError, type LlmProvider, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
 import { toolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
@@ -111,6 +111,16 @@ export async function runTurn(input: TurnInput): Promise<void> {
   let answeredBy: string | null = null;
   let failure: string | null = null;
 
+  /** Cards and passages from tools the provider ran itself (CENTRAL-BRAIN), shown as they arrive. */
+  const onEffect = (e: ToolEffect) => {
+    emit({ type: 'tool', name: e.tool, status: e.status });
+    if (e.card) {
+      cards.push(e.card as Card);
+      emit({ type: 'card', card: e.card as Card });
+    }
+    for (const s of (e.sources ?? []) as Passage[]) sources.set(s.id, s);
+  };
+
   const onText = (delta: string) => {
     if (firstTokenMs === null) firstTokenMs = Date.now() - started;
     text += delta;
@@ -118,15 +128,19 @@ export async function runTurn(input: TurnInput): Promise<void> {
   };
 
   providerLoop: for (const provider of providers) {
-    const session = provider.createSession({ system, history: historyMessages, tools: specs, maxTokens: cfg.llm.maxOutputTokens });
+    const session = provider.createSession({
+      system, history: historyMessages, tools: specs, maxTokens: cfg.llm.maxOutputTokens,
+      turn: { conversationId: conversation.id, runId: run.id, restricted: screen.flagged },
+    });
     used = provider;
     emit({ type: 'meta', runId: run.id, provider: provider.id, model: provider.model, locale });
     try {
       while (steps < cfg.llm.maxSteps) {
         steps += 1;
         const before = text.length;
-        const result: StepResult = await session.step(onText, input.signal);
+        const result: StepResult = await session.step(onText, input.signal, onEffect);
         answeredBy = result.model;
+        toolCalls += result.toolCallsRun ?? 0;
         usage.inputTokens += result.usage.inputTokens;
         usage.outputTokens += result.usage.outputTokens;
         const stepCost = costUsd(result.model, result.usage.inputTokens, result.usage.outputTokens);

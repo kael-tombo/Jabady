@@ -34,6 +34,26 @@ export interface StepResult {
   usage: { inputTokens: number; outputTokens: number };
   /** Model that actually answered (may differ from the requested one after a server-side fallback). */
   model: string;
+  /**
+   * Set when the provider ran the tools itself (CENTRAL-BRAIN calls Jabady's tools back over signed HTTP, through the
+   * same policy). Counted by the orchestrator; never executed again.
+   */
+  toolCallsRun?: number;
+}
+
+/** What a tool run outside the orchestrator produced for the visitor: a card to show, passages it read. */
+export interface ToolEffect {
+  tool: string;
+  status: string;
+  card?: unknown;
+  sources?: unknown[];
+}
+
+/** Who the turn belongs to, for providers that run tools out of process and must route callbacks back. */
+export interface TurnRef {
+  conversationId: string;
+  runId: string;
+  restricted: boolean;
 }
 
 export interface ToolResult {
@@ -44,16 +64,16 @@ export interface ToolResult {
 
 export interface LlmSession {
   /** Runs one model call. Text deltas are pushed to onText as they stream. */
-  step(onText: (delta: string) => void, signal?: AbortSignal): Promise<StepResult>;
+  step(onText: (delta: string) => void, signal?: AbortSignal, onEffect?: (e: ToolEffect) => void): Promise<StepResult>;
   /** Appends the results of the tool calls from the last step. */
   addToolResults(results: ToolResult[]): void;
 }
 
 export interface LlmProvider {
-  id: 'anthropic';
+  id: 'anthropic' | 'central-brain';
   model: string;
   available(): boolean;
-  createSession(input: { system: string; history: HistoryMessage[]; tools: ToolSpec[]; maxTokens: number }): LlmSession;
+  createSession(input: { system: string; history: HistoryMessage[]; tools: ToolSpec[]; maxTokens: number; turn?: TurnRef }): LlmSession;
 }
 
 /** Raised when a provider fails before producing any output, so the router may fall back. */

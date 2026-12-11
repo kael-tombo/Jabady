@@ -30,6 +30,12 @@ export default defineConfig({
       NEXT_PUBLIC_CALENDLY_URL: 'https://calendly.com/jabady-test/30min',
       CONCIERGE_ADMIN_SESSION_SECRET: 'integration-test-secret-integration-test-secret',
       CRON_SECRET: 'cron-test-secret',
+      // CENTRAL-BRAIN tests (central-brain.int.test.ts) run only against a real platform named here.
+      CONCIERGE_BRAIN: 'anthropic',
+      CENTRAL_BRAIN_TEST_URL: process.env.CENTRAL_BRAIN_TEST_URL ?? '',
+      CENTRAL_BRAIN_TEST_API_KEY: process.env.CENTRAL_BRAIN_TEST_API_KEY ?? '',
+      CENTRAL_BRAIN_TEST_SIGNING_SECRET: process.env.CENTRAL_BRAIN_TEST_SIGNING_SECRET ?? '',
+      CENTRAL_BRAIN_TEST_ROUTE: process.env.CENTRAL_BRAIN_TEST_ROUTE ?? '',
     },
   },
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
