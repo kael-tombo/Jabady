@@ -1,0 +1,77 @@
+# ADR-0002: CENTRAL-BRAIN as the concierge's principal brain, on a commercial route
+
+- Status: ACCEPTED (owner decision "Go with A′", 2026-12-12)
+- Amends: ADR-0001 (option A stays as the default, `CONCIERGE_BRAIN=anthropic`)
+- Repositories: Jabady (`feature/ai-concierge`), CENTRAL-BRAIN (`feature/jabady-concierge-brain`)
+
+## Context
+
+The owner asked for CENTRAL-BRAIN to become the principal brain of the Jabady AI Concierge, with OpenCode Go kept as the working integration ("these models are functioning smoothly").
+
+The Phase 1 audit (CENTRAL_BRAIN_AUDIT.md) confirmed that OpenCode Go works through CENTRAL-BRAIN's OpenCode V2 adapter. It also found three independent reasons why OpenCode Go cannot answer website visitors:
+
+1. **OpenCode's terms**, quoted in CENTRAL-BRAIN ADR-001: use is limited to "your own internal use, and not on behalf of or for the benefit of any third party". The terms also prohibit processes that run while the account holder is not logged in.
+2. **CENTRAL-BRAIN's own code.**
+   - `licenceOf()` marks opencode-v2 internal-only.
+   - `chooseRoute()` refuses internal-only runtimes for `customer` projects and for scheduled work.
+   - `parseConfig()` refuses them when NODE_ENV=production.
+3. **CENTRAL-BRAIN's founder rule** (AGENTS.md): "OpenCode Go is never used for unattended work."
+
+## Options considered
+
+- **A′: CENTRAL-BRAIN is the brain, on a commercial route.** Jabady is a `customer` project. OpenCode Go stays for internal, attended work.
+- **B′: keep ADR-0001 option A.** Jabady calls Anthropic directly, and CENTRAL-BRAIN handles only asynchronous work.
+- **C′: OpenCode Go serves visitors.** This needs the founder rule changed and the terms risk accepted.
+
+## Decision
+
+**A′.**
+
+### Every visitor turn is one CENTRAL-BRAIN run
+- Each turn runs the `jabady-concierge-turn` workflow at a pinned version.
+- The run belongs to a `customer` project, which the platform routes only to commercially licensed runtimes. Today that is Anthropic, through CENTRAL-BRAIN's existing openai-compat runtime (`config/anthropic-only.example.json`).
+
+### Who owns what
+- **CENTRAL-BRAIN** owns model access, routing, the tool loop, budgets, retries and the run audit trail.
+- **Jabady** owns:
+  - the UI and FR/EN;
+  - knowledge and retrieval, passed in each turn;
+  - the tools, called back over signed HTTP through Jabady's own policy;
+  - leads, briefs, consent, approvals and handoff;
+  - the conversation record.
+
+### One brain, no fallback
+- `CONCIERGE_BRAIN` selects either `anthropic` (ADR-0001, the default) or `central-brain`.
+- If the selected brain is not configured, the concierge says it is unavailable. It never substitutes the other brain.
+
+### OpenCode Go is preserved, not used here
+- The OpenCode V2 adapter, its licence guards and its live probe are unchanged.
+- Jabady also refuses opencode.ai hosts in code (`isInternalOnlyHost`).
+
+## Consequences
+
+### Positive
+- One place for model access and its audit.
+- Jabady holds no model key when it runs on CENTRAL-BRAIN.
+- The licence guards stay intact: nothing is registered as "internal" to get around them.
+
+### Negative
+- **Latency:** worker polling (`CB_POLL_MS`, default 1 s), plus event polling (0.5 s), plus text flushed in chunks of at least 250 ms. The direct path streams token by token.
+- **No retry after streaming:** a retry would repeat text that was already streamed, so the agent runs with `maxRetries: 0`.
+- **Another service to run:** CENTRAL-BRAIN must be hosted where Vercel can reach it over HTTPS, and it must reach Jabady's callback URL.
+
+### Open
+- **Hosting:** CENTRAL-BRAIN is not deployed anywhere public. Vercel cannot reach a local container.
+- **Real inference on the commercial route:** NOT VERIFIED, because no Anthropic key was available. The provider's real refusal path is verified.
+
+## Implementation record
+
+| Item | Where |
+|---|---|
+| Brain selection and config | Jabady `src/concierge/config.ts` (`CONCIERGE_BRAIN`, `centralBrain`) |
+| Adapter (supported operations only) | Jabady `src/concierge/brain/client.ts` |
+| Provider | Jabady `src/concierge/llm/central-brain.ts` |
+| Signed tool callback | Jabady `src/app/api/v1/brain/tool/route.ts` |
+| Registration | Jabady `scripts/concierge/brain-sync.ts` |
+| No default fake config; commercial example; readiness health check | CENTRAL-BRAIN commit 5f1cf0c |
+| Jabady integration | Jabady commit 99c975e |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **ACCEPTED**: option A, founder decision 2026-12-12 |
+| Status | **ACCEPTED**: option A, founder decision 2026-12-12. **Amended by ADR-0002** (same day): CENTRAL-BRAIN becomes the principal brain on a commercial route; option A stays as the default `CONCIERGE_BRAIN=anthropic` |
 | Date | Proposed 2026-12-11, accepted 2026-12-12 |
 | Evidence | [CENTRAL_BRAIN_MCP_API_DISCOVERY](../CENTRAL_BRAIN_MCP_API_DISCOVERY.md), [JABADY_REPOSITORY_AUDIT](../JABADY_REPOSITORY_AUDIT.md) |
 
