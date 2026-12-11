@@ -29,6 +29,7 @@ The canonical business documents 01–16 are **not** in the corpus. They mix UNV
 
 ## Retrieval (`retrieve()`)
 
+0. The query is cleaned first: injection phrases (the `screenInput` patterns) are removed, and an English question whose words are mostly absent from the site is treated as off topic and retrieves nothing. French is exempt, because the corpus is English. A glossary maps French terms and visitor synonyms (cost, start, chat…) to the site's words.
 1. BM25 over the in-memory corpus (always available). Its score is normalised to 0..1 as `s/(s+6)`.
 2. pgvector cosine search when a provider is configured and the chunks are embedded (exact scan; the corpus is a few hundred chunks).
 3. Reciprocal rank fusion (K = 60) over a pool of 4 × topK.
@@ -39,7 +40,7 @@ The canonical business documents 01–16 are **not** in the corpus. They mix UNV
 ## Unverified
 
 - **Hybrid retrieval quality:** no embeddings provider has been configured, so only lexical mode was evaluated.
-- **Retrieval evaluation:** the owner's uncommitted `eval.test.ts` (dataset `evals/concierge/dataset.json`) failed 9 cases and the recall@6 ≥ 95% target on 2026-12-11. See document 26.
+- **Retrieval evaluation:** the owner's uncommitted `eval.test.ts` (dataset `evals/concierge/dataset.json`) failed 9 cases and the recall@6 ≥ 95% target on 2026-12-11. Passing since 2026-12-12 (eeaab5e): 27 of 27, recall@6 100% in each language, nothing retrieved for the off-topic and injection questions. Lexical retrieval only; no embeddings involved. See document 26.
 
 ## Open questions
 

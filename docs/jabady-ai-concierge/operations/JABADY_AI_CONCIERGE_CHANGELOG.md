@@ -12,6 +12,9 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **Retrieval quality:** FR/EN eval 27 of 27, up from 17 (glossary and synonyms, 194acb1; off-topic gate and injection stripping, eeaab5e).
+- **Integration tests in CI** on real Postgres + pgvector (5ed7666).
+- **Privacy policy:** a Jabady AI section (C12/K4), with a test; pending the owner's approval.
 - **The four recorded findings fixed:**
   - Retention cron scheduled: `vercel.json`, daily 03:00 UTC; the job also prunes expired rate-limit windows.
   - Rate limits shared across instances: Postgres `rate_limits` table (migration `shared_rate_limits`), atomic upsert, per-instance fallback if the database fails; all `/api/v1`, contact and newsletter limits use it.

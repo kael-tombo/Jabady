@@ -16,7 +16,7 @@
 | Unit tests (CI: `npx vitest run`) | Security helpers, briefs, i18n, config fail-closed, provider adapters, knowledge register, CENTRAL-BRAIN boundary | 196 passed (excluding the owner's eval file) |
 | Integration tests (`npm run test:integration`, real Postgres) | Governance (consent, approval, restricted turns), fail-closed turns, API contracts, admin, CENTRAL-BRAIN callbacks and honest failure | Passed. CENTRAL-BRAIN platform block run against Docker. |
 | Live-model tests (`live-model.int.test.ts`; `CENTRAL_BRAIN_TEST_ROUTE=live`) | Real provenance, usage, FR answer, no booking without approval | **NOT RUN: no Anthropic key** |
-| Retrieval evaluation (`src/concierge/__tests__/eval.test.ts`, owner's, uncommitted) | Recall@6 ≥ 95% per language over the FR/EN dataset; out-of-scope questions must retrieve nothing | **Failing:** 9 cases plus the recall target (fr-maintenance, en-start, fr-start, en-pricing, en/fr-data-privacy, fr-modernisation, en-off-topic, en-injection) |
+| Retrieval evaluation (`src/concierge/__tests__/eval.test.ts`, owner's, uncommitted) | Recall@6 ≥ 95% per language over the FR/EN dataset; out-of-scope questions must retrieve nothing | **Passing** since 2026-12-12: 27 of 27, recall@6 100% in EN and FR (was 9 cases failing on 2026-12-11) |
 | Admin analytics (`/admin`) | Runs, failures, latency, tokens, cost (unknown cost excluded and counted), unanswered questions, feedback | Live; reads real data only |
 
 ## What does not exist yet (PROPOSED)

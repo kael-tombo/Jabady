@@ -29,12 +29,12 @@
 
 - **Rate limits are shared across Vercel instances** through the Postgres `rate_limits` table (fixed window, atomic upsert; 20 concurrent requests against a limit of 5 admit exactly 5 in the integration test). If the database is unreachable a request falls back to a per-instance counter rather than being refused or let through unlimited. Behaviour under real production load is NOT VERIFIED.
 - No external penetration test.
-- The privacy policy does not yet describe the concierge, Anthropic processing, CENTRAL-BRAIN storage or retention (audit C12).
+- The privacy policy now describes the assistant, Anthropic processing, consent, deletion and retention (C12, 2026-12-12), but the owner has not approved it yet. CENTRAL-BRAIN storage is not described (production does not use it).
 
 ## Open questions
 
 1. Move rate limiting to a shared store (for example Upstash or Vercel KV)?
-2. Update and approve the privacy policy (C12) before production enablement?
+2. Approve the privacy policy text (C12) before production enablement?
 3. Schedule the retention job?
 
 ## Related

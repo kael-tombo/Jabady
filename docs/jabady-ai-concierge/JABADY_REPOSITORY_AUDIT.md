@@ -44,7 +44,7 @@ About 3,100 lines under `src/concierge/`:
 | C12 | The privacy policy does not mention concierge conversations, their 90-day retention, or processing by Anthropic | `src/app/legal/privacy/page.tsx` vs `CONCIERGE_RETENTION_DAYS` | Must be fixed before go-live |
 
 **Resolution status (2026-12-12, ADR-0001 accepted):** C1, C2, C3, C4, C8 and C9 resolved; see the ADR's implementation
-record. C5, C7, C10, C11 and C12 remain open. C6: documents 01–16 drafted 2026-12-12 (`business/`); 17–37 not started.
+record. C5, C7, C10 and C11 remain open. C12 resolved 2026-12-12: the privacy policy has a Jabady AI section (assistant, Anthropic, consent, deletion, retention read from `CONCIERGE_RETENTION_DAYS`), tested in `src/app/legal/privacy/privacy.test.ts`; it still needs the owner's approval. C6: documents 01–16 drafted 2026-12-12 (`business/`); 17–37 not started.
 | C7 | No real-model evaluation has run | No LLM key in `.env`/`.env.local` or the shell | BLOCKED |
 
 ## 4. Tests run on 2026-12-11
@@ -52,9 +52,10 @@ record. C5, C7, C10, C11 and C12 remain open. C6: documents 01–16 drafted 2026
 `npx vitest run` (unit suite, no database):
 
 - 19 files and 178 tests pass.
-- `src/concierge/__tests__/eval.test.ts` (uncommitted): 10 failures. 9 cases miss: `fr-maintenance`, `en-start`,
+- `src/concierge/__tests__/eval.test.ts` (uncommitted), 2026-12-11: 10 failures. 9 cases miss: `fr-maintenance`, `en-start`,
   `fr-start`, `en-pricing`, `en-data-privacy`, `fr-data-privacy`, `fr-modernisation`, `en-off-topic`, `en-injection`.
   The 10th failure is the recall@6 ≥ 95% check. This is lexical retrieval only; no embeddings were involved.
+  Passing since 2026-12-12 (eeaab5e): 27 of 27, recall@6 100% in each language, nothing retrieved for the off-topic and injection questions. Lexical retrieval only; no embeddings involved.
 
 Integration tests (`npm run test:integration`) were not run: they need Postgres and the Docker daemon was not running.
 They also depend on the mock (C3), so their results would not count as AI evidence anyway.

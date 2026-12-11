@@ -57,3 +57,4 @@
 6. **Privacy gap.** The privacy policy (`src/app/legal/privacy`) covers inquiries ("kept for as long as needed …")
    and the newsletter. It does **not** mention concierge conversations, their 90-day retention, or that messages are
    processed by a third-party model provider (Anthropic). This must be resolved before the concierge goes live.
+   **Update 2026-12-12:** a Jabady AI section now covers these (C12). It needs the owner's approval.

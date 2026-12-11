@@ -36,4 +36,4 @@ Internal-only runtimes (OpenCode Go/Zen, Hermes) are refused for the `customer` 
 - **Turn text in CENTRAL-BRAIN:**
   - The visitor message, history and passages are stored as run input in CENTRAL-BRAIN's Postgres.
   - `agent.text` events are kept for `CB_TEXT_RETENTION_DAYS`, 30 days by default. Jabady keeps conversations for 90 days.
-  - Both must appear in the privacy policy (audit item C12, still open).
+  - Both must appear in the privacy policy before CENTRAL-BRAIN serves production visitors. C12 covers the direct Anthropic brain only.
