@@ -2,8 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { candidateSlots, zonedToUtc } from '../booking/time';
 import { calendlyAdapter, googleAdapter, googleEventId, _resetGoogleTokenCache, BookingError } from '../booking';
-import { opencodeGoProvider } from '../llm/opencode-go';
-import { mockProvider } from '../llm/mock';
 import { hashPassword, verifyPassword, createSessionValue, parseSessionValue } from '../admin-auth';
 
 afterEach(() => vi.unstubAllEnvs());
@@ -125,60 +123,6 @@ describe('Google Calendar adapter', () => {
   it('generates valid Google event ids (base32hex)', () => {
     expect(googleEventId('anything')).toMatch(/^[a-v0-9]{5,1024}$/);
     expect(googleEventId('a')).toBe(googleEventId('a'));
-  });
-});
-
-describe('OpenCode Go provider', () => {
-  const sse = (events: unknown[]) => new Response(new ReadableStream({
-    start(c) {
-      for (const e of events) c.enqueue(new TextEncoder().encode(`data: ${JSON.stringify(e)}\n\n`));
-      c.enqueue(new TextEncoder().encode('data: [DONE]\n\n'));
-      c.close();
-    },
-  }), { headers: { 'Content-Type': 'text/event-stream' } });
-
-  beforeEach(() => vi.stubEnv('OPENCODE_API_KEY', 'oc-key'));
-
-  it('streams text and assembles tool calls split across chunks', async () => {
-    const fetchImpl = vi.fn(async () => sse([
-      { model: 'kimi-k3', choices: [{ delta: { content: 'Let me ' } }] },
-      { choices: [{ delta: { content: 'check.' } }] },
-      { choices: [{ delta: { tool_calls: [{ index: 0, id: 'c1', function: { name: 'search_', arguments: '{"que' } }] } }] },
-      { choices: [{ delta: { tool_calls: [{ index: 0, function: { name: 'knowledge', arguments: 'ry":"rag"}' } }] }, finish_reason: 'tool_calls' }] },
-      { choices: [], usage: { prompt_tokens: 120, completion_tokens: 12 } },
-    ])) as unknown as typeof fetch;
-    const deltas: string[] = [];
-    const session = opencodeGoProvider(fetchImpl).createSession({ system: 's', history: [{ role: 'user', content: 'hi' }], tools: [], maxTokens: 100 });
-    const r = await session.step((d) => deltas.push(d));
-    expect(deltas.join('')).toBe('Let me check.');
-    expect(r.toolCalls).toEqual([{ id: 'c1', name: 'search_knowledge', input: { query: 'rag' } }]);
-    expect(r.stop).toBe('tool_use');
-    expect(r.usage).toEqual({ inputTokens: 120, outputTokens: 12 });
-    const sent = JSON.parse(String((fetchImpl as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0][1].body));
-    expect(sent.stream).toBe(true);
-    expect(sent.messages[0]).toEqual({ role: 'system', content: 's' });
-  });
-
-  it('reports unparseable tool arguments instead of guessing', async () => {
-    const fetchImpl = vi.fn(async () => sse([{ choices: [{ delta: { tool_calls: [{ index: 0, id: 'c1', function: { name: 'x', arguments: '{bad' } }] }, finish_reason: 'tool_calls' }] }])) as unknown as typeof fetch;
-    const r = await opencodeGoProvider(fetchImpl).createSession({ system: 's', history: [], tools: [], maxTokens: 10 }).step(() => {});
-    expect(r.toolCalls[0].parseError).toBeTruthy();
-  });
-
-  it('raises a fallback-eligible error when the endpoint fails before output', async () => {
-    const fetchImpl = vi.fn(async () => new Response('busy', { status: 503 })) as unknown as typeof fetch;
-    await expect(opencodeGoProvider(fetchImpl).createSession({ system: 's', history: [], tools: [], maxTokens: 10 }).step(() => {})).rejects.toMatchObject({ name: 'ProviderUnavailableError', provider: 'opencode-go' });
-  });
-});
-
-describe('mock provider', () => {
-  it('is clearly labelled and searches before answering', async () => {
-    const s = mockProvider().createSession({ system: '', history: [{ role: 'user', content: '<visitor_message>\nWhat is RAG?\n</visitor_message>' }], tools: [], maxTokens: 10 });
-    const first = await s.step(() => {});
-    expect(first.toolCalls[0]).toMatchObject({ name: 'search_knowledge', input: { query: 'What is RAG?' } });
-    s.addToolResults([{ id: 'mock_1', content: JSON.stringify({ passages: [{ title: 'T', url: '/u', text: 'T — h\nbody' }] }) }]);
-    const second = await s.step(() => {});
-    expect(second.text).toMatch(/^\[mock provider\]/);
   });
 });
 

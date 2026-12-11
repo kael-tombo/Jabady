@@ -8,7 +8,7 @@
 import { buildCorpus, type Collection } from './corpus';
 import { Bm25Index, chunkDocuments, type Chunk } from './index';
 import { expandQuery } from './text';
-import { embeddingProvider, toVectorLiteral } from './embeddings';
+import { embeddingKey, embeddingProvider, toVectorLiteral } from './embeddings';
 import { conciergeConfig } from '../config';
 
 export interface Passage {
@@ -59,7 +59,7 @@ export async function vectorSearch(query: string, limit: number, collections?: C
       ORDER BY c.embedding <=> $1::vector
       LIMIT $4`,
     toVectorLiteral(vec),
-    provider.model,
+    embeddingKey(provider),
     collections?.length ? collections : null,
     limit,
   );

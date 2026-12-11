@@ -26,14 +26,21 @@ export const GET = route(async (_request, { rid }) => {
   } catch {
     database = 'error';
   }
-  const providers = providerChain().map((p) => ({ id: p.id, model: p.model, mock: p.id === 'mock' }));
-  const status = database === 'ok' && providers.length ? 'ok' : 'degraded';
+  // "Configured" means a key is set, not that the model answers. The only evidence that it answers is the
+  // most recent successful run, reported as is. No probe call is made, and nothing here claims "online".
+  const configured = providerChain().map((p) => ({ id: p.id, requestedModel: p.model }));
+  let lastSuccessfulInference: { at: string; provider: string; model: string } | null = null;
+  if (database === 'ok') {
+    const last = await db.agentRun.findFirst({ where: { status: 'succeeded' }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true, provider: true, model: true } }).catch(() => null);
+    if (last?.finishedAt) lastSuccessfulInference = { at: last.finishedAt.toISOString(), provider: last.provider, model: last.model };
+  }
+  const status = database === 'ok' && configured.length ? 'ok' : 'degraded';
   return json({
     status,
     backend: 'nextjs',
     enabled: cfg.enabled,
     database,
-    llm: { chain: providers },
+    llm: { configured, lastSuccessfulInference },
     knowledge: { corpusChunks: lexicalIndex().index.size, indexedChunks, embeddedChunks, embeddings: cfg.embeddings.provider === 'none' ? 'not configured (lexical retrieval)' : cfg.embeddings.model },
     booking: cfg.booking.provider,
     email: Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),

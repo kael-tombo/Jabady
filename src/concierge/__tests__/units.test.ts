@@ -3,7 +3,8 @@ import { canonicalJson, fenceUntrusted, newVisitorToken, paramsHash, screenInput
 import { briefSchema, qualificationCompleteness, renderBrief, stageFor } from '../agent/brief';
 import { detectLocale, startersFor, greeting } from '../i18n';
 import { toolSpecs, tools } from '../agent/tools';
-import { conciergeConfig, costUsd } from '../config';
+import { conciergeConfig, costUsd, isInternalOnlyHost } from '../config';
+import { providerChain } from '../llm';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -107,13 +108,31 @@ describe('tool registry', () => {
 });
 
 describe('configuration', () => {
-  it('defaults to Claude Opus 5.5 when an Anthropic key is present, with OpenCode Go as fallback', () => {
-    vi.stubEnv('CONCIERGE_LLM_PROVIDER', '');
-    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test');
-    vi.stubEnv('CONCIERGE_LLM_FALLBACK', 'opencode-go');
+  it('uses the Anthropic API only, with Claude Opus 5.5 by default', () => {
+    vi.stubEnv('CONCIERGE_ANTHROPIC_MODEL', '');
     const c = conciergeConfig();
-    expect(c.llm.chain).toEqual(['anthropic', 'opencode-go']);
+    expect(c.llm.provider).toBe('anthropic');
     expect(c.llm.anthropic.model).toBe('claude-opus-5-5');
+  });
+  it('has no provider at all without a key: no mock, no substitute', () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', '');
+    vi.stubEnv('ANTHROPIC_AUTH_TOKEN', '');
+    expect(providerChain()).toEqual([]);
+  });
+  it('configures embeddings only when complete, with no default model, and refuses internal-use-only hosts', () => {
+    vi.stubEnv('CONCIERGE_EMBEDDINGS_PROVIDER', 'openai-compatible');
+    vi.stubEnv('CONCIERGE_EMBEDDINGS_BASE_URL', 'https://api.example-embeddings.com/v1');
+    vi.stubEnv('CONCIERGE_EMBEDDINGS_API_KEY', 'k');
+    vi.stubEnv('CONCIERGE_EMBEDDINGS_MODEL', '');
+    expect(conciergeConfig().embeddings.provider).toBe('none');
+    vi.stubEnv('CONCIERGE_EMBEDDINGS_MODEL', 'some-embedding-model');
+    expect(conciergeConfig().embeddings.provider).toBe('openai-compatible');
+    vi.stubEnv('CONCIERGE_EMBEDDINGS_BASE_URL', 'https://opencode.ai/zen/go/v1');
+    const refused = conciergeConfig().embeddings;
+    expect(refused.provider).toBe('none');
+    expect(refused.problem).toMatch(/internal use/);
+    expect(isInternalOnlyHost('https://api.opencode.ai/x')).toBe(true);
+    expect(isInternalOnlyHost('https://api.voyageai.com/v1')).toBe(false);
   });
   it('picks the booking provider from what is configured', () => {
     vi.stubEnv('CONCIERGE_BOOKING_PROVIDER', '');
@@ -121,8 +140,8 @@ describe('configuration', () => {
     vi.stubEnv('NEXT_PUBLIC_CALENDLY_URL', 'https://calendly.com/x/30min');
     expect(conciergeConfig().booking.provider).toBe('calendly');
   });
-  it('computes cost for priced models and zero for unknown ones', () => {
+  it('computes cost for priced models and reports unknown (null), never zero, for others', () => {
     expect(costUsd('claude-opus-5-5', 1_000_000, 100_000)).toBeCloseTo(6);
-    expect(costUsd('kimi-k3', 1000, 1000)).toBe(0);
+    expect(costUsd('some-unpriced-model', 1000, 1000)).toBeNull();
   });
 });

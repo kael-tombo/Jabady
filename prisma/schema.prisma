@@ -215,7 +215,8 @@ model AgentRun {
   steps            Int       @default(0)
   inputTokens      Int       @default(0) @map("input_tokens")
   outputTokens     Int       @default(0) @map("output_tokens")
-  costUsd          Float     @default(0) @map("cost_usd")
+  // Null while running and when the model has no known price: unknown is never stored as 0.
+  costUsd          Float?    @map("cost_usd")
   firstTokenMs     Int?      @map("first_token_ms")
   latencyMs        Int?      @map("latency_ms")
   retrievalMs      Int?      @map("retrieval_ms")

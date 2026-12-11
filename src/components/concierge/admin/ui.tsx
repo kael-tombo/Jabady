@@ -43,5 +43,6 @@ export function Table({ head, rows, empty = 'Nothing yet.' }: { head: string[]; 
 }
 
 export const fmtDate = (d: Date | null | undefined) => (d ? d.toISOString().replace('T', ' ').slice(0, 16) : '—');
-export const fmtUsd = (n: number) => `$${n.toFixed(n < 1 ? 4 : 2)}`;
+/** An unknown cost renders as "unknown", never as $0. */
+export const fmtUsd = (n: number | null) => (n === null ? "unknown" : `$${n.toFixed(n < 1 ? 4 : 2)}`);
 export const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : '—');

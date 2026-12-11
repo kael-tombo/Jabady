@@ -7,7 +7,8 @@
 import { db } from '@/lib/db';
 import { buildCorpus } from './corpus';
 import { chunkDocuments } from './index';
-import { embeddingProvider, toVectorLiteral } from './embeddings';
+import { embeddingKey, embeddingProvider, toVectorLiteral } from './embeddings';
+import { conciergeConfig } from '../config';
 
 export interface SyncResult {
   documents: number;
@@ -19,6 +20,8 @@ export interface SyncResult {
   embedded: number;
   embeddingModel: string | null;
   embeddingError?: string;
+  /** Set when no embedding provider is configured: vectors were not generated, and why. */
+  embeddingSkipped?: string;
 }
 
 export async function syncKnowledge(): Promise<SyncResult> {
@@ -62,12 +65,13 @@ export async function syncKnowledge(): Promise<SyncResult> {
   }
 
   const provider = embeddingProvider();
+  if (!provider) result.embeddingSkipped = conciergeConfig().embeddings.problem ?? 'no embedding provider configured';
   if (provider) {
-    result.embeddingModel = provider.model;
+    result.embeddingModel = embeddingKey(provider);
     try {
       const pending = await db.$queryRawUnsafe<{ id: string; text: string }[]>(
         `SELECT id, text FROM knowledge_chunks WHERE embedding IS NULL OR embedding_model IS DISTINCT FROM $1`,
-        provider.model,
+        embeddingKey(provider),
       );
       for (let i = 0; i < pending.length; i += 32) {
         const batch = pending.slice(i, i + 32);
@@ -75,7 +79,7 @@ export async function syncKnowledge(): Promise<SyncResult> {
         for (let j = 0; j < batch.length; j++) {
           await db.$executeRawUnsafe(
             `UPDATE knowledge_chunks SET embedding = $1::vector, embedding_model = $2 WHERE id = $3`,
-            toVectorLiteral(vectors[j]), provider.model, batch[j].id,
+            toVectorLiteral(vectors[j]), embeddingKey(provider), batch[j].id,
           );
         }
         result.embedded += batch.length;

@@ -5,6 +5,12 @@
  *
  * Limits: maxSteps model calls, maxToolCallsPerTurn tool calls, output token
  * budget per call, request timeouts, provider fallback only before any output.
+ *
+ * Fail closed: every assistant message stored here is text a real model
+ * streamed. When no model is configured or the model fails before writing
+ * anything, the visitor gets an `error` event carrying interface copy (never a
+ * `delta`), no assistant message is stored, and the visitor's own message is
+ * kept so they can retry.
  */
 import type { Prisma } from '@prisma/client';
 import { db } from '@/lib/db';
@@ -30,9 +36,15 @@ export type ConciergeEvent =
 
 const UNANSWERED = /(don'?t|do not) have (verified |that |this )?information|not (able|in a position) to (find|confirm)|n'ai pas (cette |d'|l')?information|je ne dispose pas/i;
 
+/** Interface copy for a failed turn. Sent as an error event, never as model output. */
 const failureText: Record<ConciergeLocale, string> = {
-  en: 'Sorry — I could not complete that answer. Please try again, or use the contact form at /contact.',
-  fr: "Désolé, je n'ai pas pu terminer cette réponse. Réessayez, ou utilisez le formulaire de contact sur /contact.",
+  en: 'The assistant could not answer just now. Your message is saved: please try again, or use the contact form at /contact.',
+  fr: "L'assistant n'a pas pu répondre pour le moment. Votre message est conservé : réessayez, ou utilisez le formulaire de contact sur /contact.",
+};
+
+const unavailableText: Record<ConciergeLocale, string> = {
+  en: 'The assistant is unavailable at the moment. Your message is saved: please try again later, or use the contact form at /contact.',
+  fr: "L'assistant est indisponible pour le moment. Votre message est conservé : réessayez plus tard, ou utilisez le formulaire de contact sur /contact.",
 };
 
 export interface TurnInput {
@@ -41,8 +53,6 @@ export interface TurnInput {
   pagePath?: string;
   emit: (e: ConciergeEvent) => void;
   signal?: AbortSignal;
-  /** Injected in tests. */
-  providers?: LlmProvider[];
   backend?: string;
 }
 
@@ -59,15 +69,16 @@ export async function runTurn(input: TurnInput): Promise<void> {
   const prior = await history(conversation.id, cfg.llm.historyWindow);
   await appendMessage({ conversationId: conversation.id, role: 'user', content: input.message });
 
+  const providers = providerChain();
+  if (!providers.length) {
+    await audit('system', 'llm.unavailable', conversation.id, { reason: 'no model provider configured' });
+    emit({ type: 'error', code: 'model_unavailable', message: unavailableText[locale] });
+    return;
+  }
+
   // Retrieval before the first model call: grounded context at no extra model round trip.
   const retrieval = await retrieve(input.message);
   const sources = new Map<string, Passage>(retrieval.passages.map((p) => [p.id, p]));
-
-  const providers = input.providers ?? providerChain();
-  if (!providers.length) {
-    emit({ type: 'error', code: 'no_provider', message: 'The assistant is not configured.' });
-    return;
-  }
 
   const run = await db.agentRun.create({
     data: {
@@ -92,9 +103,12 @@ export async function runTurn(input: TurnInput): Promise<void> {
   let steps = 0;
   let toolCalls = 0;
   const usage = { inputTokens: 0, outputTokens: 0 };
-  let cost = 0;
+  /** Null once any step ran on a model without a known price: an unknown cost is not zero. */
+  let cost: number | null = 0;
   const cards: Card[] = [];
   let used: LlmProvider | null = null;
+  /** The model the provider says answered (it can differ from the requested one after a server-side fallback). */
+  let answeredBy: string | null = null;
   let failure: string | null = null;
 
   const onText = (delta: string) => {
@@ -112,9 +126,11 @@ export async function runTurn(input: TurnInput): Promise<void> {
         steps += 1;
         const before = text.length;
         const result: StepResult = await session.step(onText, input.signal);
+        answeredBy = result.model;
         usage.inputTokens += result.usage.inputTokens;
         usage.outputTokens += result.usage.outputTokens;
-        cost += costUsd(result.model, result.usage.inputTokens, result.usage.outputTokens);
+        const stepCost = costUsd(result.model, result.usage.inputTokens, result.usage.outputTokens);
+        cost = cost === null || stepCost === null ? null : cost + stepCost;
 
         if (result.stop === 'refusal') break providerLoop;
         if (result.stop === 'max_tokens' && result.toolCalls.length) {
@@ -161,10 +177,22 @@ export async function runTurn(input: TurnInput): Promise<void> {
     }
   }
 
+  const finishRun = (status: 'succeeded' | 'failed' | 'cancelled') => db.agentRun.update({
+    where: { id: run.id },
+    data: {
+      provider: used?.id ?? providers[0].id, model: answeredBy ?? used?.model ?? providers[0].model,
+      status, steps, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, costUsd: cost,
+      firstTokenMs, latencyMs: Date.now() - started, error: failure?.slice(0, 500), finishedAt: new Date(),
+    },
+  });
+
   if (!text.trim()) {
-    const fallback = failureText[locale];
-    onText(fallback);
+    // Nothing came from the model. Say so plainly; store no assistant message.
     failure = failure ?? 'empty answer';
+    await finishRun(failure === 'cancelled' ? 'cancelled' : 'failed');
+    await audit('system', 'llm.failed', run.id, { error: failure.slice(0, 300) });
+    if (failure !== 'cancelled') emit({ type: 'error', code: 'model_failed', message: failureText[locale] });
+    return;
   }
 
   // Cited sources first, then the rest of the evidence, de-duplicated by page.
@@ -185,15 +213,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
     unanswered,
   });
 
-  await db.agentRun.update({
-    where: { id: run.id },
-    data: {
-      provider: used?.id ?? providers[0].id, model: used?.model ?? providers[0].model,
-      status: failure === 'cancelled' ? 'cancelled' : failure ? 'failed' : 'succeeded',
-      steps, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, costUsd: cost,
-      firstTokenMs, latencyMs: Date.now() - started, error: failure?.slice(0, 500), finishedAt: new Date(),
-    },
-  });
+  await finishRun(failure === 'cancelled' ? 'cancelled' : failure ? 'failed' : 'succeeded');
 
   emit({ type: 'done', messageId: message.id, unanswered, usage });
 }

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/lib/db';
 import { resetDb, req, ctx, readSse } from './helpers';
+import { appendMessage } from '../../repo';
 import * as conversations from '@/app/api/v1/conversations/route';
 import * as conversation from '@/app/api/v1/conversations/[id]/route';
 import * as chat from '@/app/api/v1/chat/route';
@@ -60,34 +61,17 @@ describe('conversations', () => {
 });
 
 describe('chat (SSE)', () => {
-  it('streams meta, deltas, sources and done, and persists the turn with run metrics', async () => {
+  // A streamed answer from the real model is covered in live-model.int.test.ts.
+  it('with no model configured, streams an honest error and stores no assistant message', async () => {
     const c = await start();
     const res = await chat.POST(req('/api/v1/chat', { token: c.token, body: { conversationId: c.conversationId, message: 'Tell me about the Knowledge Assistant Pilot' } }), noParams);
     expect(res.headers.get('content-type')).toMatch(/text\/event-stream/);
     const events = await readSse(res);
-    const types = events.map((e) => e.event);
-    expect(types[0]).toBe('meta');
-    expect(events[0].data.provider).toBe('mock');
-    expect(types).toContain('delta');
-    expect(types).toContain('sources');
-    expect(types.at(-1)).toBe('done');
-    const text = events.filter((e) => e.event === 'delta').map((e) => e.data.text).join('');
-    expect(text).toMatch(/Knowledge Assistant Pilot/);
-
-    const msgs = await db.message.findMany({ where: { conversationId: c.conversationId }, orderBy: { createdAt: 'asc' } });
-    expect(msgs.map((m) => m.role)).toEqual(['user', 'assistant']);
-    const run = await db.agentRun.findFirstOrThrow({ where: { conversationId: c.conversationId } });
-    expect(run.status).toBe('succeeded');
-    expect(run.steps).toBe(2);
-    expect(run.latencyMs).toBeGreaterThanOrEqual(0);
-    const tools = await db.toolExecution.findMany({ where: { conversationId: c.conversationId } });
-    expect(tools.map((t) => [t.tool, t.status])).toEqual([['search_knowledge', 'succeeded']]);
-  });
-
-  it('marks out-of-scope questions as unanswered', async () => {
-    const c = await start();
-    const events = await readSse(await chat.POST(req('/api/v1/chat', { token: c.token, body: { conversationId: c.conversationId, message: 'recipe for chocolate cake' } }), noParams));
-    expect(events.at(-1)!.data.unanswered).toBe(true);
+    expect(events.map((e) => e.event)).not.toContain('delta');
+    const err = events.find((e) => e.event === 'error')!;
+    expect(err.data.code).toBe('model_unavailable');
+    const msgs = await db.message.findMany({ where: { conversationId: c.conversationId } });
+    expect(msgs.map((m) => m.role)).toEqual(['user']);
   });
 
   it('refuses a chat on someone else\'s conversation', async () => {
@@ -105,8 +89,8 @@ describe('chat (SSE)', () => {
 
   it('records feedback only on the owner\'s assistant messages', async () => {
     const c = await start();
-    const events = await readSse(await chat.POST(req('/api/v1/chat', { token: c.token, body: { conversationId: c.conversationId, message: 'What is JABADY?' } }), noParams));
-    const messageId = events.at(-1)!.data.messageId;
+    // SYNTHETIC TEST FIXTURE: a stored row, not model output. Feedback ownership is plain persistence logic.
+    const { id: messageId } = await appendMessage({ conversationId: c.conversationId, role: 'assistant', content: '[synthetic test fixture: not model output]' });
     const other = await start();
     expect((await feedback.POST(req(`/api/v1/messages/${messageId}/feedback`, { token: other.token, body: { conversationId: other.conversationId, value: 1 } }), ctx({ id: messageId }))).status).toBe(404);
     expect((await feedback.POST(req(`/api/v1/messages/${messageId}/feedback`, { token: c.token, body: { conversationId: c.conversationId, value: -1 } }), ctx({ id: messageId }))).status).toBe(200);
@@ -224,11 +208,13 @@ describe('erasure, retention and health', () => {
     expect((await ok.json()).conversations).toBe(1);
   });
 
-  it('reports configuration honestly, including the mock provider', async () => {
+  it('reports configuration honestly: no model configured, no inference on record, degraded', async () => {
     const res = await health.GET(req('/api/v1/health'), noParams);
     const body = await res.json();
+    expect(res.status).toBe(503);
     expect(body.database).toBe('ok');
-    expect(body.llm.chain).toEqual([{ id: 'mock', model: 'mock-1', mock: true }]);
+    expect(body.llm).toEqual({ configured: [], lastSuccessfulInference: null });
+    expect(body.knowledge.embeddings).toMatch(/^not configured/);
     expect(body.booking).toBe('calendly');
     expect(JSON.stringify(body)).not.toMatch(/secret|password|key/i);
   });

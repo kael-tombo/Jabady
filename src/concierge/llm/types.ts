@@ -50,7 +50,7 @@ export interface LlmSession {
 }
 
 export interface LlmProvider {
-  id: 'anthropic' | 'opencode-go' | 'mock';
+  id: 'anthropic';
   model: string;
   available(): boolean;
   createSession(input: { system: string; history: HistoryMessage[]; tools: ToolSpec[]; maxTokens: number }): LlmSession;

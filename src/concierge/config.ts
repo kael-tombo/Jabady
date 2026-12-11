@@ -4,8 +4,13 @@
  * only NEXT_PUBLIC_* values are exposed to the client bundle.
  */
 
-export type LlmProviderId = 'anthropic' | 'opencode-go' | 'mock';
-export type EmbeddingProviderId = 'opencode-go' | 'none';
+/**
+ * Real providers only (ADR-0001). There is no mock and no silent substitute: with
+ * no Anthropic key the concierge reports itself unavailable instead of answering.
+ */
+export type LlmProviderId = 'anthropic';
+/** `openai-compatible`: any commercial POST /embeddings endpoint (OpenAI, Voyage AI, …). */
+export type EmbeddingProviderId = 'openai-compatible' | 'none';
 export type BookingProviderId = 'calendly' | 'google' | 'none';
 
 function int(name: string, fallback: number): number {
@@ -13,42 +18,34 @@ function int(name: string, fallback: number): number {
   return Number.isFinite(v) && v > 0 ? v : fallback;
 }
 
-function list<T extends string>(name: string, allowed: readonly T[], fallback: T[]): T[] {
-  const raw = process.env[name];
-  if (!raw) return fallback;
-  const items = raw.split(',').map((s) => s.trim()).filter((s): s is T => (allowed as readonly string[]).includes(s));
-  return items.length ? items : fallback;
+/**
+ * Hosts whose terms limit use to the account holder's own internal use (OpenCode
+ * Go/Zen; CENTRAL-BRAIN ADR-001). A public concierge serves third parties, so it
+ * refuses them in code rather than relying on configuration discipline.
+ */
+export function isInternalOnlyHost(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return host === 'opencode.ai' || host.endsWith('.opencode.ai');
+  } catch {
+    return false;
+  }
 }
-
-const LLM_PROVIDERS = ['anthropic', 'opencode-go', 'mock'] as const;
 
 export function conciergeConfig() {
   const env = process.env;
-  const primary = (LLM_PROVIDERS as readonly string[]).includes(env.CONCIERGE_LLM_PROVIDER ?? '')
-    ? (env.CONCIERGE_LLM_PROVIDER as LlmProviderId)
-    : env.ANTHROPIC_API_KEY
-      ? 'anthropic'
-      : env.OPENCODE_API_KEY
-        ? 'opencode-go'
-        : 'mock';
 
   return {
     /** Master switch. The widget renders only when this is "true". */
     enabled: env.NEXT_PUBLIC_CONCIERGE_ENABLED === 'true',
     llm: {
-      /** Ordered provider chain: the first is tried first, the rest are fallbacks. */
-      chain: [primary, ...list('CONCIERGE_LLM_FALLBACK', LLM_PROVIDERS, []).filter((p) => p !== primary)],
+      provider: 'anthropic' as LlmProviderId,
       anthropic: {
         model: env.CONCIERGE_ANTHROPIC_MODEL || 'claude-opus-5-5',
         /** low | medium | high | xhigh | max. Chat answers do well at low. */
         effort: (env.CONCIERGE_ANTHROPIC_EFFORT || 'low') as 'low' | 'medium' | 'high' | 'xhigh' | 'max',
         /** Server-side refusal fallback (beta). Set "off" to disable. */
         refusalFallback: env.CONCIERGE_ANTHROPIC_REFUSAL_FALLBACK !== 'off',
-      },
-      opencodeGo: {
-        /** OpenAI-compatible base for OpenCode Go. Verify against https://opencode.ai/docs/go. */
-        baseUrl: (env.OPENCODE_GO_BASE_URL || 'https://opencode.ai/inference/go/openai/v1').replace(/\/$/, ''),
-        model: env.OPENCODE_GO_MODEL || 'kimi-k3',
       },
       maxOutputTokens: int('CONCIERGE_MAX_OUTPUT_TOKENS', 4096),
       /** Upper bound on model calls per visitor message (tool loop iterations). */
@@ -58,12 +55,7 @@ export function conciergeConfig() {
       /** History window sent to the model, in messages. Older turns are summarized. */
       historyWindow: int('CONCIERGE_HISTORY_WINDOW', 16),
     },
-    embeddings: {
-      provider: (env.CONCIERGE_EMBEDDINGS_PROVIDER === 'opencode-go' && env.OPENCODE_API_KEY ? 'opencode-go' : 'none') as EmbeddingProviderId,
-      baseUrl: (env.OPENCODE_GO_EMBEDDINGS_BASE_URL || 'https://opencode.ai/inference/go/openai/v1').replace(/\/$/, ''),
-      /** Multilingual model: French queries retrieve English sources natively. */
-      model: env.CONCIERGE_EMBEDDINGS_MODEL || 'qwen3-embedding-8b',
-    },
+    embeddings: embeddingsConfig(env),
     retrieval: {
       topK: int('CONCIERGE_RETRIEVAL_TOP_K', 6),
       /** Minimum fused relevance below which a passage is not used as evidence. */
@@ -111,15 +103,39 @@ export function conciergeConfig() {
 
 export type ConciergeConfig = ReturnType<typeof conciergeConfig>;
 
-/** USD per million tokens, for cost monitoring. Unknown models cost 0 and are flagged in analytics. */
+/**
+ * Embeddings are configured only when provider, base URL, key and model are all
+ * set and the host is not internal-only. There is no default model: it must be
+ * one the configured provider actually serves, and multilingual support must be
+ * verified against that provider (see the evaluation document), not assumed.
+ */
+function embeddingsConfig(env: NodeJS.ProcessEnv) {
+  const baseUrl = (env.CONCIERGE_EMBEDDINGS_BASE_URL || '').replace(/\/$/, '');
+  const model = env.CONCIERGE_EMBEDDINGS_MODEL || '';
+  const apiKey = env.CONCIERGE_EMBEDDINGS_API_KEY || '';
+  let problem: string | null = null;
+  if (env.CONCIERGE_EMBEDDINGS_PROVIDER !== 'openai-compatible') problem = 'CONCIERGE_EMBEDDINGS_PROVIDER is not set to "openai-compatible"';
+  else if (!baseUrl || !model || !apiKey) problem = 'CONCIERGE_EMBEDDINGS_BASE_URL, CONCIERGE_EMBEDDINGS_MODEL and CONCIERGE_EMBEDDINGS_API_KEY must all be set';
+  else if (isInternalOnlyHost(baseUrl)) problem = `${new URL(baseUrl).hostname} is limited to internal use and cannot serve a public concierge`;
+  return {
+    provider: (problem ? 'none' : 'openai-compatible') as EmbeddingProviderId,
+    /** Why embeddings are off, for the health endpoint and ingestion reports. */
+    problem,
+    baseUrl,
+    model,
+    apiKey,
+  };
+}
+
+/** USD per million tokens, for cost monitoring. A model not listed here has an unknown cost (null), never zero. */
 export const MODEL_PRICES: Record<string, { input: number; output: number }> = {
   'claude-opus-5-5': { input: 4, output: 20 },
   'claude-sonnet-5-5': { input: 2, output: 10 },
   'claude-haiku-5-5': { input: 0.1, output: 0.5 },
 };
 
-export function costUsd(model: string, inputTokens: number, outputTokens: number): number {
+export function costUsd(model: string, inputTokens: number, outputTokens: number): number | null {
   const p = MODEL_PRICES[model];
-  if (!p) return 0;
+  if (!p) return null;
   return (inputTokens * p.input + outputTokens * p.output) / 1_000_000;
 }

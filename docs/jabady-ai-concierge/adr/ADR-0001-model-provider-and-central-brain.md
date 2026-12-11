@@ -2,8 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **PROPOSED**: awaiting the founder's decision |
-| Date | 2026-12-11 |
+| Status | **ACCEPTED**: option A, founder decision 2026-12-12 |
+| Date | Proposed 2026-12-11, accepted 2026-12-12 |
 | Evidence | [CENTRAL_BRAIN_MCP_API_DISCOVERY](../CENTRAL_BRAIN_MCP_API_DISCOVERY.md), [JABADY_REPOSITORY_AUDIT](../JABADY_REPOSITORY_AUDIT.md) |
 
 ## Context
@@ -46,4 +46,22 @@ This is the simplest option, but it drops the reuse requirement.
 
 ## Decision
 
-Pending.
+**Option A** (founder, 2026-12-12).
+
+- **Live chat:** the Jabady app calls the Anthropic API directly (`src/concierge/llm/anthropic.ts`). That is the only
+  chat provider. With no key there is no provider at all, and the visitor gets an honest "unavailable" error.
+- **Embeddings:** an explicitly configured commercial `openai-compatible` endpoint (`src/concierge/knowledge/embeddings.ts`).
+  It has no default model, and internal-use-only hosts are refused in code (`isInternalOnlyHost`, `src/concierge/config.ts`).
+- **CENTRAL-BRAIN:** runs asynchronous back-office workflows with approval steps through `@central-brain/client`, under
+  a `customer` project with a commercial route. **Not implemented yet.** It needs a commercial route configured in
+  CENTRAL-BRAIN and a deployment Vercel can reach. Until then it is reported as unavailable.
+
+## Implementation record
+
+| Date | Change | Evidence |
+| --- | --- | --- |
+| 2026-12-12 | Mock provider and OpenCode Go chat provider deleted; fallback chain removed | `src/concierge/llm/index.ts` |
+| 2026-12-12 | Failed or unconfigured turns emit an `error` event with interface copy; no assistant message is stored; the visitor message is kept | `src/concierge/agent/orchestrator.ts` |
+| 2026-12-12 | Run records keep the model named in the API response, and a cost of `null` when the model has no known price | `orchestrator.ts`, migration `20261212000000_agent_run_cost_unknown` |
+| 2026-12-12 | Health reports `configured` providers and the last successful inference on record, never "online" | `src/app/api/v1/health/route.ts` |
+| 2026-12-12 | Tests no longer use a stand-in model: policy is tested directly, live behaviour against the real API (skipped = BLOCKED without a key) | `__tests__/integration/agent.int.test.ts`, `live-model.int.test.ts` |

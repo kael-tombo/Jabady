@@ -10,6 +10,8 @@ const DAYS = 30;
 
 export default async function AdminOverview() {
   const since = new Date(Date.now() - DAYS * 86_400_000);
+  // Finished runs whose cost is unknown (no price for the model): the cost total excludes them and says so.
+  const unknownCostRuns = await db.agentRun.count({ where: { createdAt: { gte: since }, finishedAt: { not: null }, costUsd: null } });
   const [conversations, handedOff, messages, leads, qualified, briefs, bookings, runs, runAgg, failedRuns, feedback, unanswered, byProvider, recent, pendingApprovals] = await Promise.all([
     db.conversation.count({ where: { createdAt: { gte: since } } }),
     db.conversation.count({ where: { createdAt: { gte: since }, status: 'handed_off' } }),
@@ -44,8 +46,8 @@ export default async function AdminOverview() {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-2xl font-semibold text-ink">Last {DAYS} days</h1>
         <p className="text-sm text-slate">
-          Widget {cfg.enabled ? 'enabled' : 'disabled'} · LLM: {chain.map((p) => `${p.id}/${p.model}`).join(' → ') || 'none configured'}
-          {chain[0]?.id === 'mock' && <strong className="ml-1 text-danger">(mock provider — not a live model)</strong>}
+          Widget {cfg.enabled ? 'enabled' : 'disabled'} · LLM configured: {chain.map((p) => `${p.id}/${p.model}`).join(' → ') || <strong className="text-danger">none (the assistant answers with an unavailable message)</strong>}
+          {' · '}Embeddings: {cfg.embeddings.provider === 'none' ? <strong className="text-danger">not configured (lexical retrieval only)</strong> : cfg.embeddings.model}
         </p>
       </div>
 
@@ -61,7 +63,7 @@ export default async function AdminOverview() {
         <Stat label="Agent runs" value={runs} note={`${failedRuns} failed (${pct(failedRuns, runs)})`} />
         <Stat label="First token" value={runAgg._avg.firstTokenMs ? `${Math.round(runAgg._avg.firstTokenMs)} ms` : '—'} note="average" />
         <Stat label="Latency" value={runAgg._avg.latencyMs ? `${(runAgg._avg.latencyMs / 1000).toFixed(1)} s` : '—'} note="average full answer" />
-        <Stat label="Estimated cost" value={fmtUsd(runAgg._sum.costUsd ?? 0)} note={`${((runAgg._sum.inputTokens ?? 0) / 1000).toFixed(1)}k in · ${((runAgg._sum.outputTokens ?? 0) / 1000).toFixed(1)}k out`} />
+        <Stat label="Estimated cost" value={fmtUsd(runAgg._sum.costUsd ?? 0)} note={`${((runAgg._sum.inputTokens ?? 0) / 1000).toFixed(1)}k in · ${((runAgg._sum.outputTokens ?? 0) / 1000).toFixed(1)}k out${unknownCostRuns ? ` · excludes ${unknownCostRuns} run(s) with unknown cost` : ''}`} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

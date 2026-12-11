@@ -37,6 +37,13 @@ About 3,100 lines under `src/concierge/`:
 | C4 | OpenCode Go serves chat fallback and embeddings for a public site | `llm/opencode-go.ts`, `knowledge/embeddings.ts`, `.env.example` | OpenCode Go terms limit use to "your own internal use" (quoted in CENTRAL-BRAIN ADR-001); CENTRAL-BRAIN's own `licenceOf()` marks `opencode.ai` internal-only |
 | C5 | No CENTRAL-BRAIN integration | No reference to `PlatformClient` or the platform API | Gap |
 | C6 | None of the 37 canonical documents exist | No `docs/jabady-ai-concierge/` or `knowledge/jabady/` before this audit | Gap |
+| C8 | Cost of an unpriced model recorded as `0` | `costUsd()` in `config.ts` | Violates "unknown, not zero" |
+| C9 | On failure, a canned apology was streamed as a model `delta` and stored as an assistant message | `orchestrator.ts` | Interface copy presented as model output |
+| C10 | `NEXT_PUBLIC_CONCIERGE_API_BASE` can point the widget at a separate "Python backend" that is not in this repo | `.env.example`, `knowledge/store.ts` header | NOT VERIFIED: that backend's providers were not audited |
+| C11 | `npm run concierge:eval` points at `scripts/concierge/eval.ts`, which does not exist | `package.json` | Gap |
+
+**Resolution status (2026-12-12, ADR-0001 accepted):** C1, C2, C3, C4, C8 and C9 resolved; see the ADR's implementation
+record. C5, C6, C7, C10 and C11 remain open.
 | C7 | No real-model evaluation has run | No LLM key in `.env`/`.env.local` or the shell | BLOCKED |
 
 ## 4. Tests run on 2026-12-11
