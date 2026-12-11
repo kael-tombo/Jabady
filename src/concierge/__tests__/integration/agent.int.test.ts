@@ -125,6 +125,7 @@ describe('provider fallback', () => {
 
 describe('knowledge synchronization', () => {
   it('indexes documents and chunks, then skips unchanged documents', async () => {
+    await db.knowledgeDocument.deleteMany();
     const first = await syncKnowledge();
     expect(first.created).toBe(first.documents);
     expect(first.chunks).toBeGreaterThan(50);
