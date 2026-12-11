@@ -66,4 +66,4 @@ CENTRAL-BRAIN is a durable agent-run platform. It is not a chat or completion AP
 | F5 | No streaming completion endpoint, no conversation state, and latency from run polling | Architectural | Accepted for now (ADR-0002, KNOWN_LIMITATIONS.md) |
 | F6 | `extra_hosts: host.docker.internal:host-gateway` in compose, for product callbacks to a host process in development | Info | Kept. It is a development mapping, not a hardcoded callback: Jabady's callback origin is configured (`CENTRAL_BRAIN_CALLBACK_BASE_URL`). |
 | F7 | Only `/health` and `/ready` are unauthenticated. `/v1/*` needs the project key and `/admin/*` the admin key. The port is published on 127.0.0.1 only. | Info | No change |
-| F8 | The machine's C: drive is nearly full (0.25 GB free on 2026-12-12) | Environment | Blocks re-running the full suite. See TESTING_AND_VALIDATION_REPORT.md. |
+| F8 | The machine's C: drive is nearly full (0.25 GB free on 2026-12-12) | Environment | Resolved: the owner freed disk space, and the full suite then passed (330 passed, 1 skipped). |

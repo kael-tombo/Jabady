@@ -11,6 +11,6 @@
 | L7 | Turn text is also stored in CENTRAL-BRAIN (run input, and `agent.text` for 30 days) | Privacy disclosure needed | Privacy policy item C12; set `CB_TEXT_RETENTION_DAYS` |
 | L8 | Prices: `config/anthropic-only.example.json` has no `prices`, so CENTRAL-BRAIN reports `costUsd: null` | Cost unknown on the platform side (Jabady prices known models itself) | Add verified prices to the deployment's config |
 | L9 | The model IDs in the example config (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`) are accepted by the config but not yet answered by Anthropic on this route | Check them in the first live test | Part of L1 |
-| L10 | The CENTRAL-BRAIN full regression run after the change is owed (the host disk was full) | See TESTING_AND_VALIDATION_REPORT.md | Free disk, then run `npx vitest run` |
+| L10 | ~~The CENTRAL-BRAIN full regression run after the change was owed~~ | Resolved 2026-12-12: 330 passed, 1 skipped | None |
 | L11 | OpenCode Go cannot serve visitors | By decision (ADR-0002) | Needs written permission from OpenCode and a founder decision |
 | L12 | 15 CENTRAL-BRAIN test files still use the fake runtime (M-84) | Its pass rate overstates proof of real execution | The platform's own backlog |

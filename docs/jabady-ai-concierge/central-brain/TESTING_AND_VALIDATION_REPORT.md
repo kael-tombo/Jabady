@@ -45,12 +45,12 @@ New integration tests (`central-brain.int.test.ts`):
 | Baseline suite at 2257973, before any change | 30 files passed: 325 passed, 1 skipped |
 | `tests/config-examples.test.ts` (new) | 5 passed |
 | `tsc --noEmit` | Clean |
-| Full suite after the change | **NOT VERIFIED.** Two attempts were lost to the host: worker crashes (exit 134, 0xC0000409), then Postgres "No space left on device". The C: drive had 0.25 GB free. No assertion failed: 321 passed, 0 assertion failures, 4 files crashed in setup. Re-run once disk space is freed: `npx vitest run`. |
+| Full suite after the change (re-run 2026-12-12, after disk space was freed, `--maxWorkers=2`) | **31 files passed: 330 passed, 1 skipped.** That is the baseline 325 plus the 5 new config tests, with no regressions. Two earlier attempts had been lost to the full disk (worker crashes, then Postgres "No space left on device"); neither had an assertion failure. |
 | OpenCode V2 live probe | ALL CHECKS PASSED (real "PONG" from `opencode-go/glm-5.3-flash`) |
 | Docker clean build (`--no-cache`) | Succeeded, 345 MB, no credentials in its layers |
 | Docker fail-closed and persistence checks | Passed (see DOCKER_DEPLOYMENT.md) |
 
-The CENTRAL-BRAIN change touches only `Dockerfile`, `docker-compose.yml`, `.env.example`, a new example config and a new test. No platform source file changed, so a regression is unlikely. The full run is still owed.
+The CENTRAL-BRAIN change touches only `Dockerfile`, `docker-compose.yml`, `.env.example`, a new example config and a new test. No platform source file changed, and the full re-run confirms there is no regression.
 
 ## To reproduce
 
