@@ -1,0 +1,31 @@
+# 37. Jabady AI Concierge: changelog
+
+| Field | Value |
+|---|---|
+| Purpose | What changed in the concierge, release by release |
+| Scope | Branch `feature/ai-concierge` (Jabady) and the CENTRAL-BRAIN integration branch |
+| Version | 0.1 |
+| Status | Current |
+| Last updated | 2026-12-12 |
+| Sources | `git log` on both repositories |
+
+## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
+
+### 2026-12-12
+- **Documents 17–37:** AI product (17–26), CENTRAL-BRAIN integration (27–31; 29 updated), operations (32–37).
+  - Recorded findings: the retention job is not scheduled; rate limits are per instance; the CENTRAL-BRAIN daily cost limit is inert without prices.
+- **CENTRAL-BRAIN regression run recorded** after disk space was freed: 330 passed, 1 skipped (eb56434).
+- **12 Priority 1 integration documents and ADR-0002** (efbde5d).
+- **CENTRAL-BRAIN as the principal brain** on a commercial route, `CONCIERGE_BRAIN=central-brain` (99c975e): adapter, provider, signed tool callback, brain-sync, health readiness, tests.
+- **CENTRAL-BRAIN** (`feature/jabady-concierge-brain`, 5f1cf0c): no default fake config in Docker; commercial example config; `/ready` health check; config tests.
+- **Canonical business documents 01–16** and the company facts register (1c68ba4).
+- **Real models only** (ADR-0001, 1ec0caf): mock and OpenCode Go providers removed; fail-closed turns; unknown cost stored as null; real-provider embeddings only.
+
+### 2026-12-11
+- Phase 0 audit of the concierge and CENTRAL-BRAIN; ADR-0001 proposed (43f64d0).
+- Admin area: analytics, leads, briefs, activity (ea09da2).
+- Jabady AI chat widget behind `NEXT_PUBLIC_CONCIERGE_ENABLED` (cf5cff6).
+
+## Related
+
+36, central-brain/CHANGELOG.md.

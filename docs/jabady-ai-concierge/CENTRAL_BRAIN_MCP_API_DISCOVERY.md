@@ -6,7 +6,7 @@
 | Scope | `C:\Users\All in one\ShipStudio\central-brain-agent-platform` at commit `2257973` (branch head on 2026-12-11) |
 | Version | 1.0 |
 | Status | VERIFIED from source; runtime behaviour NOT VERIFIED (the platform was not running, see §4) |
-| Last updated | 2026-12-11 |
+| Last updated | 2026-12-12 (update section at the end) |
 | Related | [ADR-0001](adr/ADR-0001-model-provider-and-central-brain.md), [JABADY_REPOSITORY_AUDIT](JABADY_REPOSITORY_AUDIT.md) |
 
 ## 1. What CENTRAL-BRAIN is
@@ -79,3 +79,24 @@ permitted to use for it.** `config/production.example.json` shows the intended c
 - Will CENTRAL-BRAIN be deployed publicly, and where? (UNKNOWN)
 - Which commercial provider and key will back the customer route? (UNKNOWN)
 - Is a token-streaming completion endpoint wanted in CENTRAL-BRAIN, or should live chat stay outside it? (UNKNOWN)
+
+## Update 2026-12-12 (document 29 in the canonical set)
+
+This discovery stands as written for commit 2257973. What changed since:
+
+- **Runtime behaviour, now VERIFIED** against CENTRAL-BRAIN in Docker (production mode):
+  - `/ready`;
+  - project creation (`usageClass: customer`);
+  - registration of tools, agents and workflows;
+  - `/v1/runtimes` showing only commercial routes for a customer project;
+  - `POST /v1/runs`;
+  - the per-run event stream;
+  - `GET /v1/runs/:id` with a provider's real 401 recorded as `run.failed`.
+- **OpenCode V2 adapter:** VERIFIED live (real answer from `opencode-go/glm-5.3-flash`). It stays internal-only.
+- **Decision:** ADR-0002 (A′) makes CENTRAL-BRAIN the concierge's principal brain on a commercial route.
+- **Platform changes for this integration:** Docker and config only (commit 5f1cf0c on `feature/jabady-concierge-brain`). No platform source changed.
+- **Current integration documents:** `central-brain/` (27, 28, 30, 31 and the 12 Priority 1 documents).
+
+### Open questions
+
+1. Hosting with HTTPS, and a real provider key, to verify successful inference.
