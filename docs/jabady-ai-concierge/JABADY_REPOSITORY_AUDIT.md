@@ -1,0 +1,58 @@
+# Jabady repository audit (Phase 0)
+
+| Field | Value |
+| --- | --- |
+| Purpose | Record what the Jabady site and its concierge already implement, measured against the "real AI only" master prompt v2.0 |
+| Scope | This repository, branch `feature/ai-concierge` at `ea09da2`, plus the uncommitted `evals/` and `src/concierge/__tests__/eval.test.ts` |
+| Version | 1.0 |
+| Status | VERIFIED from source and from local test runs on 2026-12-11 |
+| Last updated | 2026-12-11 |
+| Related | [CENTRAL_BRAIN_MCP_API_DISCOVERY](CENTRAL_BRAIN_MCP_API_DISCOVERY.md), [ADR-0001](adr/ADR-0001-model-provider-and-central-brain.md) |
+
+## 1. Stack
+
+Next.js 16.1.3 (App Router), React 19, Tailwind 4, Prisma 6 on Postgres + pgvector (`docker-compose.yml`, `db/init`),
+zod 4, `@anthropic-ai/sdk`, Vitest 4. Deployed on Vercel; jabady.vercel.app is the canonical domain.
+
+## 2. The concierge that already exists (commits `fd5c531`, `cf5cff6`, `ea09da2`)
+
+About 3,100 lines under `src/concierge/`:
+
+| Area | Files | State |
+| --- | --- | --- |
+| LLM layer | `llm/anthropic.ts`, `llm/opencode-go.ts`, `llm/mock.ts`, `llm/index.ts` | Real Anthropic streaming adapter with model reported from the response; OpenCode Go adapter; **a mock provider** |
+| Orchestrator | `agent/orchestrator.ts`, `agent/tools.ts`, `agent/policy.ts`, `agent/prompt.ts`, `agent/brief.ts` | Tool loop with server-side approval policy |
+| Knowledge | `knowledge/corpus.ts`, `retrieve.ts`, `embeddings.ts`, `store.ts` | Corpus built from the site's own content modules, with version hash, verification and access class per document; lexical retrieval; optional OpenCode Go embeddings |
+| Persistence | `prisma/schema.prisma` | Conversation, Message, Lead, LeadQualification, KnowledgeDocument/Chunk, AgentRun, ToolExecution, ApprovalRequest, ConsentRecord, ProjectBrief, Booking, AuditLog, IdempotencyKey |
+| API | `src/app/api/v1/*` | chat, conversations, leads, briefs, bookings, availability, approvals, consents, feedback, health, retention cron, admin |
+| Admin | `src/app/admin/*` | Analytics, leads, briefs, conversations, knowledge, activity |
+
+## 3. Conflicts with the master prompt
+
+| # | Finding | Evidence | Severity |
+| --- | --- | --- | --- |
+| C1 | A mock LLM exists and is selected when no key is set outside production | `llm/index.ts` falls back to `mockProvider()`; `config.ts` defaults to `'mock'` | Violates the zero-fake policy |
+| C2 | The local environment runs on the mock | `.env.local` sets `CONCIERGE_LLM_PROVIDER=mock` | Violates the zero-fake policy |
+| C3 | Integration tests drive the orchestrator with a scripted mock model | `__tests__/integration/agent.int.test.ts`, `api.int.test.ts`, `adapters.test.ts` | Violates the testing policy |
+| C4 | OpenCode Go serves chat fallback and embeddings for a public site | `llm/opencode-go.ts`, `knowledge/embeddings.ts`, `.env.example` | OpenCode Go terms limit use to "your own internal use" (quoted in CENTRAL-BRAIN ADR-001); CENTRAL-BRAIN's own `licenceOf()` marks `opencode.ai` internal-only |
+| C5 | No CENTRAL-BRAIN integration | No reference to `PlatformClient` or the platform API | Gap |
+| C6 | None of the 37 canonical documents exist | No `docs/jabady-ai-concierge/` or `knowledge/jabady/` before this audit | Gap |
+| C7 | No real-model evaluation has run | No LLM key in `.env`/`.env.local` or the shell | BLOCKED |
+
+## 4. Tests run on 2026-12-11
+
+`npx vitest run` (unit suite, no database):
+
+- 19 files and 178 tests pass.
+- `src/concierge/__tests__/eval.test.ts` (uncommitted): 10 failures. 9 cases miss: `fr-maintenance`, `en-start`,
+  `fr-start`, `en-pricing`, `en-data-privacy`, `fr-data-privacy`, `fr-modernisation`, `en-off-topic`, `en-injection`.
+  The 10th failure is the recall@6 ≥ 95% check. This is lexical retrieval only; no embeddings were involved.
+
+Integration tests (`npm run test:integration`) were not run: they need Postgres and the Docker daemon was not running.
+They also depend on the mock (C3), so their results would not count as AI evidence anyway.
+
+## 5. Environment blockers
+
+- No Anthropic or other LLM key available to this session.
+- Docker not running, so there is no local Postgres/pgvector.
+- CENTRAL-BRAIN not running (see its discovery document).
