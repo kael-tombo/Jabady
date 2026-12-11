@@ -61,3 +61,6 @@ server.log
 /upload/
 /tool-results/
 /screenshot*.png
+
+# Environment template is committed on purpose (no secrets).
+!.env.example

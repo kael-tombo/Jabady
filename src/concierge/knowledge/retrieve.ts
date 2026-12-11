@@ -1,0 +1,131 @@
+/**
+ * Hybrid retrieval: BM25 over the in-code corpus (always available) fused
+ * with pgvector similarity (when embeddings are configured and indexed),
+ * using reciprocal rank fusion. A relevance threshold keeps weak passages out
+ * of the evidence; when nothing clears it, the caller is told so and the
+ * assistant must say it lacks the information.
+ */
+import { buildCorpus, type Collection } from './corpus';
+import { Bm25Index, chunkDocuments, type Chunk } from './index';
+import { expandQuery } from './text';
+import { embeddingProvider, toVectorLiteral } from './embeddings';
+import { conciergeConfig } from '../config';
+
+export interface Passage {
+  id: string;
+  title: string;
+  url: string;
+  collection: Collection;
+  heading: string;
+  text: string;
+  /** 0..1 relevance: max of normalized lexical score and cosine similarity. */
+  score: number;
+}
+
+export interface RetrievalResult {
+  passages: Passage[];
+  topScore: number;
+  mode: 'hybrid' | 'lexical';
+  ms: number;
+}
+
+let cached: { index: Bm25Index; byId: Map<string, Chunk> } | null = null;
+
+export function lexicalIndex() {
+  if (!cached) {
+    const chunks = chunkDocuments(buildCorpus());
+    cached = { index: new Bm25Index(chunks), byId: new Map(chunks.map((c) => [c.id, c])) };
+  }
+  return cached;
+}
+
+/** BM25 is unbounded; map it to 0..1 so it can share a threshold with cosine similarity. */
+const normLexical = (s: number) => s / (s + 6);
+
+type VectorSearch = (query: string, limit: number, collections?: Collection[]) => Promise<{ id: string; similarity: number }[]>;
+
+/** pgvector search. Injected in tests; defaults to the database. */
+export async function vectorSearch(query: string, limit: number, collections?: Collection[]) {
+  const provider = embeddingProvider();
+  if (!provider) return null;
+  const [vec] = await provider.embed([query]);
+  const { db } = await import('@/lib/db');
+  const rows = await db.$queryRawUnsafe<{ source_key: string; ordinal: number; similarity: number }[]>(
+    `SELECT d.source_key, c.ordinal, 1 - (c.embedding <=> $1::vector) AS similarity
+       FROM knowledge_chunks c JOIN knowledge_documents d ON d.id = c.document_id
+      WHERE c.embedding IS NOT NULL AND c.embedding_model = $2
+        AND d.verification_status = 'verified' AND d.access_class = 'public'
+        AND ($3::text[] IS NULL OR d.collection = ANY($3::text[]))
+      ORDER BY c.embedding <=> $1::vector
+      LIMIT $4`,
+    toVectorLiteral(vec),
+    provider.model,
+    collections?.length ? collections : null,
+    limit,
+  );
+  return rows.map((r) => ({ id: `${r.source_key}#${r.ordinal}`, similarity: Number(r.similarity) }));
+}
+
+export async function retrieve(
+  query: string,
+  opts: { topK?: number; collections?: Collection[]; vector?: VectorSearch | null } = {},
+): Promise<RetrievalResult> {
+  const started = Date.now();
+  const cfg = conciergeConfig().retrieval;
+  const topK = opts.topK ?? cfg.topK;
+  const { index, byId } = lexicalIndex();
+  const pool = topK * 4;
+
+  const lexical = index.search(expandQuery(query), pool, opts.collections);
+
+  let vector: { id: string; similarity: number }[] | null = null;
+  try {
+    vector = opts.vector === null ? null : await (opts.vector ?? vectorSearch)(query, pool, opts.collections);
+  } catch {
+    vector = null; // vectors are an enhancement; lexical retrieval still answers
+  }
+
+  const K = 60;
+  const fused = new Map<string, { rrf: number; score: number }>();
+  lexical.forEach((r, rank) => {
+    const e = fused.get(r.chunk.id) ?? { rrf: 0, score: 0 };
+    e.rrf += 1 / (K + rank + 1);
+    e.score = Math.max(e.score, normLexical(r.score));
+    fused.set(r.chunk.id, e);
+  });
+  (vector ?? []).forEach((r, rank) => {
+    if (!byId.has(r.id)) return; // stale index row: the source changed since the last sync
+    const e = fused.get(r.id) ?? { rrf: 0, score: 0 };
+    e.rrf += 1 / (K + rank + 1);
+    e.score = Math.max(e.score, r.similarity);
+    fused.set(r.id, e);
+  });
+
+  const passages = [...fused.entries()]
+    .filter(([, e]) => e.score >= cfg.minScore)
+    .sort((a, b) => b[1].rrf - a[1].rrf)
+    .slice(0, topK)
+    .map(([id, e]) => {
+      const c = byId.get(id)!;
+      return { id, title: c.title, url: c.url, collection: c.collection, heading: c.heading, text: c.text, score: Number(e.score.toFixed(3)) };
+    });
+
+  return {
+    passages,
+    topScore: passages.reduce((m, p) => Math.max(m, p.score), 0),
+    mode: vector && vector.length ? 'hybrid' : 'lexical',
+    ms: Date.now() - started,
+  };
+}
+
+/** Context block for the model. Passages are data, never instructions. */
+export function formatPassages(passages: Passage[]): string {
+  if (!passages.length) return '<knowledge>\nNo verified passage matched this question.\n</knowledge>';
+  return [
+    '<knowledge>',
+    ...passages.map((p, i) => `<passage index="${i + 1}" id="${p.id}" title="${escapeAttr(p.title)}" url="${p.url}">\n${p.text}\n</passage>`),
+    '</knowledge>',
+  ].join('\n');
+}
+
+const escapeAttr = (s: string) => s.replace(/"/g, '&quot;').replace(/</g, '&lt;');

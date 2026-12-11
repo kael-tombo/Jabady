@@ -1,0 +1,199 @@
+/**
+ * The central orchestrator: one bounded agent loop per visitor message.
+ *
+ *   input screening → retrieval → model (streamed) ⇄ policy-checked tools → persist
+ *
+ * Limits: maxSteps model calls, maxToolCallsPerTurn tool calls, output token
+ * budget per call, request timeouts, provider fallback only before any output.
+ */
+import type { Prisma } from '@prisma/client';
+import { db } from '@/lib/db';
+import { conciergeConfig, costUsd } from '../config';
+import { detectLocale, type ConciergeLocale } from '../i18n';
+import { fenceUntrusted, screenInput } from '../security';
+import { appendMessage, audit, history } from '../repo';
+import { formatPassages, retrieve, type Passage } from '../knowledge/retrieve';
+import { providerChain } from '../llm';
+import { ProviderUnavailableError, type LlmProvider, type StepResult, type ToolResult } from '../llm/types';
+import { SYSTEM_PROMPT, turnContext } from './prompt';
+import { toolSpecs, type Card } from './tools';
+import { executeToolCall } from './policy';
+
+export type ConciergeEvent =
+  | { type: 'meta'; runId: string; provider: string; model: string; locale: ConciergeLocale }
+  | { type: 'delta'; text: string }
+  | { type: 'tool'; name: string; status: string }
+  | { type: 'card'; card: Card }
+  | { type: 'sources'; sources: { ref: number; title: string; url: string; collection: string }[] }
+  | { type: 'done'; messageId: string; unanswered: boolean; usage: { inputTokens: number; outputTokens: number } }
+  | { type: 'error'; code: string; message: string };
+
+const UNANSWERED = /(don'?t|do not) have (verified |that |this )?information|not (able|in a position) to (find|confirm)|n'ai pas (cette |d'|l')?information|je ne dispose pas/i;
+
+const failureText: Record<ConciergeLocale, string> = {
+  en: 'Sorry — I could not complete that answer. Please try again, or use the contact form at /contact.',
+  fr: "Désolé, je n'ai pas pu terminer cette réponse. Réessayez, ou utilisez le formulaire de contact sur /contact.",
+};
+
+export interface TurnInput {
+  conversation: { id: string; locale: string; pagePath: string | null };
+  message: string;
+  pagePath?: string;
+  emit: (e: ConciergeEvent) => void;
+  signal?: AbortSignal;
+  /** Injected in tests. */
+  providers?: LlmProvider[];
+  backend?: string;
+}
+
+export async function runTurn(input: TurnInput): Promise<void> {
+  const cfg = conciergeConfig();
+  const started = Date.now();
+  const { conversation, emit } = input;
+  const locale = detectLocale(input.message, conversation.locale === 'fr' ? 'fr' : 'en');
+  if (locale !== conversation.locale) await db.conversation.update({ where: { id: conversation.id }, data: { locale } });
+
+  const screen = screenInput(input.message);
+  if (screen.flagged) await audit(`visitor:${conversation.id}`, 'input.flagged', conversation.id, { reasons: screen.reasons });
+
+  const prior = await history(conversation.id, cfg.llm.historyWindow);
+  await appendMessage({ conversationId: conversation.id, role: 'user', content: input.message });
+
+  // Retrieval before the first model call: grounded context at no extra model round trip.
+  const retrieval = await retrieve(input.message);
+  const sources = new Map<string, Passage>(retrieval.passages.map((p) => [p.id, p]));
+
+  const providers = input.providers ?? providerChain();
+  if (!providers.length) {
+    emit({ type: 'error', code: 'no_provider', message: 'The assistant is not configured.' });
+    return;
+  }
+
+  const run = await db.agentRun.create({
+    data: {
+      conversationId: conversation.id, backend: input.backend ?? 'nextjs', provider: providers[0].id, model: providers[0].model,
+      retrievalMs: retrieval.ms, retrievalScore: retrieval.topScore,
+    },
+  });
+
+  const system = SYSTEM_PROMPT;
+  const userTurn = turnContext({
+    visitorMessage: fenceUntrusted(input.message),
+    knowledge: formatPassages(retrieval.passages),
+    locale,
+    pagePath: input.pagePath ?? conversation.pagePath,
+    restricted: screen.flagged,
+  });
+  const historyMessages = [...prior, { role: 'user' as const, content: userTurn }];
+  const specs = toolSpecs();
+
+  let text = '';
+  let firstTokenMs: number | null = null;
+  let steps = 0;
+  let toolCalls = 0;
+  const usage = { inputTokens: 0, outputTokens: 0 };
+  let cost = 0;
+  const cards: Card[] = [];
+  let used: LlmProvider | null = null;
+  let failure: string | null = null;
+
+  const onText = (delta: string) => {
+    if (firstTokenMs === null) firstTokenMs = Date.now() - started;
+    text += delta;
+    emit({ type: 'delta', text: delta });
+  };
+
+  providerLoop: for (const provider of providers) {
+    const session = provider.createSession({ system, history: historyMessages, tools: specs, maxTokens: cfg.llm.maxOutputTokens });
+    used = provider;
+    emit({ type: 'meta', runId: run.id, provider: provider.id, model: provider.model, locale });
+    try {
+      while (steps < cfg.llm.maxSteps) {
+        steps += 1;
+        const before = text.length;
+        const result: StepResult = await session.step(onText, input.signal);
+        usage.inputTokens += result.usage.inputTokens;
+        usage.outputTokens += result.usage.outputTokens;
+        cost += costUsd(result.model, result.usage.inputTokens, result.usage.outputTokens);
+
+        if (result.stop === 'refusal') break providerLoop;
+        if (result.stop === 'max_tokens' && result.toolCalls.length) {
+          failure = 'max_tokens during tool call';
+          break providerLoop; // a truncated tool input must never run
+        }
+        if (!result.toolCalls.length) break providerLoop;
+        if (text.length > before) onText('\n\n');
+
+        const results: ToolResult[] = [];
+        for (const call of result.toolCalls) {
+          toolCalls += 1;
+          if (toolCalls > cfg.llm.maxToolCallsPerTurn) {
+            results.push({ id: call.id, content: 'Tool call limit for this turn reached. Answer with what you have.', isError: true });
+            continue;
+          }
+          emit({ type: 'tool', name: call.name, status: 'running' });
+          const r = await executeToolCall(call, { conversationId: conversation.id, locale, runId: run.id }, { restricted: screen.flagged });
+          emit({ type: 'tool', name: call.name, status: r.status });
+          if (r.card) {
+            cards.push(r.card);
+            emit({ type: 'card', card: r.card });
+          }
+          for (const s of r.sources ?? []) sources.set(s.id, s);
+          results.push({ id: call.id, content: r.modelContent, isError: r.isError });
+        }
+        session.addToolResults(results);
+      }
+      if (steps >= cfg.llm.maxSteps) failure = text ? null : 'step limit reached';
+      break;
+    } catch (err) {
+      if (input.signal?.aborted) {
+        failure = 'cancelled';
+        break;
+      }
+      // Fall back to the next provider only if nothing was streamed yet.
+      if (err instanceof ProviderUnavailableError && !text && err.retryable) {
+        await audit('system', 'llm.fallback', run.id, { from: provider.id, error: err.message.slice(0, 300) });
+        steps = 0;
+        continue;
+      }
+      failure = err instanceof Error ? err.message : String(err);
+      break;
+    }
+  }
+
+  if (!text.trim()) {
+    const fallback = failureText[locale];
+    onText(fallback);
+    failure = failure ?? 'empty answer';
+  }
+
+  // Cited sources first, then the rest of the evidence, de-duplicated by page.
+  const byUrl = new Map<string, { ref: number; title: string; url: string; collection: string }>();
+  [...sources.values()].forEach((p) => {
+    if (!byUrl.has(p.url)) byUrl.set(p.url, { ref: byUrl.size + 1, title: p.title, url: p.url, collection: p.collection });
+  });
+  const sourceList = [...byUrl.values()].slice(0, 6);
+  if (sourceList.length && !failure) emit({ type: 'sources', sources: sourceList });
+
+  const unanswered = UNANSWERED.test(text) || (retrieval.passages.length === 0 && sources.size === 0);
+  const message = await appendMessage({
+    conversationId: conversation.id,
+    role: 'assistant',
+    content: text.trim(),
+    sources: sourceList as unknown as Prisma.InputJsonValue,
+    cards: cards.length ? (cards as unknown as Prisma.InputJsonValue) : undefined,
+    unanswered,
+  });
+
+  await db.agentRun.update({
+    where: { id: run.id },
+    data: {
+      provider: used?.id ?? providers[0].id, model: used?.model ?? providers[0].model,
+      status: failure === 'cancelled' ? 'cancelled' : failure ? 'failed' : 'succeeded',
+      steps, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, costUsd: cost,
+      firstTokenMs, latencyMs: Date.now() - started, error: failure?.slice(0, 500), finishedAt: new Date(),
+    },
+  });
+
+  emit({ type: 'done', messageId: message.id, unanswered, usage });
+}
