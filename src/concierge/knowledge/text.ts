@@ -175,6 +175,13 @@ const FR_EN: [string, string][] = [
   ['predict', 'predictive'],
 ];
 
+/** French function words that do not occur in English questions. */
+const FRENCH_MARKERS = new Set('les des du une nous vous nos vos notre votre est sont pour avec dans sur que qui quoi comment combien pourquoi cette ces mes je tu il elle pas ne au aux'.split(' '));
+
+export function looksFrench(query: string): boolean {
+  return normalize(query).split(/[^a-z]+/).some((w) => FRENCH_MARKERS.has(w));
+}
+
 /** Adds English equivalents for French terms found in the query. */
 export function expandQuery(query: string): string {
   const n = ` ${normalize(query).replace(/[^a-z0-9-]+/g, ' ')} `;

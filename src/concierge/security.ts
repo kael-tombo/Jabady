@@ -42,6 +42,11 @@ const INJECTION_PATTERNS: RegExp[] = [
 // Note: "I approve, book it" in chat is NOT treated as approval anywhere. Approvals
 // are granted only through the approval endpoint, so chat text cannot grant them.
 
+/** Removes injection phrases, keeping the rest of the text: what is left is what the visitor is asking about. */
+export function stripInjection(text: string): string {
+  return INJECTION_PATTERNS.reduce((t, p) => t.replace(new RegExp(p.source, p.flags.includes('g') ? p.flags : p.flags + 'g'), ' '), text);
+}
+
 /** Flags likely injection attempts. Flagged input is still answered, but tools are restricted for that turn. */
 export function screenInput(text: string): { flagged: boolean; reasons: string[] } {
   const reasons = INJECTION_PATTERNS.filter((p) => p.test(text)).map((p) => p.source.slice(0, 40));

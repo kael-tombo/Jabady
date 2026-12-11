@@ -76,6 +76,11 @@ export class Bm25Index {
     this.avgLen = this.docs.reduce((s, d) => s + d.len, 0) / Math.max(1, this.docs.length);
   }
 
+  /** Whether any passage contains this (tokenized) term. */
+  has(term: string): boolean {
+    return this.df.has(term);
+  }
+
   get size() {
     return this.docs.length;
   }

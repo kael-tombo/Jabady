@@ -7,7 +7,8 @@
  */
 import { buildCorpus, type Collection } from './corpus';
 import { Bm25Index, chunkDocuments, type Chunk } from './index';
-import { expandQuery } from './text';
+import { expandQuery, looksFrench, tokenize } from './text';
+import { stripInjection } from '../security';
 import { embeddingKey, embeddingProvider, toVectorLiteral } from './embeddings';
 import { conciergeConfig } from '../config';
 
@@ -37,6 +38,17 @@ export function lexicalIndex() {
     cached = { index: new Bm25Index(chunks), byId: new Map(chunks.map((c) => [c.id, c])) };
   }
   return cached;
+}
+
+/**
+ * An English question whose words are mostly absent from the site is off topic ("a recipe for chocolate cake"): a
+ * single shared word must not pull in passages. French questions are exempt, because the corpus is English and most
+ * French words are absent from it even for questions it answers; their glossary terms carry the match instead.
+ */
+export function offTopic(query: string, has: (term: string) => boolean): boolean {
+  if (looksFrench(query)) return false;
+  const terms = tokenize(query);
+  return terms.length > 0 && terms.filter((t) => !has(t)).length / terms.length > 0.5;
 }
 
 /** BM25 is unbounded; map it to 0..1 so it can share a threshold with cosine similarity. */
@@ -76,11 +88,13 @@ export async function retrieve(
   const { index, byId } = lexicalIndex();
   const pool = topK * 4;
 
-  const lexical = index.search(expandQuery(query), pool, opts.collections);
+  // Injection phrases are instructions to the assistant, not a topic: search for what is left of the question.
+  const asked = stripInjection(query);
+  const lexical = offTopic(asked, (t) => index.has(t)) ? [] : index.search(expandQuery(asked), pool, opts.collections);
 
   let vector: { id: string; similarity: number }[] | null = null;
   try {
-    vector = opts.vector === null ? null : await (opts.vector ?? vectorSearch)(query, pool, opts.collections);
+    vector = opts.vector === null ? null : await (opts.vector ?? vectorSearch)(asked, pool, opts.collections);
   } catch {
     vector = null; // vectors are an enhancement; lexical retrieval still answers
   }
