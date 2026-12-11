@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 export async function resetDb() {
   await db.$executeRawUnsafe(`TRUNCATE TABLE
     audit_logs, idempotency_keys, bookings, project_briefs, consent_records, approval_requests,
-    tool_executions, agent_runs, lead_qualifications, "Lead", messages, conversations
+    tool_executions, agent_runs, lead_qualifications, "Lead", messages, conversations, rate_limits
     RESTART IDENTITY CASCADE`);
 }
 

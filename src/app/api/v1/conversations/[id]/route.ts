@@ -7,7 +7,7 @@ export const runtime = 'nodejs';
 
 /** GET /api/v1/conversations/:id — the owner's transcript. Anyone else gets 404. */
 export const GET = route<{ id: string }>(async (request, { rid, params }) => {
-  const limited = limit(request, 'conversation-read', 60, 60_000, rid);
+  const limited = await limit(request, 'conversation-read', 60, 60_000, rid);
   if (limited) return limited;
   const conversation = await ownedConversation(params.id, bearerToken(request));
   if (!conversation) return error(404, 'not_found', 'Conversation not found', rid);

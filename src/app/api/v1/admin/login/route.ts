@@ -11,7 +11,7 @@ const body = z.object({ email: z.string().max(200), password: z.string().min(1).
 
 /** POST /api/v1/admin/login — sets the signed admin session cookie. */
 export const POST = route(async (request, { rid }) => {
-  const limited = limit(request, 'admin-login', 5, 15 * 60_000, rid);
+  const limited = await limit(request, 'admin-login', 5, 15 * 60_000, rid);
   if (limited) return limited;
   const input = body.parse(await readJson(request));
   const session = authenticate(input.email, input.password);

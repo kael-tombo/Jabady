@@ -23,7 +23,7 @@ const body = z.object({
  * same create_lead tool the agent uses (same validation, dedupe and audit).
  */
 export const POST = route(async (request, { rid }) => {
-  const limited = limit(request, 'lead', 5, 600_000, rid);
+  const limited = await limit(request, 'lead', 5, 600_000, rid);
   if (limited) return limited;
   const { conversationId, consent: _consent, ...lead } = body.parse(await readJson(request));
   const conversation = await ownedConversation(conversationId, bearerToken(request));

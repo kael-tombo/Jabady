@@ -20,7 +20,7 @@ const body = z.object({
  * POST /api/v1/approvals/:id (the response carries the approval card).
  */
 export const POST = route(async (request, { rid }) => {
-  const limited = limit(request, 'booking', 5, 600_000, rid);
+  const limited = await limit(request, 'booking', 5, 600_000, rid);
   if (limited) return limited;
   const { conversationId, ...input } = body.parse(await readJson(request));
   const conversation = await ownedConversation(conversationId, bearerToken(request));

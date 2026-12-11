@@ -21,7 +21,7 @@ const body = z.object({
  */
 export const POST = route(async (request, { rid }) => {
   const sec = conciergeConfig().security;
-  const limited = limit(request, 'chat-min', sec.chatRatePerMinute, 60_000, rid) ?? limit(request, 'chat-day', sec.chatRatePerDay, 86_400_000, rid);
+  const limited = await limit(request, 'chat-min', sec.chatRatePerMinute, 60_000, rid) ?? await limit(request, 'chat-day', sec.chatRatePerDay, 86_400_000, rid);
   if (limited) return limited;
 
   const input = body.parse(await readJson(request));

@@ -15,7 +15,7 @@ const body = z.object({
 /** POST /api/v1/conversations — starts a conversation and returns its private bearer token (shown once). */
 export const POST = route(async (request, { rid }) => {
   const max = conciergeConfig().security.conversationRatePerHour;
-  const limited = limit(request, 'conversation', max, 3_600_000, rid);
+  const limited = await limit(request, 'conversation', max, 3_600_000, rid);
   if (limited) return limited;
   const input = body.parse(await readJson(request));
   const { conversation, token } = await createConversation(input);

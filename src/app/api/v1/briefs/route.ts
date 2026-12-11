@@ -15,7 +15,7 @@ const body = z.object({
 
 /** POST /api/v1/briefs — renders or saves a structured project brief. */
 export const POST = route(async (request, { rid }) => {
-  const limited = limit(request, 'brief', 10, 600_000, rid);
+  const limited = await limit(request, 'brief', 10, 600_000, rid);
   if (limited) return limited;
   const input = body.parse(await readJson(request));
   const conversation = await ownedConversation(input.conversationId, bearerToken(request));

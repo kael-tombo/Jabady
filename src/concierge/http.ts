@@ -4,7 +4,7 @@
  */
 import { NextResponse } from 'next/server';
 import { site } from '@/config/site';
-import { getClientIP, rateLimit } from '@/lib/rate-limit';
+import { getClientIP, rateLimitShared } from '@/lib/rate-limit';
 import { conciergeConfig } from './config';
 
 export function requestId(request: Request): string {
@@ -60,8 +60,8 @@ export function error(status: number, code: string, message: string, rid: string
   return json({ error: { code, message, requestId: rid, ...extra } }, rid, { status, headers });
 }
 
-export function limit(request: Request, bucket: string, max: number, windowMs: number, rid: string): NextResponse | null {
-  const r = rateLimit({ key: `concierge:${bucket}:${getClientIP(request)}`, limit: max, windowMs });
+export async function limit(request: Request, bucket: string, max: number, windowMs: number, rid: string): Promise<NextResponse | null> {
+  const r = await rateLimitShared({ key: `concierge:${bucket}:${getClientIP(request)}`, limit: max, windowMs });
   if (r.allowed) return null;
   const retry = Math.max(1, Math.ceil((r.resetAt - Date.now()) / 1000));
   return error(429, 'rate_limited', 'Too many requests. Please wait a moment.', rid, { retryAfter: retry }, { 'Retry-After': String(retry) });

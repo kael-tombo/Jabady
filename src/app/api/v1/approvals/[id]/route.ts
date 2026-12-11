@@ -16,7 +16,7 @@ const STATUS: Record<string, number> = { not_found: 404, expired: 410, already_d
  * conversation owner and to the exact parameters stored with the request.
  */
 export const POST = route<{ id: string }>(async (request, { rid, params }) => {
-  const limited = limit(request, 'approval', 10, 60_000, rid);
+  const limited = await limit(request, 'approval', 10, 60_000, rid);
   if (limited) return limited;
   const input = body.parse(await readJson(request));
   const conversation = await ownedConversation(input.conversationId, bearerToken(request));

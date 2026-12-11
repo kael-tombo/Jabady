@@ -362,3 +362,14 @@ model IdempotencyKey {
 
   @@map("idempotency_keys")
 }
+
+// Shared fixed-window rate limits (src/lib/rate-limit.ts rateLimitShared): one row per bucket and client, so every
+// instance counts against the same budget. Expired rows are pruned by the retention job.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @map("reset_at")
+
+  @@index([resetAt])
+  @@map("rate_limits")
+}

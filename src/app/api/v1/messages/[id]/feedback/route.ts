@@ -10,7 +10,7 @@ const body = z.object({ conversationId: z.string().min(10).max(40), value: z.uni
 
 /** POST /api/v1/messages/:id/feedback — thumbs up/down on an assistant message. */
 export const POST = route<{ id: string }>(async (request, { rid, params }) => {
-  const limited = limit(request, 'feedback', 30, 60_000, rid);
+  const limited = await limit(request, 'feedback', 30, 60_000, rid);
   if (limited) return limited;
   const input = body.parse(await readJson(request));
   const conversation = await ownedConversation(input.conversationId, bearerToken(request));

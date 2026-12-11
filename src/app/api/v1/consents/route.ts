@@ -14,7 +14,7 @@ const body = z.object({
 
 /** POST /api/v1/consents — records the visitor's decision on a consent prompt, with the exact wording shown. */
 export const POST = route(async (request, { rid }) => {
-  const limited = limit(request, 'consent', 20, 60_000, rid);
+  const limited = await limit(request, 'consent', 20, 60_000, rid);
   if (limited) return limited;
   const input = body.parse(await readJson(request));
   const conversation = await ownedConversation(input.conversationId, bearerToken(request));

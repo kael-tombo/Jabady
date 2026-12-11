@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 
 /** GET /api/v1/availability — open consultation slots (Google Calendar / Calendly API) or a scheduling link. */
 export const GET = route(async (request, { rid }) => {
-  const limited = limit(request, 'availability', 20, 60_000, rid);
+  const limited = await limit(request, 'availability', 20, 60_000, rid);
   if (limited) return limited;
   const adapter = bookingAdapter();
   if (!adapter) return error(503, 'booking_not_configured', 'Online scheduling is not configured.', rid);
