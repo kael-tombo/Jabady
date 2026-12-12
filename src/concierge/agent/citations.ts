@@ -7,8 +7,6 @@ import type { Passage } from '../knowledge/retrieve';
 export type CitedPassage = Passage & { ref: number };
 export interface SourceLink { ref: number; title: string; url: string; collection: string }
 
-const MAX_UNCITED_SOURCES = 6;
-
 export class CitationRegistry {
   private readonly refs = new Map<string, number>();
   private next: number;
@@ -44,13 +42,12 @@ export function citedRefs(text: string): Set<number> {
 
 /**
  * The sources shown with an answer: exactly the passages it cites, under the numbers it used. An answer that cites
- * nothing lists the evidence it was given instead, once per page.
+ * nothing has no sources: listing what the model merely had at hand would present unrelated pages as its evidence.
  */
 export function sourcesForAnswer(text: string, passages: CitedPassage[]): SourceLink[] {
-  const link = ({ ref, title, url, collection }: CitedPassage): SourceLink => ({ ref, title, url, collection });
   const cited = citedRefs(text);
-  const used = passages.filter((p) => cited.has(p.ref)).sort((a, b) => a.ref - b.ref);
-  if (used.length) return used.map(link);
-  const seen = new Set<string>();
-  return passages.filter((p) => !seen.has(p.url) && seen.add(p.url)).slice(0, MAX_UNCITED_SOURCES).map(link);
+  return passages
+    .filter((p) => cited.has(p.ref))
+    .sort((a, b) => a.ref - b.ref)
+    .map(({ ref, title, url, collection }) => ({ ref, title, url, collection }));
 }

@@ -84,8 +84,7 @@ export async function readJson(request: Request, maxBytes = 32_000): Promise<unk
  * local network, and a tunnel would put it on the internet. Null in every other configuration.
  */
 export function internalDevGuard(request: Request, rid: string): NextResponse | null {
-  const cfg = conciergeConfig();
-  if (cfg.llm.provider !== 'central-brain' || !cfg.centralBrain.internalDev) return null;
+  if (!conciergeConfig().internalDev) return null;
   const hosts = [request.headers.get('host') ?? '', ...(request.headers.get('x-forwarded-host')?.split(',') ?? [])];
   const local = hosts.every((h) => {
     try {

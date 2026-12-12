@@ -62,6 +62,9 @@ export interface ToolResult {
   isError?: boolean;
 }
 
+/** Runs one tool call through the turn's policy, limits and cards. For providers that run their own tool loop. */
+export type RunTool = (call: ToolCall) => Promise<ToolResult>;
+
 export interface LlmSession {
   /** Runs one model call. Text deltas are pushed to onText as they stream. */
   step(onText: (delta: string) => void, signal?: AbortSignal, onEffect?: (e: ToolEffect) => void): Promise<StepResult>;
@@ -70,10 +73,10 @@ export interface LlmSession {
 }
 
 export interface LlmProvider {
-  id: 'anthropic' | 'central-brain';
+  id: 'anthropic' | 'central-brain' | 'claude-code';
   model: string;
   available(): boolean;
-  createSession(input: { system: string; history: HistoryMessage[]; tools: ToolSpec[]; maxTokens: number; turn?: TurnRef }): LlmSession;
+  createSession(input: { system: string; history: HistoryMessage[]; tools: ToolSpec[]; maxTokens: number; turn?: TurnRef; runTool?: RunTool }): LlmSession;
 }
 
 /** The provider says it cannot answer for a while (allowance spent, rate limited): trying again at once is useless. */

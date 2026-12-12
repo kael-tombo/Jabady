@@ -23,7 +23,8 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 
 | Variable | Default | Notes |
 |---|---|---|
-| `CONCIERGE_BRAIN` | `anthropic` | Or `central-brain`. One brain, no fallback. |
+| `CONCIERGE_BRAIN` | `anthropic` | Or `central-brain`, or `claude-code` (`.env.local` only: ADR-0002 amendment 2). One brain, no fallback. |
+| `CONCIERGE_CLAUDE_CODE_MODEL`, `CONCIERGE_CLAUDE_CODE_BIN` | the Anthropic model; `claude` | Only for `claude-code`. Refused in production builds and on Vercel. |
 | `ANTHROPIC_API_KEY` | | Direct path. **Secret.** |
 | `CONCIERGE_ANTHROPIC_MODEL` | `claude-opus-5-5` | Direct path |
 | `CONCIERGE_ANTHROPIC_EFFORT` | `low` | low, medium, high, xhigh or max |

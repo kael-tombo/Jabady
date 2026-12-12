@@ -20,7 +20,7 @@ import { fenceUntrusted, screenInput } from '../security';
 import { appendMessage, audit, history } from '../repo';
 import { formatPassages, retrieve } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
-import { ProviderClosedError, type LlmProvider, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
+import { ProviderClosedError, type LlmProvider, type RunTool, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
 import { toolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
@@ -37,7 +37,7 @@ export type ConciergeEvent =
     type: 'error'; code: string; message: string;
     /** Pages of the site that match the question: search results, not an AI answer. */
     pages?: { title: string; url: string }[];
-    /** The real reason, only while the owner tests on this machine (CENTRAL_BRAIN_INTERNAL_DEV). */
+    /** The real reason, only while the owner tests on this machine (config.internalDev). */
     internal?: { reason: string; reopensAt: string | null };
   };
 
@@ -142,10 +142,27 @@ export async function runTurn(input: TurnInput): Promise<void> {
     emit({ type: 'delta', text: delta });
   };
 
+  const runTool: RunTool = async (call) => {
+    toolCalls += 1;
+    if (toolCalls > cfg.llm.maxToolCallsPerTurn) {
+      return { id: call.id, content: 'Tool call limit for this turn reached. Answer with what you have.', isError: true };
+    }
+    emit({ type: 'tool', name: call.name, status: 'running' });
+    const r = await executeToolCall(call, { conversationId: conversation.id, locale, runId: run.id, citations }, { restricted: screen.flagged });
+    emit({ type: 'tool', name: call.name, status: r.status });
+    if (r.card) {
+      cards.push(r.card);
+      emit({ type: 'card', card: r.card });
+    }
+    for (const s of r.sources ?? []) sources.set(s.ref, s);
+    return { id: call.id, content: r.modelContent, isError: r.isError };
+  };
+
   providerLoop: for (const provider of providers) {
     const session = provider.createSession({
       system, history: historyMessages, tools: specs, maxTokens: cfg.llm.maxOutputTokens,
       turn: { conversationId: conversation.id, runId: run.id, restricted: screen.flagged },
+      runTool,
     });
     used = provider;
     emit({ type: 'meta', runId: run.id, provider: provider.id, model: provider.model, locale });
@@ -170,22 +187,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
         if (text.length > before) onText('\n\n');
 
         const results: ToolResult[] = [];
-        for (const call of result.toolCalls) {
-          toolCalls += 1;
-          if (toolCalls > cfg.llm.maxToolCallsPerTurn) {
-            results.push({ id: call.id, content: 'Tool call limit for this turn reached. Answer with what you have.', isError: true });
-            continue;
-          }
-          emit({ type: 'tool', name: call.name, status: 'running' });
-          const r = await executeToolCall(call, { conversationId: conversation.id, locale, runId: run.id, citations }, { restricted: screen.flagged });
-          emit({ type: 'tool', name: call.name, status: r.status });
-          if (r.card) {
-            cards.push(r.card);
-            emit({ type: 'card', card: r.card });
-          }
-          for (const s of r.sources ?? []) sources.set(s.ref, s);
-          results.push({ id: call.id, content: r.modelContent, isError: r.isError });
-        }
+        for (const call of result.toolCalls) results.push(await runTool(call));
         session.addToolResults(results);
       }
       if (steps >= cfg.llm.maxSteps) failure = text ? null : 'step limit reached';
@@ -223,7 +225,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
       code: closed ? 'model_unavailable' : 'model_failed',
       message: (closed ? unavailableText : failureText)[locale],
       pages,
-      ...(cfg.llm.provider === 'central-brain' && cfg.centralBrain.internalDev ? { internal: { reason: failure, reopensAt } } : {}),
+      ...(cfg.internalDev ? { internal: { reason: failure, reopensAt } } : {}),
     });
     return;
   }

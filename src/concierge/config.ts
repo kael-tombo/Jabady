@@ -10,8 +10,9 @@
  * configured the concierge reports itself unavailable instead of answering.
  *  - anthropic: Jabady calls the Anthropic API directly (ADR-0001).
  *  - central-brain: every turn runs as a CENTRAL-BRAIN run on a commercial route (ADR-0002).
+ *  - claude-code: the owner's own testing on this machine, through the signed-in Claude Code CLI (ADR-0002 amendment 2).
  */
-export type LlmProviderId = 'anthropic' | 'central-brain';
+export type LlmProviderId = 'anthropic' | 'central-brain' | 'claude-code';
 /** `openai-compatible`: any commercial POST /embeddings endpoint (OpenAI, Voyage AI, …). */
 export type EmbeddingProviderId = 'openai-compatible' | 'none';
 export type BookingProviderId = 'calendly' | 'google' | 'none';
@@ -67,7 +68,7 @@ function centralBrainConfig(env: NodeJS.ProcessEnv) {
   // The owner's own attended testing on OpenCode Go, whose terms allow internal use only (ADR-0002 amendment). Never
   // on a deployment, never in a production build, never against a remote platform.
   const internalDev = env.CENTRAL_BRAIN_INTERNAL_DEV === 'true';
-  const misplaced = internalDev && (env.NODE_ENV === 'production' || Boolean(env.VERCEL) || (baseUrl !== '' && !isLoopbackHost(urlHost(baseUrl))));
+  const misplaced = internalDev && (isDeployed(env) || (baseUrl !== '' && !isLoopbackHost(urlHost(baseUrl))));
   return {
     baseUrl, apiKey, signingSecret, callbackBaseUrl, internalDev,
     problem: misplaced
@@ -76,14 +77,21 @@ function centralBrainConfig(env: NodeJS.ProcessEnv) {
   };
 }
 
+/** A deployment, as opposed to `next dev` on someone's machine. */
+function isDeployed(env: NodeJS.ProcessEnv): boolean {
+  return env.NODE_ENV === 'production' || Boolean(env.VERCEL);
+}
+
 export function conciergeConfig() {
   const env = process.env;
+  const provider: LlmProviderId = env.CONCIERGE_BRAIN === 'central-brain' || env.CONCIERGE_BRAIN === 'claude-code' ? env.CONCIERGE_BRAIN : 'anthropic';
+  const centralBrain = centralBrainConfig(env);
 
   return {
     /** Master switch. The widget renders only when this is "true". */
     enabled: env.NEXT_PUBLIC_CONCIERGE_ENABLED === 'true',
     llm: {
-      provider: (env.CONCIERGE_BRAIN === 'central-brain' ? 'central-brain' : 'anthropic') as LlmProviderId,
+      provider,
       anthropic: {
         model: env.CONCIERGE_ANTHROPIC_MODEL || 'claude-opus-5-5',
         /** low | medium | high | xhigh | max. Chat answers do well at low. */
@@ -99,7 +107,16 @@ export function conciergeConfig() {
       /** History window sent to the model, in messages. Older turns are summarized. */
       historyWindow: int('CONCIERGE_HISTORY_WINDOW', 16),
     },
-    centralBrain: centralBrainConfig(env),
+    /** The selected brain is for the owner's testing only: localhost requests, real failure reasons shown. */
+    internalDev: provider === 'claude-code' || (provider === 'central-brain' && centralBrain.internalDev),
+    centralBrain,
+    claudeCode: {
+      bin: env.CONCIERGE_CLAUDE_CODE_BIN || 'claude',
+      /** The same model as the Anthropic route by default, so testing here says something about launch. */
+      model: env.CONCIERGE_CLAUDE_CODE_MODEL || env.CONCIERGE_ANTHROPIC_MODEL || 'claude-opus-5-5',
+      // A personal sign-in answers its owner, never visitors.
+      problem: isDeployed(env) ? 'refused: CONCIERGE_BRAIN=claude-code is for internal testing on this machine only (next dev)' : null,
+    },
     embeddings: embeddingsConfig(env),
     retrieval: {
       topK: int('CONCIERGE_RETRIEVAL_TOP_K', 6),

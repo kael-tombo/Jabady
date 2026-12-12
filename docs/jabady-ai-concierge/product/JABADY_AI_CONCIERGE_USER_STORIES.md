@@ -13,14 +13,14 @@
 
 ## Now
 
-### US-01 Discuss my project. BLOCKED (no model allowance)
+### US-01 Discuss my project. DONE locally
 As a prospect, I want to say "I have a software engineering project I would like to discuss" and get a useful answer, so that I know whether JABADY can help.
-- [ ] A real model answers, in my language.
-- [ ] It asks at most two questions about my project, and invents no client, price or duration.
-- [ ] The first words appear within 5 s (PROPOSED target).
+- [x] A real model answers, in my language.
+- [x] It asks at most two questions about my project, and invents no client, price or duration.
+- [x] The first words appear within 5 s (PROPOSED target): 1.9 s in English, 1.5 s in French. Slower when a tool runs first: 11.5 s for a project brief.
 - [x] The question finds the right page, in English and French (`en-software-project`, `fr-software-project`).
 
-Blocked by: OpenCode Go's 5-hour allowance (reopens 2026-12-12 12:20 EAT) and the free models' daily allowance (reopens 2026-12-13 03:00 EAT).
+Evidence: real turns through the chat API on 2026-12-12, `claude-code` · `claude-opus-5-5`. Asked for similar clients and a price, it said neither is published. Visitors need the Anthropic route (US-10).
 
 ### US-02 Never a dead end. DONE
 As a prospect, when the AI cannot answer, I want another way forward, so that my project is not lost.

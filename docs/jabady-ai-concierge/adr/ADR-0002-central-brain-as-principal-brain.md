@@ -75,6 +75,16 @@ Owner decision: use OpenCode Go for local testing now, and test the Anthropic ro
 - Attended use only: no scheduled or unattended tests on this route.
 - That the owner's own testing is internal use under OpenCode's terms is the owner's reading, not a confirmation from OpenCode.
 
+## Amendment 2 (2026-12-12): Claude Code for the owner's own local testing
+
+Owner decision: use a free model or Claude Code as the brain. The free models' daily allowance was spent, so Claude Code.
+
+- `CONCIERGE_BRAIN=claude-code` runs each turn as one `claude -p` process, signed in as the owner, and bypasses CENTRAL-BRAIN. The decision for visitors is unchanged.
+- Jabady refuses it in a production build and on Vercel, and answers only requests addressed to localhost. A personal sign-in must not serve visitors.
+- The process has no shell, file or web access, no user or project settings, and none of Jabady's environment variables. It reaches only Jabady's tools, through the same policy, limits and consent rules as the other brains.
+- It uses the same model and effort as the Anthropic route by default. It does not prove that route: US-10 stays open.
+- Turns count against the owner's Claude plan. Their cost is recorded as unknown, not zero.
+
 ## Implementation record
 
 | Item | Where |
@@ -82,6 +92,7 @@ Owner decision: use OpenCode Go for local testing now, and test the Anthropic ro
 | Brain selection and config | Jabady `src/concierge/config.ts` (`CONCIERGE_BRAIN`, `centralBrain`) |
 | Adapter (supported operations only) | Jabady `src/concierge/brain/client.ts` |
 | Provider | Jabady `src/concierge/llm/central-brain.ts` |
+| Claude Code provider (local testing) | Jabady `src/concierge/llm/claude-code.ts` |
 | Signed tool callback | Jabady `src/app/api/v1/brain/tool/route.ts` |
 | Registration | Jabady `scripts/concierge/brain-sync.ts` |
 | No default fake config; commercial example; readiness health check | CENTRAL-BRAIN commit 5f1cf0c |

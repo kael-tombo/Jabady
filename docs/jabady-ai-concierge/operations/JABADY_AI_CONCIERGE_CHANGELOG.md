@@ -12,6 +12,8 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **First real answers (US-01).** `CONCIERGE_BRAIN=claude-code` answers through the owner's signed-in Claude Code, on this machine only (ADR-0002 amendment 2).
+- **Sources:** an answer that cites nothing now shows no sources. Before, it listed every page the model had been given, related or not.
 - **User-story backlog** (document 38). Delivered: US-02, US-04, US-05; US-03 except a real email.
 - **When the AI cannot answer**, the chat offers matching pages and sends the request to the team, with the visitor's message filled in. Feedback buttons appear only on real answers.
 - **Requests sent from the chat form now notify the team** by email when it is configured. Before, they were only stored.
