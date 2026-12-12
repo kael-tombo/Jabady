@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { rateLimit, getClientIP } from '@/lib/rate-limit';
+import { rateLimitShared, getClientIP } from '@/lib/rate-limit';
 import { notifyNewLead } from '@/lib/email';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { createRequestLogger } from '@/lib/logger';
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   const log = createRequestLogger(request);
 
   const ip = getClientIP(request);
-  const rl = rateLimit({ key: `contact:${ip}`, limit: 5, windowMs: 10 * 60 * 1000 });
+  const rl = await rateLimitShared({ key: `contact:${ip}`, limit: 5, windowMs: 10 * 60 * 1000 });
   if (!rl.allowed) {
     const retryAfter = Math.ceil((rl.resetAt - Date.now()) / 1000);
     return NextResponse.json(

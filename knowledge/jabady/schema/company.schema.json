@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jabady.vercel.app/knowledge/jabady/schema/company.schema.json",
+  "title": "JABADY company facts register",
+  "description": "Company facts with an evidence label and provenance for each one. A fact whose status is UNKNOWN must have value null.",
+  "type": "object",
+  "required": ["schemaVersion", "documentVersion", "lastUpdated", "approvedBy", "facts"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "documentVersion": { "type": "string" },
+    "lastUpdated": { "type": "string", "format": "date" },
+    "approvedBy": {
+      "description": "Who approved this register, or null while it is a draft.",
+      "type": ["string", "null"]
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/fact" }
+    }
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "required": ["value", "status", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {},
+        "status": { "enum": ["VERIFIED", "UNVERIFIED", "PROPOSED", "PLANNED", "UNKNOWN"] },
+        "sources": {
+          "description": "Repository paths (with symbol) or decisions the fact rests on. Empty only when status is UNKNOWN.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "UNKNOWN" } } },
+          "then": { "properties": { "value": { "type": "null" } } },
+          "else": { "properties": { "sources": { "minItems": 1 } } }
+        }
+      ]
+    }
+  }
+}

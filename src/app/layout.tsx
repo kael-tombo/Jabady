@@ -8,6 +8,7 @@ import Reveal from '@/components/site/Reveal';
 import JsonLd from '@/components/site/JsonLd';
 import CookieConsent from '@/components/jabady/CookieConsent';
 import Analytics from '@/components/jabady/Analytics';
+import ConciergeLauncher from '@/components/concierge/ConciergeLauncher';
 import { site, socialLinks, absoluteUrl } from '@/config/site';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <Reveal />
+        {process.env.NEXT_PUBLIC_CONCIERGE_ENABLED === 'true' && <ConciergeLauncher />}
         <CookieConsent />
         <Analytics />
         <VercelAnalytics />

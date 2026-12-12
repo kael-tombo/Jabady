@@ -1,6 +1,120 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, after 13:21 EAT: search improvements on exploration branches
+
+**User story:** US-11. **Branches (local):** `explore/search-benchmark`, `explore/local-embeddings`, `explore/french-words`, `explore/search-combined`.
+
+**Objective:** find the right page when visitors do not use the site's words, above all in French.
+
+**Created:** the benchmark and its 87 questions, the local embeddings service, two test files. **Modified:** search, embeddings, word list, settings, documents 26, 36, 38. `.env.local` (not committed) turns embeddings on.
+
+**Decisions:** the embedding library stays out of the site's dependencies and outside OneDrive (`%LOCALAPPDATA%/jabady-embeddings`). A match is judged against the question's average similarity.
+
+**Results:** on 27 unseen questions, 17 found before, 24 with both changes (French: 5 of 13, then 11 of 13). Six questions asked for real: four off-topic ones declined, two French ones answered.
+
+**Issues resolved:** "temps" in the word list matched weather questions.
+
+**Not verified:** the scored answer evaluation on these branches; hosting for the live site.
+
+**Next:** owner decision on which branch to merge into `feature/ai-concierge`.
+
+---
+## 2026-12-12, 13:00–13:06 EAT: CENTRAL-BRAIN as the local brain
+
+**User story:** US-11. **Modified:** documents 36, 38, 39. `.env.local` (not committed): `CONCIERGE_BRAIN=central-brain`.
+
+**Done:** registered definition version 2 (20 tools, agent, workflow) in the owner's local CENTRAL-BRAIN.
+
+**Results:** two questions without the site's vocabulary, one English and one French, were answered by `glm-5.3` on OpenCode Go, with successful tool calls. First words after 19.6 s and 29.5 s. The scored evaluation was not run on this brain.
+
+**Issues discovered:** the English answer said "a problem we work on regularly", which no source supports. CENTRAL-BRAIN has no embeddings, so pgvector still holds no vectors.
+
+**Embedding models compared** (finished 13:21, with the owner's approval to download): neither `paraphrase-multilingual-MiniLM-L12-v2` nor `multilingual-e5-small` was reliably better than today's search (document 26). Nothing was added to the project.
+
+**Next:** owner decision on US-11: keep today's search, or add embeddings anyway.
+
+---
+## 2026-12-12, 12:56–13:00 EAT: owner decisions and first real email
+
+**User stories:** US-03, US-10, US-11, US-16 (document 38).
+
+**Modified:** documents 33, 38, 39. `.env.local` (not committed) has the email settings.
+
+**Decisions (owner):** deleting a conversation keeps a request already sent to the team; embeddings run locally, in pgvector.
+
+**Tests and results:** Resend refused a Gmail sender (403) and accepted the test sender (200). A request sent through the site's API was notified with `sent: true`. Arrival in the inbox is for the owner to confirm. The test request was deleted.
+
+**Remaining blockers:** US-10 needs an Anthropic API key: the Claude Code sign-in is for the owner's own use and stays on this machine. US-03 needs a verified domain.
+
+**Next:** US-11, compare small multilingual models before adding one.
+
+---
+## 2026-12-12, 12:32–12:50 EAT: whole conversations checked automatically
+
+**Phase:** evaluation (epic 10). **User story:** US-14.
+
+**Objective:** catch a change that breaks a whole conversation, not only a single answer.
+
+**Created:** `evals/concierge/journeys.json`, `src/concierge/eval/journey.ts`, `src/concierge/__tests__/eval-journey.test.ts`.
+
+**Modified:** `scripts/concierge/eval.ts`, `src/concierge/agent/tools.ts` (a link), `README.md`, documents 26, 36, 37, 38, 39.
+
+**Decisions:** journeys are checked by code against the cards shown and the database, not by the judge. A consent button can be pressed only if it was shown. A journey stops at its first failing step.
+
+**Tests and results:** types and lint clean; 272 unit tests passed; 56 integration tests passed, 7 skipped; evaluation on `claude-opus-5-5` through Claude Code, 36 of 36.
+
+**Issues found and resolved:**
+- The first version compared the saved brief with the card that confirms the save, so it could not fail. It now uses the brief shown before saving, and a deliberately broken save is caught.
+- A pattern rejected a correct brief ("the other 6 hotels").
+- Team notifications linked to a page that does not exist.
+
+**Remaining blockers:** unchanged (US-10, US-03, US-11, and the US-16 decision).
+
+**Next:** US-15 with a real screen reader, and US-10 as soon as a key exists.
+
+---
+## 2026-12-12, after 11:25 to 12:31 EAT: concierge baseline and P0 stories
+
+**Phase:** discovery and baseline, then the core conversational and action stories.
+
+**Objective:** measure the concierge with a real model, then fix what stops a prospect from being served.
+
+**User stories:** US-03, US-06, US-07, US-08, US-09, US-12, US-13, US-15, US-16 (document 38).
+
+**Inspected:** the agent, knowledge, model-provider and storage code in `src/concierge`, the chat widget, the admin area, the API routes used by these stories, the evaluation, and the concierge documents these changes affect. Not every document was re-read.
+
+**Created:** `src/app/admin/(panel)/handoffs/page.tsx`, `src/app/api/v1/admin/handoffs/[id]/route.ts`, `README.md`, document 39.
+
+**Modified:** orchestrator, tools, policy, prompt, history, knowledge, both direct model providers, widget, admin pages, privacy page, evaluation and its dataset; documents 17, 18, 20, 21, 26, 33, 36, 37, 38.
+
+**Decisions:**
+- A brief is saved from the record of what was shown; the model cannot pass one.
+- Tools declare whether their integration is configured, and a turn offers only those.
+- A handoff needs an email address.
+- Deleting a conversation still keeps a request the visitor agreed to send, as before. The wording now says so. Whether to delete it too is the owner's decision.
+- The document list in the brief is mapped to the existing documents instead of duplicated.
+
+**Tests and results:**
+
+| Check | Result |
+|---|---|
+| Types and lint | Clean |
+| Unit tests | 264 passed |
+| Integration tests (real Postgres) | 56 passed, 7 skipped (need an Anthropic key or the CENTRAL-BRAIN platform) |
+| Answer evaluation on `claude-opus-5-5` through Claude Code | 25 of 28, 26 of 30, 30 of 30, then 30 of 30 again with the handoff change. Not repeated after the last privacy wording change. |
+| Walkthroughs with the real model | Project to saved brief to correction; French and English handoff; recall of an early message; chat in a clean browser, in English on desktop and in French at phone size |
+| Production build | Passed |
+
+**Issues found and resolved:** see "Defects found and fixed" in document 39.
+
+**Remaining blockers:** `ANTHROPIC_API_KEY` (US-10); Resend settings (US-03); embeddings provider (US-11).
+
+**Not verified:** the Anthropic API route; CENTRAL-BRAIN with definition version 2; real email and booking; a real screen reader; the admin handoff page in a browser (rendered in a test only).
+
+**Next:** US-14, automated journeys; US-10 as soon as a key exists.
+
+---
 Task ID: 12
 Agent: Main
 Task: Rendering Improvements — Visual Quality, Performance, Accessibility

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/site/LegalPage';
+import { conciergeConfig } from '@/concierge/config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -8,11 +9,13 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  // Stated from the configuration the retention job enforces, so the policy cannot drift from it.
+  const retentionDays = conciergeConfig().security.retentionDays;
   return (
     <LegalPage
       title="Privacy Policy"
       path="/legal/privacy"
-      updated="9 December 2026"
+      updated="12 December 2026"
       intro="We collect as little personal information as possible, and only to respond to you and to operate this website."
       sections={[
         {
@@ -22,6 +25,17 @@ export default function PrivacyPage() {
             'Newsletter: your email address and, if provided, your name.',
             'Technical data: standard server logs (such as IP address, browser type and requested pages) used for security, rate limiting and reliability.',
             'The ROI calculator and maturity assessment run entirely in your browser. Their inputs are not sent to us.',
+          ],
+        },
+        {
+          heading: 'Jabady AI, the website assistant',
+          body: [
+            'Jabady AI is an AI assistant, not a person. It answers from the information published on this website and can hand the conversation to our team when you ask.',
+            'What it stores: the messages of your conversation, the answers, the sources it cited, any feedback you give on an answer, and technical records of each answer (such as timing and errors). Your browser keeps a random token in local storage so you can return to your conversation; it is sent only to the assistant.',
+            'Who processes it: each message, with the recent conversation and the website passages found for it, is sent to Anthropic, which provides the AI model that writes the answer. Members of our team can read conversations to answer follow-up requests and to improve the assistant.',
+            'Your choices: the assistant saves your name, email or other contact details only after you agree to it for a stated purpose (follow-up, booking or talking to the team). Booking a meeting or sending anything on your behalf happens only after you approve that exact action. Bookings go through our scheduling provider (Google Calendar or Calendly).',
+            `Retention: conversations are deleted automatically ${retentionDays} days after they start. You can delete your conversation at any time from the assistant menu ("Delete my conversation"). Contact details and a request you agreed to send to our team are kept separately so we can reply; contact us to have them deleted.`,
+            'Please do not share sensitive personal information, such as health or financial details, in the chat.',
           ],
         },
         {
@@ -36,7 +50,7 @@ export default function PrivacyPage() {
         {
           heading: 'Service providers',
           body: [
-            'We rely on infrastructure providers to operate the site: hosting (Vercel), transactional email delivery, and bot protection (Cloudflare Turnstile) when enabled. They process data on our behalf and only for these purposes.',
+            'We rely on infrastructure providers to operate the site: hosting (Vercel), the AI model behind the website assistant (Anthropic), meeting scheduling (Google Calendar or Calendly) when you book through the assistant, transactional email delivery, and bot protection (Cloudflare Turnstile) when enabled. They process data on our behalf and only for these purposes.',
           ],
         },
         {
