@@ -65,6 +65,19 @@ Checked by breaking the product on purpose: with the saved brief altered, `en-br
 
 Between the 09:09 and 09:15 runs, the evaluation was corrected (the judge now gets the system prompt as evidence) and the wording of the consent instruction changed. Answers vary between runs, so clean runs are not a guarantee. The judge is from the same vendor as the assistant.
 
+### Embedding models compared (2026-12-12, US-11, outside the project)
+
+Two quantized multilingual models, run locally on the 219 passages. "Plain language" is 13 questions that avoid the site's terms. A question passes when an expected page is in the top 6.
+
+| Search | Plain language EN | Plain language FR | Dataset | Off-topic questions given passages |
+|---|---|---|---|---|
+| Today (words and glossary) | 6 of 7 | 3 of 6 | 27 of 27 | 1 of 11 |
+| Today + `paraphrase-multilingual-MiniLM-L12-v2`, minimum 0.35 | 6 of 7 | 3 of 6 | 27 of 27 | 1 of 11 |
+| Today + `multilingual-e5-small`, minimum 0.81 | 6 of 7 | 5 of 6 | 27 of 27 | 2 of 11 |
+| Today + `multilingual-e5-small`, minimum 0.82 | 6 of 7 | 3 of 6 | 27 of 27 | 1 of 11 |
+
+The only gain depends on a 0.01 change in the minimum score, which was chosen on these same 13 questions. It is not evidence of a reliable improvement. The expected pages were written by the developer and tightened after a first look at the results. Nothing was added to the project.
+
 ## Unverified
 
 - Every behavioural claim in document 19, until the live and model-graded evaluations run.

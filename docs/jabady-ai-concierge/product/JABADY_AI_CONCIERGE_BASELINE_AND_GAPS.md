@@ -18,7 +18,7 @@ Covers the project baseline, feature inventory, technical debt, gap analysis and
 | Epic | State | What exists | Gap |
 |---|---|---|---|
 | 01 Conversation | VERIFIED | Streaming, FR/EN, history (40 messages), resume, stop, retry, honest failure with a way forward | Anything older than 40 messages is forgotten |
-| 02 Orchestration | PARTIAL | One bounded tool loop (VERIFIED). CENTRAL-BRAIN integration (TESTED) | CENTRAL-BRAIN has never returned a real answer and is not hosted. No specialised agents: no story needs them yet. |
+| 02 Orchestration | PARTIAL | One bounded tool loop (VERIFIED). CENTRAL-BRAIN answers on the owner's machine, with tools (VERIFIED on 2 questions, 2026-12-12) | CENTRAL-BRAIN is not hosted, and took 20 to 29 s to first words. No specialised agents: no story needs them yet. |
 | 03 Memory and personalisation | PARTIAL | Memory within a conversation; visitor can delete it; 90-day expiry | Nothing across conversations, by design. Would need a consent story first. |
 | 04 Knowledge | VERIFIED | 218 passages from the site, citations, FR→EN glossary; recall@6 100% on 30 questions | Lexical only (US-11). No document upload or OCR. |
 | 05 Tools and actions | VERIFIED for briefs, leads and handoff; TESTED for booking and email | 20 tools, consent, approval, audit; only configured tools are offered | Booking and email never run against real accounts |
@@ -45,7 +45,7 @@ Covers the project baseline, feature inventory, technical debt, gap analysis and
 
 | # | Debt | Why it matters |
 |---|---|---|
-| T1 | `BRAIN_DEFINITION_VERSION` is now 2 and not yet registered in CENTRAL-BRAIN | That route fails (404) until `npm run concierge:brain-sync` is run |
+| T1 | Tool definitions must be registered again in each CENTRAL-BRAIN after a version change. Version 2 is registered on the owner's machine only. | Any other platform fails (404) until `npm run concierge:brain-sync` is run |
 | T2 | CENTRAL-BRAIN gets the full tool list at registration, not only the configured tools | The policy still refuses; the assistant may offer an action that then fails |
 | T3 | The evaluation, journeys included, is run by hand: it needs a model | A regression is caught only when someone runs it |
 | T4 | Two briefs of one conversation are two rows | The team sees the old and the corrected version, newest first |

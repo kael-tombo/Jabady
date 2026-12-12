@@ -21,6 +21,7 @@
     "concierge:brain-sync": "tsx --env-file-if-exists=.env.local scripts/concierge/brain-sync.ts",
     "concierge:migrate-local": "node --env-file=.env.local node_modules/prisma/build/index.js migrate deploy",
     "concierge:eval": "tsx scripts/concierge/eval.ts",
+    "concierge:search-bench": "tsx scripts/concierge/search-bench.ts",
     "db:migrate:deploy": "prisma migrate deploy"
   },
   "dependencies": {

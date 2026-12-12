@@ -110,7 +110,8 @@ Evidence: `agent.int.test.ts` and `admin.int.test.ts` (US-08); French clinic and
 
 ### US-11 Understand my own words
 **As a** visitor, **I want** to be understood when my words differ from the site's.
-- [ ] Embeddings indexed, with no regression in the retrieval evaluation.
+- [x] Two plain-language questions that avoid the site's terms, one in English and one in French, were understood through CENTRAL-BRAIN (2026-12-12): the model reworded them when it called its tools.
+- [ ] Embeddings indexed in pgvector, with no regression in the retrieval evaluation. CENTRAL-BRAIN has no embeddings, so this needs a model to create them.
 
 ### US-12 Only offer what works
 **As a** visitor, **I want** to be offered only what can really be done, **so that** I can rely on it.

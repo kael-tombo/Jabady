@@ -24,7 +24,7 @@
 | K11 | CENTRAL-BRAIN route: higher latency, no retry. (The cost limit that was inert without prices now fails closed, and the example config is priced: CENTRAL-BRAIN feature/jabady-concierge-brain 5f1d0f8) | central-brain/KNOWN_LIMITATIONS.md, document 31 | Slower, burstier answers |
 | K12 | ~~Integration tests are not in CI~~ Resolved 2026-12-12: CI job `integration` on `pgvector/pgvector:pg16` (5ed7666) | `.github/workflows/ci.yml` | First CI run NOT VERIFIED (runs on the pull request) |
 | K13 | A separate "Python backend" option (`NEXT_PUBLIC_CONCIERGE_API_BASE`) is unaudited (C10) | Audit | Do not enable it until audited |
-| K15 | CENTRAL-BRAIN needs definition version 2 registered (`npm run concierge:brain-sync`) | `brain/definitions.ts` | That route fails with 404 until then |
+| K15 | A CENTRAL-BRAIN platform needs definition version 2 registered (`npm run concierge:brain-sync`); done on the owner's machine only | `brain/definitions.ts` | That route fails with 404 until then |
 | K14 | OpenCode Go cannot serve visitors | ADR-0002 | By decision |
 
 ## Open questions

@@ -1,6 +1,21 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, 13:00–13:06 EAT: CENTRAL-BRAIN as the local brain
+
+**User story:** US-11. **Modified:** documents 36, 38, 39. `.env.local` (not committed): `CONCIERGE_BRAIN=central-brain`.
+
+**Done:** registered definition version 2 (20 tools, agent, workflow) in the owner's local CENTRAL-BRAIN.
+
+**Results:** two questions without the site's vocabulary, one English and one French, were answered by `glm-5.3` on OpenCode Go, with successful tool calls. First words after 19.6 s and 29.5 s. The scored evaluation was not run on this brain.
+
+**Issues discovered:** the English answer said "a problem we work on regularly", which no source supports. CENTRAL-BRAIN has no embeddings, so pgvector still holds no vectors.
+
+**Embedding models compared** (finished 13:21, with the owner's approval to download): neither `paraphrase-multilingual-MiniLM-L12-v2` nor `multilingual-e5-small` was reliably better than today's search (document 26). Nothing was added to the project.
+
+**Next:** owner decision on US-11: keep today's search, or add embeddings anyway.
+
+---
 ## 2026-12-12, 12:56–13:00 EAT: owner decisions and first real email
 
 **User stories:** US-03, US-10, US-11, US-16 (document 38).
