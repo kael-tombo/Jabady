@@ -12,6 +12,10 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **Citations fixed:** [n] in an answer now always means the passage the model read as n. Before, each tool call restarted at 1 and the source list was renumbered by page, so a citation could link to the wrong page.
+- **Long conversations fixed:** the history window never opens on an assistant message, which the Messages API rejects.
+- **Provider failures are recorded with their cause.** Leftover fallback code (removed, per ADR-0001) had reduced a wrong key to "empty answer".
+- **Answer evaluation** (`npm run concierge:eval`, C11/K8): programmatic checks plus a model judge, with a cost cap. Not yet run on a real model. The FR/EN dataset and retrieval evaluation are committed; two `mustNot` patterns were narrowed, because they failed honest answers such as "we never guarantee".
 - **Retrieval quality:** FR/EN eval 27 of 27, up from 17 (glossary and synonyms, 194acb1; off-topic gate and injection stripping, eeaab5e).
 - **Integration tests in CI** on real Postgres + pgvector (5ed7666).
 - **Privacy policy:** a Jabady AI section (C12/K4), with a test; pending the owner's approval.

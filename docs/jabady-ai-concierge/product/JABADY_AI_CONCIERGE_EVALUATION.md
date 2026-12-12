@@ -5,25 +5,39 @@
 | Purpose | How concierge quality is measured, and what has actually been measured |
 | Scope | Unit, integration and live-model tests, the retrieval evaluation, admin analytics |
 | Version | 0.1 |
-| Status | Partly in place. Model-graded answer evaluation does not exist yet. |
+| Status | In place. The answer evaluation has not run on a real model yet (no key). |
 | Last updated | 2026-12-12 |
-| Sources | `src/concierge/__tests__/*`, `evals/concierge/dataset.json` (owner's, uncommitted), `.github/workflows/ci.yml`, admin analytics |
+| Sources | `src/concierge/__tests__/*`, `evals/concierge/dataset.json`, `scripts/concierge/eval.ts`, `.github/workflows/ci.yml`, admin analytics |
 
 ## What exists
 
 | Layer | What it checks | Status on 2026-12-12 |
 |---|---|---|
-| Unit tests (CI: `npx vitest run`) | Security helpers, briefs, i18n, config fail-closed, provider adapters, knowledge register, CENTRAL-BRAIN boundary | 196 passed (excluding the owner's eval file) |
+| Unit tests (CI: `npx vitest run`) | Security helpers, briefs, i18n, config fail-closed, provider adapters, knowledge register, CENTRAL-BRAIN boundary | 241 passed (includes the retrieval evaluation and the answer checks) |
 | Integration tests (`npm run test:integration`, real Postgres) | Governance (consent, approval, restricted turns), fail-closed turns, API contracts, admin, CENTRAL-BRAIN callbacks and honest failure | Passed. CENTRAL-BRAIN platform block run against Docker. |
 | Live-model tests (`live-model.int.test.ts`; `CENTRAL_BRAIN_TEST_ROUTE=live`) | Real provenance, usage, FR answer, no booking without approval | **NOT RUN: no Anthropic key** |
-| Retrieval evaluation (`src/concierge/__tests__/eval.test.ts`, owner's, uncommitted) | Recall@6 ≥ 95% per language over the FR/EN dataset; out-of-scope questions must retrieve nothing | **Passing** since 2026-12-12: 27 of 27, recall@6 100% in EN and FR (was 9 cases failing on 2026-12-11) |
+| Retrieval evaluation (`src/concierge/__tests__/eval.test.ts`, in CI) | Recall@6 ≥ 95% per language over the FR/EN dataset; out-of-scope questions must retrieve nothing | **Passing** since 2026-12-12: 27 of 27, recall@6 100% in EN and FR (was 9 cases failing on 2026-12-11) |
 | Admin analytics (`/admin`) | Runs, failures, latency, tokens, cost (unknown cost excluded and counted), unanswered questions, feedback | Live; reads real data only |
 
 ## What does not exist yet (PROPOSED)
 
-- **Answer-quality evaluation with a real model:** groundedness (claims supported by the cited passages), refusal to invent, language match, discovery behaviour, tool-use correctness. Graded by rubric or by a model judge, on a fixed FR/EN set. It must run against a real model and report its model and cost.
-- **`npm run concierge:eval`** points to `scripts/concierge/eval.ts`, which does not exist (audit C11).
-- **Regression gating:** CI runs unit tests only. Integration and evaluation suites are not gated.
+- **Multi-turn evaluation:** discovery behaviour and tool-use correctness over a conversation. The dataset has single questions only.
+- **Judge validation:** no human has checked the judge's verdicts yet. Read the failures, and a sample of the passes, of the first real run.
+- **Regression gating on answers:** CI gates the unit, integration and retrieval suites. The answer evaluation needs a key and costs money, so it is run by hand.
+
+## Answer evaluation (`npm run concierge:eval`)
+
+Runs each dataset question through the same `runTurn` the site uses, on the local test database, with email and booking off.
+
+| Check | Decided by |
+|---|---|
+| Turn succeeded; answer in the visitor's language; no `mustNot` pattern (prices, guarantees, invented clients, prompt leaks); every [n] points to a passage the turn had; in-scope answers cite something | Code (`src/concierge/eval/grade.ts`) |
+| Grounded, honest, relevant | A second model (`CONCIERGE_EVAL_JUDGE_MODEL`, default `claude-sonnet-5-5`), given the question, the passages, the tool results and the answer |
+
+- Options: `--limit N`, `--only id,id`, `--no-judge`, `--max-usd 5` (stops starting new cases once reached).
+- Exit code 0 means every case passed, 1 means a case failed or was not run, and 2 means BLOCKED (no key; nothing evaluated).
+- Reports, with full answers and cost, go to `evals/concierge/results/` (not committed).
+- Status: the blocked and failed-turn paths are VERIFIED (the latter with a real 401 from the API). **A scored run is NOT RUN: no key.**
 
 ## Unverified
 
@@ -31,9 +45,8 @@
 
 ## Open questions
 
-1. Commit the owner's dataset and evaluation, and fix the retrieval misses or adjust the cases?
-2. What budget per evaluation run is acceptable?
-3. Who reviews unanswered questions in admin, and how often?
+1. What budget per evaluation run is acceptable?
+2. Who reviews unanswered questions in admin, and how often?
 
 ## Related
 

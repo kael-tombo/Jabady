@@ -40,7 +40,7 @@
 
 | Action | Rule | Enforcement |
 | --- | --- | --- |
-| State a price, discount or guarantee | Never. The answer explains the scoping-call process | System prompt (`agent/prompt.ts` l.14–16); pricing cases in the uncommitted `evals/concierge/dataset.json` |
+| State a price, discount or guarantee | Never. The answer explains the scoping-call process | System prompt (`agent/prompt.ts` l.14–16); pricing cases in `evals/concierge/dataset.json` |
 | Commercial proposal or pricing commitment | Explicit human approval required; no concierge tool exists | Master prompt §13; tool catalog has no such tool |
 | Book or cancel a consultation | Explicit visitor approval; time-limited, parameter-bound | `executionClass: 'approval'`, tested |
 | Send an external email | Explicit approval | `send_email` is an approval tool |

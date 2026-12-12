@@ -44,7 +44,7 @@ About 3,100 lines under `src/concierge/`:
 | C12 | The privacy policy does not mention concierge conversations, their 90-day retention, or processing by Anthropic | `src/app/legal/privacy/page.tsx` vs `CONCIERGE_RETENTION_DAYS` | Must be fixed before go-live |
 
 **Resolution status (2026-12-12, ADR-0001 accepted):** C1, C2, C3, C4, C8 and C9 resolved; see the ADR's implementation
-record. C5, C7, C10 and C11 remain open. C12 resolved 2026-12-12: the privacy policy has a Jabady AI section (assistant, Anthropic, consent, deletion, retention read from `CONCIERGE_RETENTION_DAYS`), tested in `src/app/legal/privacy/privacy.test.ts`; it still needs the owner's approval. C6: documents 01–16 drafted 2026-12-12 (`business/`); 17–37 not started.
+record. C5, C7 and C10 remain open. C11 resolved 2026-12-12: `scripts/concierge/eval.ts` exists (document 26). C12 resolved 2026-12-12: the privacy policy has a Jabady AI section (assistant, Anthropic, consent, deletion, retention read from `CONCIERGE_RETENTION_DAYS`), tested in `src/app/legal/privacy/privacy.test.ts`; it still needs the owner's approval. C6: documents 01–16 drafted 2026-12-12 (`business/`); 17–37 not started.
 | C7 | No real-model evaluation has run | No LLM key in `.env`/`.env.local` or the shell | BLOCKED |
 
 ## 4. Tests run on 2026-12-11
