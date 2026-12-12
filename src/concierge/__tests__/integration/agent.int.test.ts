@@ -10,7 +10,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/lib/db';
 import { resetDb } from './helpers';
-import { createConversation } from '../../repo';
+import { appendMessage, createConversation, history, openHandoffs } from '../../repo';
 import { runTurn, type ConciergeEvent } from '../../agent/orchestrator';
 import { executeToolCall, recordConsent } from '../../agent/policy';
 import { CitationRegistry } from '../../agent/citations';
@@ -177,5 +177,90 @@ describe('knowledge synchronization', () => {
     expect(second.created + second.updated + second.removed).toBe(0);
     const doc = await db.knowledgeDocument.findFirstOrThrow({ where: { sourceKey: 'faq:company' } });
     expect(doc).toMatchObject({ verificationStatus: 'verified', accessClass: 'public', approvalStatus: 'approved' });
+  });
+});
+
+const brief = {
+  projectTitle: 'Hotel bookings', businessProblem: 'Small hotels take bookings by phone.', desiredOutcome: 'Online bookings.',
+  proposedSolution: 'A booking platform.', openQuestions: ['Marketplace or per-hotel tool?'], recommendedNextSteps: ['Scoping call'],
+};
+
+describe('US-07: the brief that is saved is the brief the visitor saw', () => {
+  it('saves the last brief shown, whatever the model passes, and says so when there is none', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    await recordConsent(conversation, 'contact_follow_up', true, 'en');
+    expect((await call(conversation, 'save_project_brief', {})).modelContent).toMatch(/generate_project_brief/);
+
+    await call(conversation, 'generate_project_brief', { ...brief, projectTitle: 'First draft' });
+    const shown = await call(conversation, 'generate_project_brief', brief);
+    expect((await call(conversation, 'save_project_brief', { ...brief, projectTitle: 'Rewritten by the model' })).status).toBe('invalid_input');
+    const saved = await call(conversation, 'save_project_brief', {});
+    expect(saved.card).toMatchObject({ type: 'brief', saved: true, markdown: (shown.card as { markdown: string }).markdown });
+    const rows = await db.projectBrief.findMany();
+    expect(rows.map((r) => r.title)).toEqual(['Hotel bookings']);
+  });
+
+  it('never saves a brief from another conversation', async () => {
+    const a = (await createConversation({ locale: 'en' })).conversation;
+    await call(a, 'generate_project_brief', brief);
+    const b = (await createConversation({ locale: 'en' })).conversation;
+    await recordConsent(b, 'contact_follow_up', true, 'en');
+    expect((await call(b, 'save_project_brief', {})).status).toBe('failed');
+  });
+
+  it('lets the model read the latest brief on the next turn, so it can be updated', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    await appendMessage({ conversationId: conversation.id, role: 'user', content: 'Prepare a brief' });
+    for (const markdown of ['# Old brief', '# New brief']) {
+      await appendMessage({ conversationId: conversation.id, role: 'assistant', content: 'Here it is.', cards: [{ type: 'brief', title: 'x', markdown, saved: false }] });
+    }
+    const text = (await history(conversation.id, 10)).map((m) => m.content).join('\n');
+    expect(text).toContain('# New brief');
+    expect(text).not.toContain('# Old brief');
+  });
+});
+
+describe('US-03: the team hears about a request made in the conversation', () => {
+  it('attempts one notification per new lead, and records its real outcome', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    await recordConsent(conversation, 'contact_follow_up', true, 'en');
+    const first = await call(conversation, 'create_lead', lead);
+    await call(conversation, 'create_lead', { ...lead, summary: 'The same person, more detail' });
+    const rows = await db.auditLog.findMany({ where: { action: 'lead.notification' } });
+    expect(rows.map((r) => r.metadata)).toEqual([expect.objectContaining({ sent: false })]);
+    expect(JSON.parse(first.modelContent)).toMatchObject({ teamNotifiedByEmail: false });
+  });
+});
+
+describe('US-08: a visitor who asks for a person reaches one', () => {
+  const handoff = { reason: 'Asked for a person', summary: 'A clinic that wants to digitise paper files.' };
+
+  it('puts the request in the team queue with a way to reply', async () => {
+    const { conversation } = await createConversation({ locale: 'fr' });
+    await recordConsent(conversation, 'handoff', true, 'fr');
+    expect((await call(conversation, 'request_human_handoff', { ...handoff, contactEmail: 'v@example.com' })).status).toBe('succeeded');
+    expect(await openHandoffs()).toMatchObject([{ conversationId: conversation.id, locale: 'fr', contact: 'v@example.com', ...handoff }]);
+  });
+
+  it('asks for an email first when there is none, and uses the one already given with a lead', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    await recordConsent(conversation, 'handoff', true, 'en');
+    const r = await call(conversation, 'request_human_handoff', handoff);
+    expect(r).toMatchObject({ status: 'failed', modelContent: expect.stringMatching(/email/i) });
+    expect(await openHandoffs()).toEqual([]);
+
+    await recordConsent(conversation, 'contact_follow_up', true, 'en');
+    await call(conversation, 'create_lead', lead);
+    await call(conversation, 'request_human_handoff', handoff);
+    expect((await openHandoffs())[0].contact).toBe(lead.email);
+  });
+});
+
+describe('US-13: trying again does not repeat the message', () => {
+  it('keeps one copy of a message sent again after a failed turn', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    for (const message of ['What do you do?', 'What do you do?', 'And for hotels?']) await runTurn({ conversation, message, emit: () => {} });
+    const stored = await db.message.findMany({ where: { conversationId: conversation.id }, orderBy: { createdAt: 'asc' } });
+    expect(stored.map((m) => m.content)).toEqual(['What do you do?', 'And for hotels?']);
   });
 });

@@ -98,6 +98,29 @@ export function MarkReviewed({ id, status, canEdit }: { id: string; status: stri
   );
 }
 
+export function MarkHandled({ id }: { id: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  return (
+    <span>
+      <button type="button" disabled={busy} className={`${btn} border border-line-strong text-ink hover:bg-paper-2`} onClick={async () => {
+        setBusy(true);
+        try {
+          await post(`/api/v1/admin/handoffs/${id}`);
+          router.refresh();
+        } catch (err) {
+          setError(err instanceof Error ? err.message : String(err));
+          setBusy(false);
+        }
+      }}>
+        Mark as handled
+      </button>
+      {error && <span role="alert" className="ml-2 text-xs text-danger">{error}</span>}
+    </span>
+  );
+}
+
 export function SyncKnowledgeButton({ canEdit }: { canEdit: boolean }) {
   const router = useRouter();
   const [state, setState] = useState<{ busy: boolean; result?: string; error?: string }>({ busy: false });

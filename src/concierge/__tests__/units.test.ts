@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { canonicalJson, fenceUntrusted, newVisitorToken, paramsHash, screenInput, sha256 } from '../security';
 import { briefSchema, qualificationCompleteness, renderBrief, stageFor } from '../agent/brief';
 import { detectLocale, startersFor, greeting } from '../i18n';
-import { toolSpecs, tools } from '../agent/tools';
+import { availableToolSpecs, toolSpecs, tools } from '../agent/tools';
 import { conciergeConfig, costUsd, isInternalOnlyHost } from '../config';
 import { providerChain } from '../llm';
 
@@ -79,6 +79,24 @@ describe('project brief and qualification', () => {
     expect(stageFor(0.4, false)).toBe('discovering');
     expect(stageFor(0.65, false)).toBe('qualified');
     expect(stageFor(0.8, true)).toBe('review_required');
+  });
+});
+
+describe('US-12: only actions that are set up are offered', () => {
+  const offered = () => availableToolSpecs().map((t) => t.name);
+
+  it('hides booking, email and notification tools until they are configured', () => {
+    for (const k of ['CONCIERGE_BOOKING_PROVIDER', 'NEXT_PUBLIC_CALENDLY_URL', 'GOOGLE_CALENDAR_ID', 'RESEND_API_KEY', 'EMAIL_FROM', 'CONTACT_EMAIL_TO']) vi.stubEnv(k, '');
+    for (const n of ['check_availability', 'book_consultation', 'cancel_consultation', 'send_email', 'send_notification']) expect(offered(), n).not.toContain(n);
+    for (const n of ['search_knowledge', 'generate_project_brief', 'create_lead', 'request_human_handoff', 'prepare_email']) expect(offered(), n).toContain(n);
+
+    vi.stubEnv('NEXT_PUBLIC_CALENDLY_URL', 'https://calendly.com/x/30min');
+    vi.stubEnv('CONCIERGE_BOOKING_PROVIDER', 'calendly');
+    vi.stubEnv('RESEND_API_KEY', 're_x');
+    vi.stubEnv('EMAIL_FROM', 'a@example.com');
+    vi.stubEnv('CONTACT_EMAIL_TO', 'b@example.com');
+    expect(offered()).toEqual(toolSpecs().map((t) => t.name));
+    vi.unstubAllEnvs();
   });
 });
 

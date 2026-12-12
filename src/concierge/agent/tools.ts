@@ -14,7 +14,7 @@
  */
 import { z } from 'zod';
 import { db } from '@/lib/db';
-import { sendEmail } from '@/lib/email';
+import { isEmailConfigured, notifyNewLead, sendEmail } from '@/lib/email';
 import { site, absoluteUrl } from '@/config/site';
 import { offers } from '@/content/offers';
 import { capabilities } from '@/content/capabilities';
@@ -60,6 +60,8 @@ export interface ToolDef<S extends z.ZodType = z.ZodType> {
   name: string;
   description: string;
   executionClass: ExecutionClass;
+  /** Whether the integration behind it is set up here. Absent: always. An action that cannot work is not offered. */
+  available?: () => boolean;
   /** Conditional tools: the consent purpose that must be on record. */
   consent?: ConsentPurpose;
   schema: S;
@@ -71,6 +73,18 @@ export interface ToolDef<S extends z.ZodType = z.ZodType> {
 }
 
 const define = <S extends z.ZodType>(t: ToolDef<S>) => t as unknown as ToolDef;
+
+/**
+ * Tells the team about a request, like the contact page does. The request is already stored (/admin/leads), so a failed
+ * email never fails it; the real outcome is recorded and returned.
+ */
+export async function notifyTeamOfLead(conversationId: string, lead: { name: string; email: string; summary: string }): Promise<boolean> {
+  const mail = await notifyNewLead({ name: lead.name, email: lead.email, type: 'Jabady AI', summary: lead.summary });
+  await audit('system', 'lead.notification', conversationId, { sent: mail.success, ...(mail.message ? { detail: mail.message } : {}) });
+  return mail.success;
+}
+
+const bookingAvailable = () => bookingAdapter() !== null;
 
 const COLLECTIONS = ['company', 'services', 'solutions', 'industries', 'portfolio', 'case_studies', 'resources', 'faq', 'policies', 'contact'] as const;
 const email = z.string().trim().toLowerCase().max(200).regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'invalid email');
@@ -253,17 +267,24 @@ export const tools: ToolDef[] = [
     schema: briefSchema,
     async run(brief, ctx) {
       const markdown = renderBrief(brief, ctx.locale);
-      return { status: 'ok', data: { rendered: true, note: 'Shown to the visitor as a card. Offer to save it (requires consent).' }, card: { type: 'brief', title: brief.projectTitle, markdown, saved: false } };
+      return { status: 'ok', data: { rendered: true, locale: ctx.locale, note: 'Shown to the visitor as a card. Offer to save it (requires consent).' }, card: { type: 'brief', title: brief.projectTitle, markdown, saved: false } };
     },
   }),
   define({
     name: 'save_project_brief',
-    description: 'Save the project brief for the JABADY team to review. Requires the visitor\'s recorded consent to follow-up.',
+    description: 'Save the last brief shown to the visitor, exactly as they saw it, for the JABADY team to review. To change it, show a new one first (generate_project_brief). Requires the visitor\'s recorded consent to follow-up.',
     executionClass: 'conditional',
     consent: 'contact_follow_up',
-    schema: briefSchema,
-    async run(brief, ctx) {
-      const markdown = renderBrief(brief, ctx.locale);
+    // No brief in the arguments: the visitor agrees to what they saw, not to a version rewritten at saving time.
+    schema: z.object({}).strict(),
+    async run(_i, ctx) {
+      const shown = await db.toolExecution.findFirst({
+        where: { conversationId: ctx.conversationId, tool: 'generate_project_brief', status: 'succeeded' }, orderBy: { createdAt: 'desc' },
+      });
+      if (!shown) return { status: 'error', error: 'No brief has been shown in this conversation. Show one with generate_project_brief first.' };
+      const brief = briefSchema.parse(shown.input);
+      const locale = (shown.output as { locale?: ConciergeLocale } | null)?.locale ?? ctx.locale;
+      const markdown = renderBrief(brief, locale);
       const lead = await db.lead.findFirst({ where: { conversationId: ctx.conversationId }, orderBy: { createdAt: 'desc' } });
       const row = await db.projectBrief.create({
         data: { conversationId: ctx.conversationId, leadId: lead?.id, title: brief.projectTitle, data: brief, markdown, status: 'saved' },
@@ -305,7 +326,9 @@ export const tools: ToolDef[] = [
         : await db.lead.create({ data: { ...data, type: 'concierge', source: 'concierge', status, conversationId: ctx.conversationId } });
       await db.leadQualification.create({ data: { leadId: lead.id, completeness: q.completeness, fields: input.qualification, missing: q.missing } });
       await audit(`visitor:${ctx.conversationId}`, existing ? 'lead.updated' : 'lead.created', lead.id, { email: redactEmail(input.email), completeness: q.completeness });
-      return { status: 'ok', data: { leadId: lead.id, created: !existing, stage: lead.status, completeness: q.completeness, stillUnknown: q.missing }, card: { type: 'lead', status: lead.status } };
+      // Once per lead: the model may call this again with more detail. The admin area always has the latest.
+      const notified = existing ? {} : { teamNotifiedByEmail: await notifyTeamOfLead(ctx.conversationId, input) };
+      return { status: 'ok', data: { leadId: lead.id, created: !existing, ...notified, stage: lead.status, completeness: q.completeness, stillUnknown: q.missing }, card: { type: 'lead', status: lead.status } };
     },
   }),
   define({
@@ -349,6 +372,7 @@ export const tools: ToolDef[] = [
   // ------------------------------------------------------------- scheduling
   define({
     name: 'check_availability',
+    available: bookingAvailable,
     description: 'Look up consultation availability. Returns open slots (Google Calendar or Calendly API) or a scheduling link.',
     executionClass: 'autonomous',
     schema: z.object({}).strict(),
@@ -363,6 +387,7 @@ export const tools: ToolDef[] = [
   }),
   define({
     name: 'book_consultation',
+    available: bookingAvailable,
     description: 'Request to book a consultation for the visitor. This does NOT book anything by itself: it asks the visitor to approve the exact booking in the interface. For Google Calendar pass the chosen slot start (ISO 8601) from check_availability.',
     executionClass: 'approval',
     consent: 'booking',
@@ -404,6 +429,7 @@ export const tools: ToolDef[] = [
   }),
   define({
     name: 'cancel_consultation',
+    available: bookingAvailable,
     description: 'Request cancellation of a consultation booked in this conversation. Requires the visitor\'s explicit approval in the interface.',
     executionClass: 'approval',
     schema: z.object({ bookingId: z.string().trim().min(10).max(40) }).strict(),
@@ -441,6 +467,7 @@ export const tools: ToolDef[] = [
   }),
   define({
     name: 'send_email',
+    available: isEmailConfigured,
     description: 'Send an email to the visitor\'s own address (the lead email in this conversation), e.g. a recap or the project brief. Requires the visitor\'s explicit approval in the interface. Cannot email anyone else.',
     executionClass: 'approval',
     schema: z.object({ subject: z.string().trim().min(3).max(150), body: z.string().trim().min(10).max(5000) }).strict(),
@@ -459,6 +486,7 @@ export const tools: ToolDef[] = [
   }),
   define({
     name: 'send_notification',
+    available: () => isEmailConfigured() && Boolean(process.env.CONTACT_EMAIL_TO),
     description: 'Send an internal notification to the JABADY team about this conversation\'s lead (for example a qualified opportunity). Requires recorded consent and an existing lead.',
     executionClass: 'conditional',
     consent: 'contact_follow_up',
@@ -477,15 +505,18 @@ export const tools: ToolDef[] = [
   }),
   define({
     name: 'request_human_handoff',
-    description: 'Hand the conversation to a JABADY team member (complex, sensitive or explicitly requested). Requires recorded consent to share the conversation. Include a concise summary.',
+    description: 'Hand the conversation to a JABADY team member (complex, sensitive or explicitly requested). Requires recorded consent to share the conversation, and an email address to reply to: ask for it if the visitor has not given one. Include a concise summary.',
     executionClass: 'conditional',
     consent: 'handoff',
     schema: z.object({ reason: z.string().trim().min(3).max(300), summary: z.string().trim().min(10).max(2000), contactEmail: email.optional() }).strict(),
     async run(i, ctx) {
+      const lead = await db.lead.findFirst({ where: { conversationId: ctx.conversationId }, orderBy: { createdAt: 'desc' }, select: { email: true } });
+      const contact = i.contactEmail ?? lead?.email;
+      if (!contact) return { status: 'error', error: 'Nothing was handed over: the team has no way to reply. Ask the visitor for an email address, then call this again with contactEmail. If they prefer not to give one, offer the contact form at /contact.' };
       await db.conversation.update({ where: { id: ctx.conversationId }, data: { status: 'handed_off', summary: i.summary } });
       const to = process.env.CONTACT_EMAIL_TO;
       const r = to
-        ? await sendEmail({ to, subject: `[Jabady AI] Handoff requested: ${i.reason.slice(0, 80)}`, text: `${i.summary}\n\nContact: ${i.contactEmail ?? 'not provided'}\nConversation: ${absoluteUrl(`/admin/conversations/${ctx.conversationId}`)}`, replyTo: i.contactEmail })
+        ? await sendEmail({ to, subject: `[Jabady AI] Handoff requested: ${i.reason.slice(0, 80)}`, text: `${i.summary}\n\nContact: ${contact}\nConversation: ${absoluteUrl(`/admin/conversations/${ctx.conversationId}`)}`, replyTo: contact })
         : { success: false, skipped: true };
       await audit(`visitor:${ctx.conversationId}`, 'handoff.requested', ctx.conversationId, { notified: r.success });
       return {
@@ -508,6 +539,9 @@ export function toolSpecs(filter?: (t: ToolDef) => boolean) {
     return { name: t.name, description: `${t.description}${classNote}`, inputSchema: schema };
   });
 }
+
+/** What a turn offers the model: only the tools whose integration is set up. */
+export const availableToolSpecs = () => toolSpecs((t) => t.available?.() ?? true);
 
 export function consentCard(purpose: ConsentPurpose, locale: ConciergeLocale, reason: string): Card {
   const c = consentText[purpose];

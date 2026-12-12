@@ -34,7 +34,7 @@ export default function PrivacyPage() {
             'What it stores: the messages of your conversation, the answers, the sources it cited, any feedback you give on an answer, and technical records of each answer (such as timing and errors). Your browser keeps a random token in local storage so you can return to your conversation; it is sent only to the assistant.',
             'Who processes it: each message, with the recent conversation and the website passages found for it, is sent to Anthropic, which provides the AI model that writes the answer. Members of our team can read conversations to answer follow-up requests and to improve the assistant.',
             'Your choices: the assistant saves your name, email or other contact details only after you agree to it for a stated purpose (follow-up, booking or talking to the team). Booking a meeting or sending anything on your behalf happens only after you approve that exact action. Bookings go through our scheduling provider (Google Calendar or Calendly).',
-            `Retention: conversations are deleted automatically ${retentionDays} days after they start. You can delete your conversation and its data at any time from the assistant menu ("Delete my conversation").`,
+            `Retention: conversations are deleted automatically ${retentionDays} days after they start. You can delete your conversation at any time from the assistant menu ("Delete my conversation"). Contact details and a request you agreed to send to our team are kept separately so we can reply; contact us to have them deleted.`,
             'Please do not share sensitive personal information, such as health or financial details, in the chat.',
           ],
         },

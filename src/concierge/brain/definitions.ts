@@ -10,7 +10,7 @@
 import { SYSTEM_PROMPT } from '../agent/prompt';
 import { tools, toolSpecs } from '../agent/tools';
 
-export const BRAIN_DEFINITION_VERSION = 1;
+export const BRAIN_DEFINITION_VERSION = 2;
 export const BRAIN_AGENT_ID = 'jabady-concierge';
 export const BRAIN_WORKFLOW_ID = 'jabady-concierge-turn';
 export const BRAIN_TOOL_PATH = '/api/v1/brain/tool';

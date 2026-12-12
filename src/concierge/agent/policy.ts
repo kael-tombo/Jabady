@@ -72,7 +72,7 @@ export async function executeToolCall(
       const card = consentCard(tool.consent ?? 'contact_follow_up', ctx.locale, call.name);
       await record(ctx, tool, call.name, input, 'denied', { consent_required: tool.consent }, 'consent not on record', started);
       return {
-        modelContent: `NOT EXECUTED: the visitor's consent (${tool.consent}) is not on record. A consent prompt is now shown in the interface. Briefly ask the visitor to review it; once they accept, call ${call.name} again. Never say the action was done.`,
+        modelContent: `NOT EXECUTED: the visitor's consent (${tool.consent}) is not on record. A consent prompt is now shown in the interface. Briefly ask the visitor to review it. Accepting it continues the conversation automatically, so do not ask them to send a message; then call ${call.name} again. Never say the action was done.`,
         isError: false, card, status: 'consent_required',
       };
     }

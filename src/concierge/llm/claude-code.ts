@@ -26,18 +26,16 @@ export function childEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return Object.fromEntries(Object.entries(env).filter(([k]) => CHILD_ENV.includes(k.toUpperCase()))) as NodeJS.ProcessEnv;
 }
 
-export function claudeCodeProvider(): LlmProvider {
-  const cfg = conciergeConfig();
-  const { model } = cfg.claudeCode;
+export function claudeCodeProvider(model = conciergeConfig().claudeCode.model): LlmProvider {
   return {
     id: ID,
     model,
     available: () => conciergeConfig().claudeCode.problem === null,
     createSession({ system, history, tools, runTool }): LlmSession {
       return {
-        step(onText, signal) {
+        step(onText, signal, onEffect) {
           if (!runTool) throw new ProviderUnavailableError('Claude Code needs the turn\'s tool runner', ID, false);
-          return runProcess({ system, history, tools, runTool, onText, signal });
+          return runProcess({ model, system, history, tools, runTool, onText, signal, onTool: (tool) => onEffect?.({ tool, status: 'running' }) });
         },
         addToolResults() {
           /* tools already ran inside the process's own loop */
@@ -59,7 +57,7 @@ export function promptOf(history: HistoryMessage[]): string {
 interface CliEvent {
   type: string;
   parent_tool_use_id?: string | null;
-  event?: { type: string; delta?: { type?: string; text?: string; stop_reason?: string } };
+  event?: { type: string; content_block?: { type?: string; name?: string }; delta?: { type?: string; text?: string; stop_reason?: string } };
   message?: { model?: string };
   rate_limit_info?: { status?: string; resetsAt?: number };
   is_error?: boolean;
@@ -79,7 +77,8 @@ export class TurnReader {
   closed = false;
   private newMessage = false;
 
-  constructor(private readonly onText: (delta: string) => void) {}
+  /** onTool fires when the model starts writing a call, which for a long one (a brief) is seconds before it runs. */
+  constructor(private readonly onText: (delta: string) => void, private readonly onTool?: (name: string) => void) {}
 
   read(line: string): void {
     let e: CliEvent;
@@ -91,6 +90,7 @@ export class TurnReader {
     if (e.parent_tool_use_id) return;
     if (e.type === 'stream_event') {
       if (e.event?.type === 'message_start') this.newMessage = this.text.length > 0;
+      if (e.event?.type === 'content_block_start' && e.event.content_block?.type === 'tool_use') this.onTool?.((e.event.content_block.name ?? '').replace('mcp__jabady__', ''));
       if (e.event?.type === 'message_delta' && e.event.delta?.stop_reason) this.stopReason = e.event.delta.stop_reason;
       const delta = e.event?.type === 'content_block_delta' && e.event.delta?.type === 'text_delta' ? e.event.delta.text : '';
       if (!delta) return;
@@ -110,13 +110,13 @@ export class TurnReader {
 }
 
 async function runProcess(t: {
-  system: string; history: HistoryMessage[]; tools: ToolSpec[]; runTool: RunTool; onText: (delta: string) => void; signal?: AbortSignal;
+  model: string; system: string; history: HistoryMessage[]; tools: ToolSpec[]; runTool: RunTool; onText: (delta: string) => void; onTool?: (name: string) => void; signal?: AbortSignal;
 }): Promise<StepResult> {
   const cfg = conciergeConfig();
   const timeoutMs = cfg.llm.requestTimeoutMs;
   const abort = AbortSignal.any([AbortSignal.timeout(timeoutMs), ...(t.signal ? [t.signal] : [])]);
   const dir = await mkdtemp(path.join(tmpdir(), 'jabady-concierge-'));
-  const reader = new TurnReader(t.onText);
+  const reader = new TurnReader(t.onText, t.onTool);
   let server: Server | null = null;
   try {
     const token = randomBytes(32).toString('hex');
@@ -133,7 +133,7 @@ async function runProcess(t: {
     const { code, stderr } = await new Promise<{ code: number | null; stderr: string }>((resolve, reject) => {
       const child = spawn(cfg.claudeCode.bin, [
         '-p', '--output-format', 'stream-json', '--include-partial-messages', '--verbose',
-        '--model', cfg.claudeCode.model, '--effort', cfg.llm.anthropic.effort, '--system-prompt-file', system,
+        '--model', t.model, '--effort', cfg.llm.anthropic.effort, '--system-prompt-file', system,
         '--tools', '', '--strict-mcp-config', '--mcp-config', mcp, '--allowedTools', 'mcp__jabady',
         '--permission-mode', 'dontAsk', '--permission-prompts', 'none',
         '--setting-sources', '', '--disable-slash-commands', '--no-session-persistence',

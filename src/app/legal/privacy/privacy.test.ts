@@ -13,6 +13,7 @@ describe('privacy policy', () => {
     expect(text).toContain('Jabady AI');
     expect(text).toContain('Anthropic');
     expect(text).toContain('Delete my conversation');
+    expect(text).toContain('kept separately'); // deleting a conversation does not delete a consented lead
     expect(text).toMatch(/only after you agree/);
   });
 

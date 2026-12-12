@@ -21,6 +21,17 @@ function startOnce(locale: Locale, pagePath: string) {
   return starting;
 }
 
+/** An answer as a screen reader should say it: no citation numbers, link targets or markdown marks. */
+const spoken = (markdown: string) => markdown.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s?\[\d{1,2}\]/g, '').replace(/[*#`>_]/g, '').trim();
+
+/** What the visitor reads while a tool runs. */
+function activityFor(tool: string, locale: Locale): string {
+  if (tool === 'generate_project_brief') return t(locale, 'writingBrief');
+  if (tool === 'search_knowledge' || tool.startsWith('get_')) return t(locale, 'searching');
+  if (/^(analyze|identify|recommend)_/.test(tool)) return t(locale, 'analysing');
+  return t(locale, 'working');
+}
+
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 // ------------------------------------------------------------------ header
@@ -272,21 +283,26 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
     setMessages((ms) => [...ms, { id: `local-${uid()}`, role: 'user', content: text }, { id: `local-${uid()}`, role: 'assistant', content: '', status: 'streaming' }]);
     const abort = new AbortController();
     abortRef.current = abort;
+    let answer = '';
+    setAnnounce('');
     try {
       for await (const ev of streamChat(session, text, pathname, abort.signal)) {
         if (ev.type === 'meta' && ev.locale !== locale) setLocale(ev.locale);
-        else if (ev.type === 'delta') patchLast((m) => ({ ...m, content: m.content + ev.text, activity: undefined }));
-        else if (ev.type === 'tool') patchLast((m) => ({ ...m, activity: ev.status === 'running' ? (ev.name === 'search_knowledge' ? t(locale, 'searching') : t(locale, 'working')) : undefined }));
+        else if (ev.type === 'delta') {
+          answer += ev.text;
+          patchLast((m) => ({ ...m, content: m.content + ev.text, activity: undefined }));
+        }
+        else if (ev.type === 'tool') patchLast((m) => ({ ...m, activity: ev.status === 'running' ? activityFor(ev.name, locale) : undefined }));
         else if (ev.type === 'card') patchLast((m) => ({ ...m, cards: [...(m.cards ?? []), ev.card] }));
         else if (ev.type === 'sources') patchLast((m) => ({ ...m, sources: ev.sources }));
         else if (ev.type === 'done') {
           patchLast((m) => ({ ...m, id: ev.messageId, status: 'done', activity: undefined }));
-          setAnnounce(t(locale, 'title'));
+          setAnnounce(spoken(answer)); // once, when complete: reading every fragment would be noise
         } else if (ev.type === 'error') patchLast((m) => ({ ...m, content: ev.message, status: 'error', activity: undefined, pages: ev.pages, internal: ev.internal }));
       }
     } catch (err) {
       if (abort.signal.aborted) patchLast((m) => ({ ...m, status: 'done' }));
-      else patchLast((m) => ({ ...m, content: err instanceof ApiError && err.status === 429 ? t(locale, 'rateLimited') : err instanceof Error ? err.message : t(locale, 'errorGeneric'), status: 'error' }));
+      else patchLast((m) => ({ ...m, content: err instanceof ApiError ? (err.status === 429 ? t(locale, 'rateLimited') : err.message) : t(locale, 'connectionLost'), status: 'error' }));
     } finally {
       setBusy(false);
       abortRef.current = null;
@@ -325,7 +341,12 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
 
   const erase = async () => {
     if (!session || !window.confirm(t(locale, 'eraseConfirm'))) return;
-    await api.erase(session).catch(() => undefined);
+    try {
+      await api.erase(session);
+    } catch (err) {
+      // 404: it is already gone. Anything else means it still exists, so say so and keep the session.
+      if (!(err instanceof ApiError && err.status === 404)) return window.alert(t(locale, 'eraseFailed'));
+    }
     saveSession(null);
     await boot(locale, true);
   };

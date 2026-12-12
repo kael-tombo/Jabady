@@ -7,6 +7,7 @@
  * hash), last-updated date, verification status and access class. Only
  * `verified` + `public` documents are retrievable as authoritative.
  */
+import { conciergeConfig } from '../config';
 import { createHash } from 'node:crypto';
 import { site } from '@/config/site';
 import { capabilities } from '@/content/capabilities';
@@ -223,7 +224,8 @@ export function buildCorpus(): CorpusDocument[] {
     sourceKey: 'policy:concierge', collection: 'policies', title: 'How Jabady AI handles requests', url: '/legal/privacy',
     sections: [
       { heading: 'Pricing', text: 'JABADY does not publish prices. Every engagement is scoped first; the starter offers have a fixed scope and duration, and a quotation comes from the team after a scoping call. The assistant never quotes prices or commits to pricing.' },
-      { heading: 'Data', text: 'Conversations are stored to answer and improve the service and are deleted after the retention period. Contact details are stored only after explicit consent. Visitors can delete their conversation at any time from the assistant menu.' },
+      { heading: 'Data', text: `Conversations are stored to answer and improve the service and are deleted automatically ${conciergeConfig().security.retentionDays} days after they start. Each message is sent to the AI model provider that writes the answer. Contact details are stored only after explicit consent. Visitors can delete their conversation at any time from the assistant menu. Contact details and a request they agreed to send to the team are kept separately; the team deletes them on request. The privacy policy at /legal/privacy has the details.` },
+      { heading: 'Guarantees', text: 'The assistant never guarantees return on investment, savings or outcomes: they depend on the process, the data and adoption.' },
       { heading: 'Actions', text: 'The assistant can search public information and prepare preliminary project briefs on its own. Saving contact details requires consent. Booking, cancelling or sending anything outside JABADY requires the visitor to approve the exact action first.' },
     ],
   }));

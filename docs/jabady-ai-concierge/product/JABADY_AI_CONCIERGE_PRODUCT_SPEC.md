@@ -51,7 +51,7 @@ It answers from JABADY's published content, cites its sources, and says so when 
 
 - Whether the published content the concierge answers from is accurate. It is UNVERIFIED site content (see documents 01–16).
 - Real answers on the CENTRAL-BRAIN route: NOT VERIFIED (no key).
-- Answer quality across topics: no model-graded evaluation has run (document 26).
+- Answer quality on the Anthropic API route. Through Claude Code, 30 of 30 cases passed on 2026-12-12 (document 26).
 
 ## Open questions
 

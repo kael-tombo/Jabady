@@ -12,6 +12,16 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **Handoff queue** (`/admin/handoffs`): visitors who ask for a person are listed with the reason, summary and email. Before, the admin area only counted them. A handoff now needs an email address.
+- **The brief saved is the brief shown.** Before, the model rewrote it when saving.
+- **Leads recorded in the conversation notify the team**, like the form. Leads stay listed after their conversation expires.
+- **Only configured actions are offered:** no booking or email when they are not set up.
+- **Deleting a conversation** now says that a request already sent to the team is kept, and reports a failed deletion instead of hiding it.
+- **Longer memory:** 40 messages instead of 16, plus the latest brief. "Try again" no longer stores a message twice.
+- **Widget:** progress labels ("Writing your project brief"), one consent prompt per purpose, a clear offline message, answers announced to screen readers.
+- **Knowledge:** the assistant can say how long conversations are kept; meeting requests in French find the contact page.
+- **First scored evaluation on a real model:** 25 of 28, then 30 of 30 after fixes to the product and to the evaluation itself (document 26).
+- **CENTRAL-BRAIN definitions are version 2:** run `npm run concierge:brain-sync` before using that route.
 - **First real answers (US-01).** `CONCIERGE_BRAIN=claude-code` answers through the owner's signed-in Claude Code, on this machine only (ADR-0002 amendment 2).
 - **Sources:** an answer that cites nothing now shows no sources. Before, it listed every page the model had been given, related or not.
 - **User-story backlog** (document 38). Delivered: US-02, US-04, US-05; US-03 except a real email.

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export default async function Leads() {
   const admin = await currentAdmin();
   const leads = await db.lead.findMany({
-    where: { conversationId: { not: null } },
+    where: { source: 'concierge' }, // not conversationId: that is cleared when the conversation is deleted or expires, the lead stays
     orderBy: { createdAt: 'desc' },
     take: 200,
     include: { qualifications: { orderBy: { createdAt: 'desc' }, take: 1 } },

@@ -14,7 +14,7 @@ export default async function AdminOverview() {
   const unknownCostRuns = await db.agentRun.count({ where: { createdAt: { gte: since }, finishedAt: { not: null }, costUsd: null } });
   const [conversations, handedOff, messages, leads, qualified, briefs, bookings, runs, runAgg, failedRuns, feedback, unanswered, byProvider, recent, pendingApprovals] = await Promise.all([
     db.conversation.count({ where: { createdAt: { gte: since } } }),
-    db.conversation.count({ where: { createdAt: { gte: since }, status: 'handed_off' } }),
+    db.conversation.count({ where: { status: 'handed_off' } }),
     db.message.count({ where: { createdAt: { gte: since }, role: 'user' } }),
     db.lead.count({ where: { createdAt: { gte: since }, conversationId: { not: null } } }),
     db.lead.count({ where: { createdAt: { gte: since }, conversationId: { not: null }, status: { in: ['qualified', 'contacted', 'converted'] } } }),
@@ -55,7 +55,7 @@ export default async function AdminOverview() {
         <Stat label="Conversations" value={conversations} note={`${messages} visitor messages`} />
         <Stat label="Leads" value={leads} note={`${qualified} qualified (${pct(qualified, leads)})`} />
         <Stat label="Lead conversion" value={pct(leads, conversations)} note="conversations → lead" />
-        <Stat label="Human handoffs" value={handedOff} note={pct(handedOff, conversations)} />
+        <Stat label="Waiting for a person" value={handedOff} note="see Handoffs" />
         <Stat label="Project briefs" value={briefs} />
         <Stat label="Bookings" value={confirmed} note={`${handoffLinks} Calendly link handoffs`} />
         <Stat label="Feedback" value={`${up} / ${down}`} note="helpful / not helpful" />
@@ -80,7 +80,7 @@ export default async function AdminOverview() {
             rows={byProvider.map((p) => [p.provider, <code key="m" className="font-mono text-xs">{p.model}</code>, p._count, `${p._sum.inputTokens ?? 0} / ${p._sum.outputTokens ?? 0}`, fmtUsd(p._sum.costUsd ?? 0)])}
             empty="No runs yet."
           />
-          <p className="mt-3 text-xs text-mist">Estimates from published per-token prices in src/concierge/config.ts; OpenCode Go is billed by subscription, so its cost shows as $0.</p>
+          <p className="mt-3 text-xs text-mist">Estimates from published per-token prices in src/concierge/config.ts; a model billed by subscription (Claude Code, OpenCode Go) has no price per call, so its runs count as unknown cost.</p>
         </Panel>
       </div>
 

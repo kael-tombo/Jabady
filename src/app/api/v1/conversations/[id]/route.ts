@@ -24,7 +24,7 @@ export const GET = route<{ id: string }>(async (request, { rid, params }) => {
   return json({ conversationId: conversation.id, locale: conversation.locale, status: conversation.status, messages, pendingApprovals }, rid);
 });
 
-/** DELETE /api/v1/conversations/:id — the visitor erases their conversation and everything attached to it. */
+/** DELETE /api/v1/conversations/:id — the visitor erases their conversation. A lead they consented to send is kept, unlinked. */
 export const DELETE = route<{ id: string }>(async (request, { rid, params }) => {
   const conversation = await ownedConversation(params.id, bearerToken(request));
   if (!conversation) return error(404, 'not_found', 'Conversation not found', rid);

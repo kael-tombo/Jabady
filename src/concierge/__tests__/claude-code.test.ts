@@ -57,6 +57,14 @@ it('reads a spent allowance and when it reopens', () => {
   expect(r).toMatchObject({ closed: true, closedUntil: new Date(1797067800_000).toISOString() });
 });
 
+it('reports a tool as soon as the model starts preparing it', () => {
+  const started: string[] = [];
+  const r = new TurnReader(() => {}, (name) => started.push(name));
+  r.read(JSON.stringify({ type: 'stream_event', event: { type: 'content_block_start', content_block: { type: 'tool_use', name: 'mcp__jabady__generate_project_brief' } } }));
+  r.read(JSON.stringify({ type: 'stream_event', event: { type: 'content_block_start', content_block: { type: 'text' } } }));
+  expect(started).toEqual(['generate_project_brief']);
+});
+
 describe('tool server', () => {
   it('needs the token, lists the tools and runs a call through the turn', async () => {
     const calls: unknown[] = [];

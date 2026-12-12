@@ -43,9 +43,17 @@ export async function history(conversationId: string, limit: number) {
     where: { conversationId },
     orderBy: { createdAt: 'desc' },
     take: limit,
-    select: { role: true, content: true },
+    select: { role: true, content: true, cards: true },
   });
-  return startWithVisitor(rows.reverse().map((r) => ({ role: r.role as 'user' | 'assistant', content: r.content })));
+  // A brief is shown as a card, outside the text. The latest one goes back to the model, which otherwise could not
+  // answer a question about it or update it. Rows are newest first here.
+  let briefSeen = false;
+  const messages = rows.map((r) => {
+    const brief = briefSeen || !Array.isArray(r.cards) ? undefined : (r.cards as { type?: string; markdown?: string }[]).findLast((c) => c?.type === 'brief');
+    if (brief) briefSeen = true;
+    return { role: r.role as 'user' | 'assistant', content: brief ? `${r.content}\n\n<brief_shown>\n${brief.markdown}\n</brief_shown>` : r.content };
+  });
+  return startWithVisitor(messages.reverse());
 }
 
 /**
@@ -104,7 +112,7 @@ export async function withIdempotency<T extends Prisma.InputJsonValue>(key: stri
   return response;
 }
 
-/** Deletes a visitor's conversation and everything attached to it (right to erasure). */
+/** Deletes a visitor's conversation. A lead they consented to send stays, unlinked: the widget and the privacy policy say so. */
 export async function deleteConversation(id: string) {
   await db.lead.updateMany({ where: { conversationId: id }, data: { conversationId: null } });
   await db.conversation.delete({ where: { id } });
@@ -116,4 +124,24 @@ export async function purgeExpired() {
   const { count } = await db.conversation.deleteMany({ where: { expiresAt: { lt: new Date() } } });
   await audit('system', 'retention.purge', undefined, { conversations: count });
   return count;
+}
+
+export interface Handoff { conversationId: string; locale: string; reason: string; summary: string; contact: string | null; requestedAt: Date }
+
+/** Visitors waiting for a person, longest wait first. The contact is the one given for the handoff, or the lead's. */
+export async function openHandoffs(): Promise<Handoff[]> {
+  const rows = await db.conversation.findMany({
+    where: { status: 'handed_off' },
+    include: {
+      tools: { where: { tool: 'request_human_handoff', status: 'succeeded' }, orderBy: { createdAt: 'desc' }, take: 1 },
+      leads: { orderBy: { createdAt: 'desc' }, take: 1, select: { email: true } },
+    },
+  });
+  return rows.map((c) => {
+    const input = (c.tools[0]?.input ?? {}) as { reason?: string; contactEmail?: string };
+    return {
+      conversationId: c.id, locale: c.locale, reason: input.reason ?? 'Asked for a person', summary: c.summary ?? '',
+      contact: input.contactEmail ?? c.leads[0]?.email ?? null, requestedAt: c.tools[0]?.createdAt ?? c.lastActivityAt,
+    };
+  }).sort((a, b) => a.requestedAt.getTime() - b.requestedAt.getTime());
 }

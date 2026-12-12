@@ -1,6 +1,47 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, after 11:25 to 12:31 EAT: concierge baseline and P0 stories
+
+**Phase:** discovery and baseline, then the core conversational and action stories.
+
+**Objective:** measure the concierge with a real model, then fix what stops a prospect from being served.
+
+**User stories:** US-03, US-06, US-07, US-08, US-09, US-12, US-13, US-15, US-16 (document 38).
+
+**Inspected:** the agent, knowledge, model-provider and storage code in `src/concierge`, the chat widget, the admin area, the API routes used by these stories, the evaluation, and the concierge documents these changes affect. Not every document was re-read.
+
+**Created:** `src/app/admin/(panel)/handoffs/page.tsx`, `src/app/api/v1/admin/handoffs/[id]/route.ts`, `README.md`, document 39.
+
+**Modified:** orchestrator, tools, policy, prompt, history, knowledge, both direct model providers, widget, admin pages, privacy page, evaluation and its dataset; documents 17, 18, 20, 21, 26, 33, 36, 37, 38.
+
+**Decisions:**
+- A brief is saved from the record of what was shown; the model cannot pass one.
+- Tools declare whether their integration is configured, and a turn offers only those.
+- A handoff needs an email address.
+- Deleting a conversation still keeps a request the visitor agreed to send, as before. The wording now says so. Whether to delete it too is the owner's decision.
+- The document list in the brief is mapped to the existing documents instead of duplicated.
+
+**Tests and results:**
+
+| Check | Result |
+|---|---|
+| Types and lint | Clean |
+| Unit tests | 264 passed |
+| Integration tests (real Postgres) | 56 passed, 7 skipped (need an Anthropic key or the CENTRAL-BRAIN platform) |
+| Answer evaluation on `claude-opus-5-5` through Claude Code | 25 of 28, 26 of 30, 30 of 30, then 30 of 30 again with the handoff change. Not repeated after the last privacy wording change. |
+| Walkthroughs with the real model | Project to saved brief to correction; French and English handoff; recall of an early message; chat in a clean browser, in English on desktop and in French at phone size |
+| Production build | Passed |
+
+**Issues found and resolved:** see "Defects found and fixed" in document 39.
+
+**Remaining blockers:** `ANTHROPIC_API_KEY` (US-10); Resend settings (US-03); embeddings provider (US-11).
+
+**Not verified:** the Anthropic API route; CENTRAL-BRAIN with definition version 2; real email and booking; a real screen reader; the admin handoff page in a browser (rendered in a test only).
+
+**Next:** US-14, automated journeys; US-10 as soon as a key exists.
+
+---
 Task ID: 12
 Agent: Main
 Task: Rendering Improvements — Visual Quality, Performance, Accessibility

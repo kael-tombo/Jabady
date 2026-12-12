@@ -17,10 +17,11 @@ Visitor message → retrieval → model answer with [n] citations → `sources` 
 1. The assistant asks at most two questions at a time.
 2. It calls `analyze_business_challenge`, `identify_automation_opportunities` and `recommend_solution`.
 3. `generate_project_brief` shows a brief card, which is not saved.
-4. Saving it (`save_project_brief`) requires `contact_follow_up` consent. Without consent, a consent card appears and nothing is saved.
+4. Saving it (`save_project_brief`) requires `contact_follow_up` consent. Without consent, a consent card appears and nothing is saved. What is saved is the last brief shown, not a version rewritten by the model.
+5. A correction shows a new brief, which must be saved again. The latest brief is part of the history the model reads.
 
 ## W3: lead capture
-`create_lead` (consent `contact_follow_up`) → `Lead`, plus `LeadQualification` (completeness 0..1 and missing fields) → visible in `/admin/leads`. `update_lead` and `retrieve_lead_status` are scoped to this conversation.
+`create_lead` (consent `contact_follow_up`) → `Lead`, plus `LeadQualification` (completeness 0..1 and missing fields) → visible in `/admin/leads`, also after the conversation expires → one email to the team is attempted per new lead (`lead.notification` in the audit log). `update_lead` and `retrieve_lead_status` are scoped to this conversation.
 
 ## W4: consultation booking
 1. `check_availability` returns slots or a link.
@@ -33,10 +34,10 @@ Visitor message → retrieval → model answer with [n] citations → `sources` 
 `prepare_email` (draft card) → `send_email` (approval) → sent only to this conversation's lead email, after approval.
 
 ## W6: human handoff
-`request_human_handoff` (consent `handoff`) → conversation `handed_off`, team notified with a summary.
+`request_human_handoff` (consent `handoff`, and an email address to reply to) → conversation `handed_off` → listed in `/admin/handoffs`, longest wait first → an admin marks it handled (`closed`). An email to the team is attempted when email is configured.
 
 ## W7: visitor deletion and retention
-- `DELETE /api/v1/conversations/:id` (owner token) deletes the conversation and its rows (cascade).
+- `DELETE /api/v1/conversations/:id` (owner token) deletes the conversation and its rows (cascade). A lead the visitor consented to send is kept, unlinked; the widget and the privacy policy say so. If deletion fails, the visitor is told.
 - Retention: `GET /api/v1/cron/retention` (Bearer `CRON_SECRET`) purges expired conversations (90 days), expires stale approvals, prunes idempotency keys older than 7 days and deletes expired rate-limit windows.
 - **Scheduled** by `vercel.json`: daily at 03:00 UTC, on production deployments. Vercel sends `Authorization: Bearer $CRON_SECRET`; without `CRON_SECRET` set, the job answers 401 and nothing is purged. First scheduled run NOT VERIFIED.
 

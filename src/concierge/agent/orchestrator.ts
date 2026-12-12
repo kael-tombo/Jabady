@@ -22,7 +22,7 @@ import { formatPassages, retrieve } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
 import { ProviderClosedError, type LlmProvider, type RunTool, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
-import { toolSpecs, type Card } from './tools';
+import { availableToolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
 import { CitationRegistry, relatedPages, sourcesForAnswer, type CitedPassage, type SourceLink } from './citations';
 
@@ -74,7 +74,10 @@ export async function runTurn(input: TurnInput): Promise<void> {
   if (screen.flagged) await audit(`visitor:${conversation.id}`, 'input.flagged', conversation.id, { reasons: screen.reasons });
 
   const prior = await history(conversation.id, cfg.llm.historyWindow);
-  await appendMessage({ conversationId: conversation.id, role: 'user', content: input.message });
+  // "Try again" sends the same message after a turn that stored no answer: it is the same message, not a second one.
+  const last = prior[prior.length - 1];
+  if (last?.role === 'user' && last.content === input.message) prior.pop();
+  else await appendMessage({ conversationId: conversation.id, role: 'user', content: input.message });
 
   // Retrieval before the first model call: grounded context at no extra model round trip. It also runs when no model
   // is available, so the visitor still gets the pages that match.
@@ -108,7 +111,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
     restricted: screen.flagged,
   });
   const historyMessages = [...prior, { role: 'user' as const, content: userTurn }];
-  const specs = toolSpecs();
+  const specs = availableToolSpecs();
 
   let text = '';
   let firstTokenMs: number | null = null;
@@ -129,10 +132,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
   /** Cards and passages from tools the provider ran itself (CENTRAL-BRAIN), shown as they arrive. */
   const onEffect = (e: ToolEffect) => {
     emit({ type: 'tool', name: e.tool, status: e.status });
-    if (e.card) {
-      cards.push(e.card as Card);
-      emit({ type: 'card', card: e.card as Card });
-    }
+    if (e.card) addCard(e.card as Card);
     for (const s of (e.sources ?? []) as CitedPassage[]) sources.set(s.ref, s);
   };
 
@@ -140,6 +140,13 @@ export async function runTurn(input: TurnInput): Promise<void> {
     if (firstTokenMs === null) firstTokenMs = Date.now() - started;
     text += delta;
     emit({ type: 'delta', text: delta });
+  };
+
+  /** Two actions can need the same consent: the visitor is asked once. */
+  const addCard = (card: Card) => {
+    if (card.type === 'consent' && cards.some((c) => c.type === 'consent' && c.purpose === card.purpose)) return;
+    cards.push(card);
+    emit({ type: 'card', card });
   };
 
   const runTool: RunTool = async (call) => {
@@ -150,10 +157,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
     emit({ type: 'tool', name: call.name, status: 'running' });
     const r = await executeToolCall(call, { conversationId: conversation.id, locale, runId: run.id, citations }, { restricted: screen.flagged });
     emit({ type: 'tool', name: call.name, status: r.status });
-    if (r.card) {
-      cards.push(r.card);
-      emit({ type: 'card', card: r.card });
-    }
+    if (r.card) addCard(r.card);
     for (const s of r.sources ?? []) sources.set(s.ref, s);
     return { id: call.id, content: r.modelContent, isError: r.isError };
   };

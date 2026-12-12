@@ -30,7 +30,7 @@ export function anthropicProvider(): LlmProvider {
       let produced = false;
 
       return {
-        async step(onText, signal) {
+        async step(onText, signal, onEffect) {
           const stream = client.beta.messages.stream(
             {
               model,
@@ -46,6 +46,11 @@ export function anthropicProvider(): LlmProvider {
           stream.on('text', (delta) => {
             produced = true;
             onText(delta);
+          });
+
+          // Shown while the model writes the call, which for a long one (a brief) takes seconds.
+          stream.on('streamEvent', (e) => {
+            if (e.type === 'content_block_start' && e.content_block.type === 'tool_use') onEffect?.({ tool: e.content_block.name, status: 'running' });
           });
 
           let message: Anthropic.Beta.BetaMessage;

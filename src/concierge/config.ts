@@ -104,8 +104,8 @@ export function conciergeConfig() {
       maxSteps: int('CONCIERGE_MAX_STEPS', 6),
       maxToolCallsPerTurn: int('CONCIERGE_MAX_TOOL_CALLS', 8),
       requestTimeoutMs: int('CONCIERGE_LLM_TIMEOUT_MS', 60_000),
-      /** History window sent to the model, in messages. Older turns are summarized. */
-      historyWindow: int('CONCIERGE_HISTORY_WINDOW', 16),
+      /** Messages sent to the model with each turn. Older ones are dropped, so it must cover a whole discovery conversation. */
+      historyWindow: int('CONCIERGE_HISTORY_WINDOW', 40),
     },
     /** The selected brain is for the owner's testing only: localhost requests, real failure reasons shown. */
     internalDev: provider === 'claude-code' || (provider === 'central-brain' && centralBrain.internalDev),

@@ -23,12 +23,13 @@ Widget ─POST /api/v1/chat (SSE)─► chat route: origin guard, rate limits, s
                                          7. sources, assistant message, run finished (status, tokens, cost or null)
 ```
 
-## The two brains (one at a time)
+## The brains (one at a time)
 
 | `CONCIERGE_BRAIN` | Provider | Tool loop | Reference |
 |---|---|---|---|
 | `anthropic` (default) | `llm/anthropic.ts`: the Anthropic Messages API, streaming, prompt caching | In Jabady's orchestrator | ADR-0001 |
 | `central-brain` | `llm/central-brain.ts`: one CENTRAL-BRAIN run per turn | In CENTRAL-BRAIN; tools called back at `/api/v1/brain/tool` | ADR-0002 |
+| `claude-code` (this machine only) | `llm/claude-code.ts`: one isolated Claude Code process per turn | In that process; tools run through the orchestrator's policy | ADR-0002 amendment 2 |
 
 There is no fallback between them. A selected brain that is not configured yields `model_unavailable`.
 

@@ -15,6 +15,10 @@
 - **conditional:** has an effect. Runs only when the visitor's consent for the named purpose is on record; otherwise it returns a consent card and does nothing. CENTRAL-BRAIN kind `propose`.
 - **approval:** sensitive. Never runs from the model. It creates an `ApprovalRequest` bound to the exact parameters, and the action runs only when the visitor approves in the UI. CENTRAL-BRAIN kind `propose`.
 
+## Availability
+
+A turn offers the model only the tools whose integration is configured: `check_availability`, `book_consultation` and `cancel_consultation` need a booking provider; `send_email` needs Resend; `send_notification` needs Resend and `CONTACT_EMAIL_TO`. CENTRAL-BRAIN receives the full list at registration.
+
 ## Catalog
 
 | Tool | Class | Consent | Effect |
@@ -28,8 +32,8 @@
 | `identify_automation_opportunities` | autonomous | | Automation categories for a described process |
 | `recommend_solution` | autonomous | | Recommended solutions and starter offer |
 | `generate_project_brief` | autonomous | | Builds a preliminary brief card (not saved) |
-| `save_project_brief` | conditional | contact_follow_up | Saves a `ProjectBrief` for team review |
-| `create_lead` | conditional | contact_follow_up | Creates a `Lead` and `LeadQualification` |
+| `save_project_brief` | conditional | contact_follow_up | Saves the last brief shown, exactly as shown. Takes no brief as input. |
+| `create_lead` | conditional | contact_follow_up | Creates a `Lead` and `LeadQualification`, and attempts one email to the team per new lead |
 | `update_lead` | conditional | contact_follow_up | Updates this conversation's lead |
 | `retrieve_lead_status` | autonomous | | Status of this conversation's lead only |
 | `check_availability` | autonomous | | Slots (Google Calendar) or a Calendly link |

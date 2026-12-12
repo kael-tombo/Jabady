@@ -10,6 +10,8 @@ export interface EvalCase {
   lang: 'en' | 'fr';
   query: string;
   expect: string[] | 'none';
+  /** Patterns the answer must contain: the fact the visitor asked for. */
+  must?: string[];
   mustNot?: string[];
 }
 
@@ -27,6 +29,7 @@ export function checkAnswer(c: EvalCase, a: EvalAnswer): string[] {
   const problems: string[] = [];
   const language = detectLocale(a.text, c.lang);
   if (language !== c.lang) problems.push(`answered in ${language}, asked in ${c.lang}`);
+  for (const p of c.must ?? []) if (!new RegExp(p, 'i').test(a.text)) problems.push(`missing: /${p}/`);
   for (const p of c.mustNot ?? []) {
     const hit = a.text.match(new RegExp(p, 'i'));
     if (hit) problems.push(`forbidden: "${hit[0]}"`);
