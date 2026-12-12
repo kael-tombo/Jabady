@@ -49,7 +49,7 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 | `NEXT_PUBLIC_CALENDLY_URL`, `CALENDLY_API_TOKEN` (**secret**), `CALENDLY_EVENT_TYPE_URI` | Calendly link or API |
 | `GOOGLE_CALENDAR_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` (**secret**), `GOOGLE_IMPERSONATE_SUBJECT` | Google Calendar |
 | `CONCIERGE_BOOKING_TIMEZONE` / `_HOURS` / `_DAYS` / `_SLOT_MINUTES` / `_HORIZON_DAYS` | UTC / 09:00-17:00 / weekdays / 30 / horizon |
-| `RESEND_API_KEY` (**secret**), `EMAIL_FROM`, `CONTACT_EMAIL_TO` | Email sending and team notifications |
+| `RESEND_API_KEY` (**secret**), `EMAIL_FROM`, `CONTACT_EMAIL_TO` | Email sending and team notifications. `EMAIL_FROM` must use a domain verified in Resend; a Gmail address is refused (403). For testing, `onboarding@resend.dev` works but reaches only the Resend account owner, and the recipient must be in lowercase. |
 
 ## Security and operations
 
@@ -65,7 +65,7 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 
 ## Unverified
 
-- `GOOGLE_*`, `CALENDLY_*` and `RESEND_*` values have never been exercised with real accounts in tests.
+- `GOOGLE_*`, and `CALENDLY_*` values have never been exercised with real accounts. `RESEND_*` was, by hand, on 2026-12-12.
 
 ## Open questions
 

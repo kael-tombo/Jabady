@@ -1,6 +1,21 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, 12:56–13:00 EAT: owner decisions and first real email
+
+**User stories:** US-03, US-10, US-11, US-16 (document 38).
+
+**Modified:** documents 33, 38, 39. `.env.local` (not committed) has the email settings.
+
+**Decisions (owner):** deleting a conversation keeps a request already sent to the team; embeddings run locally, in pgvector.
+
+**Tests and results:** Resend refused a Gmail sender (403) and accepted the test sender (200). A request sent through the site's API was notified with `sent: true`. Arrival in the inbox is for the owner to confirm. The test request was deleted.
+
+**Remaining blockers:** US-10 needs an Anthropic API key: the Claude Code sign-in is for the owner's own use and stays on this machine. US-03 needs a verified domain.
+
+**Next:** US-11, compare small multilingual models before adding one.
+
+---
 ## 2026-12-12, 12:32–12:50 EAT: whole conversations checked automatically
 
 **Phase:** evaluation (epic 10). **User story:** US-14.

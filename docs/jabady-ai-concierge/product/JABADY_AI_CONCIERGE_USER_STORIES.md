@@ -28,7 +28,7 @@
 |---|---|---|---|---|
 | US-01 | Discuss my project | 01 | P0 | Done locally |
 | US-02 | Never a dead end | 01 | P0 | Done |
-| US-03 | The team hears about my request | 05 | P0 | In progress: a real email is unproven |
+| US-03 | The team hears about my request | 05 | P0 | In progress: works with a test sender; needs a verified domain |
 | US-04 | I know why it failed | 09 | P1 | Done |
 | US-05 | The chat keeps my place | 07 | P1 | Done |
 | US-06 | Trust the answer | 04 | P0 | Done locally |
@@ -36,12 +36,12 @@
 | US-08 | Talk to a person | 05 | P0 | Done locally; email as US-03 |
 | US-09 | Same quality in French | 01 | P0 | Done locally |
 | US-10 | Production brain | 02 | P0 | **Blocked**: needs `ANTHROPIC_API_KEY` |
-| US-11 | Understand my own words | 04 | P2 | Blocked: needs an embeddings provider (owner decision) |
+| US-11 | Understand my own words | 04 | P2 | In progress: owner chose local embeddings in pgvector; model not chosen |
 | US-12 | Only offer what works | 05 | P0 | Done locally |
 | US-13 | Remember what I said | 01 | P1 | Done locally |
 | US-14 | Journeys checked automatically | 10 | P1 | Done locally |
 | US-15 | Usable without seeing the screen | 07 | P1 | In progress: no real screen-reader test |
-| US-16 | Delete my data | 08 | P0 | In progress: owner decision on sent requests |
+| US-16 | Delete my data | 08 | P0 | Done locally |
 
 "Done locally" means proven with a real model on the owner's machine (`claude-opus-5-5` through Claude Code). US-10 repeats the proof on the route visitors use.
 
@@ -64,7 +64,8 @@ Evidence: `agent.int.test.ts` (US-02), `central-brain.test.ts`, browser walkthro
 **As the** JABADY team, **we want** to be told when a visitor sends a request, **so that** we reply in time.
 - [x] Every request is stored with consent and listed in `/admin/leads`, also after the conversation expires.
 - [x] A notification is attempted once per new lead, from the form or from the conversation, and its real outcome is recorded (`lead.notification`).
-- [ ] A real email arrives. Needs `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_EMAIL_TO`.
+- [x] Resend accepts the notification for a request sent from the site (2026-12-12, `lead.notification` with `sent: true`), using Resend's shared test sender.
+- [ ] It is sent from a verified JABADY domain. Resend refuses a Gmail sender, and the test sender reaches only the Resend account owner.
 
 Evidence: `agent.int.test.ts` and `api.int.test.ts` (US-03).
 
@@ -107,7 +108,7 @@ Evidence: `agent.int.test.ts` and `admin.int.test.ts` (US-08); French clinic and
 **As the** owner, **I want** the Anthropic route proven, **so that** visitors get answers.
 - [ ] `concierge:eval` passes with `CONCIERGE_BRAIN=anthropic`; US-07 and US-08 walked through on that route.
 
-### US-11 Understand my own words (blocked)
+### US-11 Understand my own words
 **As a** visitor, **I want** to be understood when my words differ from the site's.
 - [ ] Embeddings indexed, with no regression in the retrieval evaluation.
 
@@ -141,7 +142,7 @@ Evidence: `eval-journey.test.ts`; run of 09:47 UTC, 36 of 36 (document 26).
 **As a** visitor, **I want** to delete my conversation and know exactly what is removed, **so that** I stay in control.
 - [x] The conversation, its answers and its records are deleted; I am told before confirming that a request I sent is kept.
 - [x] If deletion fails, I am told and nothing looks deleted.
-- [ ] Owner decision: should it also delete the request sent to the team?
+- [x] A request already sent to the team is kept (owner decision, 2026-12-12).
 
 Evidence: `api.int.test.ts` (erasure); French phone-size walkthrough.
 

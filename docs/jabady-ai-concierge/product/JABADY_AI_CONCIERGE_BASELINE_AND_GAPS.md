@@ -56,10 +56,10 @@ Covers the project baseline, feature inventory, technical debt, gap analysis and
 | Step | Outcome | Needs |
 |---|---|---|
 | 1. Prove the production route (US-10) | The evaluation passes on the Anthropic API | `ANTHROPIC_API_KEY` |
-| 2. Real email (US-03) | The team receives a real notification | `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_EMAIL_TO` |
-| 3. Launch checks | Privacy text approved, including whether deleting a conversation should also delete the request (US-16), admin sign-in and `CRON_SECRET` set, widget enabled | Owner |
+| 2. Real email (US-03) | Sent from a JABADY domain (works with a test sender since 2026-12-12) | A domain verified in Resend |
+| 3. Launch checks | Privacy text approved, admin sign-in and `CRON_SECRET` set, widget enabled | Owner |
 | 4. Automated journeys (US-14) | Done 2026-12-12 | |
-| 5. Semantic search (US-11) | Understands words the site does not use | Embeddings provider (owner) |
+| 5. Semantic search (US-11) | Understands words the site does not use | A small multilingual model run locally (owner chose local + pgvector); production needs a host for it |
 | 6. Later epics | Multimodal, memory across visits, specialised agents | A visitor need, then a story |
 
 ## Related
