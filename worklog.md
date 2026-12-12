@@ -1,6 +1,21 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, afternoon: Next.js security update (branch `chore/nextjs-security`)
+
+**Objective:** remove the critical Next.js vulnerabilities before launch.
+
+**Modified:** Next.js and its lint rules 16.1.3 → 16.4.6 (the last 16.4 patch), `ConciergePanel.tsx`.
+
+**Issues resolved:** the new lint rules refused two patterns in the chat panel. "Try again" now reads the last question from the messages shown, and the start-up effect handles its own failure.
+
+**Tests and results:** types and lint clean; 278 unit tests and 56 integration tests passed (7 skipped). Production build run locally: 43 of 43 sitemap pages, 4 redirects, admin sign-in redirect, 404, image optimisation, and the same security headers as before. In a browser: the chat opens, reports that no model is configured, and "Try again" does not duplicate the question.
+
+**Not verified:** the `standalone` copy at the end of the build (the disk was full; Vercel does not use it); a real AI answer through the updated site; the Vercel build.
+
+**After merging:** stop the dev server and run `npm install`.
+
+---
 ## 2026-12-12, after 13:21 EAT: search improvements on exploration branches
 
 **User story:** US-11. **Branches (local):** `explore/search-benchmark`, `explore/local-embeddings`, `explore/french-words`, `explore/search-combined`.
