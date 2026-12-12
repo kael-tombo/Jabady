@@ -22,6 +22,9 @@ export type Card =
   | { type: 'lead'; status: string }
   | { type: 'email_draft'; subject: string; body: string };
 
+export interface Page { title: string; url: string }
+export interface InternalReason { reason: string; reopensAt: string | null }
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -31,6 +34,9 @@ export interface ChatMessage {
   feedback?: number | null;
   status?: 'streaming' | 'done' | 'error';
   activity?: string;
+  /** On a failed turn: matching pages of the site, and (internal testing only) the real reason. */
+  pages?: Page[];
+  internal?: InternalReason;
 }
 
 export interface Session { conversationId: string; token: string; locale: Locale }
@@ -80,6 +86,12 @@ async function call<T>(path: string, init: RequestInit & { token?: string; idemp
   return body as T;
 }
 
+function textHash(text: string): string {
+  let h = 5381;
+  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+
 export const api = {
   start: (locale: Locale, pagePath: string) =>
     call<{ conversationId: string; token: string; locale: Locale; greeting: string; starters: { id: string; label: string; prompt: string }[] }>(
@@ -98,7 +110,8 @@ export const api = {
     }),
   lead: (s: Session, input: { name: string; email: string; company?: string; serviceInterest: string; summary: string }) =>
     call<{ leadId: string; stage: string }>(`/api/v1/leads`, {
-      method: 'POST', token: s.token, idempotencyKey: `lead-${s.conversationId}-${input.email}`.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 100),
+      method: 'POST', token: s.token, // One key per request sent: a double click is one lead, a second, different request is not swallowed.
+      idempotencyKey: `lead-${s.conversationId}-${textHash(JSON.stringify(input))}`,
       body: JSON.stringify({ conversationId: s.conversationId, consent: true, ...input }),
     }),
 };
@@ -110,7 +123,7 @@ export type StreamEvent =
   | { type: 'card'; card: Card }
   | { type: 'sources'; sources: Source[] }
   | { type: 'done'; messageId: string; unanswered: boolean }
-  | { type: 'error'; code: string; message: string };
+  | { type: 'error'; code: string; message: string; pages?: Page[]; internal?: InternalReason };
 
 /** POST /api/v1/chat and yield SSE events as they arrive. */
 export async function* streamChat(s: Session, message: string, pagePath: string, signal: AbortSignal): AsyncGenerator<StreamEvent> {

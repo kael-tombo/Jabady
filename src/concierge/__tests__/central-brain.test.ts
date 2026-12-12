@@ -6,7 +6,9 @@
 import { createHmac } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { conciergeConfig } from '../config';
+import { internalDevGuard } from '../http';
 import { providerChain } from '../llm';
+import { deferredPastDeadline, reopensAt } from '../llm/central-brain';
 import { tools } from '../agent/tools';
 import { SYSTEM_PROMPT } from '../agent/prompt';
 import { parseSse, verifyBrainSignature } from '../brain/client';
@@ -54,6 +56,43 @@ describe('brain selection', () => {
   });
 });
 
+describe('internal development route (OpenCode Go, ADR-0002 amendment)', () => {
+  const devEnv = () => {
+    brainEnv();
+    vi.stubEnv('VERCEL', '');
+    vi.stubEnv('CENTRAL_BRAIN_INTERNAL_DEV', 'true');
+    vi.stubEnv('CENTRAL_BRAIN_URL', 'http://127.0.0.1:8788');
+  };
+  const ask = (headers: Record<string, string>) => internalDevGuard(new Request('http://localhost:3000/api/v1/chat', { headers }), 'rid');
+
+  it('is available on this machine', () => {
+    devEnv();
+    expect(conciergeConfig().centralBrain).toMatchObject({ internalDev: true, problem: null });
+    expect(ask({ host: 'localhost:3000' })).toBeNull();
+    expect(ask({ host: '127.0.0.1:3000', 'x-forwarded-host': '127.0.0.1:3000' })).toBeNull();
+  });
+
+  it.each([['NODE_ENV', 'production'], ['VERCEL', '1'], ['CENTRAL_BRAIN_URL', 'https://brain.example.com']])('is refused when %s=%s', (name, value) => {
+    devEnv();
+    vi.stubEnv(name, value);
+    expect(conciergeConfig().centralBrain.problem).toMatch(/internal/);
+    expect(providerChain()).toEqual([]);
+  });
+
+  it('answers nobody who reaches the site by another address', () => {
+    devEnv();
+    for (const h of [{ host: '192.168.1.20:3000' }, { host: 'localhost:3000', 'x-forwarded-host': 'demo.example.com' }, {}]) {
+      expect(ask(h as Record<string, string>)?.status).toBe(403);
+    }
+  });
+
+  it('leaves every other configuration alone', () => {
+    brainEnv();
+    expect(conciergeConfig().centralBrain.internalDev).toBe(false);
+    expect(ask({ host: 'jabady.vercel.app' })).toBeNull();
+  });
+});
+
 describe('definitions registered in CENTRAL-BRAIN', () => {
   const defs = brainToolDefinitions('https://jabady.vercel.app');
 
@@ -91,6 +130,26 @@ describe('definitions registered in CENTRAL-BRAIN', () => {
 
   it('the workflow runs that agent version in one step', () => {
     expect(brainWorkflowDefinition().steps).toEqual([{ id: 'answer', kind: 'agent', agent: { id: BRAIN_AGENT_ID, version: BRAIN_DEFINITION_VERSION }, needs: [] }]);
+  });
+});
+
+describe('a run the platform puts off', () => {
+  // The event CENTRAL-BRAIN recorded on 2026-12-12 when the provider's 5-hour allowance was spent.
+  const closed = { reason: 'Every permitted route is closed. pool opencode-go:opencode-go: allowance spent, reopens 2026-12-12T09:20:40.364Z.', seconds: 10112 };
+
+  it('is given up at once when it cannot start before the turn times out', () => {
+    expect(deferredPastDeadline(closed, 55_000)).toBe(closed.reason);
+  });
+
+  it('says when the first closed route reopens', () => {
+    expect(reopensAt(closed.reason)).toBe('2026-12-12T09:20:40.364Z');
+    expect(reopensAt('pool a: allowance spent, reopens 2026-12-12T23:59:57.569Z; pool b: allowance spent, reopens 2026-12-12T09:20:40.364Z.')).toBe('2026-12-12T09:20:40.364Z');
+    expect(reopensAt('unhealthy')).toBeNull();
+  });
+
+  it('is waited for when a slot frees up in time', () => {
+    expect(deferredPastDeadline({ reason: 'All permitted runtimes are at capacity.', seconds: 2 }, 55_000)).toBeNull();
+    expect(deferredPastDeadline({}, 55_000)).toBeNull();
   });
 });
 

@@ -29,6 +29,7 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 | `CONCIERGE_ANTHROPIC_EFFORT` | `low` | low, medium, high, xhigh or max |
 | `CONCIERGE_ANTHROPIC_REFUSAL_FALLBACK` | on | `off` disables it |
 | `CENTRAL_BRAIN_URL`, `CENTRAL_BRAIN_API_KEY` (**secret**), `CENTRAL_BRAIN_SIGNING_SECRET` (**secret**), `CENTRAL_BRAIN_CALLBACK_BASE_URL` | | All four are required for `central-brain` |
+| `CENTRAL_BRAIN_INTERNAL_DEV` | | `true` only in `.env.local`, for the owner's testing on OpenCode Go (ADR-0002 amendment 1). Refused in production builds, on Vercel and with a remote CENTRAL-BRAIN. |
 | `CONCIERGE_MAX_OUTPUT_TOKENS` / `_MAX_STEPS` / `_MAX_TOOL_CALLS` / `_LLM_TIMEOUT_MS` / `_HISTORY_WINDOW` | 4096 / 6 / 8 / 60000 / 16 | Turn limits |
 
 ## Knowledge

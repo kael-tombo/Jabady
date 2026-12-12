@@ -64,6 +64,17 @@ The Phase 1 audit (CENTRAL_BRAIN_AUDIT.md) confirmed that OpenCode Go works thro
 - **Hosting:** CENTRAL-BRAIN is not deployed anywhere public. Vercel cannot reach a local container.
 - **Real inference on the commercial route:** NOT VERIFIED, because no Anthropic key was available. The provider's real refusal path is verified.
 
+## Amendment 1 (2026-12-12): OpenCode Go for the owner's own local testing
+
+Owner decision: use OpenCode Go for local testing now, and test the Anthropic route before launch.
+
+- CENTRAL-BRAIN holds a second project, `jabady-concierge-dev` (usageClass `internal`), separate from the `customer` project. The decision for visitors is unchanged: they are never served by OpenCode Go.
+- `CENTRAL_BRAIN_INTERNAL_DEV=true` selects it. Jabady refuses the setting in a production build, on Vercel, and with a CENTRAL-BRAIN that is not on this machine. While it is on, the chat answers only requests addressed to localhost.
+- CENTRAL-BRAIN's own guards are unchanged: no OpenCode Go in production, for `customer` projects, or for scheduled work.
+- OpenCode's free models are the last route of this local setup, for when the Go allowance is spent (owner decision, 2026-12-12). They share one daily allowance and are never rotated to get around it. Their providers may keep prompts: no client data.
+- Attended use only: no scheduled or unattended tests on this route.
+- That the owner's own testing is internal use under OpenCode's terms is the owner's reading, not a confirmation from OpenCode.
+
 ## Implementation record
 
 | Item | Where |

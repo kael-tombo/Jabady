@@ -176,7 +176,7 @@ const FR_EN: [string, string][] = [
 ];
 
 /** French function words that do not occur in English questions. */
-const FRENCH_MARKERS = new Set('les des du une nous vous nos vos notre votre est sont pour avec dans sur que qui quoi comment combien pourquoi cette ces mes je tu il elle pas ne au aux'.split(' '));
+const FRENCH_MARKERS = new Set('les des du une nous vous nos vos notre votre est sont pour avec dans sur que qui quoi comment combien pourquoi cette ces mes je tu il elle pas ne au aux un de j avons suis voudrais souhaite'.split(' '));
 
 export function looksFrench(query: string): boolean {
   return normalize(query).split(/[^a-z]+/).some((w) => FRENCH_MARKERS.has(w));

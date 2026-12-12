@@ -20,11 +20,11 @@ import { fenceUntrusted, screenInput } from '../security';
 import { appendMessage, audit, history } from '../repo';
 import { formatPassages, retrieve } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
-import type { LlmProvider, StepResult, ToolEffect, ToolResult } from '../llm/types';
+import { ProviderClosedError, type LlmProvider, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
 import { toolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
-import { CitationRegistry, sourcesForAnswer, type CitedPassage, type SourceLink } from './citations';
+import { CitationRegistry, relatedPages, sourcesForAnswer, type CitedPassage, type SourceLink } from './citations';
 
 export type ConciergeEvent =
   | { type: 'meta'; runId: string; provider: string; model: string; locale: ConciergeLocale }
@@ -33,19 +33,25 @@ export type ConciergeEvent =
   | { type: 'card'; card: Card }
   | { type: 'sources'; sources: SourceLink[] }
   | { type: 'done'; messageId: string; unanswered: boolean; usage: { inputTokens: number; outputTokens: number } }
-  | { type: 'error'; code: string; message: string };
+  | {
+    type: 'error'; code: string; message: string;
+    /** Pages of the site that match the question: search results, not an AI answer. */
+    pages?: { title: string; url: string }[];
+    /** The real reason, only while the owner tests on this machine (CENTRAL_BRAIN_INTERNAL_DEV). */
+    internal?: { reason: string; reopensAt: string | null };
+  };
 
 const UNANSWERED = /(don'?t|do not) have (verified |that |this )?information|not (able|in a position) to (find|confirm)|n'ai pas (cette |d'|l')?information|je ne dispose pas/i;
 
 /** Interface copy for a failed turn. Sent as an error event, never as model output. */
 const failureText: Record<ConciergeLocale, string> = {
-  en: 'The assistant could not answer just now. Your message is saved: please try again, or use the contact form at /contact.',
-  fr: "L'assistant n'a pas pu répondre pour le moment. Votre message est conservé : réessayez, ou utilisez le formulaire de contact sur /contact.",
+  en: 'The assistant could not answer just now. Your message is saved. Try again, or send your request to the team.',
+  fr: "L'assistant n'a pas pu répondre. Votre message est conservé. Réessayez, ou envoyez votre demande à l'équipe.",
 };
 
 const unavailableText: Record<ConciergeLocale, string> = {
-  en: 'The assistant is unavailable at the moment. Your message is saved: please try again later, or use the contact form at /contact.',
-  fr: "L'assistant est indisponible pour le moment. Votre message est conservé : réessayez plus tard, ou utilisez le formulaire de contact sur /contact.",
+  en: 'The assistant is unavailable right now. Your message is saved. You can send your request to the team instead, and they will reply.',
+  fr: "L'assistant est indisponible pour le moment. Votre message est conservé. Vous pouvez envoyer votre demande à l'équipe, qui vous répondra.",
 };
 
 export interface TurnInput {
@@ -70,15 +76,18 @@ export async function runTurn(input: TurnInput): Promise<void> {
   const prior = await history(conversation.id, cfg.llm.historyWindow);
   await appendMessage({ conversationId: conversation.id, role: 'user', content: input.message });
 
+  // Retrieval before the first model call: grounded context at no extra model round trip. It also runs when no model
+  // is available, so the visitor still gets the pages that match.
+  const retrieval = await retrieve(input.message);
+  const pages = relatedPages(retrieval.passages);
+
   const providers = providerChain();
   if (!providers.length) {
     await audit('system', 'llm.unavailable', conversation.id, { reason: 'no model provider configured' });
-    emit({ type: 'error', code: 'model_unavailable', message: unavailableText[locale] });
+    emit({ type: 'error', code: 'model_unavailable', message: unavailableText[locale], pages });
     return;
   }
 
-  // Retrieval before the first model call: grounded context at no extra model round trip.
-  const retrieval = await retrieve(input.message);
   // formatPassages numbers these 1..n in the same order.
   const citations = new CitationRegistry();
   const sources = new Map<number, CitedPassage>(citations.assign(retrieval.passages).map((p) => [p.ref, p]));
@@ -113,6 +122,9 @@ export async function runTurn(input: TurnInput): Promise<void> {
   /** The model the provider says answered (it can differ from the requested one after a server-side fallback). */
   let answeredBy: string | null = null;
   let failure: string | null = null;
+  /** The provider is closed for a while, so the visitor is told "later", not "try again". */
+  let closed = false;
+  let reopensAt: string | null = null;
 
   /** Cards and passages from tools the provider ran itself (CENTRAL-BRAIN), shown as they arrive. */
   const onEffect = (e: ToolEffect) => {
@@ -183,6 +195,10 @@ export async function runTurn(input: TurnInput): Promise<void> {
         failure = 'cancelled';
         break;
       }
+      if (err instanceof ProviderClosedError) {
+        closed = true;
+        reopensAt = err.reopensAt;
+      }
       failure = err instanceof Error ? err.message : String(err);
       break;
     }
@@ -202,7 +218,13 @@ export async function runTurn(input: TurnInput): Promise<void> {
     failure = failure ?? 'empty answer';
     await finishRun(failure === 'cancelled' ? 'cancelled' : 'failed');
     await audit('system', 'llm.failed', run.id, { error: failure.slice(0, 300) });
-    if (failure !== 'cancelled') emit({ type: 'error', code: 'model_failed', message: failureText[locale] });
+    if (failure !== 'cancelled') emit({
+      type: 'error',
+      code: closed ? 'model_unavailable' : 'model_failed',
+      message: (closed ? unavailableText : failureText)[locale],
+      pages,
+      ...(cfg.llm.provider === 'central-brain' && cfg.centralBrain.internalDev ? { internal: { reason: failure, reopensAt } } : {}),
+    });
     return;
   }
 

@@ -16,9 +16,10 @@
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "concierge:ingest": "tsx scripts/concierge/ingest.ts",
+    "concierge:ingest": "tsx --env-file-if-exists=.env.local scripts/concierge/ingest.ts",
     "concierge:hash-password": "tsx scripts/concierge/hash-password.ts",
-    "concierge:brain-sync": "tsx scripts/concierge/brain-sync.ts",
+    "concierge:brain-sync": "tsx --env-file-if-exists=.env.local scripts/concierge/brain-sync.ts",
+    "concierge:migrate-local": "node --env-file=.env.local node_modules/prisma/build/index.js migrate deploy",
     "concierge:eval": "tsx scripts/concierge/eval.ts",
     "db:migrate:deploy": "prisma migrate deploy"
   },

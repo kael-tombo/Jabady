@@ -194,8 +194,10 @@ export function EmailDraft({ card, locale }: { card: Extract<Card, { type: 'emai
 }
 
 // --------------------------------------------------------------------- lead qualification form
-export function LeadQualification({ locale, onSubmit, onCancel }: {
+export function LeadQualification({ locale, need = '', onSubmit, onCancel }: {
   locale: Locale;
+  /** What the visitor already wrote in the chat, so they do not type it twice. They can edit it. */
+  need?: string;
   onSubmit: (v: { name: string; email: string; company?: string; serviceInterest: string; summary: string }) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -232,7 +234,7 @@ export function LeadQualification({ locale, onSubmit, onCancel }: {
       ))}
       <label className="block">
         <span className="text-[0.75rem] font-medium text-graphite">{t(locale, 'need')} *</span>
-        <textarea name="need" required minLength={10} maxLength={2000} rows={3} className="mt-0.5 block w-full resize-none rounded-[3px] border border-line-strong bg-white px-2.5 py-1.5 text-[0.875rem] focus:border-accent-ink focus:outline-none" />
+        <textarea name="need" defaultValue={need} required minLength={10} maxLength={2000} rows={3} className="mt-0.5 block w-full resize-none rounded-[3px] border border-line-strong bg-white px-2.5 py-1.5 text-[0.875rem] focus:border-accent-ink focus:outline-none" />
       </label>
       <label className="flex items-start gap-2 text-[0.78rem] text-slate">
         <input type="checkbox" required className="mt-0.5 size-4 accent-[var(--color-accent-ink)]" />

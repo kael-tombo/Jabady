@@ -105,6 +105,30 @@ describe('fail-closed when no model is configured', () => {
   });
 });
 
+describe('US-02: a visitor is never left at a dead end when the AI cannot answer', () => {
+  const failed = async (message: string, locale: 'en' | 'fr') => {
+    const { conversation } = await createConversation({ locale });
+    const events: ConciergeEvent[] = [];
+    await runTurn({ conversation, message, emit: (e) => events.push(e) });
+    return events.find((e) => e.type === 'error') as Extract<ConciergeEvent, { type: 'error' }>;
+  };
+
+  it('offers up to three distinct pages of the site that match the question', async () => {
+    const err = await failed('I have a software engineering project I would like to discuss.', 'en');
+    expect(err.pages!.map((p) => p.url)).toContain('/capabilities/enterprise-software-integration');
+    expect(err.pages!.length).toBeLessThanOrEqual(3);
+    expect(new Set(err.pages!.map((p) => p.url)).size).toBe(err.pages!.length);
+  });
+
+  it('offers no page when none matches, rather than a random one', async () => {
+    expect((await failed('Give me a recipe for chocolate cake', 'en')).pages).toEqual([]);
+  });
+
+  it('never shows the internal reason outside internal testing', async () => {
+    expect((await failed('What is JABADY?', 'en')).internal).toBeUndefined();
+  });
+});
+
 describe('citation numbers across tool calls', () => {
   it('numbers the passages the model reads and the sources the visitor sees the same way', async () => {
     const { conversation } = await createConversation({ locale: 'en' });

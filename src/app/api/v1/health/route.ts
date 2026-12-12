@@ -30,9 +30,10 @@ export const GET = route(async (_request, { rid }) => {
   // "Configured" means a key is set, not that the model answers. The only evidence that it answers is the
   // most recent successful run, reported as is. No probe call is made, and nothing here claims "online".
   const configured = providerChain().map((p) => ({ id: p.id, requestedModel: p.model }));
+  // Only real brains count: rows written by the mock removed in ADR-0001 are not evidence.
   let lastSuccessfulInference: { at: string; provider: string; model: string } | null = null;
   if (database === 'ok') {
-    const last = await db.agentRun.findFirst({ where: { status: 'succeeded' }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true, provider: true, model: true } }).catch(() => null);
+    const last = await db.agentRun.findFirst({ where: { status: 'succeeded', provider: { in: ['anthropic', 'central-brain'] } }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true, provider: true, model: true } }).catch(() => null);
     if (last?.finishedAt) lastSuccessfulInference = { at: last.finishedAt.toISOString(), provider: last.provider, model: last.model };
   }
   // With CENTRAL-BRAIN as the brain, its readiness (database reachable) is a dependency check, not a model call.

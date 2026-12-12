@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, Check, Copy, Ellipsis, RotateCcw, Square, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { ArrowUp, Check, Copy, Ellipsis, Square, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import Markdown from './Markdown';
 import { ApprovalDialog, ConsentCard, EmailDraft, HumanHandoff, LeadQualification, LinkCard, ProjectBriefCard, SlotPicker } from './cards';
 import { api, ApiError, loadSession, saveSession, streamChat, type Card, type ChatMessage, type Locale, type Session, type Source } from './client';
@@ -10,6 +10,16 @@ import { t } from './strings';
 import { AssistantMark } from './ConciergeLauncher';
 
 interface Starter { id: string; label: string; prompt: string }
+
+/**
+ * The first conversation being created. React runs mount effects twice in development, and a quick close and reopen
+ * does the same in production: both must get one conversation, not two.
+ */
+let starting: ReturnType<typeof api.start> | null = null;
+function startOnce(locale: Locale, pagePath: string) {
+  starting ??= api.start(locale, pagePath).finally(() => { starting = null; });
+  return starting;
+}
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -81,7 +91,7 @@ function SourceReferences({ sources, locale }: { sources: Source[]; locale: Loca
   );
 }
 
-function MessageActions({ message, locale, session, onRetry }: { message: ChatMessage; locale: Locale; session: Session | null; onRetry?: () => void }) {
+function MessageActions({ message, locale, session }: { message: ChatMessage; locale: Locale; session: Session | null }) {
   const [copied, setCopied] = useState(false);
   const [rated, setRated] = useState<number | null>(message.feedback ?? null);
   const icon = 'grid size-7 place-items-center rounded text-mist hover:bg-paper-2 hover:text-ink';
@@ -97,13 +107,42 @@ function MessageActions({ message, locale, session, onRetry }: { message: ChatMe
       </button>
       <button type="button" className={`${icon} ${rated === 1 ? 'text-success' : ''}`} aria-label={t(locale, 'helpful')} aria-pressed={rated === 1} onClick={() => rate(1)}><ThumbsUp size={14} aria-hidden /></button>
       <button type="button" className={`${icon} ${rated === -1 ? 'text-danger' : ''}`} aria-label={t(locale, 'notHelpful')} aria-pressed={rated === -1} onClick={() => rate(-1)}><ThumbsDown size={14} aria-hidden /></button>
-      {onRetry && <button type="button" className={icon} aria-label={t(locale, 'retry')} onClick={onRetry}><RotateCcw size={14} aria-hidden /></button>}
       {rated !== null && <span className="ml-1 text-[0.7rem] text-mist" role="status">{t(locale, 'thanks')}</span>}
     </div>
   );
 }
 
-function MessageBubble({ message, locale, session, children, onRetry }: { message: ChatMessage; locale: Locale; session: Session | null; children?: React.ReactNode; onRetry?: () => void }) {
+/** What a visitor can still do when the AI could not answer: matching pages, the team, another try. */
+function FailedTurn({ message, locale, onRetry, onTeam }: { message: ChatMessage; locale: Locale; onRetry?: () => void; onTeam?: () => void }) {
+  const button = 'rounded-[3px] px-3 py-1.5 text-[0.8rem] font-medium transition-colors';
+  return (
+    <div className="mt-2.5 space-y-2.5">
+      {message.pages && message.pages.length > 0 && (
+        <div className="border-t border-line pt-2">
+          <p className="text-[0.75rem] font-medium text-slate">{t(locale, 'relatedPages')}</p>
+          <ul className="mt-1 space-y-1">
+            {message.pages.map((p) => (
+              <li key={p.url}><a href={p.url} className="text-[0.8125rem] text-accent-ink underline-offset-2 hover:underline">{p.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {onTeam && <button type="button" onClick={onTeam} className={`${button} bg-ink text-white hover:bg-ink-3`}>{t(locale, 'sendToTeam')}</button>}
+        {onRetry && <button type="button" onClick={onRetry} className={`${button} border border-line-strong bg-white text-ink hover:border-accent-ink`}>{t(locale, 'tryAgain')}</button>}
+      </div>
+      {message.internal && (
+        <p className="break-words rounded-[3px] border border-dashed border-line-strong px-2.5 py-2 text-[0.72rem] text-slate">
+          {message.internal.reopensAt
+            ? `${t(locale, 'internalReason')} ${new Date(message.internal.reopensAt).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}.`
+            : `${t(locale, 'internalOther')} ${message.internal.reason}`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function MessageBubble({ message, locale, session, children, onRetry, onTeam }: { message: ChatMessage; locale: Locale; session: Session | null; children?: React.ReactNode; onRetry?: () => void; onTeam?: () => void }) {
   if (message.role === 'user') {
     return (
       <div className="flex justify-end">
@@ -114,13 +153,14 @@ function MessageBubble({ message, locale, session, children, onRetry }: { messag
   const streaming = message.status === 'streaming';
   return (
     <div className="max-w-[94%]">
-      <div className={`text-[0.875rem] leading-relaxed text-graphite ${message.status === 'error' ? 'text-danger' : ''}`}>
+      <div className="text-[0.875rem] leading-relaxed text-graphite" role={message.status === 'error' ? 'alert' : undefined}>
         {message.content ? <Markdown text={message.content} sources={message.sources} /> : streaming && <StreamingIndicator label={message.activity ?? t(locale, 'thinking')} />}
         {streaming && message.content && message.activity && <div className="mt-1.5"><StreamingIndicator label={message.activity} /></div>}
       </div>
       {children}
       {!streaming && message.sources && message.sources.length > 0 && <SourceReferences sources={message.sources} locale={locale} />}
-      {!streaming && message.content && <MessageActions message={message} locale={locale} session={session} onRetry={onRetry} />}
+      {message.status === 'error' && <FailedTurn message={message} locale={locale} onRetry={onRetry} onTeam={onTeam} />}
+      {message.status !== 'error' && !streaming && message.content && !message.id.startsWith('local-') && <MessageActions message={message} locale={locale} session={session} />}
     </div>
   );
 }
@@ -137,11 +177,11 @@ function SuggestedPrompts({ starters, onPick }: { starters: Starter[]; onPick: (
   );
 }
 
-function ChatComposer({ locale, busy, onSend, onStop, inputRef }: { locale: Locale; busy: boolean; onSend: (text: string) => void; onStop: () => void; inputRef: React.RefObject<HTMLTextAreaElement | null> }) {
+function ChatComposer({ locale, ready, busy, onSend, onStop, inputRef }: { locale: Locale; ready: boolean; busy: boolean; onSend: (text: string) => void; onStop: () => void; inputRef: React.RefObject<HTMLTextAreaElement | null> }) {
   const [value, setValue] = useState('');
   const submit = () => {
     const text = value.trim();
-    if (!text || busy) return;
+    if (!text || busy || !ready) return; // not ready: keep what was typed
     onSend(text);
     setValue('');
   };
@@ -163,7 +203,7 @@ function ChatComposer({ locale, busy, onSend, onStop, inputRef }: { locale: Loca
         {busy ? (
           <button type="button" onClick={onStop} aria-label={t(locale, 'stop')} className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-paper-2 text-ink hover:bg-line"><Square size={14} aria-hidden /></button>
         ) : (
-          <button type="submit" disabled={!value.trim()} aria-label={t(locale, 'send')} className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-ink text-white transition-opacity hover:bg-ink-3 disabled:opacity-30"><ArrowUp size={16} aria-hidden /></button>
+          <button type="submit" disabled={!ready || !value.trim()} aria-label={t(locale, 'send')} className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-ink text-white transition-opacity hover:bg-ink-3 disabled:opacity-30"><ArrowUp size={16} aria-hidden /></button>
         )}
       </div>
       <p className="mt-2 px-1 text-[0.68rem] leading-snug text-mist">
@@ -176,6 +216,9 @@ function ChatComposer({ locale, busy, onSend, onStop, inputRef }: { locale: Loca
 // ------------------------------------------------------------------ panel
 export default function ConciergePanel({ initialLocale, onClose }: { initialLocale: Locale; onClose: () => void }) {
   const pathname = usePathname() || '/';
+  // Read when needed, not a dependency of boot: changing page must not reload the chat or cut off an answer.
+  const pathRef = useRef(pathname);
+  useEffect(() => { pathRef.current = pathname; }, [pathname]);
   const [session, setSession] = useState<Session | null>(null);
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -201,13 +244,13 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
         saveSession(null); // expired, deleted or foreign — start over
       }
     }
-    const started = await api.start(loc, pathname);
+    const started = await (fresh ? api.start(loc, pathRef.current) : startOnce(loc, pathRef.current));
     const s = { conversationId: started.conversationId, token: started.token, locale: started.locale };
     saveSession(s);
     setSession(s);
     setStarters(started.starters);
     setMessages([{ id: 'local-greeting', role: 'assistant', content: started.greeting, status: 'done' }]);
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
     boot(initialLocale).catch(() => setMessages([{ id: 'local-err', role: 'assistant', content: t(initialLocale, 'errorGeneric'), status: 'error' }]));
@@ -239,7 +282,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
         else if (ev.type === 'done') {
           patchLast((m) => ({ ...m, id: ev.messageId, status: 'done', activity: undefined }));
           setAnnounce(t(locale, 'title'));
-        } else if (ev.type === 'error') patchLast((m) => ({ ...m, content: ev.message, status: 'error' }));
+        } else if (ev.type === 'error') patchLast((m) => ({ ...m, content: ev.message, status: 'error', activity: undefined, pages: ev.pages, internal: ev.internal }));
       }
     } catch (err) {
       if (abort.signal.aborted) patchLast((m) => ({ ...m, status: 'done' }));
@@ -303,13 +346,14 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
       />
       <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="off">
         {messages.map((m, i) => (
-          <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && lastUserText.current ? retry : undefined}>
+          <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && lastUserText.current ? retry : undefined}
+            onTeam={session && !showLead && i === messages.length - 1 ? () => setShowLead(true) : undefined}>
             {m.cards && m.cards.length > 0 && <div className="mt-2.5 space-y-2">{m.cards.map((c, j) => renderCard(c, `${m.id}-${j}`))}</div>}
           </MessageBubble>
         ))}
         {starters.length > 0 && messages.length <= 1 && <SuggestedPrompts starters={starters} onPick={(s) => send(s.prompt)} />}
         {showLead && session && (
-          <LeadQualification locale={locale} onCancel={() => setShowLead(false)} onSubmit={async (v) => {
+          <LeadQualification locale={locale} need={messages.findLast((m) => m.role === 'user')?.content.slice(0, 2000)} onCancel={() => setShowLead(false)} onSubmit={async (v) => {
             await api.lead(session, v);
             setShowLead(false);
             appendServerMessage(t(locale, 'leadDone'));
@@ -317,7 +361,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
         )}
       </div>
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
-      <ChatComposer locale={locale} busy={busy} onSend={send} onStop={() => abortRef.current?.abort()} inputRef={inputRef} />
+      <ChatComposer locale={locale} ready={session !== null} busy={busy} onSend={send} onStop={() => abortRef.current?.abort()} inputRef={inputRef} />
     </div>
   );
 }

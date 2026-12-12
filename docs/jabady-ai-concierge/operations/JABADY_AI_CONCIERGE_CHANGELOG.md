@@ -12,6 +12,15 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **User-story backlog** (document 38). Delivered: US-02, US-04, US-05; US-03 except a real email.
+- **When the AI cannot answer**, the chat offers matching pages and sends the request to the team, with the visitor's message filled in. Feedback buttons appear only on real answers.
+- **Requests sent from the chat form now notify the team** by email when it is configured. Before, they were only stored.
+- **French detection** recognises sentences such as "J'ai un projet de logiciel", which were treated as off topic. The evaluation has 29 cases.
+- **Local testing on OpenCode Go** through CENTRAL-BRAIN in Docker (ADR-0002 amendment 1), limited to this machine in code. Connected end to end up to the provider; a real answer is NOT VERIFIED, because the Go 5-hour allowance was spent.
+- **A spent allowance fails in about 1 s, not 60 s:** when CENTRAL-BRAIN defers a run past the turn's deadline, the run is cancelled and the visitor is told "later".
+- **Widget:** one conversation per first open (development created two); changing page no longer reloads the chat or cuts off an answer; text typed before the chat is ready is kept.
+- **Health** no longer counts runs of the removed mock as the last successful inference.
+- **`npm run concierge:migrate-local`**, and `.env.local` is now read by `concierge:ingest` and `concierge:brain-sync`. The Prisma CLI reads only `.env`, which is how the local database had missed two migrations.
 - **Citations fixed:** [n] in an answer now always means the passage the model read as n. Before, each tool call restarted at 1 and the source list was renumbered by page, so a citation could link to the wrong page.
 - **Long conversations fixed:** the history window never opens on an assistant message, which the Messages API rejects.
 - **Provider failures are recorded with their cause.** Leftover fallback code (removed, per ADR-0001) had reduced a wrong key to "empty answer".

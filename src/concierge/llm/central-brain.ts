@@ -11,7 +11,7 @@ import { conciergeConfig } from '../config';
 import { BrainClient, BrainError } from '../brain/client';
 import { BRAIN_DEFINITION_VERSION, BRAIN_WORKFLOW_ID } from '../brain/definitions';
 import { readEffects } from '../brain/effects';
-import { ProviderUnavailableError, type LlmProvider, type LlmSession, type StepResult, type ToolEffect } from './types';
+import { ProviderClosedError, ProviderUnavailableError, type LlmProvider, type LlmSession, type StepResult, type ToolEffect } from './types';
 
 export function brainClient(): BrainClient | null {
   const cfg = conciergeConfig().centralBrain;
@@ -45,6 +45,22 @@ export function centralBrainProvider(): LlmProvider {
   };
 }
 
+/**
+ * The platform holds a run while every permitted route is closed and says for how long (step.deferred). When that is
+ * longer than the visitor's turn may last, the reason is returned so the turn can end now instead of timing out.
+ */
+export function deferredPastDeadline(data: Record<string, unknown>, remainingMs: number): string | null {
+  const seconds = Number(data.seconds);
+  if (!Number.isFinite(seconds) || seconds * 1000 <= remainingMs) return null;
+  return String(data.reason ?? `no route for ${seconds} s`);
+}
+
+/** When the first closed route opens again, if the platform's reason says so. */
+export function reopensAt(reason: string): string | null {
+  const times = [...reason.matchAll(/reopens (\d{4}-\d{2}-\d{2}T[\d:.]+Z)/g)].map((m) => m[1]);
+  return times.sort()[0] ?? null;
+}
+
 async function runTurn(
   client: BrainClient,
   history: { role: string; content: string }[],
@@ -54,6 +70,7 @@ async function runTurn(
   onEffect: ((e: ToolEffect) => void) | undefined,
 ): Promise<StepResult> {
   const timeoutMs = conciergeConfig().llm.requestTimeoutMs;
+  const deadline = Date.now() + timeoutMs;
   const abort = AbortSignal.any([AbortSignal.timeout(timeoutMs), ...(signal ? [signal] : [])]);
   const prior = history.slice(0, -1);
   const current = history[history.length - 1]?.content ?? '';
@@ -92,6 +109,12 @@ async function runTurn(
       } else if (ev.type === 'agent.tool') {
         toolCallsRun += 1;
         await flushEffects();
+      } else if (ev.type === 'step.deferred') {
+        const reason = deferredPastDeadline(ev.data, deadline - Date.now());
+        if (reason) {
+          await client.cancelRun(runId, 'no route in time for this turn').catch(() => {});
+          throw new ProviderClosedError(`CENTRAL-BRAIN deferred the run: ${reason}`, 'central-brain', reopensAt(reason));
+        }
       } else if (ev.type === 'route.refused') {
         throw new ProviderUnavailableError(`CENTRAL-BRAIN refused to route: ${String(ev.data.reason ?? 'no permitted route')}`, 'central-brain', false);
       }

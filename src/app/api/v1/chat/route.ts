@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { route, preflight } from '@/concierge/route';
-import { error, limit, readJson } from '@/concierge/http';
+import { error, internalDevGuard, limit, readJson } from '@/concierge/http';
 import { conciergeConfig } from '@/concierge/config';
 import { bearerToken, ownedConversation } from '@/concierge/repo';
 import { runTurn, type ConciergeEvent } from '@/concierge/agent/orchestrator';
@@ -20,6 +20,8 @@ const body = z.object({
  * If the client disconnects, generation is cancelled and the run is recorded as cancelled.
  */
 export const POST = route(async (request, { rid }) => {
+  const internalOnly = internalDevGuard(request, rid);
+  if (internalOnly) return internalOnly;
   const sec = conciergeConfig().security;
   const limited = await limit(request, 'chat-min', sec.chatRatePerMinute, 60_000, rid) ?? await limit(request, 'chat-day', sec.chatRatePerDay, 86_400_000, rid);
   if (limited) return limited;

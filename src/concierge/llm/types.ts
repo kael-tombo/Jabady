@@ -76,6 +76,14 @@ export interface LlmProvider {
   createSession(input: { system: string; history: HistoryMessage[]; tools: ToolSpec[]; maxTokens: number; turn?: TurnRef }): LlmSession;
 }
 
+/** The provider says it cannot answer for a while (allowance spent, rate limited): trying again at once is useless. */
+export class ProviderClosedError extends Error {
+  constructor(message: string, readonly provider: string, readonly reopensAt: string | null = null) {
+    super(message);
+    this.name = 'ProviderClosedError';
+  }
+}
+
 /** Raised when a provider fails before producing any output, so the router may fall back. */
 export class ProviderUnavailableError extends Error {
   constructor(message: string, readonly provider: string, readonly retryable = true) {

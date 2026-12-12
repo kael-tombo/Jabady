@@ -28,6 +28,15 @@ How to run the concierge on CENTRAL-BRAIN locally and in production.
    - `/admin` shows the run with provider `central-brain` and model `anthropic/claude-…`.
    - In CENTRAL-BRAIN, `GET /v1/runs` shows the run.
 
+## Local, on OpenCode Go (owner's testing only, ADR-0002 amendment 1)
+
+1. Start OpenCode Desktop, signed in. Then, in CENTRAL-BRAIN: `npm run docker:opencode` (platform on http://127.0.0.1:8788). Run it again whenever OpenCode Desktop restarts, because its port changes. `-- --down` stops it.
+2. Once: `CENTRAL_BRAIN_INTERNAL_DEV=true CENTRAL_BRAIN_URL=http://127.0.0.1:8788 CENTRAL_BRAIN_ADMIN_KEY=<CB_ADMIN_KEY from .local/docker.env> npm run concierge:brain-sync -- --create-project`
+3. In `.env.local`: `CONCIERGE_BRAIN=central-brain`, `CENTRAL_BRAIN_INTERNAL_DEV=true`, the URL, the two printed keys, and `CENTRAL_BRAIN_CALLBACK_BASE_URL=http://host.docker.internal:<port of the Jabady dev server>`.
+4. `npm run concierge:migrate-local`, `npm run concierge:ingest`, `npm run concierge:brain-sync`. Sync again if the dev server's port changes: the tools call back to it.
+
+When the Go allowance is spent, the chat says it is unavailable. The reason and reopening time are in `agent_runs.error`.
+
 ## Production
 
 1. **Host CENTRAL-BRAIN** where it has a public HTTPS URL, with TLS and a proxy in front. Use `NODE_ENV=production` and a commercial `CB_CONFIG`.

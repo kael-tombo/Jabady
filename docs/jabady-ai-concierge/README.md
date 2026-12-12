@@ -18,6 +18,7 @@ See [business/README.md](business/README.md).
 | 24 | [Data model](product/JABADY_AI_CONCIERGE_DATA_MODEL.md) |
 | 25 | [Security](product/JABADY_AI_CONCIERGE_SECURITY.md) |
 | 26 | [Evaluation](product/JABADY_AI_CONCIERGE_EVALUATION.md) |
+| 38 | [User stories](product/JABADY_AI_CONCIERGE_USER_STORIES.md): the backlog |
 
 ## CENTRAL-BRAIN integration (27–31)
 | # | Document |

@@ -40,6 +40,19 @@ export function isInternalOnlyHost(url: string): boolean {
  * callbackBaseUrl is Jabady's own public origin as CENTRAL-BRAIN can reach it: never guessed, because the right value
  * depends on where each side runs (container network, host, or the public deployment).
  */
+/** Hosts that mean "this machine". host.docker.internal is how a container names it, so it is not one of them. */
+export function isLoopbackHost(hostname: string): boolean {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1';
+}
+
+function urlHost(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return '';
+  }
+}
+
 function centralBrainConfig(env: NodeJS.ProcessEnv) {
   const baseUrl = (env.CENTRAL_BRAIN_URL || '').replace(/\/$/, '');
   const apiKey = env.CENTRAL_BRAIN_API_KEY || '';
@@ -51,9 +64,15 @@ function centralBrainConfig(env: NodeJS.ProcessEnv) {
     !signingSecret && 'CENTRAL_BRAIN_SIGNING_SECRET',
     !callbackBaseUrl && 'CENTRAL_BRAIN_CALLBACK_BASE_URL',
   ].filter(Boolean);
+  // The owner's own attended testing on OpenCode Go, whose terms allow internal use only (ADR-0002 amendment). Never
+  // on a deployment, never in a production build, never against a remote platform.
+  const internalDev = env.CENTRAL_BRAIN_INTERNAL_DEV === 'true';
+  const misplaced = internalDev && (env.NODE_ENV === 'production' || Boolean(env.VERCEL) || (baseUrl !== '' && !isLoopbackHost(urlHost(baseUrl))));
   return {
-    baseUrl, apiKey, signingSecret, callbackBaseUrl,
-    problem: missing.length ? `not configured: set ${missing.join(', ')}` : null,
+    baseUrl, apiKey, signingSecret, callbackBaseUrl, internalDev,
+    problem: misplaced
+      ? 'refused: CENTRAL_BRAIN_INTERNAL_DEV is for internal testing on this machine only (next dev, local CENTRAL-BRAIN)'
+      : missing.length ? `not configured: set ${missing.join(', ')}` : null,
   };
 }
 

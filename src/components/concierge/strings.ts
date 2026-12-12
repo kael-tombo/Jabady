@@ -20,6 +20,8 @@ const strings = {
     leadTitle: 'Talk to the JABADY team', leadNote: 'We usually reply within two business days.', name: 'Name', email: 'Email', company: 'Company', need: 'What would you like to achieve?',
     leadConsent: 'I agree that JABADY stores my contact details and this conversation summary to follow up on my request.', cancel: 'Cancel',
     leadDone: 'Thank you — the team has your request.',
+    sendToTeam: 'Send my request to the team', relatedPages: 'Pages on this topic', tryAgain: 'Try again',
+    internalReason: 'Internal testing: the AI model’s allowance is used up. It reopens at', internalOther: 'Internal testing:',
   },
   fr: {
     open: "Ouvrir l'assistant Jabady AI", close: "Fermer l'assistant", title: 'Jabady AI', subtitle: 'Assistant métier · réponses issues de sources JABADY vérifiées',
@@ -40,6 +42,8 @@ const strings = {
     leadTitle: "Parler à l'équipe JABADY", leadNote: 'Nous répondons généralement sous deux jours ouvrés.', name: 'Nom', email: 'E-mail', company: 'Entreprise', need: 'Quel objectif souhaitez-vous atteindre ?',
     leadConsent: "J'accepte que JABADY conserve mes coordonnées et le résumé de cette conversation pour donner suite à ma demande.", cancel: 'Annuler',
     leadDone: "Merci — l'équipe a bien reçu votre demande.",
+    sendToTeam: "Envoyer ma demande à l'équipe", relatedPages: 'Pages sur ce sujet', tryAgain: 'Réessayer',
+    internalReason: 'Test interne : le quota du modèle d’IA est épuisé. Il rouvre à', internalOther: 'Test interne :',
   },
 } as const;
 

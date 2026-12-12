@@ -5,7 +5,7 @@
 import { NextResponse } from 'next/server';
 import { site } from '@/config/site';
 import { getClientIP, rateLimitShared } from '@/lib/rate-limit';
-import { conciergeConfig } from './config';
+import { conciergeConfig, isLoopbackHost } from './config';
 
 export function requestId(request: Request): string {
   const incoming = request.headers.get('x-request-id');
@@ -77,6 +77,24 @@ export async function readJson(request: Request, maxBytes = 32_000): Promise<unk
   } catch {
     throw new BodyError('Invalid JSON body');
   }
+}
+
+/**
+ * While the internal development route is on, only someone at this machine may chat: `next dev` also listens on the
+ * local network, and a tunnel would put it on the internet. Null in every other configuration.
+ */
+export function internalDevGuard(request: Request, rid: string): NextResponse | null {
+  const cfg = conciergeConfig();
+  if (cfg.llm.provider !== 'central-brain' || !cfg.centralBrain.internalDev) return null;
+  const hosts = [request.headers.get('host') ?? '', ...(request.headers.get('x-forwarded-host')?.split(',') ?? [])];
+  const local = hosts.every((h) => {
+    try {
+      return isLoopbackHost(new URL(`http://${h.trim()}`).hostname);
+    } catch {
+      return false;
+    }
+  });
+  return local ? null : error(403, 'internal_dev_only', 'This assistant is in internal testing and answers only on the machine it runs on.', rid);
 }
 
 export class BodyError extends Error {}

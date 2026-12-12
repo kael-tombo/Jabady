@@ -31,6 +31,12 @@ export class CitationRegistry {
   }
 }
 
+/** Pages of the site that match the question, best first, once each. Shown when the AI cannot answer. */
+export function relatedPages(passages: Passage[], max = 3): { title: string; url: string }[] {
+  const seen = new Set<string>();
+  return passages.filter((p) => !seen.has(p.url) && seen.add(p.url)).slice(0, max).map(({ title, url }) => ({ title, url }));
+}
+
 /** The [n] markers in an answer. A markdown link such as [1](/x) is a link, not a citation. */
 export function citedRefs(text: string): Set<number> {
   return new Set([...text.matchAll(/\[(\d{1,2})\](?!\()/g)].map((m) => Number(m[1])));
