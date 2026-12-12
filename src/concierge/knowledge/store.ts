@@ -75,7 +75,7 @@ export async function syncKnowledge(): Promise<SyncResult> {
       );
       for (let i = 0; i < pending.length; i += 32) {
         const batch = pending.slice(i, i + 32);
-        const vectors = await provider.embed(batch.map((b) => b.text));
+        const vectors = await provider.embed(batch.map((b) => b.text), 'passage');
         for (let j = 0; j < batch.length; j++) {
           await db.$executeRawUnsafe(
             `UPDATE knowledge_chunks SET embedding = $1::vector, embedding_model = $2 WHERE id = $3`,

@@ -54,16 +54,18 @@ export function offTopic(query: string, has: (term: string) => boolean): boolean
 /** BM25 is unbounded; map it to 0..1 so it can share a threshold with cosine similarity. */
 const normLexical = (s: number) => s / (s + 6);
 
-type VectorSearch = (query: string, limit: number, collections?: Collection[]) => Promise<{ id: string; similarity: number }[]>;
+export interface VectorMatch { id: string; similarity: number; /** Average similarity of the question to every passage searched. */ average: number }
+type VectorSearch = (query: string, limit: number, collections?: Collection[]) => Promise<VectorMatch[]>;
 
 /** pgvector search. Injected in tests; defaults to the database. */
 export async function vectorSearch(query: string, limit: number, collections?: Collection[]) {
   const provider = embeddingProvider();
   if (!provider) return null;
-  const [vec] = await provider.embed([query]);
+  const [vec] = await provider.embed([query], 'query');
   const { db } = await import('@/lib/db');
-  const rows = await db.$queryRawUnsafe<{ source_key: string; ordinal: number; similarity: number }[]>(
-    `SELECT d.source_key, c.ordinal, 1 - (c.embedding <=> $1::vector) AS similarity
+  const rows = await db.$queryRawUnsafe<{ source_key: string; ordinal: number; similarity: number; average: number }[]>(
+    `SELECT d.source_key, c.ordinal, 1 - (c.embedding <=> $1::vector) AS similarity,
+            AVG(1 - (c.embedding <=> $1::vector)) OVER () AS average
        FROM knowledge_chunks c JOIN knowledge_documents d ON d.id = c.document_id
       WHERE c.embedding IS NOT NULL AND c.embedding_model = $2
         AND d.verification_status = 'verified' AND d.access_class = 'public'
@@ -75,7 +77,7 @@ export async function vectorSearch(query: string, limit: number, collections?: C
     collections?.length ? collections : null,
     limit,
   );
-  return rows.map((r) => ({ id: `${r.source_key}#${r.ordinal}`, similarity: Number(r.similarity) }));
+  return rows.map((r) => ({ id: `${r.source_key}#${r.ordinal}`, similarity: Number(r.similarity), average: Number(r.average) }));
 }
 
 export async function retrieve(
@@ -83,7 +85,7 @@ export async function retrieve(
   opts: { topK?: number; collections?: Collection[]; vector?: VectorSearch | null } = {},
 ): Promise<RetrievalResult> {
   const started = Date.now();
-  const cfg = conciergeConfig().retrieval;
+  const { retrieval: cfg, embeddings } = conciergeConfig();
   const topK = opts.topK ?? cfg.topK;
   const { index, byId } = lexicalIndex();
   const pool = topK * 4;
@@ -92,9 +94,10 @@ export async function retrieve(
   const asked = stripInjection(query);
   const lexical = offTopic(asked, (t) => index.has(t)) ? [] : index.search(expandQuery(asked), pool, opts.collections);
 
-  let vector: { id: string; similarity: number }[] | null = null;
+  let vector: VectorMatch[] | null = null;
   try {
     vector = opts.vector === null ? null : await (opts.vector ?? vectorSearch)(asked, pool, opts.collections);
+    vector = vector && vector.filter((r) => r.similarity - r.average >= embeddings.minAboveAverage);
   } catch {
     vector = null; // vectors are an enhancement; lexical retrieval still answers
   }

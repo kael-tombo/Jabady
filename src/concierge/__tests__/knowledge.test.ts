@@ -100,7 +100,7 @@ describe('hybrid retrieval (lexical path)', () => {
 
   it('fuses vector results when present and ignores stale ids', async () => {
     const r = await retrieve('totally unrelated words', {
-      vector: async () => [{ id: 'faq:company#0', similarity: 0.82 }, { id: 'gone:doc#9', similarity: 0.99 }],
+      vector: async () => [{ id: 'faq:company#0', similarity: 0.82, average: 0 }, { id: 'gone:doc#9', similarity: 0.99, average: 0 }],
     });
     expect(r.mode).toBe('hybrid');
     expect(r.passages[0].id).toBe('faq:company#0');
