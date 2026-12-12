@@ -498,7 +498,7 @@ export const tools: ToolDef[] = [
       if (sent >= 3) return { status: 'error', error: 'Notification limit reached for this conversation.' };
       const to = process.env.CONTACT_EMAIL_TO;
       if (!to) return { status: 'error', error: 'Team notifications are not configured.' };
-      const r = await sendEmail({ to, subject: `[Jabady AI] ${i.subject}`, text: `${i.message}\n\nLead: ${lead.name} <${lead.email}> (${lead.status})\nAdmin: ${absoluteUrl(`/admin/leads/${lead.id}`)}`, replyTo: lead.email });
+      const r = await sendEmail({ to, subject: `[Jabady AI] ${i.subject}`, text: `${i.message}\n\nLead: ${lead.name} <${lead.email}> (${lead.status})\nAdmin: ${absoluteUrl(`/admin/conversations/${ctx.conversationId}`)}`, replyTo: lead.email });
       if (!r.success) return { status: 'error', error: r.skipped ? 'Email is not configured.' : 'The email provider failed.' };
       return { status: 'ok', data: { notified: true } };
     },

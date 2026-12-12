@@ -12,6 +12,8 @@
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
 ### 2026-12-12
+- **Whole conversations are evaluated** by `npm run concierge:eval`: brief, handoff and refused consent, in English and French, checked against the database at each step.
+- **Team notifications link to the conversation.** The link went to a lead page that does not exist.
 - **Handoff queue** (`/admin/handoffs`): visitors who ask for a person are listed with the reason, summary and email. Before, the admin area only counted them. A handoff now needs an email address.
 - **The brief saved is the brief shown.** Before, the model rewrote it when saving.
 - **Leads recorded in the conversation notify the team**, like the form. Leads stay listed after their conversation expires.

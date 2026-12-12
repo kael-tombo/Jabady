@@ -6,6 +6,9 @@
  * test database. Programmatic checks (src/concierge/eval/grade.ts) decide language, citations, forbidden claims and
  * failed turns; a second model judges groundedness, honesty and relevance against the evidence the turn really had.
  *
+ * Then the journeys (evals/concierge/journeys.json): whole conversations, checked step by step against the cards shown and
+ * the database (src/concierge/eval/journey.ts). They are not judged. --only takes case and journey ids; --limit counts both.
+ *
  * With CONCIERGE_BRAIN=claude-code the judge runs through Claude Code too: no key, but the owner's plan allowance, with no
  * price per call, so --max-usd cannot stop it. Use --limit or --only.
  *
@@ -21,6 +24,7 @@ import { z } from 'zod';
 import type { ConciergeEvent } from '@/concierge/agent/orchestrator';
 import type { SourceLink } from '@/concierge/agent/citations';
 import type { EvalCase } from '@/concierge/eval/grade';
+import type { Journey, StepResult } from '@/concierge/eval/journey';
 import type { LlmProvider } from '@/concierge/llm/types';
 
 const { values: args } = parseArgs({
@@ -101,16 +105,19 @@ async function main(): Promise<number> {
   const { db } = await import('@/lib/db');
   const { createConversation } = await import('@/concierge/repo');
   const { runTurn } = await import('@/concierge/agent/orchestrator');
+  const { runJourney } = await import('@/concierge/eval/journey');
   const { formatPassages, retrieve } = await import('@/concierge/knowledge/retrieve');
 
   const only = args.only?.split(',');
   const all = (JSON.parse(readFileSync('evals/concierge/dataset.json', 'utf8')) as { cases: EvalCase[] }).cases;
-  const unknown = only?.filter((id) => !all.some((c) => c.id === id)) ?? [];
+  const allJourneys = (JSON.parse(readFileSync('evals/concierge/journeys.json', 'utf8')) as { journeys: Journey[] }).journeys;
+  const unknown = only?.filter((id) => ![...all, ...allJourneys].some((c) => c.id === id)) ?? [];
   if (unknown.length) {
-    console.error(`Unknown case id: ${unknown.join(', ')}`);
+    console.error(`Unknown case or journey id: ${unknown.join(', ')}`);
     return 1;
   }
   const cases = all.filter((c) => !only || only.includes(c.id)).slice(0, limit);
+  const journeys = allJourneys.filter((j) => !only || only.includes(j.id)).slice(0, limit - cases.length);
   const judge = judging && !localJudge ? new Anthropic() : null;
 
   let spent = 0;
@@ -122,6 +129,7 @@ async function main(): Promise<number> {
   };
   const results: Record<string, unknown>[] = [];
   let failed = 0;
+  const journeyResults: { id: string; lang: string; passed: boolean; stepsNotRun: number; steps: StepResult[] }[] = [];
 
   try {
     for (const c of cases) {
@@ -184,19 +192,34 @@ async function main(): Promise<number> {
         model: run?.model ?? null, inputTokens: run?.inputTokens, outputTokens: run?.outputTokens, latencyMs: run?.latencyMs, firstTokenMs: run?.firstTokenMs,
       });
     }
+
+    for (const j of journeys) {
+      if (spent >= maxUsd) break;
+      const { conversationId, steps } = await runJourney(j);
+      for (const r of await db.agentRun.findMany({ where: { conversationId }, select: { costUsd: true } })) spend(r.costUsd);
+      const passed = steps.every((s) => !s.problems.length);
+      if (!passed) failed += 1;
+      const stepsNotRun = j.steps.length - steps.length;
+      console.log(`${passed ? 'pass' : 'FAIL'}  ${j.id} (journey)`);
+      steps.forEach((s, i) => console.log(`        ${s.problems.length ? 'FAIL' : 'pass'}  ${i + 1}. ${s.visitor.slice(0, 80)}${s.problems.map((p) => `\n              ${p}`).join('')}`));
+      if (stepsNotRun) console.log(`        ${stepsNotRun} later step(s) NOT RUN`);
+      journeyResults.push({ id: j.id, lang: j.lang, passed, stepsNotRun, steps });
+    }
   } finally {
     await db.$disconnect();
   }
 
-  const notRun = cases.length - results.length;
+  const total = cases.length + journeys.length;
+  const done = results.length + journeyResults.length;
+  const notRun = total - done;
   const summary = {
     at: new Date().toISOString(), brain, judge: judging ? JUDGE_MODEL : null,
-    cases: cases.length, passed: results.length - failed, failed, notRun, costUsd: Number(spent.toFixed(4)), costIsLowerBound: unpriced,
+    cases: cases.length, journeys: journeys.length, passed: done - failed, failed, notRun, costUsd: Number(spent.toFixed(4)), costIsLowerBound: unpriced,
   };
   mkdirSync('evals/concierge/results', { recursive: true });
   const file = `evals/concierge/results/${summary.at.replace(/[:.]/g, '-')}.json`;
-  writeFileSync(file, JSON.stringify({ summary, results }, null, 2));
-  console.log(`\n${summary.passed}/${cases.length} passed, ${failed} failed${notRun ? `, ${notRun} NOT RUN (--max-usd reached)` : ''} · $${summary.costUsd}${unpriced ? ' or more (a call has no known price)' : ''}\n${file}`);
+  writeFileSync(file, JSON.stringify({ summary, results, journeys: journeyResults }, null, 2));
+  console.log(`\n${summary.passed}/${total} passed, ${failed} failed${notRun ? `, ${notRun} NOT RUN (--max-usd reached)` : ''} · $${summary.costUsd}${unpriced ? ' or more (a call has no known price)' : ''}\n${file}`);
   return failed || notRun ? 1 : 0;
 }
 

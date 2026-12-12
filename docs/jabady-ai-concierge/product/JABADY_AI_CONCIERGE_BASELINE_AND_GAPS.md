@@ -26,7 +26,7 @@ Covers the project baseline, feature inventory, technical debt, gap analysis and
 | 07 Experience | VERIFIED | Widget, starters, progress labels, cards, offline message, screen-reader announcements | No test with real visitors or a real screen reader |
 | 08 Security and privacy | TESTED | Document 25 | No external review; the owner has not approved the privacy text |
 | 09 Reliability and observability | PARTIAL | Runs, tools, cost, latency, health, admin area | No alerting; no load test |
-| 10 Evaluation | VERIFIED | 30 scored cases (document 26), retrieval gate in CI | Single questions only; nobody has checked the judge by hand |
+| 10 Evaluation | VERIFIED | 30 scored questions and 6 whole journeys (document 26), retrieval gate in CI | Not run in CI; nobody has checked the judge by hand |
 
 ## Defects found and fixed on 2026-12-12
 
@@ -47,7 +47,7 @@ Covers the project baseline, feature inventory, technical debt, gap analysis and
 |---|---|---|
 | T1 | `BRAIN_DEFINITION_VERSION` is now 2 and not yet registered in CENTRAL-BRAIN | That route fails (404) until `npm run concierge:brain-sync` is run |
 | T2 | CENTRAL-BRAIN gets the full tool list at registration, not only the configured tools | The policy still refuses; the assistant may offer an action that then fails |
-| T3 | The multi-turn walkthroughs are not automated | A regression in a whole journey would not be caught |
+| T3 | The evaluation, journeys included, is run by hand: it needs a model | A regression is caught only when someone runs it |
 | T4 | Two briefs of one conversation are two rows | The team sees the old and the corrected version, newest first |
 | T5 | The `NEXT_PUBLIC_CONCIERGE_API_BASE` backend is unaudited (K13) | Do not enable it |
 
@@ -58,7 +58,7 @@ Covers the project baseline, feature inventory, technical debt, gap analysis and
 | 1. Prove the production route (US-10) | The evaluation passes on the Anthropic API | `ANTHROPIC_API_KEY` |
 | 2. Real email (US-03) | The team receives a real notification | `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_EMAIL_TO` |
 | 3. Launch checks | Privacy text approved, including whether deleting a conversation should also delete the request (US-16), admin sign-in and `CRON_SECRET` set, widget enabled | Owner |
-| 4. Automated journeys (US-14) | Project → brief → save, and handoff, scored like the questions | Nothing |
+| 4. Automated journeys (US-14) | Done 2026-12-12 | |
 | 5. Semantic search (US-11) | Understands words the site does not use | Embeddings provider (owner) |
 | 6. Later epics | Multimodal, memory across visits, specialised agents | A visitor need, then a story |
 

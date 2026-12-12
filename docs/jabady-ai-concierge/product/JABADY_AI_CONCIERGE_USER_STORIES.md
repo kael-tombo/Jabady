@@ -39,7 +39,7 @@
 | US-11 | Understand my own words | 04 | P2 | Blocked: needs an embeddings provider (owner decision) |
 | US-12 | Only offer what works | 05 | P0 | Done locally |
 | US-13 | Remember what I said | 01 | P1 | Done locally |
-| US-14 | Journeys checked automatically | 10 | P1 | Not started |
+| US-14 | Journeys checked automatically | 10 | P1 | Done locally |
 | US-15 | Usable without seeing the screen | 07 | P1 | In progress: no real screen-reader test |
 | US-16 | Delete my data | 08 | P0 | In progress: owner decision on sent requests |
 
@@ -126,7 +126,11 @@ Evidence: `agent.int.test.ts` (US-07, US-13); live recall test.
 
 ### US-14 Journeys checked automatically
 **As the** owner, **I want** whole conversations evaluated, **so that** a change cannot silently break one.
-- [ ] Project → brief → consent → save, and handoff, run by `concierge:eval` with pass or fail per step, in French and English.
+- [x] Project → brief → consent → save, and handoff, run by `concierge:eval` with pass or fail per step, in French and English.
+- [x] Refusing consent is covered too.
+- [x] A step passes on what the database holds, not on what the assistant claims, and a deliberately broken save is caught.
+
+Evidence: `eval-journey.test.ts`; run of 09:47 UTC, 36 of 36 (document 26).
 
 ### US-15 Usable without seeing the screen
 **As a** visitor using a screen reader, **I want** to hear the answers.

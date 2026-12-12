@@ -1,6 +1,30 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, 12:32–12:50 EAT: whole conversations checked automatically
+
+**Phase:** evaluation (epic 10). **User story:** US-14.
+
+**Objective:** catch a change that breaks a whole conversation, not only a single answer.
+
+**Created:** `evals/concierge/journeys.json`, `src/concierge/eval/journey.ts`, `src/concierge/__tests__/eval-journey.test.ts`.
+
+**Modified:** `scripts/concierge/eval.ts`, `src/concierge/agent/tools.ts` (a link), `README.md`, documents 26, 36, 37, 38, 39.
+
+**Decisions:** journeys are checked by code against the cards shown and the database, not by the judge. A consent button can be pressed only if it was shown. A journey stops at its first failing step.
+
+**Tests and results:** types and lint clean; 272 unit tests passed; 56 integration tests passed, 7 skipped; evaluation on `claude-opus-5-5` through Claude Code, 36 of 36.
+
+**Issues found and resolved:**
+- The first version compared the saved brief with the card that confirms the save, so it could not fail. It now uses the brief shown before saving, and a deliberately broken save is caught.
+- A pattern rejected a correct brief ("the other 6 hotels").
+- Team notifications linked to a page that does not exist.
+
+**Remaining blockers:** unchanged (US-10, US-03, US-11, and the US-16 decision).
+
+**Next:** US-15 with a real screen reader, and US-10 as soon as a key exists.
+
+---
 ## 2026-12-12, after 11:25 to 12:31 EAT: concierge baseline and P0 stories
 
 **Phase:** discovery and baseline, then the core conversational and action stories.

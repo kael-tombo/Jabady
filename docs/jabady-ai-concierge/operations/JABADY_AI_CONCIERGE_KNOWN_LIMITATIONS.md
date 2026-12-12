@@ -18,7 +18,7 @@
 | K5 | ~~Rate limits are in memory, per Vercel instance~~ Resolved 2026-12-12: shared Postgres counter (`rate_limits`), one atomic upsert per request | `src/lib/rate-limit.ts`, `rate-limit.int.test.ts` | If the database is unreachable, a request falls back to the per-instance counter (logged as `rate_limit.shared_unavailable`) |
 | K6 | No embeddings provider: retrieval is lexical only | Health; document 23 | Weaker on paraphrase and cross-language queries |
 | K7 | ~~Retrieval evaluation fails 9 cases~~ Resolved 2026-12-12: 27 of 27 | 194acb1, eeaab5e | The dataset has 27 questions; more real visitor questions are needed to trust the figure |
-| K8 | The answer evaluation covers single questions, 30 of 30 on 2026-12-12; whole conversations are checked by hand (US-14) | Document 26 | A regression in a journey could go unseen |
+| K8 | The answer evaluation (30 questions, 6 journeys; 36 of 36 on 2026-12-12) is run by hand, not in CI | Document 26 | A regression goes unseen until someone runs it |
 | K9 | Business knowledge is published site content (UNVERIFIED); prices, terms and legal details UNKNOWN | Documents 01–16 | The assistant correctly declines those topics |
 | K10 | Booking, email and notification integrations never exercised with real accounts | Document 20 | Unknown production behaviour |
 | K11 | CENTRAL-BRAIN route: higher latency, no retry. (The cost limit that was inert without prices now fails closed, and the example config is priced: CENTRAL-BRAIN feature/jabady-concierge-brain 5f1d0f8) | central-brain/KNOWN_LIMITATIONS.md, document 31 | Slower, burstier answers |

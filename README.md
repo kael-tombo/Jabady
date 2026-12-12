@@ -27,7 +27,7 @@ Set `NEXT_PUBLIC_CONCIERGE_ENABLED=true` to show the chat, and choose its brain 
 |---|---|
 | `npm test` | Unit tests and the retrieval evaluation |
 | `npm run test:integration` | API, consent, approvals and admin, on real Postgres |
-| `npm run concierge:eval` | Answers from the real model, scored. Uses your allowance or money. |
+| `npm run concierge:eval` | 30 questions and 6 whole conversations on the real model. Uses your allowance or money. |
 
 ## Where things are
 
