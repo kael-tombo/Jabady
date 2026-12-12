@@ -240,7 +240,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const lastUserText = useRef('');
+  const lastUserText = messages.findLast((m) => m.role === 'user')?.content;
 
   const boot = useCallback(async (loc: Locale, fresh = false) => {
     const saved = fresh ? null : loadSession();
@@ -264,7 +264,14 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
   }, []);
 
   useEffect(() => {
-    boot(initialLocale).catch(() => setMessages([{ id: 'local-err', role: 'assistant', content: t(initialLocale, 'errorGeneric'), status: 'error' }]));
+    const start = async () => {
+      try {
+        await boot(initialLocale);
+      } catch {
+        setMessages([{ id: 'local-err', role: 'assistant', content: t(initialLocale, 'errorGeneric'), status: 'error' }]);
+      }
+    };
+    void start();
     inputRef.current?.focus();
     return () => abortRef.current?.abort();
   }, [boot, initialLocale]);
@@ -277,7 +284,6 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
 
   const send = useCallback(async (text: string) => {
     if (!session || busy) return;
-    lastUserText.current = text;
     setStarters([]);
     setBusy(true);
     setMessages((ms) => [...ms, { id: `local-${uid()}`, role: 'user', content: text }, { id: `local-${uid()}`, role: 'assistant', content: '', status: 'streaming' }]);
@@ -310,8 +316,9 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
   }, [session, busy, pathname, locale]);
 
   const retry = () => {
+    if (!lastUserText) return;
     setMessages((ms) => ms.slice(0, -2));
-    void send(lastUserText.current);
+    void send(lastUserText);
   };
 
   const appendServerMessage = (content: string, cards?: Card[]) => setMessages((ms) => [...ms, { id: `local-${uid()}`, role: 'assistant', content, cards, status: 'done' }]);
@@ -367,7 +374,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
       />
       <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="off">
         {messages.map((m, i) => (
-          <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && lastUserText.current ? retry : undefined}
+          <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && lastUserText ? retry : undefined}
             onTeam={session && !showLead && i === messages.length - 1 ? () => setShowLead(true) : undefined}>
             {m.cards && m.cards.length > 0 && <div className="mt-2.5 space-y-2">{m.cards.map((c, j) => renderCard(c, `${m.id}-${j}`))}</div>}
           </MessageBubble>
