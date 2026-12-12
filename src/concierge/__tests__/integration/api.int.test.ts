@@ -124,6 +124,15 @@ describe('consent-gated lead creation', () => {
     await leads.POST(req('/api/v1/leads', { token: c.token, body, headers: h }), noParams);
     expect(await db.lead.count()).toBe(1);
     expect(await db.consentRecord.count()).toBe(1);
+    expect(await db.auditLog.count({ where: { action: 'lead.notification' } })).toBe(1);
+  });
+
+  it('US-03: tries to notify the team and records the true outcome (no email provider here, so not sent)', async () => {
+    const c = await start();
+    const res = await leads.POST(req('/api/v1/leads', { token: c.token, body: { conversationId: c.conversationId, consent: true, name: 'Ada', email: 'ada@example.com', serviceInterest: 'Software', summary: 'A software engineering project' } }), noParams);
+    expect(res.status).toBe(201); // the request is stored, so the visitor's submission succeeded
+    const log = await db.auditLog.findFirstOrThrow({ where: { action: 'lead.notification' } });
+    expect(log.metadata).toMatchObject({ sent: false });
   });
 });
 
