@@ -36,7 +36,7 @@
 | US-08 | Talk to a person | 05 | P0 | Done locally; email as US-03 |
 | US-09 | Same quality in French | 01 | P0 | Done locally |
 | US-10 | Production brain | 02 | P0 | **Blocked**: needs `ANTHROPIC_API_KEY` |
-| US-11 | Understand my own words | 04 | P2 | In progress: owner chose local embeddings in pgvector; model not chosen |
+| US-11 | Understand my own words | 04 | P2 | In progress: works locally on `explore/search-combined` |
 | US-12 | Only offer what works | 05 | P0 | Done locally |
 | US-13 | Remember what I said | 01 | P1 | Done locally |
 | US-14 | Journeys checked automatically | 10 | P1 | Done locally |
@@ -111,7 +111,8 @@ Evidence: `agent.int.test.ts` and `admin.int.test.ts` (US-08); French clinic and
 ### US-11 Understand my own words
 **As a** visitor, **I want** to be understood when my words differ from the site's.
 - [x] Two plain-language questions that avoid the site's terms, one in English and one in French, were understood through CENTRAL-BRAIN (2026-12-12): the model reworded them when it called its tools.
-- [ ] Embeddings indexed in pgvector, with no regression in the retrieval evaluation. CENTRAL-BRAIN has no embeddings, so this needs a model to create them.
+- [x] On the exploration branch `explore/search-combined`: 219 passages embedded in pgvector by a local model, no regression in the retrieval evaluation, and the right page found for 24 of 27 unseen questions (17 before).
+- [ ] Merged, and a place to run the model for the live site. Without one, the longer word list alone finds 20 of 27.
 
 ### US-12 Only offer what works
 **As a** visitor, **I want** to be offered only what can really be done, **so that** I can rely on it.

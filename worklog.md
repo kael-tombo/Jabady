@@ -1,6 +1,25 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, after 13:21 EAT: search improvements on exploration branches
+
+**User story:** US-11. **Branches (local):** `explore/search-benchmark`, `explore/local-embeddings`, `explore/french-words`, `explore/search-combined`.
+
+**Objective:** find the right page when visitors do not use the site's words, above all in French.
+
+**Created:** the benchmark and its 87 questions, the local embeddings service, two test files. **Modified:** search, embeddings, word list, settings, documents 26, 36, 38. `.env.local` (not committed) turns embeddings on.
+
+**Decisions:** the embedding library stays out of the site's dependencies and outside OneDrive (`%LOCALAPPDATA%/jabady-embeddings`). A match is judged against the question's average similarity.
+
+**Results:** on 27 unseen questions, 17 found before, 24 with both changes (French: 5 of 13, then 11 of 13). Six questions asked for real: four off-topic ones declined, two French ones answered.
+
+**Issues resolved:** "temps" in the word list matched weather questions.
+
+**Not verified:** the scored answer evaluation on these branches; hosting for the live site.
+
+**Next:** owner decision on which branch to merge into `feature/ai-concierge`.
+
+---
 ## 2026-12-12, 13:00–13:06 EAT: CENTRAL-BRAIN as the local brain
 
 **User story:** US-11. **Modified:** documents 36, 38, 39. `.env.local` (not committed): `CONCIERGE_BRAIN=central-brain`.

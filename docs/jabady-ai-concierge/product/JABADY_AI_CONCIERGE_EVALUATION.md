@@ -76,7 +76,23 @@ Two quantized multilingual models, run locally on the 219 passages. "Plain langu
 | Today + `multilingual-e5-small`, minimum 0.81 | 6 of 7 | 5 of 6 | 27 of 27 | 2 of 11 |
 | Today + `multilingual-e5-small`, minimum 0.82 | 6 of 7 | 3 of 6 | 27 of 27 | 1 of 11 |
 
-The only gain depends on a 0.01 change in the minimum score, which was chosen on these same 13 questions. It is not evidence of a reliable improvement. The expected pages were written by the developer and tightened after a first look at the results. Nothing was added to the project.
+The only gain depends on a 0.01 change in the minimum score, which was chosen on these same 13 questions. It is not evidence of a reliable improvement. **The larger benchmark below replaces this conclusion.** The expected pages were written by the developer and tightened after a first look at the results. Nothing was added to the project.
+
+### Search on visitors' own words (2026-12-12, US-11)
+
+`npm run concierge:search-bench` runs 87 questions (`evals/concierge/plain-language.json`), written by `claude-sonnet-5-5` from the page list before any change and not reviewed by a person. Approaches were tuned on one half; the totals below are the other half, whose questions were never displayed while tuning. A question is found when a right page is in the top 6.
+
+| Branch | English | French | Off-topic questions given passages |
+|---|---|---|---|
+| `explore/search-benchmark` (today's search) | 12 of 14 | 5 of 13 | 4 of 16 |
+| `explore/local-embeddings` (E5 in pgvector) | 13 of 14 | 9 of 13 | 10 of 16 |
+| `explore/french-words` (longer word list) | 12 of 14 | 8 of 13 | 4 of 16 |
+| **`explore/search-combined`** (both) | **13 of 14** | **11 of 13** | 10 of 16 |
+
+- E5 scores unrelated texts above 0.7, so a match must be 0.04 above the question's average similarity instead of above a fixed minimum.
+- Passages for an off-topic question do not mean a wrong answer: 4 of these questions were asked for real (`glm-5.3` through CENTRAL-BRAIN) and all 4 were declined.
+- The holdout half has now been read for four variants. Write new questions before tuning further.
+- `concierge:eval` uses the test database, which holds no vectors, so it does not measure embeddings.
 
 ## Unverified
 

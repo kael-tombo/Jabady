@@ -25,6 +25,7 @@
 | K12 | ~~Integration tests are not in CI~~ Resolved 2026-12-12: CI job `integration` on `pgvector/pgvector:pg16` (5ed7666) | `.github/workflows/ci.yml` | First CI run NOT VERIFIED (runs on the pull request) |
 | K13 | A separate "Python backend" option (`NEXT_PUBLIC_CONCIERGE_API_BASE`) is unaudited (C10) | Audit | Do not enable it until audited |
 | K15 | A CENTRAL-BRAIN platform needs definition version 2 registered (`npm run concierge:brain-sync`); done on the owner's machine only | `brain/definitions.ts` | That route fails with 404 until then |
+| K16 | Search by meaning needs the local service (`npm run concierge:embeddings`) to be running | `scripts/concierge/embeddings-server.mjs` | Without it, the search silently uses words only. The live site has no host for it. |
 | K14 | OpenCode Go cannot serve visitors | ADR-0002 | By decision |
 
 ## Open questions
