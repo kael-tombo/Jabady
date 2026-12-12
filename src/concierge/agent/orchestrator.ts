@@ -4,7 +4,7 @@
  *   input screening → retrieval → model (streamed) ⇄ policy-checked tools → persist
  *
  * Limits: maxSteps model calls, maxToolCallsPerTurn tool calls, output token
- * budget per call, request timeouts, provider fallback only before any output.
+ * budget per call, request timeouts. One brain only: its failure is recorded, never substituted.
  *
  * Fail closed: every assistant message stored here is text a real model
  * streamed. When no model is configured or the model fails before writing
@@ -18,19 +18,20 @@ import { conciergeConfig, costUsd } from '../config';
 import { detectLocale, type ConciergeLocale } from '../i18n';
 import { fenceUntrusted, screenInput } from '../security';
 import { appendMessage, audit, history } from '../repo';
-import { formatPassages, retrieve, type Passage } from '../knowledge/retrieve';
+import { formatPassages, retrieve } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
-import { ProviderUnavailableError, type LlmProvider, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
+import type { LlmProvider, StepResult, ToolEffect, ToolResult } from '../llm/types';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
 import { toolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
+import { CitationRegistry, sourcesForAnswer, type CitedPassage, type SourceLink } from './citations';
 
 export type ConciergeEvent =
   | { type: 'meta'; runId: string; provider: string; model: string; locale: ConciergeLocale }
   | { type: 'delta'; text: string }
   | { type: 'tool'; name: string; status: string }
   | { type: 'card'; card: Card }
-  | { type: 'sources'; sources: { ref: number; title: string; url: string; collection: string }[] }
+  | { type: 'sources'; sources: SourceLink[] }
   | { type: 'done'; messageId: string; unanswered: boolean; usage: { inputTokens: number; outputTokens: number } }
   | { type: 'error'; code: string; message: string };
 
@@ -78,7 +79,9 @@ export async function runTurn(input: TurnInput): Promise<void> {
 
   // Retrieval before the first model call: grounded context at no extra model round trip.
   const retrieval = await retrieve(input.message);
-  const sources = new Map<string, Passage>(retrieval.passages.map((p) => [p.id, p]));
+  // formatPassages numbers these 1..n in the same order.
+  const citations = new CitationRegistry();
+  const sources = new Map<number, CitedPassage>(citations.assign(retrieval.passages).map((p) => [p.ref, p]));
 
   const run = await db.agentRun.create({
     data: {
@@ -118,7 +121,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
       cards.push(e.card as Card);
       emit({ type: 'card', card: e.card as Card });
     }
-    for (const s of (e.sources ?? []) as Passage[]) sources.set(s.id, s);
+    for (const s of (e.sources ?? []) as CitedPassage[]) sources.set(s.ref, s);
   };
 
   const onText = (delta: string) => {
@@ -162,13 +165,13 @@ export async function runTurn(input: TurnInput): Promise<void> {
             continue;
           }
           emit({ type: 'tool', name: call.name, status: 'running' });
-          const r = await executeToolCall(call, { conversationId: conversation.id, locale, runId: run.id }, { restricted: screen.flagged });
+          const r = await executeToolCall(call, { conversationId: conversation.id, locale, runId: run.id, citations }, { restricted: screen.flagged });
           emit({ type: 'tool', name: call.name, status: r.status });
           if (r.card) {
             cards.push(r.card);
             emit({ type: 'card', card: r.card });
           }
-          for (const s of r.sources ?? []) sources.set(s.id, s);
+          for (const s of r.sources ?? []) sources.set(s.ref, s);
           results.push({ id: call.id, content: r.modelContent, isError: r.isError });
         }
         session.addToolResults(results);
@@ -179,12 +182,6 @@ export async function runTurn(input: TurnInput): Promise<void> {
       if (input.signal?.aborted) {
         failure = 'cancelled';
         break;
-      }
-      // Fall back to the next provider only if nothing was streamed yet.
-      if (err instanceof ProviderUnavailableError && !text && err.retryable) {
-        await audit('system', 'llm.fallback', run.id, { from: provider.id, error: err.message.slice(0, 300) });
-        steps = 0;
-        continue;
       }
       failure = err instanceof Error ? err.message : String(err);
       break;
@@ -209,12 +206,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
     return;
   }
 
-  // Cited sources first, then the rest of the evidence, de-duplicated by page.
-  const byUrl = new Map<string, { ref: number; title: string; url: string; collection: string }>();
-  [...sources.values()].forEach((p) => {
-    if (!byUrl.has(p.url)) byUrl.set(p.url, { ref: byUrl.size + 1, title: p.title, url: p.url, collection: p.collection });
-  });
-  const sourceList = [...byUrl.values()].slice(0, 6);
+  const sourceList = sourcesForAnswer(text, [...sources.values()]);
   if (sourceList.length && !failure) emit({ type: 'sources', sources: sourceList });
 
   const unanswered = UNANSWERED.test(text) || (retrieval.passages.length === 0 && sources.size === 0);

@@ -4,8 +4,9 @@ import { route } from '@/concierge/route';
 import { error } from '@/concierge/http';
 import { conciergeConfig } from '@/concierge/config';
 import { BRAIN_SIGNATURE_HEADER, BRAIN_TIMESTAMP_HEADER, verifyBrainSignature } from '@/concierge/brain/client';
-import { findToolResult, storeToolResult } from '@/concierge/brain/effects';
+import { findToolResult, readEffects, storeToolResult } from '@/concierge/brain/effects';
 import { executeToolCall } from '@/concierge/agent/policy';
+import { CitationRegistry, type CitedPassage } from '@/concierge/agent/citations';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -54,9 +55,12 @@ export const POST = route(async (request, { rid }) => {
   if (earlier) return text(earlier.modelContent, earlier.isError);
 
   const locale = run.conversation.locale === 'fr' ? 'fr' : 'en';
+  // Numbers 1..topK belong to the passages already in the turn; continue after them and after earlier tool calls.
+  const cited = (await readEffects(run.id, new Set())).flatMap((e) => (e.sources ?? []) as CitedPassage[]);
+  const citations = new CitationRegistry(conciergeConfig().retrieval.topK + 1, cited);
   const r = await executeToolCall(
     { name: call.tool, input: call.input },
-    { conversationId: run.conversationId, locale, runId: run.id },
+    { conversationId: run.conversationId, locale, runId: run.id, citations },
     { restricted: flag === 'restricted' },
   );
   const stored = await storeToolResult(call.idempotencyKey, run.id, {

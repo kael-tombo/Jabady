@@ -10,14 +10,14 @@ import { consentText, type ConciergeLocale } from '../i18n';
 import { paramsHash } from '../security';
 import { audit, hasConsent, appendMessage } from '../repo';
 import { consentCard, toolByName, type Card, type ToolContext, type ToolDef, type ToolOutcome } from './tools';
-import type { Passage } from '../knowledge/retrieve';
+import type { CitedPassage } from './citations';
 
 export interface PolicyResult {
   /** Content returned to the model as the tool result. */
   modelContent: string;
   isError: boolean;
   card?: Card;
-  sources?: Passage[];
+  sources?: CitedPassage[];
   status: 'succeeded' | 'failed' | 'denied' | 'approval_required' | 'consent_required' | 'invalid_input';
 }
 

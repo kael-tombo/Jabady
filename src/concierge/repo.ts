@@ -45,7 +45,16 @@ export async function history(conversationId: string, limit: number) {
     take: limit,
     select: { role: true, content: true },
   });
-  return rows.reverse().map((r) => ({ role: r.role as 'user' | 'assistant', content: r.content }));
+  return startWithVisitor(rows.reverse().map((r) => ({ role: r.role as 'user' | 'assistant', content: r.content })));
+}
+
+/**
+ * Drops assistant messages at the start of the window. The Messages API requires the first message to be the user's,
+ * and the window can open on an assistant one: approvals add assistant messages and failed turns leave none.
+ */
+export function startWithVisitor<T extends { role: 'user' | 'assistant' }>(messages: T[]): T[] {
+  const first = messages.findIndex((m) => m.role === 'user');
+  return first === -1 ? [] : messages.slice(first);
 }
 
 export async function appendMessage(input: {

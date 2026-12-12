@@ -64,14 +64,16 @@ function StreamingIndicator({ label }: { label: string }) {
 }
 
 function SourceReferences({ sources, locale }: { sources: Source[]; locale: Locale }) {
+  // Several citations can point at one page: list the page once, with all its numbers.
+  const pages = [...new Set(sources.map((s) => s.url))].map((url) => sources.filter((s) => s.url === url));
   return (
     <div className="mt-2.5 border-t border-line pt-2">
       <p className="font-mono text-[0.65rem] uppercase tracking-wider text-mist">{t(locale, 'sources')}</p>
       <ol className="mt-1 space-y-0.5">
-        {sources.map((s) => (
-          <li key={s.url} className="flex gap-1.5 text-[0.75rem]">
-            <span className="font-mono text-mist">[{s.ref}]</span>
-            <a href={s.url} className="truncate text-accent-ink underline-offset-2 hover:underline">{s.title}</a>
+        {pages.map((refs) => (
+          <li key={refs[0].url} className="flex gap-1.5 text-[0.75rem]">
+            <span className="shrink-0 font-mono text-mist">{refs.map((s) => `[${s.ref}]`).join('')}</span>
+            <a href={refs[0].url} className="truncate text-accent-ink underline-offset-2 hover:underline">{refs[0].title}</a>
           </li>
         ))}
       </ol>

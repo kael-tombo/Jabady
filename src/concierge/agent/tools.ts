@@ -29,6 +29,7 @@ import { briefSchema, renderBrief, qualificationSchema, qualificationCompletenes
 import { consentText, type ConciergeLocale } from '../i18n';
 import { redactEmail } from '../security';
 import { audit } from '../repo';
+import { CitationRegistry, type CitedPassage } from './citations';
 
 export type ExecutionClass = 'autonomous' | 'conditional' | 'approval';
 export type ConsentPurpose = 'contact_follow_up' | 'booking' | 'handoff';
@@ -37,6 +38,8 @@ export interface ToolContext {
   conversationId: string;
   locale: ConciergeLocale;
   runId?: string;
+  /** Numbers passages for citation, consistently across the turn (see citations.ts). */
+  citations?: CitationRegistry;
 }
 
 export type Card =
@@ -50,7 +53,7 @@ export type Card =
   | { type: 'email_draft'; subject: string; body: string };
 
 export type ToolOutcome =
-  | { status: 'ok'; data: unknown; card?: Card; sources?: Passage[] }
+  | { status: 'ok'; data: unknown; card?: Card; sources?: CitedPassage[] }
   | { status: 'error'; error: string };
 
 export interface ToolDef<S extends z.ZodType = z.ZodType> {
@@ -73,8 +76,10 @@ const COLLECTIONS = ['company', 'services', 'solutions', 'industries', 'portfoli
 const email = z.string().trim().toLowerCase().max(200).regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'invalid email');
 const name = z.string().trim().min(1).max(120);
 
-function passageData(p: Passage[]) {
-  return p.map((x, i) => ({ ref: i + 1, id: x.id, title: x.title, url: x.url, collection: x.collection, score: x.score, text: x.text }));
+const cite = (ctx: ToolContext, passages: Passage[]) => (ctx.citations ?? new CitationRegistry()).assign(passages);
+
+function passageData(p: CitedPassage[]) {
+  return p.map((x) => ({ ref: x.ref, id: x.id, title: x.title, url: x.url, collection: x.collection, score: x.score, text: x.text }));
 }
 
 function docSections(sourceKey: string) {
@@ -110,12 +115,13 @@ export const tools: ToolDef[] = [
     description: 'Search verified JABADY knowledge (company, services, offers, solutions, industries, labelled reference designs, insights, FAQ, policies, contact). Write the query in English for best results. Returns passages with ref numbers to cite as [n].',
     executionClass: 'autonomous',
     schema: z.object({ query: z.string().trim().min(2).max(300), collections: z.array(z.enum(COLLECTIONS)).max(5).optional() }).strict(),
-    async run({ query, collections }) {
+    async run({ query, collections }, ctx) {
       const r = await retrieve(query, { collections: collections as Collection[] | undefined });
+      const passages = cite(ctx, r.passages);
       return {
         status: 'ok',
-        data: { mode: r.mode, sufficient: r.passages.length > 0, passages: passageData(r.passages) },
-        sources: r.passages,
+        data: { mode: r.mode, sufficient: r.passages.length > 0, passages: passageData(passages) },
+        sources: passages,
       };
     },
   }),
@@ -168,13 +174,14 @@ export const tools: ToolDef[] = [
       industry: z.string().trim().max(120).optional(),
       knownFacts: qualificationSchema.optional(),
     }).strict(),
-    async run({ description, industry, knownFacts }) {
+    async run({ description, industry, knownFacts }, ctx) {
       const matched = challenges
         .map((c) => ({ ...c, score: overlap(description, `${c.problem} ${c.response}`) }))
         .filter((c) => c.score > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
       const r = await retrieve(`${description} ${industry ?? ''}`, { collections: ['services', 'solutions', 'industries'], topK: 5 });
+      const passages = cite(ctx, r.passages);
       const caps = [...new Set([...matched.map((m) => m.capability), ...r.passages.filter((p) => p.url.startsWith('/capabilities/')).map((p) => p.url.split('/')[2])])].slice(0, 3);
       const q = qualificationCompleteness(knownFacts ?? {});
       return {
@@ -183,11 +190,11 @@ export const tools: ToolDef[] = [
           matchedChallenges: matched.map(({ problem, response, capability }) => ({ problem, response, capabilityUrl: `/capabilities/${capability}` })),
           relevantCapabilities: caps.map((slug) => ({ slug, title: capabilities.find((c) => c.slug === slug)?.title, url: `/capabilities/${slug}` })),
           relevantOffers: offersFor(caps),
-          passages: passageData(r.passages),
+          passages: passageData(passages),
           qualification: { completeness: q.completeness, stillUnknown: q.missing },
           guidance: 'Ask at most two of the unknown points at a time, starting with the most important. Do not promise outcomes or numbers.',
         },
-        sources: r.passages,
+        sources: passages,
       };
     },
   }),
@@ -221,8 +228,9 @@ export const tools: ToolDef[] = [
     description: 'Recommend the most relevant JABADY solutions and the starter offer to begin with, for a described problem and constraints.',
     executionClass: 'autonomous',
     schema: z.object({ problem: z.string().trim().min(10).max(2000), constraints: z.array(z.string().trim().min(2).max(200)).max(10).optional() }).strict(),
-    async run({ problem, constraints }) {
+    async run({ problem, constraints }, ctx) {
       const r = await retrieve(`${problem} ${(constraints ?? []).join(' ')}`, { collections: ['solutions', 'services'], topK: 6 });
+      const passages = cite(ctx, r.passages);
       const sol = [...new Set(r.passages.filter((p) => p.url.startsWith('/solutions/')).map((p) => p.url.split('/')[2]))].slice(0, 3);
       const recommendedOffers = offers.filter((o) => o.solution && sol.includes(o.solution));
       const startWith = recommendedOffers[0] ?? offers.find((o) => o.slug === 'ai-opportunity-sprint');
@@ -231,10 +239,10 @@ export const tools: ToolDef[] = [
         data: {
           solutions: sol.map((slug) => ({ slug, title: solutions.find((s) => s.slug === slug)?.title, url: `/solutions/${slug}` })),
           startWith: startWith ? { slug: startWith.slug, title: startWith.title, duration: startWith.duration, exit: startWith.exit, url: `/offers#${startWith.slug}` } : null,
-          passages: passageData(r.passages),
+          passages: passageData(passages),
           rule: 'Explain fit and trade-offs from the passages. Never guarantee ROI or quote prices.',
         },
-        sources: r.passages,
+        sources: passages,
       };
     },
   }),

@@ -13,6 +13,7 @@ import { resetDb } from './helpers';
 import { createConversation } from '../../repo';
 import { runTurn, type ConciergeEvent } from '../../agent/orchestrator';
 import { executeToolCall, recordConsent } from '../../agent/policy';
+import { CitationRegistry } from '../../agent/citations';
 import { syncKnowledge } from '../../knowledge/store';
 
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }) }));
@@ -101,6 +102,39 @@ describe('fail-closed when no model is configured', () => {
     expect(msgs.map((m) => m.role)).toEqual(['user']);
     expect(await db.agentRun.count()).toBe(0);
     expect(await db.auditLog.count({ where: { action: 'llm.unavailable' } })).toBe(1);
+  });
+});
+
+describe('citation numbers across tool calls', () => {
+  it('numbers the passages the model reads and the sources the visitor sees the same way', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    const ctx = { conversationId: conversation.id, locale: 'en' as const, citations: new CitationRegistry(7) };
+    const first = await executeToolCall({ name: 'search_knowledge', input: { query: 'knowledge assistant pilot' } }, ctx, { restricted: false });
+    const second = await executeToolCall({ name: 'search_knowledge', input: { query: 'predictive maintenance pumps' } }, ctx, { restricted: false });
+    const read = [first, second].flatMap((r) => (JSON.parse(r.modelContent) as { passages: { ref: number; id: string }[] }).passages);
+    const shown = [first, second].flatMap((r) => r.sources ?? []);
+    expect(read.map((p) => [p.ref, p.id])).toEqual(shown.map((p) => [p.ref, p.id]));
+    expect(Math.min(...read.map((p) => p.ref))).toBe(7);
+    expect(new Set(read.map((p) => p.ref)).size).toBe(new Set(read.map((p) => p.id)).size);
+  });
+});
+
+describe('a provider that cannot be reached', () => {
+  it('records the real cause on the run, not just an empty answer', async () => {
+    // A real connection attempt to a closed local port: nothing is simulated.
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-ant-unused');
+    vi.stubEnv('ANTHROPIC_BASE_URL', 'http://127.0.0.1:9');
+    try {
+      const { conversation } = await createConversation({ locale: 'en' });
+      const events: ConciergeEvent[] = [];
+      await runTurn({ conversation, message: 'What is JABADY?', emit: (e) => events.push(e) });
+      expect((events.find((e) => e.type === 'error') as { code: string }).code).toBe('model_failed');
+      const run = await db.agentRun.findFirstOrThrow({ where: { conversationId: conversation.id } });
+      expect(run.status).toBe('failed');
+      expect(run.error).toMatch(/Anthropic/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 
