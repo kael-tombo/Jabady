@@ -186,6 +186,14 @@ function embeddingsConfig(env: NodeJS.ProcessEnv) {
     baseUrl,
     model,
     apiKey,
+    /** Some models (E5) are trained with a label in front of each text, and rank badly without it. */
+    queryPrefix: env.CONCIERGE_EMBEDDINGS_QUERY_PREFIX ?? '',
+    passagePrefix: env.CONCIERGE_EMBEDDINGS_PASSAGE_PREFIX ?? '',
+    /**
+     * How far above the question's average similarity to all passages a match must be. Relative, because some models (E5)
+     * score even unrelated texts above 0.7, so no fixed similarity separates a match from noise. 0 keeps every match.
+     */
+    minAboveAverage: Number(env.CONCIERGE_EMBEDDINGS_MIN_ABOVE_AVERAGE || '0'),
   };
 }
 
