@@ -26,4 +26,6 @@ if (env === 'production') {
   console.log(`vercel-build: ${env ?? 'local'} build, migrations skipped`);
 }
 
+// Vercel restores node_modules from its cache, so the generated client can belong to an older schema.
+run('npx', ['prisma', 'generate']);
 run('npm', ['run', 'build']);

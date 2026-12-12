@@ -23,6 +23,8 @@ describe('vercel.json', () => {
     expect(script).toMatch(/VERCEL_ENV/);
     expect(script).toMatch(/env === 'production'/);
     expect(script).toMatch(/prisma', 'migrate', 'deploy'/);
+    expect(script.indexOf("'prisma', 'generate'")).toBeGreaterThan(-1); // cached node_modules can hold an older client
+    expect(script.indexOf("'prisma', 'generate'")).toBeLessThan(script.indexOf("'run', 'build'"));
     expect(script).not.toMatch(/migrate', 'reset'|db', 'push'|--force-reset|--accept-data-loss/);
   });
 });
