@@ -90,6 +90,21 @@
     position: absolute; z-index: 0; aspect-ratio: 2200 / 1600; mix-blend-mode: screen; pointer-events: none;
     width: 190vw; left: 50%; bottom: -10vw; translate: -50% 0;
   }
+  .galaxy-sky { opacity: 0; transition: opacity 1.4s ease; }
+  .galaxy-art > img { transition: opacity 1.4s ease; }
+  .galaxy-art[data-live="true"] > .galaxy-sky { opacity: 1; }
+  .galaxy-art[data-live="true"] > img { opacity: 0; }
+  [data-chat-open] .cookie-banner { display: none; }
+  /* AI Concierge: fills the screen below the header. Its dark theme only redefines the colour tokens. */
+  .concierge-space { height: calc(100dvh - 4.25rem); min-height: 30rem; }
+  .concierge-dark {
+    color-scheme: dark;
+    --color-ink: #f2f5fa; --color-ink-3: #cfd8e6; --color-graphite: #d9e0ea; --color-slate: #a9b4c4; --color-mist: #93a0b3;
+    --color-paper: #081426; --color-paper-2: #0d1b31; --color-white: #14233a;
+    --color-line: rgb(255 255 255 / 0.12); --color-line-strong: rgb(255 255 255 / 0.26);
+    --color-accent-ink: #86b3ff; --color-danger: #ff9b8f; --color-success: #6fd3b4;
+    color: var(--color-graphite);
+  }
   .galaxy-origin {
     position: absolute; z-index: 10; right: 1.25rem; bottom: 1.6rem;
   }

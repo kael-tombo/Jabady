@@ -1,11 +1,28 @@
 import { solutions } from '@/content/solutions';
 import { offers } from '@/content/offers';
+import { modes } from '@/concierge/modes';
+import { chatEnabled, conciergePath, modeUrl } from '@/components/concierge/ask';
 
 export interface NavChild { label: string; href: string; desc?: string }
-export interface NavItem { label: string; href: string; children?: NavChild[]; footer?: NavChild }
+export interface NavItem {
+  label: string; href: string; children?: NavChild[]; footer?: NavChild;
+  /** Set apart from the other items. */
+  accent?: boolean;
+}
+
+/** Jabady AI's own menu: one entry per reason to come, then the page itself. */
+export const conciergeNav = (fr: boolean): NavItem => ({
+  label: fr ? 'Concierge IA' : 'AI Concierge', href: conciergePath(fr), accent: true,
+  children: modes.map((m) => ({ label: m.name[fr ? 1 : 0], href: modeUrl(fr, m.id), desc: m.helps[fr ? 1 : 0] })),
+  footer: {
+    label: chatEnabled ? (fr ? 'Commencer une conversation' : 'Start a conversation') : (fr ? 'Ouvrir le Concierge IA' : 'Open the AI Concierge'),
+    href: conciergePath(fr),
+  },
+});
 
 /** Discovery and buyer routes share the same desktop and mobile menu. */
 export const mainNav: NavItem[] = [
+  conciergeNav(false),
   {
     label: 'Explore', href:'/explore',
     children: [
@@ -14,7 +31,6 @@ export const mainNav: NavItem[] = [
       {label:'Technologies', href:'/technologies'},
       {label:'Technology intersections', href:'/convergence'},
       {label:'Products', href:'/products'},
-      {label:'Ask Jabady AI', href:'/concierge'},
     ]
   },
   {
@@ -66,6 +82,7 @@ export const mainNav: NavItem[] = [
 export const footerNav = [
   {
     title: 'Start here', links: [
+      {label:'AI Concierge',href:'/ai-concierge'},
       {label:'Explore the ecosystem',href:'/explore'},
       ...offers.map((o) => ({ label: o.title, href: `/offers#${o.slug}` })),
       { label: 'Design partners', href: '/offers#partner-title' },

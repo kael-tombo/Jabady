@@ -22,11 +22,14 @@ import { purpose, vision, positioning, beliefs, antiGoals, horizons, longRangeVi
 import { demonstrations, products, researchAreas, productStatusLabel } from '@/content/labs';
 import { frontierAreas, frontierStatus } from '@/content/frontier';
 import { articles } from '@/content/insights';
+import { approvedPassages } from './approved';
 import { testimonials } from '@/content/proof';
 
 export type Collection =
   | 'company' | 'services' | 'solutions' | 'industries' | 'portfolio'
-  | 'case_studies' | 'resources' | 'faq' | 'policies' | 'contact';
+  | 'case_studies' | 'resources' | 'faq' | 'policies' | 'contact'
+  /** The owner's private archive: local use only, never part of buildCorpus (archive.ts). */
+  | 'archive';
 
 export interface CorpusDocument {
   sourceKey: string;
@@ -246,6 +249,15 @@ export function buildCorpus(): CorpusDocument[] {
       ].join(' '),
     }],
   }));
+
+  // ---------------- archive passages the owner approved for visitors
+  for (const p of approvedPassages()) {
+    const passage = doc({
+      sourceKey: `approved:${p.id}:${p.locale}`, collection: 'portfolio', title: p.title, url: p.url, owner: p.approvedBy,
+      sections: [{ heading: 'Direction under discussion, not an available service', text: p.text }],
+    });
+    docs.push({ ...passage, language: p.locale, lastUpdated: p.approvedOn });
+  }
 
   for (const e of catalog) {
     const passage = doc({

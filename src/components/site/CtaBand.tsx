@@ -1,4 +1,5 @@
-import { ButtonLink } from './ui';
+import { ButtonLink, TextLink } from './ui';
+import { modeUrl } from '@/components/concierge/ask';
 
 export default function CtaBand({
   title = 'Let’s engineer what comes next.',
@@ -16,6 +17,7 @@ export default function CtaBand({
         </div>
         <div className="lg:col-span-4 lg:text-right" data-reveal>
           <ButtonLink href={href} variant="onDark">{cta}</ButtonLink>
+          <p className="mt-5"><TextLink dark href={modeUrl(false, 'solve')}>Or think it through with the AI Concierge</TextLink></p>
         </div>
       </div>
     </section>

@@ -2,6 +2,8 @@ import type { Locale } from './client';
 
 const strings = {
   en: {
+    privateArchive: 'private archive', yourMessage: 'Your message', regenerate: 'Answer again', expand: 'Open the full page',
+    conversationGone: 'This conversation has expired or was deleted.', conversationFull: 'This conversation has reached its length limit. Start a new one to continue.',
     connecting: 'Connecting to Jabady AI…', connectionFailed: 'We couldn’t connect to your conversation. Try again, or contact the team directly.', stopped: 'Reply stopped.', latestReply: 'Latest reply',
     open: 'Open Jabady AI assistant', close: 'Close assistant', title: 'Jabady AI', subtitle: 'Business assistant · answers from verified JABADY sources',
     placeholder: 'Ask about services, automation, AI…', send: 'Send', stop: 'Stop', menu: 'Assistant options', newChat: 'New conversation', erase: 'Delete my conversation',
@@ -25,6 +27,8 @@ const strings = {
     internalReason: 'Internal testing: the AI model’s allowance is used up. It reopens at', internalOther: 'Internal testing:',
   },
   fr: {
+    privateArchive: 'archive privée', yourMessage: 'Votre message', regenerate: 'Répondre à nouveau', expand: 'Ouvrir en pleine page',
+    conversationGone: 'Cette conversation a expiré ou a été supprimée.', conversationFull: 'Cette conversation a atteint sa longueur maximale. Commencez-en une nouvelle pour continuer.',
     connecting: 'Connexion à Jabady AI…', connectionFailed: 'Impossible de se connecter à votre conversation. Réessayez ou contactez directement l’équipe.', stopped: 'Réponse arrêtée.', latestReply: 'Dernière réponse',
     open: "Ouvrir l'assistant Jabady AI", close: "Fermer l'assistant", title: 'Jabady AI', subtitle: 'Assistant métier · réponses issues de sources JABADY vérifiées',
     placeholder: 'Posez une question sur nos services, l’automatisation, l’IA…', send: 'Envoyer', stop: 'Arrêter', menu: "Options de l'assistant", newChat: 'Nouvelle conversation', erase: 'Supprimer ma conversation',

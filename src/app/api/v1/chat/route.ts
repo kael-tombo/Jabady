@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { route, preflight } from '@/concierge/route';
 import { error, internalDevGuard, limit, readJson } from '@/concierge/http';
 import { conciergeConfig } from '@/concierge/config';
-import { bearerToken, ownedConversation } from '@/concierge/repo';
+import { bearerToken, dropLastAnswer, ownedConversation } from '@/concierge/repo';
+import { modeIds } from '@/concierge/modes';
 import { runTurn, type ConciergeEvent } from '@/concierge/agent/orchestrator';
 
 export const runtime = 'nodejs';
@@ -12,6 +13,9 @@ const body = z.object({
   conversationId: z.string().min(10).max(40),
   message: z.string().trim().min(1),
   pagePath: z.string().max(200).regex(/^\/[^\s]*$/).optional(),
+  focus: z.enum(modeIds).optional(),
+  /** Answer the last message again, in place of the answer it already has. */
+  regenerate: z.boolean().optional(),
 }).strict();
 
 /**
@@ -35,6 +39,8 @@ export const POST = route(async (request, { rid }) => {
     return error(429, 'conversation_limit', 'This conversation has reached its length limit. Please start a new one.', rid);
   }
 
+  if (input.regenerate) await dropLastAnswer(conversation.id, input.message);
+
   const encoder = new TextEncoder();
   const abort = new AbortController();
   request.signal.addEventListener('abort', () => abort.abort());
@@ -55,7 +61,7 @@ export const POST = route(async (request, { rid }) => {
         if (!closed) try { controller.enqueue(encoder.encode(': ping\n\n')); } catch { closed = true; }
       }, 15_000);
       try {
-        await runTurn({ conversation, message: input.message, pagePath: input.pagePath, emit, signal: abort.signal });
+        await runTurn({ conversation, message: input.message, pagePath: input.pagePath, focus: input.focus, emit, signal: abort.signal });
       } catch (err) {
         console.error(JSON.stringify({ level: 'error', message: 'chat turn failed', requestId: rid, error: err instanceof Error ? err.message : String(err) }));
         emit({ type: 'error', code: 'turn_failed', message: 'The assistant could not answer. Please try again.' });

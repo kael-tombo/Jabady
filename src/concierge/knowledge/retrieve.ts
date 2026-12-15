@@ -9,6 +9,7 @@ import { buildCorpus, type Collection } from './corpus';
 import { Bm25Index, chunkDocuments, type Chunk } from './index';
 import { expandQuery, looksFrench, tokenize } from './text';
 import { stripInjection } from '../security';
+import { searchArchive } from './archive';
 import { embeddingKey, embeddingProvider, toVectorLiteral } from './embeddings';
 import { conciergeConfig } from '../config';
 
@@ -129,6 +130,12 @@ export async function retrieve(
       return { id, title: c.title, url: c.url, collection: c.collection, heading: c.heading, text: c.text, score: Number(e.score.toFixed(3)) };
     });
 
+  // The owner's local session also searches the private archive, ahead of the public pages.
+  if (!opts.collections?.length) {
+    passages.unshift(...searchArchive(asked, topK).map(({ chunk: c, score }) => (
+      { id: c.id, title: c.title, url: c.url, collection: c.collection, heading: c.heading, text: c.text, score: Number(normLexical(score).toFixed(3)) })));
+  }
+
   return {
     passages,
     topScore: passages.reduce((m, p) => Math.max(m, p.score), 0),
@@ -142,7 +149,7 @@ export function formatPassages(passages: Passage[]): string {
   if (!passages.length) return '<knowledge>\nNo verified passage matched this question.\n</knowledge>';
   return [
     '<knowledge>',
-    ...passages.map((p, i) => `<passage index="${i + 1}" id="${escapeAttr(p.id)}" title="${escapeAttr(p.title)}" url="${escapeAttr(p.url)}">\n${escapeAttr(p.text)}\n</passage>`),
+    ...passages.map((p, i) => `<passage index="${i + 1}" id="${escapeAttr(p.id)}" title="${escapeAttr(p.title)}" url="${escapeAttr(p.url)}"${p.collection === 'archive' ? ' private="true"' : ''}>\n${escapeAttr(p.text)}\n</passage>`),
     '</knowledge>',
   ].join('\n');
 }

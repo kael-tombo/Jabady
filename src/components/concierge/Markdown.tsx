@@ -34,7 +34,7 @@ function inline(text: string, sources: Source[] | undefined, keyBase: string): R
       const ref = Number(m[11]);
       const src = sources?.find((s) => s.ref === ref);
       out.push(src
-        ? <a key={key} href={src.url} title={src.title} className="ml-0.5 align-super font-mono text-[0.7em] text-accent-ink no-underline hover:underline">[{ref}]</a>
+        ? <a key={key} {...(src.url.startsWith('/') ? { href: src.url } : {})} title={src.title} className="ml-0.5 align-super font-mono text-[0.7em] text-accent-ink no-underline hover:underline">[{ref}]</a>
         : <span key={key} className="align-super font-mono text-[0.7em] text-mist">[{ref}]</span>);
     }
     last = m.index + m[0].length;
@@ -42,6 +42,27 @@ function inline(text: string, sources: Source[] | undefined, keyBase: string): R
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
+
+const KEYWORDS = new Set('abstract and as async await break case catch class const continue def default delete do elif else enum except export extends false finally for from function if implements import in interface is lambda let new none not null or package pass private public raise return select self static struct super switch this throw true try type undefined var void where while with yield'.split(' '));
+
+/** Comments, strings, numbers and keywords: enough to read a short example, without a highlighting library. */
+export function highlight(code: string): ReactNode[] {
+  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*|--[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(\d[\w.]*)\b|\b([A-Za-z_]\w*)\b/g;
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of code.matchAll(re)) {
+    const color = m[1] ? 'text-[#9fb0c6] italic' : m[2] ? 'text-[#f3cf8e]' : m[3] ? 'text-[#b9a5ff]' : KEYWORDS.has(m[4]?.toLowerCase()) ? 'text-[#5fe3e6]' : '';
+    if (!color) continue;
+    if (m.index > last) out.push(code.slice(last, m.index));
+    out.push(<span key={m.index} className={color}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < code.length) out.push(code.slice(last));
+  return out;
+}
+
+const cells = (row: string) => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
+const isRule = (row: string | undefined) => Boolean(row?.includes('|') && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(row));
 
 export default function Markdown({ text, sources }: { text: string; sources?: Source[] }) {
   const blocks: ReactNode[] = [];
@@ -55,7 +76,23 @@ export default function Markdown({ text, sources }: { text: string; sources?: So
       i++;
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++]);
       i++;
-      blocks.push(<pre key={k++} className="overflow-x-auto rounded-md bg-ink p-3 font-mono text-[0.8rem] leading-relaxed text-white/90"><code>{body.join('\n')}</code></pre>);
+      blocks.push(<pre key={k++} tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-[#081426] p-3 font-mono text-[0.8rem] leading-relaxed text-[#e6edf7]"><code>{highlight(body.join('\n'))}</code></pre>);
+      continue;
+    }
+    if (line.includes('|') && isRule(lines[i + 1])) {
+      const head = cells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && lines[i].includes('|') && lines[i].trim()) rows.push(cells(lines[i++]));
+      const key = k++;
+      blocks.push(
+        <div key={key} tabIndex={0} role="group" aria-label={head.join(', ')} className="overflow-x-auto">
+          <table className="w-full min-w-[28rem] border-collapse text-left text-[0.92em]">
+            <thead><tr>{head.map((c, x) => <th key={x} scope="col" className="border-b-2 border-line-strong py-2 pr-4 align-bottom font-semibold text-ink">{inline(c, sources, `t${key}h${x}`)}</th>)}</tr></thead>
+            <tbody>{rows.map((row, y) => <tr key={y}>{head.map((_, x) => <td key={x} className="border-b border-line py-2 pr-4 align-top">{inline(row[x] ?? '', sources, `t${key}r${y}c${x}`)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>,
+      );
       continue;
     }
     if (/^\s*([-*•]|\d+[.)])\s+/.test(line)) {
@@ -86,7 +123,7 @@ export default function Markdown({ text, sources }: { text: string; sources?: So
       continue;
     }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(```|#{1,4}\s|>\s|\s*([-*•]|\d+[.)])\s+)/.test(lines[i])) para.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !(lines[i].includes('|') && isRule(lines[i + 1])) && !/^(```|#{1,4}\s|>\s|\s*([-*•]|\d+[.)])\s+)/.test(lines[i])) para.push(lines[i++]);
     blocks.push(<p key={k++}>{inline(para.join(' '), sources, `p${k}`)}</p>);
   }
   return <div className="space-y-2.5">{blocks}</div>;
