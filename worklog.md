@@ -678,3 +678,8 @@ Security: opening the assistant no longer creates a server conversation; the fir
 Results: tsc and eslint clean. Vitest 334/334. Database integration 58 passed, 7 skipped. Build and 313-page crawl pass with chat on and off. axe-core: no violations on 9 pages in both builds, plus the dark theme. Real model answers checked in the browser in owner mode, in English.
 Not tested: a French model answer on the new page, the production model provider, screen readers, native French review.
 Remaining: the production blockers in ADR-0003, then structured product profiles and further deliverables.
+
+### 2026-12-15 · Security update tested with the AI Concierge
+Next.js 16.1.3 to 16.4.6, plus npm audit fix: known vulnerabilities in the full audit went from 10 in production packages to none. Prepared twice: fix/nextjs-security (from main, for the live site) and integration/concierge-and-security (with the Concierge page). This replaces PR #10, which targets an older branch.
+A French conversation on a 390px screen produced a project brief and was deleted again. The assistant had said the brief was above its reply; the instruction was corrected, but that wording was not retested with the model.
+Results on the combined branch: tsc and eslint clean, Vitest 334/334, database integration 58 passed and 7 skipped, build and 313-page crawl with chat on and off, axe-core on 4 pages in each build without violations. Not tested: a real model answer on Next.js 16.4.6, deployment.
