@@ -13,8 +13,10 @@ export default function Explorer({rows,fr,guide=false}:{rows:Row[];fr:boolean;gu
   const t=(en:string,f:string)=>fr?f:en;
   useEffect(()=>{
     if(!guide)return;
-    const topic=new URLSearchParams(window.location.search).get('topic');
-    if(topic && rows.some(row=>row.title===topic)){
+    const params=new URLSearchParams(window.location.search);
+    const named=params.get('topic'), asked=params.get('q')?.slice(0,240);
+    const topic=named && rows.some(row=>row.title===named)?named:asked;
+    if(topic){
       const frame=requestAnimationFrame(()=>{query(topic);ask(topic)});
       return ()=>cancelAnimationFrame(frame);
     }

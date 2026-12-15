@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/lib/db';
 import { resetDb, req, ctx, readSse } from './helpers';
-import { appendMessage } from '../../repo';
+import { appendMessage, dropLastAnswer } from '../../repo';
 import * as conversations from '@/app/api/v1/conversations/route';
 import * as conversation from '@/app/api/v1/conversations/[id]/route';
 import * as chat from '@/app/api/v1/chat/route';
@@ -57,6 +57,22 @@ describe('conversations', () => {
     const res = await conversations.POST(req('/api/v1/conversations', { body: { locale: 'de' } }), noParams);
     expect(res.status).toBe(400);
     expect((await res.json()).error.code).toBe('validation_failed');
+  });
+});
+
+describe('answering again', () => {
+  it('replaces only the last plain answer to that same question', async () => {
+    const { conversationId } = await start();
+    const roles = async () => (await db.message.findMany({ where: { conversationId }, orderBy: { createdAt: 'asc' } })).map((m) => m.role);
+    await appendMessage({ conversationId, role: 'user', content: 'Q' });
+    expect(await dropLastAnswer(conversationId, 'Q')).toBe(false); // no answer yet
+    await appendMessage({ conversationId, role: 'assistant', content: 'A' });
+    expect(await dropLastAnswer(conversationId, 'Other')).toBe(false);
+    expect(await roles()).toEqual(['user', 'assistant']);
+    expect(await dropLastAnswer(conversationId, 'Q')).toBe(true);
+    expect(await roles()).toEqual(['user']);
+    await appendMessage({ conversationId, role: 'assistant', content: 'A', cards: [{ type: 'brief' }] });
+    expect(await dropLastAnswer(conversationId, 'Q')).toBe(false); // a card stays on record
   });
 });
 

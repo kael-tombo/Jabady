@@ -50,7 +50,7 @@ export function chunkDocuments(docs: CorpusDocument[]): Chunk[] {
   return chunks;
 }
 
-function splitText(text: string): string[] {
+export function splitText(text: string): string[] {
   if (text.length <= MAX_CHARS) return [text];
   const out: string[] = [];
   let buf = '';

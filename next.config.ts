@@ -31,6 +31,7 @@ const legacyRedirects: [string, string][] = [
   ["/ventures","/ecosystem/ventures"], ["/infrastructure","/ecosystem/infrastructure"],
   ["/security","/technologies/security"], ["/partners","/offers#partner-title"],
   ["/privacy","/legal/privacy"], ["/terms","/legal/terms"],
+  ["/concierge", "/ai-concierge"], ["/fr/concierge", "/fr/ai-concierge"],
   ["/about", "/company"],
   ["/team/:slug*", "/company#leadership"],
   ["/careers", "/company/careers"],
@@ -45,6 +46,8 @@ const legacyRedirects: [string, string][] = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // npm run dev:owner keeps its own folder, so it can run beside another local server.
+  distDir: process.env.JABADY_DIST_DIR || ".next",
   reactStrictMode: true,
   poweredByHeader: false,
   async redirects() {

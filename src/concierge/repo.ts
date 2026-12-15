@@ -89,6 +89,18 @@ export async function appendMessage(input: {
   return message;
 }
 
+/**
+ * Removes the last answer so the same question can be answered again (runTurn then reuses the stored question).
+ * An answer that carried a card is kept: a brief, consent or approval the visitor acted on must stay on record.
+ */
+export async function dropLastAnswer(conversationId: string, question: string): Promise<boolean> {
+  const [answer, asked] = await db.message.findMany({ where: { conversationId }, orderBy: newestFirst, take: 2 });
+  if (answer?.role !== 'assistant' || asked?.role !== 'user' || asked.content !== question) return false;
+  if (Array.isArray(answer.cards) && answer.cards.length) return false;
+  await db.message.delete({ where: { id: answer.id } });
+  return true;
+}
+
 export async function hasConsent(conversationId: string, purpose: string): Promise<boolean> {
   const latest = await db.consentRecord.findFirst({ where: { conversationId, purpose }, orderBy: newestFirst });
   return Boolean(latest?.granted);

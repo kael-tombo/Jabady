@@ -15,7 +15,7 @@ export default function LocaleFooter({children}:{children:React.ReactNode}) {
         <Link href="/fr/tools/maturity-assessment">Évaluation de maturité</Link>
         <Link href="/fr/explore">Explorer</Link>
         <Link href="/fr/convergence">Croisements technologiques</Link>
-        <Link href="/fr/concierge">Concierge</Link>
+        <Link href="/fr/ai-concierge">Concierge IA</Link>
         <Link href="/fr/contact">Contact</Link>
         <Link href="/legal/privacy">Confidentialité (EN)</Link>
         <Link href="/legal/terms">Conditions (EN)</Link>

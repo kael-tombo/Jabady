@@ -21,6 +21,7 @@ import { appendMessage, audit, history } from '../repo';
 import { formatPassages, retrieve } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
 import { ProviderClosedError, type LlmProvider, type RunTool, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
+import type { ModeId } from '../modes';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
 import { availableToolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
@@ -58,6 +59,8 @@ export interface TurnInput {
   conversation: { id: string; locale: string; pagePath: string | null };
   message: string;
   pagePath?: string;
+  /** The area the visitor chose on the page. */
+  focus?: ModeId;
   emit: (e: ConciergeEvent) => void;
   signal?: AbortSignal;
   backend?: string;
@@ -108,6 +111,7 @@ export async function runTurn(input: TurnInput): Promise<void> {
     knowledge: formatPassages(retrieval.passages),
     locale,
     pagePath: input.pagePath ?? conversation.pagePath,
+    focus: input.focus,
     restricted: screen.flagged,
   });
   const historyMessages = [...prior, { role: 'user' as const, content: userTurn }];

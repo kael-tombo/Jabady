@@ -30,18 +30,30 @@ export default function ConciergeLauncher() {
   const pathname = usePathname();
   // The cookie banner occupies the same corner; the launcher appears once it is answered.
   const cookieChoice = useConsent();
-  const locale = useSyncExternalStore<Locale>(subscribeNoop, () => (navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en'), () => 'en');
+  const browser = useSyncExternalStore<Locale>(subscribeNoop, () => (navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en'), () => 'en');
+
+  // A French page opens a French chat, whatever the browser's language.
+  const locale: Locale = /^\/fr(\/|$)/.test(pathname ?? '') ? 'fr' : browser;
+
+  // The cookie banner would cover the message field, so it waits until the chat closes (see globals.css).
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.toggleAttribute('data-chat-open', true);
+    return () => document.documentElement.removeAttribute('data-chat-open');
+  }, [open]);
 
   useEffect(() => {
     if (!open && loaded) launcherRef.current?.focus();
   }, [open, loaded]);
 
-  if (pathname?.startsWith('/admin') || cookieChoice === null || cookieChoice === undefined) return null;
+  // The Concierge page is the assistant: a second one in its corner would be noise.
+  if (/^\/admin|^(\/fr)?\/ai-concierge/.test(pathname ?? '')) return null;
+  const showButton = cookieChoice !== null && cookieChoice !== undefined;
 
   return (
     <>
       {loaded && open && <ConciergePanel initialLocale={locale} onClose={() => setOpen(false)} />}
-      <button
+      {showButton && <button
         ref={launcherRef}
         type="button"
         onClick={() => { setLoaded(true); setOpen((v) => !v); }}
@@ -52,7 +64,7 @@ export default function ConciergeLauncher() {
       >
         {open ? <X size={22} aria-hidden /> : <AssistantMark className="size-7" />}
         {!open && <span className="absolute right-1 top-1 size-2.5 rounded-full border-2 border-ink bg-accent" aria-hidden />}
-      </button>
+      </button>}
     </>
   );
 }

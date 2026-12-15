@@ -1,1 +1,5 @@
-{ "width": 2200, "height": 1600, "angle": -0.6, "tilt": 0.27, "radius": 1060 }
+{
+  "width": 2200, "height": 1600, "radius": 1060, "span": 1.15,
+  "outer": { "angle": -0.6, "tilt": 0.4, "size": 1 },
+  "inner": { "angle": 0.5, "tilt": 0.62, "size": 0.3 }
+}

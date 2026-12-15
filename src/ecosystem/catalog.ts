@@ -53,7 +53,7 @@ function add(group:Section,slug:string,title:Pair,summary:Pair,detail:Pair,links
 }
 const refs = (group:Section,list:string) => list.split(' ').map(slug=>group+'/'+slug);
 for(const [slug,en,fr,a,b,lab,labo,q,r,tags] of tech){
-  add('technologies',slug,[en,fr],[a,b],[q,r],['research/'+slug],slug==='ai'?'PROTOTYPE':'RESEARCH_INTEREST',slug==='ai'?'/concierge':'/company/vision',tags);
+  add('technologies',slug,[en,fr],[a,b],[q,r],['research/'+slug],slug==='ai'?'PROTOTYPE':'RESEARCH_INTEREST',slug==='ai'?'/ai-concierge':'/company/vision',tags);
   add('research',slug,[lab,labo],[q,r],[a,b],['technologies/'+slug,'ecosystem/labs'],'RESEARCH_INTEREST','/company/vision');
 }
 add('research','voice',['Voice intelligence','Intelligence vocale'],
@@ -67,7 +67,7 @@ for(const [slug,en,fr,a,b,x,y,topics,local,ici] of industry){
 }
 for(const [slug,name,a,b,topics,sectors,stage='PROPOSED'] of product){
   const free = stage==='FREE_TOOL';
-  const source = free?'/tools/'+slug:slug==='concierge'?'/concierge':slug==='central-brain'?'/ecosystem/infrastructure':'/ecosystem/products';
+  const source = free?'/tools/'+slug:slug==='concierge'?'/ai-concierge':slug==='central-brain'?'/ecosystem/infrastructure':'/ecosystem/products';
   add('products',slug,[name,name],[a,b],
     free?['Try the tool with estimates. Results depend on your inputs.','Essayez avec des estimations. Les résultats dépendent de vos données.']:
     slug==='central-brain'?['The website includes an optional integration. Products retain permissions and control of external actions.','Le site prévoit une intégration facultative. Chaque produit garde ses autorisations et la maîtrise des actions externes.']:
@@ -97,5 +97,5 @@ export function validate(entries:Entry[]){
 export const catalog=validate(items);
 export const related=(e:Entry)=>catalog.filter(x=>x.links.includes(e.id)||e.links.includes(x.id));
 export const pathFor=(id:string,fr:boolean)=> (fr?'/fr':'')+(id?'/'+id:fr?'':'/');
-export const paths=['','explore','concierge',...groups,...catalog.map(e=>e.id)];
+export const paths=['','explore','ai-concierge',...groups,...catalog.map(e=>e.id)];
 export const routes=paths.flatMap(id=>[pathFor(id,false),pathFor(id,true)]);

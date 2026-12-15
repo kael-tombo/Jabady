@@ -267,7 +267,7 @@ export const tools: ToolDef[] = [
     schema: briefSchema,
     async run(brief, ctx) {
       const markdown = renderBrief(brief, ctx.locale);
-      return { status: 'ok', data: { rendered: true, locale: ctx.locale, note: 'Shown to the visitor as a card. Offer to save it (requires consent).' }, card: { type: 'brief', title: brief.projectTitle, markdown, saved: false } };
+      return { status: 'ok', data: { rendered: true, locale: ctx.locale, note: 'Shown to the visitor as a card below your reply, whatever you write before or after it. Offer to save it (requires consent).' }, card: { type: 'brief', title: brief.projectTitle, markdown, saved: false } };
     },
   }),
   define({
