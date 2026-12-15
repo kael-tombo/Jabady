@@ -90,6 +90,11 @@
     position: absolute; z-index: 0; aspect-ratio: 2200 / 1600; mix-blend-mode: screen; pointer-events: none;
     width: 190vw; left: 50%; bottom: -10vw; translate: -50% 0;
   }
+  .galaxy-sky { opacity: 0; transition: opacity 1.4s ease; }
+  .galaxy-art > img { transition: opacity 1.4s ease; }
+  .galaxy-art[data-live="true"] > .galaxy-sky { opacity: 1; }
+  .galaxy-art[data-live="true"] > img { opacity: 0; }
+  [data-chat-open] .cookie-banner { display: none; }
   .galaxy-origin {
     position: absolute; z-index: 10; right: 1.25rem; bottom: 1.6rem;
   }

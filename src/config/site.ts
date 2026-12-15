@@ -26,7 +26,7 @@ export const site = {
   /** The home page headline: what we do, in words a buyer would use. */
   headline: 'Born in Madagascar. Built for the world.',
   valueProposition:
-    'Jabady brings engineering, research and software together to solve practical problems across industries.',
+    'We design and build AI, data and software systems for companies whose hardest problems cut across several disciplines.',
   narrative:
     'Every engagement starts with a fixed-scope offer and an early exit, so you see evidence on your own data before you commit to a build.',
   pillarsLine: 'Intelligence. Engineering. Science. Impact.',

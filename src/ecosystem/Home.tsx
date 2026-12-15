@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Orbit, Cpu, ScanLine, AudioLines, ShieldCheck, ChartSpline, MessagesSquare } from 'lucide-react';
-import GalaxyStars from './GalaxyStars';
+import { ArrowRight, ArrowUpRight, Orbit, Cpu, ScanLine, AudioLines, ShieldCheck, ChartSpline } from 'lucide-react';
+import AskField from '@/components/concierge/AskField';
+import JabadyAiSection from '@/components/concierge/JabadyAiSection';
+import LivingGalaxy from './LivingGalaxy';
 import { catalog, pathFor, stances, type Stance } from './catalog';
 
 export default function Home({fr=false}:{fr?:boolean}){
@@ -11,13 +13,13 @@ export default function Home({fr=false}:{fr?:boolean}){
   const t=(en:string,f:string)=>fr?f:en;
   const entry=(id:string)=>catalog.find(x=>x.id===id)!;
   const commitments:{stance:Stance;text:string;links:[string,string][];more:[string,string]}[]=[
-    {stance:'do',text:t('Fixed-scope consulting and engineering, agreed in writing before work starts, and two free tools you can run in the browser.','Conseil et ingénierie à périmètre fixe, convenus par écrit avant de commencer, et deux outils gratuits utilisables en ligne.'),
+    {stance:'do',text:t('Consulting and engineering with the scope agreed in writing before we start, plus two free tools that run in your browser.','Conseil et ingénierie, avec un périmètre convenu par écrit avant de commencer, et deux outils gratuits à utiliser en ligne.'),
       links:[[url('offers'),t('Starter offers','Offres de démarrage')],[url('tools/roi-calculator'),t('Automation ROI calculator','Calculateur de ROI')],[url('tools/maturity-assessment'),t('Maturity assessment','Évaluation de maturité')]],
       more:[url('contact'),t('Discuss your project','Parler de votre projet')]},
-    {stance:'build',text:t('Prototypes with working code. They are not for sale, and each page says what is still unproven.','Des prototypes dont le code fonctionne. Ils ne sont pas en vente et chaque page précise ce qui reste à prouver.'),
+    {stance:'build',text:t('Prototypes that run but are not for sale yet. Each page says what we still have to prove.','Des prototypes qui fonctionnent mais ne sont pas encore en vente. Chaque page indique ce qu’il nous reste à prouver.'),
       links:['products/central-brain','products/concierge'].map(id=>[url(id),entry(id).title[l]]),
       more:[url('products'),t('All products and their status','Tous les produits et leur statut')]},
-    {stance:'explore',text:t('Research questions and product proposals. Each one names the test that would prove it wrong.','Questions de recherche et propositions de produits. Chacune indique le test qui pourrait l’invalider.'),
+    {stance:'explore',text:t('Research questions and product ideas. Each one names the test that could prove us wrong.','Des questions de recherche et des idées de produits. Chacune indique le test qui pourrait nous donner tort.'),
       links:['research/language','research/sovereign','research/drones'].map(id=>[url(id),entry(id).title[l]]),
       more:[url('research'),t('All research questions','Toutes les questions de recherche')]},
   ];
@@ -32,27 +34,29 @@ export default function Home({fr=false}:{fr?:boolean}){
   const crossings=['convergence/twins','convergence/inclusion','convergence/mine-origin'].map(entry);
   return <div lang={fr?'fr':'en'}>
     <section className="galaxy-hero on-dark bg-night text-white">
-      <GalaxyStars pauseLabel={t('Pause the moving stars','Arrêter le mouvement des étoiles')} playLabel={t('Play the moving stars','Relancer le mouvement des étoiles')}>
+      <LivingGalaxy pauseLabel={t('Pause the moving galaxy','Arrêter le mouvement de la galaxie')} playLabel={t('Play the moving galaxy','Relancer le mouvement de la galaxie')}>
         {/* Two ready-made sizes of one illustration; next/image would re-encode it and band the dark sky. */}
-        <img src="/brand/galaxy-2200.webp" srcSet="/brand/galaxy-1100.webp 1100w, /brand/galaxy-2200.webp 2200w" sizes="(min-width: 768px) 112vw, 190vw" width={2200} height={1600} alt="" fetchPriority="high" className="absolute inset-0 size-full"/>
-      </GalaxyStars>
+        <img src="/brand/galaxy-still-2200.webp" srcSet="/brand/galaxy-still-1100.webp 1100w, /brand/galaxy-still-2200.webp 2200w" sizes="(min-width: 768px) 112vw, 190vw" width={2200} height={1600} alt="" fetchPriority="high" className="absolute inset-0 size-full"/>
+      </LivingGalaxy>
       <div className="container-x relative z-10">
         <div className="pt-14 md:max-w-[54%] md:py-20">
-          <div className="flex items-center gap-3 font-mono text-xs tracking-[.16em] text-accent"><span className="h-px w-9 bg-accent"/>JABADY TECHNOLOGY</div>
-          <h1 className="mt-6 text-[clamp(2.65rem,7vw,6rem)] leading-[1.04] font-semibold tracking-[-.02em] text-white">{fr?'Concevoir':'Engineering'}<br/>{fr?'demain':'Tomorrow'}<span className="text-accent">.</span></h1>
-          <p className="mt-7 max-w-[29rem] text-lg leading-relaxed text-muted lg:text-xl">{fr?'À la croisée de l’ingénierie, de la recherche et du logiciel, nous développons des outils pour les entreprises et l’industrie.':'We bring engineering, research and software together to build tools for industry and enterprise.'}</p>
-          <div className="mt-9 flex flex-wrap gap-3 text-sm font-medium">
-            <Link href={url('explore')} className="flex min-h-12 items-center gap-4 rounded-md bg-accent px-5 text-ink hover:bg-white">{fr?'Explorer l’écosystème':'Explore our ecosystem'} <ArrowRight size={18}/></Link>
-            <Link href={url('contact')} className="flex min-h-12 items-center gap-3 rounded-md border border-white/40 px-5 hover:border-accent">{fr?'Collaborer':'Build with us'} <ArrowUpRight size={17}/></Link>
+          <h1 className="text-[clamp(2.65rem,6.4vw,5.5rem)] leading-[1.04] font-semibold tracking-[-.02em] text-white">{t('Engineering','Concevoir')}<br/>{t('Tomorrow','demain')}<span className="text-accent">.</span></h1>
+          <p className="mt-6 max-w-[31rem] text-lg leading-relaxed text-white/85 lg:text-xl">{t('We design and build AI, data and software systems for companies whose hardest problems cut across several disciplines.','Nous concevons et construisons des systèmes d’IA, de données et de logiciel pour les entreprises dont les problèmes les plus difficiles touchent plusieurs disciplines.')}</p>
+          <div className="mt-9 max-w-xl">
+            <AskField fr={fr} label={t('Ask Jabady AI','Interrogez Jabady AI')} placeholder={t('What are you trying to solve?','Que cherchez-vous à résoudre ?')} questions={[t('Which process should we automate first?','Quel processus automatiser en premier ?'),t('What can I use today?','Que puis-je utiliser aujourd’hui ?'),t('How do you run a first project?','Comment se déroule un premier projet ?')]}/>
           </div>
-          <Link href={url('concierge')} className="mt-6 inline-flex items-center gap-2 text-sm text-white/85 hover:text-accent"><MessagesSquare size={17} className="text-accent"/>{fr?'Interroger Jabady AI':'Ask Jabady AI'}</Link>
+          <div className="mt-6 flex flex-wrap gap-x-7 gap-y-1 font-medium">
+            <Link href={url('offers')} className="inline-flex min-h-11 items-center gap-2 hover:text-accent">{t('See our starter offers','Voir nos offres de démarrage')} <ArrowRight aria-hidden size={17}/></Link>
+            <Link href={url('contact')} className="inline-flex min-h-11 items-center gap-2 hover:text-accent">{t('Talk to the team','Parler à l’équipe')} <ArrowRight aria-hidden size={17}/></Link>
+          </div>
         </div>
       </div>
       <p className="galaxy-origin text-sm text-white/85">{t('Born in Madagascar. Built for the world.','Né à Madagascar. Conçu pour le monde.')}</p>
     </section>
+    <JabadyAiSection fr={fr}/>
     <section className="bg-white" aria-labelledby="commitments"><div className="container-x py-16 md:py-24">
-      <h2 id="commitments" className="max-w-3xl text-h2">{t('Many failures start between disciplines. We work there.','Beaucoup d’échecs naissent entre les disciplines. C’est là que nous travaillons.')}</h2>
-      <p className="mt-5 max-w-2xl text-lead text-slate">{t('We say plainly which of our work you can use today, which is being built and which is still a question.','Nous distinguons clairement ce que vous pouvez utiliser, ce que nous construisons et ce qui reste une question.')}</p>
+      <h2 id="commitments" className="max-w-3xl text-h2">{t('Know exactly what you can use today','Sachez exactement ce que vous pouvez utiliser')}</h2>
+      <p className="mt-5 max-w-2xl text-lead text-slate">{t('Everything on this site is marked as something we do, something we are building or something we are still exploring.','Chaque élément du site est signalé : ce que nous faisons, ce que nous construisons ou ce que nous explorons encore.')}</p>
       <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">{commitments.map(c=><div key={c.stance} className="flex flex-col border-t-2 border-ink pt-6">
         <h3 className="text-h3">{stances[c.stance][l]}</h3>
         <p className="mt-3 leading-relaxed text-slate">{c.text}</p>
@@ -62,7 +66,7 @@ export default function Home({fr=false}:{fr?:boolean}){
     </div></section>
     <section className="container-x py-14 md:py-20">
       <div className="flex flex-wrap items-center justify-between gap-5">
-        <h2 className="text-h2">{fr?'Domaines technologiques':'Technology domains'}</h2>
+        <h2 className="text-h2">{fr?'Les technologies que nous étudions et mettons en œuvre':'The technologies we study and put to work'}</h2>
         <Link className="flex items-center gap-3 text-sm font-medium text-accent-ink" href={url('technologies')}>{fr?'Tous les domaines':'View all technologies'} <ArrowRight size={17}/></Link>
       </div>
       <div className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">{topics.map((slug,i)=>{
@@ -72,30 +76,30 @@ export default function Home({fr=false}:{fr?:boolean}){
       })}</div>
     </section>
     <section className="bg-white" aria-labelledby="problems"><div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-[2fr_3fr]">
-      <div><h2 id="problems" className="max-w-md text-h2">{t('Start from the problem','Partir du problème')}</h2>
-      <p className="mt-5 max-w-md text-lead text-slate">{t('You do not need to know which technology applies. Pick the situation closest to yours and see a possible pilot.','Inutile de savoir quelle technologie convient. Choisissez la situation la plus proche et voyez un pilote possible.')}</p>
+      <div><h2 id="problems" className="max-w-md text-h2">{t('Start with the problem, not the technology','Commencez par le problème, pas par la technologie')}</h2>
+      <p className="mt-5 max-w-md text-lead text-slate">{t('Choose the situation closest to yours. Each page proposes a first pilot and how to judge whether it worked.','Choisissez la situation la plus proche de la vôtre. Chaque page propose un premier pilote et la façon d’en juger le résultat.')}</p>
       <Link className="mt-7 inline-flex min-h-11 items-center gap-2 font-medium text-accent-ink" href={url('industries')}>{t('All industries','Tous les secteurs')} <ArrowRight aria-hidden size={17}/></Link></div>
       <ul className="border-t">{problems.map(e=><li key={e.id}><Link className="group grid gap-1 border-b py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6" href={url(e.id)}><span className="text-lg font-medium text-ink group-hover:text-accent-ink">{e.summary[l]}</span><span className="text-sm text-slate">{e.title[l]}</span></Link></li>)}</ul>
     </div></section>
     <section className="on-dark relative overflow-hidden bg-night text-white" aria-labelledby="cycle">
       <div aria-hidden className="coat-rows absolute inset-0 [mask-image:linear-gradient(to_left,black,transparent_65%)]"/>
       <div className="container-x relative py-16 md:py-24">
-        <h2 id="cycle" className="max-w-3xl text-h2 text-white">{t('How the parts are meant to feed each other','Comment chaque activité doit nourrir les autres')}</h2>
-        <p className="mt-5 max-w-2xl text-lead text-muted">{t('This is the operating model we are working toward. These are areas of work, not separate companies.','C’est le modèle que nous cherchons à atteindre. Il s’agit d’axes de travail, pas de sociétés distinctes.')}</p>
+        <h2 id="cycle" className="max-w-3xl text-h2 text-white">{t('Client work funds research. Research becomes products.','Les missions financent la recherche. La recherche devient des produits.')}</h2>
+        <p className="mt-5 max-w-2xl text-lead text-muted">{t('This is the model we are building toward. Each step is a line of work, not a separate company.','C’est le modèle que nous mettons en place. Chaque étape est un axe de travail, pas une société distincte.')}</p>
         <ol className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">{cycle.map(([slug,text],i)=><li key={slug} className="border-t border-white/25 pt-5">
           <Link href={url('ecosystem/'+slug)} className="inline-flex min-h-8 items-center gap-2 text-lg font-semibold hover:text-accent"><span className="text-accent">{i+1}.</span>{entry('ecosystem/'+slug).title[l].replace('Jabady ','')}</Link>
           <p className="mt-2 leading-relaxed text-white/75">{text}</p>
         </li>)}</ol>
-        <p className="mt-10 max-w-2xl text-white/75">{t('Revenue then pays for the next round of research.','Les revenus financent ensuite la recherche suivante.')} <Link href={url('ecosystem')} className="font-medium text-accent underline underline-offset-4">{t('See all eleven areas','Voir les onze axes')}</Link></p>
+        <p className="mt-10 max-w-2xl text-white/75">{t('What those products earn pays for the next question.','Les revenus de ces produits financent la question suivante.')} <Link href={url('ecosystem')} className="font-medium text-accent underline underline-offset-4">{t('See all eleven areas','Voir les onze axes')}</Link></p>
       </div>
     </section>
     <section className="container-x pt-16 md:pt-24" aria-labelledby="crossings">
-      <div className="flex flex-wrap items-center justify-between gap-5"><h2 id="crossings" className="text-h2">{t('Where disciplines meet','Au croisement des disciplines')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-5"><h2 id="crossings" className="text-h2">{t('Problems that take two disciplines','Des problèmes qui demandent deux disciplines')}</h2>
       <Link className="flex min-h-11 items-center gap-3 text-sm font-medium text-accent-ink" href={url('convergence')}>{t('All intersections','Tous les croisements')} <ArrowRight aria-hidden size={17}/></Link></div>
       <div className="mt-10 grid gap-8 md:grid-cols-3">{crossings.map(e=><Link key={e.id} href={url(e.id)} className="group border-t border-line-strong pt-5"><span className="text-sm text-slate">{e.detail[l]}</span><h3 className="mt-2 text-h3 group-hover:text-accent-ink">{e.title[l]}</h3><p className="mt-3 leading-relaxed text-slate">{e.summary[l]}</p></Link>)}</div>
     </section>
-    <section className="container-x py-20"><h2 className="text-h2">{fr?'Une ambition malgache':'Our roots in Madagascar'}</h2>
-      <p className="mt-5 max-w-3xl text-lead text-slate">{fr?'Notre ambition est de créer à Madagascar des technologies exportables, des outils multilingues aux systèmes qui restent utiles hors ligne. Nous invitons ingénieurs, universités et entreprises à proposer un problème concret.':'Our founding ambition is to develop original technology in Madagascar that others can use worldwide. That includes language tools that respect regional speech and systems that keep working offline. We welcome proposals from engineers, universities and industry partners.'}</p>
+    <section className="container-x py-20"><h2 className="text-h2">{fr?'Conçu à Madagascar pour des conditions réelles':'Built in Madagascar, for real conditions'}</h2>
+      <p className="mt-5 max-w-3xl text-lead text-slate">{fr?'Ici, la connexion se coupe, une conversation passe d’une langue à l’autre et chaque dépense doit se justifier. Nous voulons créer des technologies qui tiennent dans ces conditions, puis les proposer au monde entier. Ingénieurs, universités, entreprises : apportez-nous un problème concret.':'Here, connections drop, conversations switch between languages and every expense has to earn its place. We want to build technology that holds up in those conditions, then take it to the world. Engineers, universities and companies: bring us a real problem.'}</p>
       <div className="mt-7 flex flex-wrap gap-6 font-medium text-accent-ink">{[['/company/vision','Founder vision','Vision'],[url('offers'),'Consulting','Conseil'],['/insights','Engineering insights','Articles'],[url('contact'),'Propose a partnership','Partenariats']].map(([href,en,f])=><Link key={href} href={href}>{fr?f+(href.startsWith('/fr/')?'':' (EN)'):en} ↗</Link>)}</div>
     </section>
   </div>

@@ -2,6 +2,7 @@ import type { Locale } from './client';
 
 const strings = {
   en: {
+    focusOn: 'Concentrating on', focusClear: 'Clear', searchPages: 'Search our pages instead', privateArchive: 'private archive',
     connecting: 'Connecting to Jabady AI…', connectionFailed: 'We couldn’t connect to your conversation. Try again, or contact the team directly.', stopped: 'Reply stopped.', latestReply: 'Latest reply',
     open: 'Open Jabady AI assistant', close: 'Close assistant', title: 'Jabady AI', subtitle: 'Business assistant · answers from verified JABADY sources',
     placeholder: 'Ask about services, automation, AI…', send: 'Send', stop: 'Stop', menu: 'Assistant options', newChat: 'New conversation', erase: 'Delete my conversation',
@@ -25,6 +26,7 @@ const strings = {
     internalReason: 'Internal testing: the AI model’s allowance is used up. It reopens at', internalOther: 'Internal testing:',
   },
   fr: {
+    focusOn: 'Domaine choisi :', focusClear: 'Retirer', searchPages: 'Chercher dans nos pages', privateArchive: 'archive privée',
     connecting: 'Connexion à Jabady AI…', connectionFailed: 'Impossible de se connecter à votre conversation. Réessayez ou contactez directement l’équipe.', stopped: 'Réponse arrêtée.', latestReply: 'Dernière réponse',
     open: "Ouvrir l'assistant Jabady AI", close: "Fermer l'assistant", title: 'Jabady AI', subtitle: 'Assistant métier · réponses issues de sources JABADY vérifiées',
     placeholder: 'Posez une question sur nos services, l’automatisation, l’IA…', send: 'Envoyer', stop: 'Arrêter', menu: "Options de l'assistant", newChat: 'Nouvelle conversation', erase: 'Supprimer ma conversation',

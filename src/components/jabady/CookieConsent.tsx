@@ -17,7 +17,7 @@ export default function CookieConsent() {
     <div
       role="region"
       lang={fr?'fr':'en'} aria-label={fr?'Consentement':'Cookie consent'}
-      className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
+      className="cookie-banner fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
     >
       <div className="rounded-[4px] border border-line bg-white p-4 sm:p-5 shadow-[0_24px_48px_-16px_rgb(10_22_40/0.35)]">
         <div className="flex items-start justify-between gap-4">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { catalog,groups,pathFor,sections,stages,stance,stances,related,type Entry,type Section } from './catalog';
 import Explorer from './Explorer';
+import JabadyAiSection from '@/components/concierge/JabadyAiSection';
 import JsonLd from '@/components/site/JsonLd';
 import { absoluteUrl } from '@/config/site';
 import { solutions } from '@/content/solutions';
@@ -18,7 +19,7 @@ export default function Directory({id,fr=false}:{id:string;fr?:boolean}){
   const entry=catalog.find(x=>x.id===id);
   const group=entry?.group??groups.find(x=>x===id);
   const guide=id==='concierge';
-  const title=entry?.title[l]??(group?sections[group][l]:guide?'Jabady AI Concierge':t('Explore Jabady','Explorer Jabady'));
+  const title=entry?.title[l]??(group?sections[group][l]:guide?'Jabady AI':t('Explore Jabady','Explorer Jabady'));
   const copy:Record<Section,string>={
     convergence:t('See how two disciplines could address one problem. Each proposal includes a test and a reason to question the result.','Deux disciplines face à un problème. Chaque proposition comprend un test et une limite à examiner.'),
     technologies:t('Explore the engineering questions behind each field and follow the connections to industry.','Explorez les questions techniques de chaque domaine et leurs liens avec l’industrie.'),
@@ -27,7 +28,7 @@ export default function Directory({id,fr=false}:{id:string;fr?:boolean}){
     ecosystem:t('Eleven strategic directions connect consulting, engineering and research in Madagascar. These include proposed initiatives.','Onze axes stratégiques relient conseil, ingénierie et recherche à Madagascar. Plusieurs restent à l’état de projets.'),
     industries:t('Start with a costly problem and a way to test a solution. These are possible applications, not client projects.','Partir d’un problème coûteux et tester une solution. Ces applications sont envisagées sans référence à des clients.')
   };
-  const intro=entry?.summary[l]??(group?copy[group]:guide?t('This read-only guide searches public pages on your device. It returns source excerpts and their status. Keep sensitive details out of questions.','Ce guide consulte les pages publiques sur votre appareil. Il affiche les sources et leur statut. Évitez les informations sensibles.'):t('Search across technologies, industry problems, products and research questions.','Recherchez des technologies, problèmes métiers, produits et questions de recherche.'));
+  const intro=entry?.summary[l]??(group?copy[group]:guide?t('Our assistant for questions about your project and our work. You can also search every public page directly, further down.','Notre assistant pour vos questions sur votre projet et sur notre travail. Vous pouvez aussi chercher directement dans nos pages publiques, plus bas.'):t('Search across technologies, industry problems, products and research questions.','Recherchez des technologies, problèmes métiers, produits et questions de recherche.'));
   const rows=catalog.filter(x=>!group||x.group===group).map(e=>row(e,l));
   const crumbs=[{name:t('Home','Accueil'),id:''},...(entry?[{name:sections[entry.group][l],id:entry.group}]:[]),{name:title,id}];
   return <div lang={fr?'fr':'en'}>
@@ -36,7 +37,9 @@ export default function Directory({id,fr=false}:{id:string;fr?:boolean}){
       <nav className="mb-6 flex flex-wrap gap-3 text-sm text-accent" aria-label={t('Breadcrumb','Fil d’Ariane')}>{crumbs.slice(0,-1).map(c=><Link key={c.id} href={url(c.id)}>{c.name} /</Link>)}{entry&&<span className="text-white">{stances[stance(entry)][l]} · {stages[entry.maturity][l]}</span>}</nav>
       <h1 className="max-w-4xl text-h1 text-white [overflow-wrap:anywhere]">{title}</h1><p className="mt-5 max-w-2xl text-lead text-white/80">{intro}</p>
     </div></div>
+    {guide&&<JabadyAiSection fr={fr}/>}
     <div className="container-x py-10 lg:py-14">
+      {guide&&<h2 className="text-h2">{t('Search our public pages','Chercher dans nos pages publiques')}</h2>}
       {entry?<Profile e={entry} fr={fr}/>:<>
         {!guide&&<nav className="flex flex-wrap gap-5 text-accent-ink" aria-label={t('Collections','Collections')}>{['explore',...groups].map(k=><Link key={k} className={k===id?'font-bold underline':''} href={url(k)}>{k==='explore'?t('All','Tout'):sections[k as Section][l]}</Link>)}</nav>}
         <Explorer key={id} rows={rows} guide={guide} fr={fr}/>

@@ -9,8 +9,13 @@ import { api, ApiError, loadSession, saveSession, streamChat, type Card, type Ch
 import { t } from './strings';
 import { AssistantMark } from './ConciergeLauncher';
 import { greeting, startersFor } from '@/concierge/i18n';
+import { specialist, type SpecialistId } from '@/concierge/specialists';
+import { guideUrl, type Ask } from './ask';
 
 interface Starter { id: string; label: string; prompt: string }
+
+/** The last page question sent. Outlives the panel, so reopening the chat does not ask it again. */
+const lastAsk = { id: 0 };
 
 /**
  * The first conversation being created. React runs mount effects twice in development, and a quick close and reopen
@@ -95,7 +100,9 @@ function SourceReferences({ sources, locale }: { sources: Source[]; locale: Loca
         {pages.map((refs) => (
           <li key={refs[0].url} className="flex gap-1.5 text-[0.75rem]">
             <span className="shrink-0 font-mono text-mist">{refs.map((s) => `[${s.ref}]`).join('')}</span>
-            <a href={refs[0].url} className="truncate text-accent-ink underline-offset-2 hover:underline">{refs[0].title}</a>
+            {refs[0].url.startsWith('/')
+              ? <a href={refs[0].url} className="truncate text-accent-ink underline-offset-2 hover:underline">{refs[0].title}</a>
+              : <span className="min-w-0 break-words text-slate" title={refs[0].url}>{refs[0].title} ({t(locale, 'privateArchive')})</span>}
           </li>
         ))}
       </ol>
@@ -228,7 +235,7 @@ function ChatComposer({ locale, ready, busy, onSend, onStop, inputRef }: { local
 }
 
 // ------------------------------------------------------------------ panel
-export default function ConciergePanel({ initialLocale, onClose }: { initialLocale: Locale; onClose: () => void }) {
+export default function ConciergePanel({ initialLocale, ask, onClose }: { initialLocale: Locale; ask?: Ask | null; onClose: () => void }) {
   const pathname = usePathname() || '/';
   // Read when needed, not a dependency of boot: changing page must not reload the chat or cut off an answer.
   const pathRef = useRef(pathname);
@@ -249,6 +256,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastUserText = useRef('');
+  const [focus, setFocus] = useState<SpecialistId | undefined>(ask?.focus);
 
   const boot = useCallback(async (loc: Locale, fresh = false) => {
     const generation = ++generationRef.current;
@@ -309,7 +317,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
     if (followRef.current) scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'auto' });
   }, [messages, showLead]);
 
-  const send = useCallback(async (text: string) => {
+  const send = useCallback(async (text: string, area = focus) => {
     if (!session || busy || abortRef.current || !text.trim()) return;
     const generation = generationRef.current;
     const answerId = `local-${uid()}`;
@@ -328,7 +336,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
     let answer = '';
     setAnnounce('');
     try {
-      for await (const ev of streamChat(session, text, pathname, abort.signal)) {
+      for await (const ev of streamChat(session, text, pathname, abort.signal, area)) {
         if (generation !== generationRef.current) return;
         if (ev.type === 'meta' && ev.locale !== locale) setLocale(ev.locale);
         else if (ev.type === 'delta') {
@@ -352,7 +360,15 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
         abortRef.current = null;
       }
     }
-  }, [session, busy, pathname, locale]);
+  }, [session, busy, pathname, locale, focus]);
+
+  // A question asked from the page waits for the connection, and for any answer in progress.
+  useEffect(() => {
+    if (!ask || !session || connecting || busy || lastAsk.id >= ask.id) return;
+    lastAsk.id = ask.id;
+    // Next frame: the panel paints its greeting before the question appears.
+    requestAnimationFrame(() => { setFocus(ask.focus); void send(ask.prompt, ask.focus); });
+  }, [ask, session, connecting, busy, send]);
 
   const retry = () => {
     if (!session || busy || abortRef.current) return;
@@ -415,10 +431,14 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
             setStarters(startersFor(next, pathname));
           }
         }}
-        onNew={() => { void boot(locale, true); }}
+        onNew={() => { setFocus(undefined); void boot(locale, true); }}
         onErase={erase}
         onTeam={() => setShowLead(true)}
       />
+      {focus && <p className="flex items-center justify-between gap-3 border-b border-line bg-white px-4 py-1.5 text-[0.78rem] text-slate">
+        <span>{t(locale, 'focusOn')} <strong className="font-medium text-ink">{specialist(focus).name[locale === 'fr' ? 1 : 0]}</strong></span>
+        <button type="button" onClick={() => setFocus(undefined)} className="min-h-6 text-accent-ink underline underline-offset-2">{t(locale, 'focusClear')}</button>
+      </p>}
       <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4" aria-live="off" onScroll={(e) => {
         const el = e.currentTarget;
         const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
@@ -428,9 +448,10 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
         {connecting && <div role="status"><StreamingIndicator label={t(locale, 'connecting')} /></div>}
         {bootError && <div className="rounded-[4px] border border-line-strong bg-white p-4">
           <p role="alert" className="text-sm text-graphite">{t(locale, 'connectionFailed')}</p>
-          <div className="mt-3 flex items-center gap-4 text-sm">
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
             <button type="button" onClick={() => void boot(locale)} className="rounded bg-ink px-3 py-2 text-white">{t(locale, 'tryAgain')}</button>
             <a href={locale === 'fr' ? '/fr/contact' : '/contact'} className="text-accent-ink underline underline-offset-2">{t(locale, 'talkToTeam')}</a>
+            {ask && <a href={guideUrl(locale === 'fr', ask.prompt)} className="text-accent-ink underline underline-offset-2">{t(locale, 'searchPages')}</a>}
           </div>
         </div>}
         {messages.map((m, i) => (

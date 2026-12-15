@@ -130,11 +130,11 @@ export type StreamEvent =
   | { type: 'error'; code: string; message: string; pages?: Page[]; internal?: InternalReason };
 
 /** POST /api/v1/chat and yield SSE events as they arrive. */
-export async function* streamChat(s: Session, message: string, pagePath: string, signal: AbortSignal): AsyncGenerator<StreamEvent> {
+export async function* streamChat(s: Session, message: string, pagePath: string, signal: AbortSignal, focus?: string): AsyncGenerator<StreamEvent> {
   const res = await fetch(`${API_BASE}/api/v1/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
-    body: JSON.stringify({ conversationId: s.conversationId, message, pagePath }),
+    body: JSON.stringify({ conversationId: s.conversationId, message, pagePath, focus }),
     signal,
   });
   if (!res.ok || !res.body) {

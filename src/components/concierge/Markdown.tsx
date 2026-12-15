@@ -34,7 +34,7 @@ function inline(text: string, sources: Source[] | undefined, keyBase: string): R
       const ref = Number(m[11]);
       const src = sources?.find((s) => s.ref === ref);
       out.push(src
-        ? <a key={key} href={src.url} title={src.title} className="ml-0.5 align-super font-mono text-[0.7em] text-accent-ink no-underline hover:underline">[{ref}]</a>
+        ? <a key={key} {...(src.url.startsWith('/') ? { href: src.url } : {})} title={src.title} className="ml-0.5 align-super font-mono text-[0.7em] text-accent-ink no-underline hover:underline">[{ref}]</a>
         : <span key={key} className="align-super font-mono text-[0.7em] text-mist">[{ref}]</span>);
     }
     last = m.index + m[0].length;
