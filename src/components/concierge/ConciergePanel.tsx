@@ -300,9 +300,9 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
   }, []);
 
   useEffect(() => {
-    void boot(initialLocale);
+    const id = setTimeout(() => void boot(initialLocale));
     inputRef.current?.focus();
-    return () => { generationRef.current++; abortRef.current?.abort(); };
+    return () => { clearTimeout(id); generationRef.current++; abortRef.current?.abort(); };
   }, [boot, initialLocale]);
 
   useEffect(() => {
@@ -434,7 +434,7 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
           </div>
         </div>}
         {messages.map((m, i) => (
-          <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && lastUserText.current ? retry : undefined}
+          <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && messages[i - 1]?.role === 'user' ? retry : undefined}
             onTeam={session && !showLead && i === messages.length - 1 ? () => setShowLead(true) : undefined}>
             {m.cards && m.cards.length > 0 && <div className="mt-2.5 space-y-2">{m.cards.map((c, j) => renderCard(c, `${m.id}-${j}`))}</div>}
           </MessageBubble>
