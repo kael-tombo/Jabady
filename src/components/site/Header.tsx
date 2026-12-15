@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
-import { mainNav as english, mobileGroupLinks } from '@/config/navigation';
+import { conciergeNav, mainNav as english, mobileGroupLinks } from '@/config/navigation';
 import { Logo } from './Logo';
 import { cn } from '@/lib/utils';
 import { isBilingualPage } from '@/lib/locale-pages';
@@ -12,12 +12,12 @@ import { isBilingualPage } from '@/lib/locale-pages';
 export default function Header() {
   const pathname = usePathname();
   const fr = /^\/fr(?:\/|$)/.test(pathname);
-  const alternate = fr ? pathname.slice(3)||'/' : /^\/(technologies|convergence|industries|products|ecosystem|explore|research|concierge)(\/|$)/.test(pathname)||isBilingualPage(pathname)?'/fr'+pathname:'/fr';
+  const alternate = fr ? pathname.slice(3)||'/' : /^\/(technologies|convergence|industries|products|ecosystem|explore|research|ai-concierge)(\/|$)/.test(pathname)||isBilingualPage(pathname)?'/fr'+pathname:'/fr';
   const mainNav: typeof english = fr ? [
+    conciergeNav(true),
     {label:'Offres',href:'/fr/offers'}, {label:'Explorer',href:'/fr/explore'}, {label:'Écosystème',href:'/fr/ecosystem'},
     {label:'Technologies',href:'/fr/technologies'}, {label:'Secteurs',href:'/fr/industries'},
     {label:'Produits',href:'/fr/products'}, {label:'Recherche',href:'/fr/research'},
-    {label:'Concierge',href:'/fr/concierge'},
   ] : english;
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,19 +68,21 @@ export default function Header() {
   }, [mobileOpen]);
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  /** A link can lead to the page already open (another topic of the Concierge), so menus also close on use. */
+  const close = () => { setOpen(null); setMobileOpen(false); };
   const hoverOpen = (label: string) => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(label); };
   const hoverClose = () => { closeTimer.current = setTimeout(() => setOpen(null), 140); };
 
   return (
     <header lang={fr?'fr':'en'} className="on-dark sticky top-0 z-50 border-b border-line-dark bg-ink text-white">
       <a href="#main-content" className="skip-link">{fr?'Aller au contenu':'Skip to content'}</a>
-      <div ref={navRef} className="container-x flex h-[4.25rem] items-center justify-between gap-4">
+      <div ref={navRef} className="container-x flex h-[4.25rem] items-center justify-between gap-2">
         <Link href={fr?'/fr':'/'} aria-label={fr?'Accueil Jabady Technology':'Jabady Technology home'} className="shrink-0">
           <Logo compactOnMobile />
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center 2xl:gap-1">
             {mainNav.map((item) => {
               const active = isActive(item.href);
               if (!item.children) {
@@ -89,7 +91,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
-                      className={cn('block whitespace-nowrap rounded-[3px] px-3 py-2 text-sm transition-colors', active ? 'text-white' : 'text-white/70 hover:text-white')}
+                      className={cn('block whitespace-nowrap rounded-[3px] px-2 py-2 text-sm 2xl:px-3 transition-colors', active ? 'text-white' : 'text-white/70 hover:text-white')}
                     >
                       {item.label}
                     </Link>
@@ -98,6 +100,7 @@ export default function Header() {
               }
               const expanded = open === item.label;
               const wide = item.children.length > 4;
+              const menuId = `menu${item.href.replace(/\W+/g, '-')}`;
               return (
                 <li
                   key={item.label}
@@ -111,26 +114,26 @@ export default function Header() {
                   <button
                     type="button"
                     aria-expanded={expanded}
-                    aria-controls={`menu-${item.label}`}
+                    aria-controls={menuId}
                     onClick={() => setOpen(expanded ? null : item.label)}
-                    className={cn('flex items-center gap-1 whitespace-nowrap rounded-[3px] px-3 py-2 text-sm transition-colors', active || expanded ? 'text-white' : 'text-white/70 hover:text-white')}
+                    className={cn('flex items-center gap-1 whitespace-nowrap rounded-[3px] px-2 py-2 text-sm 2xl:px-3 transition-colors', item.accent ? 'font-medium text-accent hover:text-white' : active || expanded ? 'text-white' : 'text-white/70 hover:text-white')}
                   >
                     {item.label}
                     <ChevronDown aria-hidden className={cn('size-3.5 transition-transform', expanded && 'rotate-180')} />
                   </button>
                   <div
-                    id={`menu-${item.label}`}
+                    id={menuId}
                     hidden={!expanded}
                     className={cn(
                       'absolute top-full pt-3',
-                      wide ? 'left-1/2 w-[44rem] -translate-x-1/2' : 'left-0 w-80',
+                      item.accent ? 'left-0 w-[44rem]' : wide ? 'left-1/2 w-[44rem] -translate-x-1/2' : 'left-0 w-80',
                     )}
                   >
                     <div className="rounded-[4px] border border-line-dark bg-ink-2 p-2 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.5)]">
                       <ul className={cn('grid', wide ? 'grid-cols-2 gap-1' : 'gap-0.5')}>
                         {item.children.map((child) => (
                           <li key={child.href}>
-                            <Link href={child.href} className="block rounded-[3px] px-3 py-2.5 transition-colors hover:bg-white/[0.06]">
+                            <Link href={child.href} onClick={close} className="block rounded-[3px] px-3 py-2.5 transition-colors hover:bg-white/[0.06]">
                               <span className="block text-sm font-medium text-white">{child.label}</span>
                               {child.desc && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-white/55">{child.desc}</span>}
                             </Link>
@@ -138,7 +141,7 @@ export default function Header() {
                         ))}
                       </ul>
                       {item.footer && (
-                        <Link href={item.footer.href} className="mt-1 flex items-center justify-between border-t border-line-dark px-3 pb-1.5 pt-3 text-sm text-accent hover:text-white">
+                        <Link href={item.footer.href} onClick={close} className="mt-1 flex items-center justify-between border-t border-line-dark px-3 pb-1.5 pt-3 text-sm text-accent hover:text-white">
                           {item.footer.label} <ArrowRight aria-hidden className="size-4" />
                         </Link>
                       )}
@@ -180,14 +183,14 @@ export default function Header() {
                 item.children ? (
                   <li key={item.label}>
                     <details className="group">
-                      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-lg text-white [&::-webkit-details-marker]:hidden">
+                      <summary className={cn('flex min-h-14 cursor-pointer list-none items-center justify-between text-lg [&::-webkit-details-marker]:hidden', item.accent ? 'text-accent' : 'text-white')}>
                         {item.label}
                         <ChevronDown aria-hidden className="size-5 text-white/60 transition-transform group-open:rotate-180" />
                       </summary>
                       <ul className="pb-4">
                         {mobileGroupLinks(item).map((child) => (
                           <li key={child.href + child.label}>
-                            <Link href={child.href} className="block py-2.5 pl-3 text-[0.9375rem] text-white/70 hover:text-white">
+                            <Link href={child.href} onClick={close} className="block py-2.5 pl-3 text-[0.9375rem] text-white/70 hover:text-white">
                               {child.label}
                             </Link>
                           </li>

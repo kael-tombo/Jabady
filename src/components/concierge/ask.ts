@@ -1,15 +1,18 @@
-import type { SpecialistId } from '@/concierge/specialists';
+import type { ModeId } from '@/concierge/modes';
 
-/** A question asked from a page, for the chat panel to send as soon as it is connected. */
-export interface Ask { id: number; prompt: string; focus?: SpecialistId }
-
-export const ASK_EVENT = 'jabady:ask';
-/** Without the chat service, questions go to the read-only guide at /concierge instead. */
+/** Without the chat service, the Concierge page guides by topic and searches the public pages instead. */
 export const chatEnabled = process.env.NEXT_PUBLIC_CONCIERGE_ENABLED === 'true';
-export const guideUrl = (fr: boolean, prompt: string) => `${fr ? '/fr' : ''}/concierge?q=${encodeURIComponent(prompt.slice(0, 240))}`;
 
-let count = 0;
-export function askJabady(prompt: string, focus?: SpecialistId) {
-  count += 1;
-  window.dispatchEvent(new CustomEvent<Ask>(ASK_EVENT, { detail: { id: count, prompt, focus } }));
-}
+export const conciergePath = (fr: boolean) => `${fr ? '/fr' : ''}/ai-concierge`;
+export const modeUrl = (fr: boolean, mode: ModeId) => `${conciergePath(fr)}${chatEnabled ? '?mode=' : '#'}${mode}`;
+export const searchUrl = (fr: boolean, question: string) => `${conciergePath(fr)}?q=${encodeURIComponent(question.slice(0, 240))}#search`;
+
+export interface Ask { prompt: string; mode?: ModeId }
+
+/**
+ * A question typed on another page, sent as soon as the Concierge page opens. It travels in memory, not in the
+ * address: a link someone else wrote can fill in a question (?q=) but never send one.
+ */
+let waiting: Ask | null = null;
+export const leaveAsk = (ask: Ask) => { waiting = ask; };
+export const takeAsk = () => { const ask = waiting; waiting = null; return ask; };

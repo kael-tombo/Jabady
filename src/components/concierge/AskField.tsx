@@ -3,20 +3,19 @@
 import { useId, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowUp } from 'lucide-react';
-import type { SpecialistId } from '@/concierge/specialists';
-import { askJabady, chatEnabled, guideUrl } from './ask';
+import type { ModeId } from '@/concierge/modes';
+import { chatEnabled, conciergePath, leaveAsk, searchUrl } from './ask';
 
 /** One field that starts a conversation with Jabady AI, with a few questions to begin from. */
-export default function AskField({ fr, focus, label, placeholder, questions }: { fr: boolean; focus?: SpecialistId; label: string; placeholder: string; questions: string[] }) {
+export default function AskField({ fr, focus, label, placeholder, questions }: { fr: boolean; focus?: ModeId; label: string; placeholder: string; questions: string[] }) {
   const [value, setValue] = useState('');
   const router = useRouter();
   const id = useId();
   const ask = (text: string) => {
     const prompt = text.trim();
     if (!prompt) return document.getElementById(id)?.focus();
-    if (chatEnabled) askJabady(prompt, focus);
-    else router.push(guideUrl(fr, prompt));
-    setValue('');
+    if (chatEnabled) leaveAsk({ prompt, mode: focus });
+    router.push(chatEnabled ? conciergePath(fr) : searchUrl(fr, prompt));
   };
   return (
     <div>

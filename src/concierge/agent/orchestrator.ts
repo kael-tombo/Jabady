@@ -21,7 +21,7 @@ import { appendMessage, audit, history } from '../repo';
 import { formatPassages, retrieve } from '../knowledge/retrieve';
 import { providerChain } from '../llm';
 import { ProviderClosedError, type LlmProvider, type RunTool, type StepResult, type ToolEffect, type ToolResult } from '../llm/types';
-import type { SpecialistId } from '../specialists';
+import type { ModeId } from '../modes';
 import { SYSTEM_PROMPT, turnContext } from './prompt';
 import { availableToolSpecs, type Card } from './tools';
 import { executeToolCall } from './policy';
@@ -60,7 +60,7 @@ export interface TurnInput {
   message: string;
   pagePath?: string;
   /** The area the visitor chose on the page. */
-  focus?: SpecialistId;
+  focus?: ModeId;
   emit: (e: ConciergeEvent) => void;
   signal?: AbortSignal;
   backend?: string;

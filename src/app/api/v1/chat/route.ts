@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { route, preflight } from '@/concierge/route';
 import { error, internalDevGuard, limit, readJson } from '@/concierge/http';
 import { conciergeConfig } from '@/concierge/config';
-import { bearerToken, ownedConversation } from '@/concierge/repo';
-import { specialistIds } from '@/concierge/specialists';
+import { bearerToken, dropLastAnswer, ownedConversation } from '@/concierge/repo';
+import { modeIds } from '@/concierge/modes';
 import { runTurn, type ConciergeEvent } from '@/concierge/agent/orchestrator';
 
 export const runtime = 'nodejs';
@@ -13,7 +13,9 @@ const body = z.object({
   conversationId: z.string().min(10).max(40),
   message: z.string().trim().min(1),
   pagePath: z.string().max(200).regex(/^\/[^\s]*$/).optional(),
-  focus: z.enum(specialistIds).optional(),
+  focus: z.enum(modeIds).optional(),
+  /** Answer the last message again, in place of the answer it already has. */
+  regenerate: z.boolean().optional(),
 }).strict();
 
 /**
@@ -36,6 +38,8 @@ export const POST = route(async (request, { rid }) => {
   if (conversation.messageCount >= sec.maxMessagesPerConversation) {
     return error(429, 'conversation_limit', 'This conversation has reached its length limit. Please start a new one.', rid);
   }
+
+  if (input.regenerate) await dropLastAnswer(conversation.id, input.message);
 
   const encoder = new TextEncoder();
   const abort = new AbortController();

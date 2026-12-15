@@ -670,3 +670,11 @@ Hero: two galaxies painted from one spiral texture and turned on the GPU, the sm
 Jabady AI: an ask field in the hero and a section on the home and /concierge pages with five areas. The chosen area reaches the model as a focus block. Without the chat service, questions open the public page search.
 Archive: npm run dev:owner searches the founder archive from a folder outside this repository, only with the owner's Claude Code sign-in on this machine. Visitors get archive text only through concierge:approve, bound to the exact wording. No passage is approved yet.
 Results: tsc and eslint clean. Vitest 323/323. Integration 57 passed, 7 skipped, before the last archive loading change. Build 359/359. Crawl 313 pages. axe-core on 72 pages: no violations. Two real conversations through the page. Not tested: screen readers, native French review, low-end phones.
+
+### 2026-12-15 · AI Concierge: dedicated menu and full page
+Completed: "AI Concierge" is the first menu item, with six modes. New full page with conversation list (search, rename, keep, delete), six starting points, follow-up suggestions, answer again, stop, copy, download, tables, highlighted code and light and dark themes. Links from product, industry, research and solution pages open it with the topic filled in. Decision record, stories and coverage of the brief: docs/jabady-ai-concierge/adr/ADR-0003.
+Problems solved: the extra menu item overflowed the header at 1280 and 1440px, so spacing was tightened. The welcome screen opened scrolled to the end on short screens.
+Security: opening the assistant no longer creates a server conversation; the first message does. Links cannot send messages. Answering again never removes an answer that carried a brief, consent or approval. The privacy policy now describes the conversation list.
+Results: tsc and eslint clean. Vitest 334/334. Database integration 58 passed, 7 skipped. Build and 313-page crawl pass with chat on and off. axe-core: no violations on 9 pages in both builds, plus the dark theme. Real model answers checked in the browser in owner mode, in English.
+Not tested: a French model answer on the new page, the production model provider, screen readers, native French review.
+Remaining: the production blockers in ADR-0003, then structured product profiles and further deliverables.

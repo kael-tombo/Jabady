@@ -1,11 +1,15 @@
 import Link from 'next/link';
 import { catalog,groups,pathFor,sections,stages,stance,stances,related,type Entry,type Section } from './catalog';
 import Explorer from './Explorer';
-import JabadyAiSection from '@/components/concierge/JabadyAiSection';
+import ConciergePage from './ConciergePage';
+import type { ModeId } from '@/concierge/modes';
 import JsonLd from '@/components/site/JsonLd';
 import { absoluteUrl } from '@/config/site';
 import { solutions } from '@/content/solutions';
 import { isBilingualPage } from '@/lib/locale-pages';
+
+/** What a visitor of each collection most likely wants from the Concierge. */
+const topicMode:Record<Section,ModeId>={technologies:'opportunities',products:'products',research:'research',industries:'solve',convergence:'build',ecosystem:'explore'};
 
 function row(e:Entry,l:number){
   return {id:e.id,title:e.title[l],category:sections[e.group][l],summary:e.summary[l],status:stages[e.maturity][l],
@@ -18,8 +22,7 @@ export default function Directory({id,fr=false}:{id:string;fr?:boolean}){
   const url=(key:string)=>pathFor(key,fr);
   const entry=catalog.find(x=>x.id===id);
   const group=entry?.group??groups.find(x=>x===id);
-  const guide=id==='concierge';
-  const title=entry?.title[l]??(group?sections[group][l]:guide?'Jabady AI':t('Explore Jabady','Explorer Jabady'));
+  const title=entry?.title[l]??(group?sections[group][l]:t('Explore Jabady','Explorer Jabady'));
   const copy:Record<Section,string>={
     convergence:t('See how two disciplines could address one problem. Each proposal includes a test and a reason to question the result.','Deux disciplines face à un problème. Chaque proposition comprend un test et une limite à examiner.'),
     technologies:t('Explore the engineering questions behind each field and follow the connections to industry.','Explorez les questions techniques de chaque domaine et leurs liens avec l’industrie.'),
@@ -28,24 +31,24 @@ export default function Directory({id,fr=false}:{id:string;fr?:boolean}){
     ecosystem:t('Eleven strategic directions connect consulting, engineering and research in Madagascar. These include proposed initiatives.','Onze axes stratégiques relient conseil, ingénierie et recherche à Madagascar. Plusieurs restent à l’état de projets.'),
     industries:t('Start with a costly problem and a way to test a solution. These are possible applications, not client projects.','Partir d’un problème coûteux et tester une solution. Ces applications sont envisagées sans référence à des clients.')
   };
-  const intro=entry?.summary[l]??(group?copy[group]:guide?t('Our assistant for questions about your project and our work. You can also search every public page directly, further down.','Notre assistant pour vos questions sur votre projet et sur notre travail. Vous pouvez aussi chercher directement dans nos pages publiques, plus bas.'):t('Search across technologies, industry problems, products and research questions.','Recherchez des technologies, problèmes métiers, produits et questions de recherche.'));
+  const intro=entry?.summary[l]??(group?copy[group]:t('Search across technologies, industry problems, products and research questions.','Recherchez des technologies, problèmes métiers, produits et questions de recherche.'));
   const rows=catalog.filter(x=>!group||x.group===group).map(e=>row(e,l));
+  if(id==='ai-concierge')return <ConciergePage rows={rows} fr={fr}/>;
   const crumbs=[{name:t('Home','Accueil'),id:''},...(entry?[{name:sections[entry.group][l],id:entry.group}]:[]),{name:title,id}];
+  const asking=new URLSearchParams({...(group?{mode:topicMode[group]}:{}),...(entry?{topic:title}:{})}).toString();
   return <div lang={fr?'fr':'en'}>
     <JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:absoluteUrl(url(c.id))}))}}/>
     <div className="on-dark bg-night text-white"><div className="container-x py-14 md:py-20">
       <nav className="mb-6 flex flex-wrap gap-3 text-sm text-accent" aria-label={t('Breadcrumb','Fil d’Ariane')}>{crumbs.slice(0,-1).map(c=><Link key={c.id} href={url(c.id)}>{c.name} /</Link>)}{entry&&<span className="text-white">{stances[stance(entry)][l]} · {stages[entry.maturity][l]}</span>}</nav>
       <h1 className="max-w-4xl text-h1 text-white [overflow-wrap:anywhere]">{title}</h1><p className="mt-5 max-w-2xl text-lead text-white/80">{intro}</p>
     </div></div>
-    {guide&&<JabadyAiSection fr={fr}/>}
     <div className="container-x py-10 lg:py-14">
-      {guide&&<h2 className="text-h2">{t('Search our public pages','Chercher dans nos pages publiques')}</h2>}
       {entry?<Profile e={entry} fr={fr}/>:<>
-        {!guide&&<nav className="flex flex-wrap gap-5 text-accent-ink" aria-label={t('Collections','Collections')}>{['explore',...groups].map(k=><Link key={k} className={k===id?'font-bold underline':''} href={url(k)}>{k==='explore'?t('All','Tout'):sections[k as Section][l]}</Link>)}</nav>}
-        <Explorer key={id} rows={rows} guide={guide} fr={fr}/>
+        <nav className="flex flex-wrap gap-5 text-accent-ink" aria-label={t('Collections','Collections')}>{['explore',...groups].map(k=><Link key={k} className={k===id?'font-bold underline':''} href={url(k)}>{k==='explore'?t('All','Tout'):sections[k as Section][l]}</Link>)}</nav>
+        <Explorer key={id} rows={rows} fr={fr}/>
       </>}
       <div className="mt-10 flex flex-wrap gap-5 border-t pt-8 font-medium text-accent-ink">
-        {!guide&&<Link href={url('concierge')+(entry?'?topic='+encodeURIComponent(title):'')}>{t('Ask Jabady AI','Interroger Jabady AI')} ↗</Link>}
+        <Link href={url('ai-concierge')+(asking?'?'+asking:'')}>{entry?t('Ask Jabady AI about this','Interroger Jabady AI à ce sujet'):t('Ask Jabady AI','Interroger Jabady AI')} ↗</Link>
         <Link href={fr?'/fr/contact':'/contact'}>{t('Discuss a project or partnership','Proposer un projet ou partenariat')} ↗</Link>
       </div>
     </div>
@@ -78,7 +81,7 @@ function Profile({e,fr}:{e:Entry;fr:boolean}){
       <p>{risk}</p>
       <p className="text-sm">{t('Entry reviewed','Fiche revue')} · {new Intl.DateTimeFormat(fr?'fr':'en',{dateStyle:'long',timeZone:'UTC'}).format(new Date(e.lastVerifiedAt))}</p>
       <div className="flex flex-wrap gap-5 text-base font-medium text-accent-ink">
-        <Link href={fr&&['/concierge','/industries','/technologies','/ecosystem/infrastructure','/ecosystem/products'].includes(e.source)||fr&&isBilingualPage(e.source)?'/fr'+e.source:e.source}>{e.maturity==='FREE_TOOL'?t('Use tool','Utiliser l’outil'):t('View context','Voir le contexte')} ↗</Link>
+        <Link href={fr&&['/ai-concierge','/industries','/technologies','/ecosystem/infrastructure','/ecosystem/products'].includes(e.source)||fr&&isBilingualPage(e.source)?'/fr'+e.source:e.source}>{e.maturity==='FREE_TOOL'?t('Use tool','Utiliser l’outil'):t('View context','Voir le contexte')} ↗</Link>
         {sector&&solution&&<Link href={'/solutions/'+solution.slug}>{t('Solution approach','Approche (EN)')} ↗</Link>}
         <Link href="/insights">{t('Engineering notes','Articles (EN)')} ↗</Link>
       </div>

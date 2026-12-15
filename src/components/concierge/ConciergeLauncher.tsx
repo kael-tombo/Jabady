@@ -7,7 +7,6 @@ import { X } from 'lucide-react';
 import type { Locale } from './client';
 import { t } from './strings';
 import { useConsent } from '@/lib/consent';
-import { ASK_EVENT, type Ask } from './ask';
 
 /** The panel (and its Markdown, cards and client) loads only when first opened. */
 const ConciergePanel = dynamic(() => import('./ConciergePanel'), { ssr: false });
@@ -31,22 +30,15 @@ export default function ConciergeLauncher() {
   const pathname = usePathname();
   // The cookie banner occupies the same corner; the launcher appears once it is answered.
   const cookieChoice = useConsent();
-  const [ask, setAsk] = useState<Ask | null>(null);
   const browser = useSyncExternalStore<Locale>(subscribeNoop, () => (navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en'), () => 'en');
 
   // A French page opens a French chat, whatever the browser's language.
   const locale: Locale = /^\/fr(\/|$)/.test(pathname ?? '') ? 'fr' : browser;
 
-  // Questions asked from the page (hero, Jabady AI section) open the panel and are sent there.
-  useEffect(() => {
-    const onAsk = (e: Event) => { setAsk((e as CustomEvent<Ask>).detail); setLoaded(true); setOpen(true); };
-    window.addEventListener(ASK_EVENT, onAsk);
-    return () => window.removeEventListener(ASK_EVENT, onAsk);
-  }, []);
-
   // The cookie banner would cover the message field, so it waits until the chat closes (see globals.css).
   useEffect(() => {
-    document.documentElement.toggleAttribute('data-chat-open', open);
+    if (!open) return;
+    document.documentElement.toggleAttribute('data-chat-open', true);
     return () => document.documentElement.removeAttribute('data-chat-open');
   }, [open]);
 
@@ -54,12 +46,13 @@ export default function ConciergeLauncher() {
     if (!open && loaded) launcherRef.current?.focus();
   }, [open, loaded]);
 
-  if (pathname?.startsWith('/admin')) return null;
+  // The Concierge page is the assistant: a second one in its corner would be noise.
+  if (/^\/admin|^(\/fr)?\/ai-concierge/.test(pathname ?? '')) return null;
   const showButton = cookieChoice !== null && cookieChoice !== undefined;
 
   return (
     <>
-      {loaded && open && <ConciergePanel initialLocale={locale} ask={ask} onClose={() => setOpen(false)} />}
+      {loaded && open && <ConciergePanel initialLocale={locale} onClose={() => setOpen(false)} />}
       {showButton && <button
         ref={launcherRef}
         type="button"
