@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { site } from '@/config/site';
-import { FOSSA_MARK_RATIO, fossaMarkDataUrl } from '@/lib/og-brand';
+import { OG, OG_BACKGROUND, ogLogo, ogFonts } from '@/lib/og-brand';
 
 export const SHARE_CARD_SIZE = { width: 1200, height: 630 };
 
@@ -21,7 +20,7 @@ export async function shareCard({ section, title, subtitle, accent, detail }: {
   /** Muted text after it, e.g. date and reading time. */
   detail?: string;
 }) {
-  const mark = await fossaMarkDataUrl();
+  const [logo, fonts] = await Promise.all([ogLogo(), ogFonts()]);
   // Long titles step down a size so they stay within three lines.
   const titleSize = title.length > 60 || subtitle ? 60 : 72;
 
@@ -30,15 +29,12 @@ export async function shareCard({ section, title, subtitle, accent, detail }: {
       <div
         style={{
           width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          background: '#0a1628', padding: '72px 80px', color: 'white', fontFamily: 'sans-serif',
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+          backgroundColor: OG.ink, backgroundImage: OG_BACKGROUND, padding: '72px 80px', color: 'white', fontFamily: 'Inter',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, letterSpacing: 8, fontWeight: 600 }}>
-          <img src={mark} width={Math.round(56 * FOSSA_MARK_RATIO)} height={56} alt="" />
-          {site.name}
-          <div style={{ display: 'flex', marginLeft: 12, fontSize: 22, letterSpacing: 4, color: 'rgba(255,255,255,0.5)' }}>{section.toUpperCase()}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginLeft: -12 }}>
+          <img {...logo} alt="" />
+          <div style={{ display: 'flex', fontSize: 22, letterSpacing: 3, color: OG.muted }}>{section.toUpperCase()}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 600, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1040 }}>
@@ -48,12 +44,12 @@ export async function shareCard({ section, title, subtitle, accent, detail }: {
             <div style={{ display: 'flex', fontSize: 30, lineHeight: 1.35, color: 'rgba(255,255,255,0.7)', maxWidth: 960 }}>{subtitle}</div>
           )}
         </div>
-        <div style={{ display: 'flex', gap: 28, fontSize: 22, letterSpacing: 3, color: 'rgba(255,255,255,0.55)' }}>
-          {accent && <div style={{ display: 'flex', color: '#38c6e6' }}>{accent.toUpperCase()}</div>}
+        <div style={{ display: 'flex', gap: 28, fontSize: 22, letterSpacing: 2, color: OG.muted }}>
+          {accent && <div style={{ display: 'flex', color: OG.accent }}>{accent.toUpperCase()}</div>}
           {detail && <div style={{ display: 'flex' }}>{detail.toUpperCase()}</div>}
         </div>
       </div>
     ),
-    { ...SHARE_CARD_SIZE },
+    { ...SHARE_CARD_SIZE, fonts },
   );
 }
