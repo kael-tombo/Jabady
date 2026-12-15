@@ -1,6 +1,6 @@
+import LocaleFooter from '@/components/site/LocaleFooter';
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
@@ -8,22 +8,23 @@ import Reveal from '@/components/site/Reveal';
 import JsonLd from '@/components/site/JsonLd';
 import CookieConsent from '@/components/jabady/CookieConsent';
 import Analytics from '@/components/jabady/Analytics';
+import ConciergeLauncher from '@/components/concierge/ConciergeLauncher';
 import { site, socialLinks, absoluteUrl } from '@/config/site';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' });
 
-const title = `${site.name} — ${site.tagline.replace(/\.$/, '')}`;
+const title = `${site.brandName} — ${site.tagline.replace(/\.$/, '')}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s | ${site.name}` },
-  description: `${site.valueProposition} Start with a fixed-scope pilot.`,
-  applicationName: site.name,
+  description: `${site.valueProposition} Born in Madagascar. Built for the world.`,
+  applicationName: site.brandName,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    siteName: site.name,
+    siteName: site.brandName,
     title,
     description: site.valueProposition,
     locale: 'en_US',
@@ -31,11 +32,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title, description: site.valueProposition },
   robots: { index: true, follow: true },
-  icons: { icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }, { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-icon.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }, { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }, { url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-icon.png' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0a1628',
+  themeColor: '#081426',
   width: 'device-width',
   initialScale: 1,
 };
@@ -44,10 +45,11 @@ const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': absoluteUrl('/#organization'),
-  name: site.name,
+  name: site.brandName,
+  alternateName: site.name,
   ...(site.legalName ? { legalName: site.legalName } : {}),
   url: site.url,
-  logo: absoluteUrl('/brand/fossa-mark.png'),
+  logo: absoluteUrl('/icon-512.png'),
   slogan: site.tagline,
   description: site.description,
   knowsAbout: [
@@ -62,31 +64,31 @@ const organizationLd = {
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: site.name,
+  name: site.brandName,
+  alternateName: site.name,
   url: site.url,
-  inLanguage: 'en',
+  inLanguage: ['en', 'fr'],
   publisher: { '@id': absoluteUrl('/#organization') },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body>
         {/* Enables scroll-reveal styles only when JS runs; content is visible without JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
-      <body>
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />
         <Header />
         <main id="main-content" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <Footer />
+        <LocaleFooter><Footer /></LocaleFooter>
         <Reveal />
+        {process.env.NEXT_PUBLIC_CONCIERGE_ENABLED === 'true' && <ConciergeLauncher />}
         <CookieConsent />
         <Analytics />
-        <VercelAnalytics />
+
       </body>
     </html>
   );

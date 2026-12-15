@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { site } from '@/config/site';
-import { purpose, vision, positioning, beliefs, antiGoals, horizons, reach } from '@/content/vision';
+import { purpose, vision, positioning, beliefs, antiGoals, horizons, reach, longRangeVision } from '@/content/vision';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import OnThisPage from '@/components/site/OnThisPage';
@@ -97,8 +97,8 @@ export default function VisionPage() {
       <Section tone="white" labelledBy="horizons-title">
         <SectionHeader
           index="05" label="The long-term path" id="horizons-title"
-          title="Four horizons, each with a gate."
-          intro="Services fund and inform products; products combine into sector platforms; platforms and Labs research seed ventures. We move to the next horizon only when its gate is true. Horizons 2 to 4 are ambitions, not current operations."
+          title="Five horizons, each with a gate."
+          intro="From engineering foundations toward a global technology network rooted in Madagascar. Every horizon beyond the first is an ambition, not a current operating footprint. Progress depends on evidence, talent, partnerships and financing."
         />
         <ol data-reveal className="border-t border-line-strong">
           {horizons.map((h) => (
@@ -115,6 +115,14 @@ export default function VisionPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section tone="ink" labelledBy="2040-title">
+        <SectionHeader dark index="06" label={longRangeVision.horizon} id="2040-title" title="A technology network rooted in Madagascar." intro={longRangeVision.statement} />
+        <dl className="grid gap-px border border-line-dark bg-line-dark sm:grid-cols-2">
+          {longRangeVision.foundations.map((item) => <div key={item.title} className="bg-ink p-7 sm:p-9"><dt className="text-h3 text-white">{item.title}</dt><dd className="mt-4 max-w-lg leading-relaxed text-white/70">{item.text}</dd></div>)}
+        </dl>
+        <ul className="mt-9 grid gap-4 text-white/80 md:grid-cols-2">{longRangeVision.principles.map(item => <li key={item} className="border-t border-line-dark pt-4">{item}</li>)}</ul>
       </Section>
 
       <Section tone="paper" labelledBy="reach-title">

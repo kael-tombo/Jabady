@@ -2,40 +2,46 @@
 
 /* ==========================================================================
    JABADY design tokens
-   Neutral system: midnight ink + off-white paper. One accent: signal cyan.
-   - accent-ink (#0B6F8C) is the accent for text/fills on light surfaces (AA on paper).
-   - accent    (#38C6E6) is the accent on dark surfaces only (AA on ink).
+   Source: brand kit v6 "Jabady Technology", Jaboady theme (kael-tombo/jabady-brand). See
+   docs/technology/BRAND_GUIDELINES.md.
+   - accent (#35D9DD, the civet's eye) is for dark surfaces only, never text on light.
+   - blue   (#367CFF, Electric Blue) is for graphics and large text.
+   - accent-ink (#1B57CF) is Electric Blue darkened for links and small text on
+     light surfaces: #367CFF is only 3.3:1 on sand, this is 5.5:1.
    ========================================================================== */
 @theme {
-  --color-ink: #0a1628;
-  --color-ink-2: #101f38;
-  --color-ink-3: #1a2a46;
+  --color-ink: #081426;
+  --color-ink-2: #0f1d33;
+  --color-ink-3: #16263d;
   --color-graphite: #1d2633;
   --color-slate: #4e5968;
-  --color-mist: #667085;
-  --color-paper: #f6f5f1;
-  --color-paper-2: #edebe5;
+  --color-mist: #5a6373;
+  --color-paper: #f4eee2;
+  --color-paper-2: #ede3cf;
   --color-white: #ffffff;
-  --color-line: rgb(10 22 40 / 0.12);
-  --color-line-strong: rgb(10 22 40 / 0.22);
+  --color-line: rgb(8 20 38 / 0.12);
+  --color-line-strong: rgb(8 20 38 / 0.22);
   --color-line-dark: rgb(255 255 255 / 0.12);
-  --color-accent: #38c6e6;
-  --color-accent-ink: #0b6f8c;
+  --color-accent: #35d9dd;
+  --color-blue: #367cff;
+  --color-accent-ink: #1b57cf;
+  --color-muted: #b3a68c;
+  --color-canopy: #0b2621;
   --color-danger: #b42318;
-  --color-success: #12715b;
+  --color-success: #0f6652;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-display: clamp(2.75rem, 6.4vw, 5.75rem);
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.02em;
   --text-h1: clamp(2.25rem, 4.6vw, 4rem);
   --text-h1--line-height: 1.04;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1--letter-spacing: -0.02em;
   --text-h2: clamp(1.875rem, 3.4vw, 2.875rem);
   --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2--letter-spacing: -0.02em;
   --text-h3: 1.3125rem;
   --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.012em;
@@ -61,13 +67,12 @@
     background: var(--color-paper);
     color: var(--color-graphite);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 { color: var(--color-ink); text-wrap: balance; font-weight: 600; }
   p { text-wrap: pretty; }
-  ::selection { background: rgb(56 198 230 / 0.3); color: var(--color-ink); }
+  ::selection { background: rgb(53 217 221 / 0.35); color: var(--color-ink); }
 
   :focus-visible {
     outline: 2px solid var(--color-accent-ink);
@@ -78,6 +83,21 @@
 }
 
 @layer components {
+  /* Home hero: an Andromeda-like galaxy. Artwork: scripts/galaxy.mjs. The image is light on
+     black, so "screen" lays it over the night gradient without an edge. */
+  .galaxy-hero { position: relative; isolation: isolate; overflow: hidden; padding-bottom: 100vw; }
+  .galaxy-art {
+    position: absolute; z-index: 0; aspect-ratio: 2200 / 1600; mix-blend-mode: screen; pointer-events: none;
+    width: 190vw; left: 50%; bottom: -10vw; translate: -50% 0;
+  }
+  .galaxy-origin {
+    position: absolute; z-index: 10; right: 1.25rem; bottom: 1.6rem;
+  }
+  @media (min-width: 48rem) {
+    .galaxy-hero { display: grid; align-items: center; min-height: clamp(38rem, 100svh - 4.25rem, 56rem); padding-bottom: 0; }
+    .galaxy-art { width: max(112vw, 78rem); left: 71%; top: 46%; bottom: auto; translate: -50% -50%; }
+    .galaxy-origin { right: max(2.5rem, (100vw - 76rem) / 2 + 2.5rem); bottom: 1.6rem; }
+  }
   .container-x {
     width: 100%;
     max-width: var(--container-content);
@@ -95,7 +115,7 @@
     text-transform: uppercase;
     color: var(--color-slate);
   }
-  .on-dark .eyebrow { color: rgb(255 255 255 / 0.6); }
+  .on-dark .eyebrow { color: var(--color-muted); }
 
   .prose-body > * + * { margin-top: 1.1em; }
   .prose-body h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.2em; letter-spacing: -0.015em; }
@@ -104,12 +124,12 @@
   .prose-body li { position: relative; padding-left: 1.4em; margin-top: 0.55em; }
   .prose-body li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.55em; height: 1px; background: var(--color-accent-ink); }
 
-  /* Blueprint grid used sparingly on dark bands */
-  .grid-lines {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
+  /* Night sky fading into the forest canopy */
+  .bg-night { background: linear-gradient(135deg, var(--color-ink) 45%, var(--color-canopy) 100%); }
+
+  /* Rows of coat spots, used sparingly on dark bands */
+  .coat-rows {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='104' fill='%23b9a27f' fill-opacity='.13'%3E%3Cpath d='M8 12h12v3H8zM44 12h7v3h-7zM78 12h14v3H78zM128 12h9v3h-9zM170 12h12v3h-12zM214 12h7v3h-7zM26 38h9v3h-9zM62 38h13v3H62zM112 38h7v3h-7zM146 38h12v3h-12zM196 38h10v3h-10zM4 64h7v3H4zM40 64h12v3H40zM88 64h10v3H88zM134 64h13v3h-13zM180 64h7v3h-7zM220 64h12v3h-12zM20 90h13v3H20zM70 90h8v3h-8zM108 90h12v3h-12zM158 90h9v3h-9zM202 90h13v3h-13z'/%3E%3C/svg%3E");
   }
 }
 
@@ -125,6 +145,7 @@
 @keyframes signal { to { stroke-dashoffset: -240; } }
 .signal-path { stroke-dasharray: 6 234; animation: signal 6s linear infinite; }
 @keyframes node-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes concierge-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 .node-breathe { animation: node-breathe 4s ease-in-out infinite; }
 
 .skip-link {

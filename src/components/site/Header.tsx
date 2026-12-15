@@ -4,12 +4,21 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
-import { mainNav, mobileGroupLinks } from '@/config/navigation';
+import { mainNav as english, mobileGroupLinks } from '@/config/navigation';
 import { Logo } from './Logo';
 import { cn } from '@/lib/utils';
+import { isBilingualPage } from '@/lib/locale-pages';
 
 export default function Header() {
   const pathname = usePathname();
+  const fr = /^\/fr(?:\/|$)/.test(pathname);
+  const alternate = fr ? pathname.slice(3)||'/' : /^\/(technologies|convergence|industries|products|ecosystem|explore|research|concierge)(\/|$)/.test(pathname)||isBilingualPage(pathname)?'/fr'+pathname:'/fr';
+  const mainNav: typeof english = fr ? [
+    {label:'Offres',href:'/fr/offers'}, {label:'Explorer',href:'/fr/explore'}, {label:'Écosystème',href:'/fr/ecosystem'},
+    {label:'Technologies',href:'/fr/technologies'}, {label:'Secteurs',href:'/fr/industries'},
+    {label:'Produits',href:'/fr/products'}, {label:'Recherche',href:'/fr/research'},
+    {label:'Concierge',href:'/fr/concierge'},
+  ] : english;
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
@@ -63,11 +72,11 @@ export default function Header() {
   const hoverClose = () => { closeTimer.current = setTimeout(() => setOpen(null), 140); };
 
   return (
-    <header className="on-dark sticky top-0 z-50 border-b border-line-dark bg-ink text-white">
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <div ref={navRef} className="container-x flex h-[4.25rem] items-center justify-between gap-6">
-        <Link href="/" aria-label="JABADY home" className="shrink-0">
-          <Logo eager />
+    <header lang={fr?'fr':'en'} className="on-dark sticky top-0 z-50 border-b border-line-dark bg-ink text-white">
+      <a href="#main-content" className="skip-link">{fr?'Aller au contenu':'Skip to content'}</a>
+      <div ref={navRef} className="container-x flex h-[4.25rem] items-center justify-between gap-4">
+        <Link href={fr?'/fr':'/'} aria-label={fr?'Accueil Jabady Technology':'Jabady Technology home'} className="shrink-0">
+          <Logo compactOnMobile />
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
@@ -142,11 +151,12 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link className="px-2 py-3 text-sm" href={alternate} hrefLang={fr?"en":"fr"} aria-label={fr?"English":"Français"}>{fr?"EN":"FR"}</Link>
           <Link
-            href="/contact"
+            href={fr?'/fr/contact':'/contact'}
             className="hidden min-h-10 items-center whitespace-nowrap rounded-[3px] bg-accent px-4 text-sm font-medium text-ink transition-colors hover:bg-white sm:inline-flex"
           >
-            Discuss your project
+            {fr?'Contact':'Contact us'}
           </Link>
           <button
             ref={toggleRef}
@@ -154,7 +164,7 @@ export default function Header() {
             className="inline-flex size-11 items-center justify-center rounded-[3px] text-white xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileOpen ? (fr?'Fermer':'Close menu') : (fr?'Menu':'Open menu')}
             onClick={() => setMobileOpen((v) => !v)}
           >
             {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -191,10 +201,10 @@ export default function Header() {
                   </li>
                 ),
               )}
-              <li><Link href="/contact" className="flex min-h-14 items-center text-lg text-white">Contact</Link></li>
+              <li><Link href={fr?'/fr/contact':'/contact'} className="flex min-h-14 items-center text-lg text-white">Contact</Link></li>
             </ul>
-            <Link href="/contact" className="mt-8 flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-accent font-medium text-ink">
-              Discuss your project <ArrowRight aria-hidden className="size-4" />
+            <Link href={fr?'/fr/contact':'/contact'} className="mt-8 flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-accent font-medium text-ink">
+              {fr?'Contact':'Contact us'} <ArrowRight aria-hidden className="size-4" />
             </Link>
           </nav>
         </div>

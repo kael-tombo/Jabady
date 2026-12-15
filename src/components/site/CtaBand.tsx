@@ -8,7 +8,7 @@ export default function CtaBand({
 }: { title?: string; text?: string; cta?: string; href?: string }) {
   return (
     <section aria-labelledby="cta-band-title" className="on-dark relative overflow-hidden bg-ink text-white">
-      <div aria-hidden className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_70%)]" />
+      <div aria-hidden className="coat-rows absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_70%)]" />
       <div className="container-x relative grid gap-10 py-24 sm:py-32 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8" data-reveal>
           <h2 id="cta-band-title" className="text-h1 text-white">{title}</h2>

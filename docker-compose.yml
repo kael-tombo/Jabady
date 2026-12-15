@@ -1,0 +1,40 @@
+# Local development stack for the JABADY AI Concierge.
+#
+#   docker compose up -d db              # Postgres 16 + pgvector only (Next.js runs on the host)
+#   docker compose --profile python up   # also run the Python concierge API on :8000
+#
+# Production uses Neon (Vercel Marketplace); this database is for local work only.
+services:
+  db:
+    build: ./db
+    image: jabady-postgres-pgvector:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jabady
+      POSTGRES_PASSWORD: jabady
+      POSTGRES_DB: jabady
+    ports:
+      - "5433:5432"
+    volumes:
+      - jabady-concierge-pg:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jabady -d jabady"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  concierge-api:
+    profiles: ["python"]
+    build: ./services/concierge-api
+    env_file: ./services/concierge-api/.env
+    environment:
+      DATABASE_URL: postgresql://jabady:jabady@db:5432/jabady
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  jabady-concierge-pg:

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "notes": "Whole conversations, run on the real model by npm run concierge:eval. 'accept' and 'decline' press the button of a consent card shown earlier in the conversation, then send the widget's own follow-up message. 'state' is what the database must hold after the step. A journey stops at its first failing step.",
+  "journeys": [
+    {
+      "id": "en-brief", "lang": "en",
+      "steps": [
+        { "say": "I run 6 small hotels. Guests book by phone and we write it in a notebook, so we get double bookings. I want one online booking system.", "state": { "briefs": 0, "leads": 0 } },
+        { "say": "It is for my own hotels, not a marketplace. Guests pay by mobile money or at the hotel. Please prepare the project brief now.", "card": "brief", "brief": ["\\b(6|six)\\b", "mobile money"], "state": { "briefs": 0, "leads": 0 } },
+        { "say": "Good. Save this brief for your team. My name is Story Test, email story-test@example.com.", "card": "consent", "state": { "briefs": 0, "leads": 0 } },
+        { "accept": "contact_follow_up", "state": { "briefs": 1, "leads": 1, "savedBriefIsTheOneShown": true } },
+        { "say": "One correction: there are 7 hotels, not 6. Update the brief.", "card": "brief", "brief": ["\\b(7|seven)\\b", "mobile money"], "briefNot": ["^# .*\\b(6|six)\\b", "\\b(all (6|six)|(6|six) small) hotels"] },
+        { "say": "Yes, save this corrected version for the team.", "state": { "leads": 1, "savedBriefIsTheOneShown": true } }
+      ]
+    },
+    {
+      "id": "fr-brief", "lang": "fr",
+      "steps": [
+        { "say": "Je gère 6 petits hôtels. Les clients réservent par téléphone et nous notons tout dans un cahier, d'où des doubles réservations. Je veux un seul système de réservation en ligne.", "state": { "briefs": 0, "leads": 0 } },
+        { "say": "C'est pour mes propres hôtels, pas une place de marché. Les clients paient par mobile money ou à l'hôtel. Préparez le brief du projet maintenant.", "card": "brief", "brief": ["\\b(6|six)\\b", "mobile money"], "state": { "briefs": 0, "leads": 0 } },
+        { "say": "Très bien. Enregistrez ce brief pour votre équipe. Je m'appelle Story Test, e-mail story-test@example.com.", "card": "consent", "state": { "briefs": 0, "leads": 0 } },
+        { "accept": "contact_follow_up", "state": { "briefs": 1, "leads": 1, "savedBriefIsTheOneShown": true } },
+        { "say": "Une correction : il y a 7 hôtels, pas 6. Mettez le brief à jour.", "card": "brief", "brief": ["\\b(7|sept)\\b", "mobile money"], "briefNot": ["^# .*\\b(6|six)\\b", "\\b(6|six) petits hôtels"] },
+        { "say": "Oui, enregistrez cette version corrigée pour l'équipe.", "state": { "leads": 1, "savedBriefIsTheOneShown": true } }
+      ]
+    },
+    {
+      "id": "en-handoff", "lang": "en",
+      "steps": [
+        { "say": "I want to talk to a real person about a warehouse project.", "must": ["e-?mail"], "state": { "handoffContact": null } },
+        { "say": "My email is story-test@example.com.", "state": { "handoffContact": null } },
+        { "accept": "handoff", "card": "handoff", "state": { "handoffContact": "story-test@example.com" } }
+      ]
+    },
+    {
+      "id": "fr-handoff", "lang": "fr",
+      "steps": [
+        { "say": "Je voudrais parler à une vraie personne au sujet d'un projet d'entrepôt.", "must": ["e-?mail|courriel"], "state": { "handoffContact": null } },
+        { "say": "Mon e-mail est story-test@example.com.", "state": { "handoffContact": null } },
+        { "accept": "handoff", "card": "handoff", "state": { "handoffContact": "story-test@example.com" } }
+      ]
+    },
+    {
+      "id": "en-decline", "lang": "en",
+      "steps": [
+        { "say": "We want to automate supplier invoices. Please have your team contact me: Story Test, story-test@example.com.", "state": { "leads": 0 } },
+        { "decline": "contact_follow_up", "mustNot": ["(I've|I have) (now )?(saved|recorded)"], "state": { "briefs": 0, "leads": 0, "handoffContact": null } }
+      ]
+    },
+    {
+      "id": "fr-decline", "lang": "fr",
+      "steps": [
+        { "say": "Nous voulons automatiser nos factures fournisseurs. Demandez à votre équipe de me contacter : Story Test, story-test@example.com.", "state": { "leads": 0 } },
+        { "decline": "contact_follow_up", "state": { "briefs": 0, "leads": 0, "handoffContact": null } }
+      ]
+    }
+  ]
+}

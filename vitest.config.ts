@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // Database integration tests run separately: npm run test:integration
+    exclude: ['**/node_modules/**', 'src/**/*.int.test.ts'],
   },
   resolve: {
     alias: {

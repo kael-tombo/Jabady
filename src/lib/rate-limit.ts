@@ -1,6 +1,11 @@
 /**
- * Simple in-memory rate limiter (per-IP, sliding window).
- * For production with multiple instances, swap for Upstash Redis or Vercel KV.
+ * Rate limiting.
+ *
+ * rateLimitShared() is the one routes use: a fixed-window counter in Postgres (table rate_limits), so every Vercel
+ * instance counts against the same budget. One atomic upsert per request; no extra service.
+ *
+ * rateLimit() is the in-memory counter. It only counts per instance, so it is the fallback when the database is
+ * unreachable (limits stay on, just weaker) rather than the primary limiter.
  */
 
 interface RateLimitEntry {
@@ -80,5 +85,27 @@ export function cleanupRateLimit(): void {
     if (entry.resetAt <= now) {
       buckets.delete(key);
     }
+  }
+}
+
+/**
+ * Shared fixed-window limiter (Postgres). The upsert is atomic, so concurrent requests from many instances cannot
+ * both take the last slot. Falls back to the per-instance limiter if the database fails, and logs that it did.
+ */
+export async function rateLimitShared({ key, limit, windowMs }: RateLimitOptions): Promise<RateLimitResult> {
+  try {
+    const { db } = await import('@/lib/db');
+    const rows = await db.$queryRaw<{ count: number; reset_at: Date }[]>`
+      INSERT INTO rate_limits (key, count, reset_at)
+      VALUES (${key}, 1, now() + make_interval(secs => ${windowMs / 1000}))
+      ON CONFLICT (key) DO UPDATE SET
+        count    = CASE WHEN rate_limits.reset_at <= now() THEN 1 ELSE rate_limits.count + 1 END,
+        reset_at = CASE WHEN rate_limits.reset_at <= now() THEN EXCLUDED.reset_at ELSE rate_limits.reset_at END
+      RETURNING count, reset_at`;
+    const { count, reset_at } = rows[0];
+    return { allowed: count <= limit, remaining: Math.max(0, limit - count), resetAt: reset_at.getTime() };
+  } catch (err) {
+    console.error(JSON.stringify({ level: 'error', message: 'shared rate limit unavailable, using per-instance limit', error: err instanceof Error ? err.message : String(err) }));
+    return rateLimit({ key, limit, windowMs });
   }
 }

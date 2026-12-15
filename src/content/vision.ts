@@ -9,11 +9,29 @@
 
 /** Why the company exists. */
 export const purpose =
-  'Put working intelligence into the operations that run economies, including the places, languages and organizations that off-the-shelf AI serves poorly.';
+  'Turn scientific knowledge and engineering into practical, secure systems that people can operate, understand and improve.';
 
 /** The world we are working toward, and our role in it. */
 export const vision =
-  'Every organization that runs real operations, wherever it is and whatever language it works in, has intelligent systems it can trust, own and afford. JABADY intends to be the engineering group that builds them: first as a partner, then through products, sector platforms and ventures.';
+  'Build a multidisciplinary technology ecosystem from Madagascar that develops original products, research and infrastructure for shared global challenges. Over time, connect intelligence, engineering and science across industries while keeping systems understandable, interoperable and locally useful.';
+
+/** Long-range ambition, distinct from present operating capacity. */
+export const longRangeVision = {
+  horizon: '2027–2040+',
+  statement: 'A Madagascar-rooted network of engineering, research and product ventures that can turn locally grounded knowledge into technology used around the world.',
+  foundations: [
+    { title: 'People and knowledge', text: 'Grow engineering and research capability through practical education, open tools and partnerships with Malagasy communities, universities and industry.' },
+    { title: 'Shared foundations', text: 'Build reusable, secure computing, language, data and evaluation foundations that help independent products work together.' },
+    { title: 'Real-world systems', text: 'Connect software, intelligence and physical operations in energy, agriculture, industry, finance, health, mobility and scientific work.' },
+    { title: 'Independent ventures', text: 'Let validated product teams grow into focused businesses with clear ownership, sustainable economics and open interfaces.' },
+  ],
+  principles: [
+    'Create with local partners and share credit, value and decision rights.',
+    'Use global standards and portable interfaces so customers can integrate and leave.',
+    'Match autonomy to evidence, consent and the consequence of failure.',
+    'Invest in new disciplines when talent, demand, partners and funding are ready.',
+  ],
+} as const;
 
 /** Classic positioning statement: for whom, what we are, unlike what, because. */
 export const positioning = {
@@ -29,7 +47,7 @@ export const positioning = {
 
 export const beliefs = [
   {
-    title: 'Intelligence, not technology',
+    title: 'Decisions first',
     text: 'Value comes from better decisions, not from a model or a platform. We measure the decision a system improves, not the technology it uses.',
   },
   {
@@ -80,33 +98,41 @@ export const horizons: Horizon[] = [
   {
     phase: 'Horizon 1',
     timeframe: 'Years 0–2',
-    title: 'Engineering partner',
-    text: 'Starter offers and client engineering across enterprise and industrial operations. Services fund the company and show us which problems recur. This is what JABADY does today.',
+    title: 'Engineering foundations',
+    text: 'Prioritize enterprise engineering, private computing, industrial intelligence and computer vision. Use the Jabady Concierge and Central Brain integration to test reusable software boundaries.',
     gate: 'Each starter offer delivered for several clients with referenceable results, and the same components rebuilt more than once.',
     current: true,
   },
   {
     phase: 'Horizon 2',
     timeframe: 'Years 2–5',
-    title: 'Intelligence products',
-    text: 'The components we rebuild most become products: a knowledge assistant platform, a document automation engine and an equipment health service, each grown from a starter offer.',
+    title: 'Adjacent products',
+    text: 'Test product demand in financial software, security, digital trust and geospatial analysis. Compare industrial digital twins with simpler decision tools before funding them.',
     gate: 'Products with paying customers who did not arrive through a services engagement.',
     current: false,
   },
   {
     phase: 'Horizon 3',
     timeframe: 'Years 5–10',
-    title: 'Sector platforms and ventures',
-    text: 'Products combine into platforms for specific sectors such as industrial operations, energy, health administration, education and finance. Frontier areas such as edge AI, energy systems, robotics and embedded electronics become ventures where demand and delivery experience support them.',
+    title: 'Deep technology and ventures',
+    text: 'Pursue robotics software, embedded intelligence, scientific computing and bioinformatics with specialist partners. A venture needs repeat demand and independent financing.',
     gate: 'A platform or venture that stands on its own revenue and its own team.',
     current: false,
   },
   {
     phase: 'Horizon 4',
-    timeframe: 'Beyond 10 years',
-    title: 'Technology group',
-    text: 'A group of companies sharing engineering, data and research foundations: Labs as the research core, services as the field team close to real problems, and ventures as independent businesses. A holding structure only when operationally and financially justified.',
-    gate: 'Set by the businesses themselves, not by this page.',
+    timeframe: 'Years 10–14 and beyond',
+    title: 'Frontier research',
+    text: 'Explore quantum computing, computational biology and hardware co-design if research partnerships and reproducible baselines justify the investment.',
+    gate: 'Independent replication, research governance, patient capital and a qualified team.',
+    current: false,
+  },
+  {
+    phase: 'Horizon 5',
+    timeframe: '2040 and beyond',
+    title: 'A global technology network rooted in Madagascar',
+    text: 'Connect locally grounded research, interoperable infrastructure and independently validated ventures. Support teams that turn knowledge from Madagascar and partner regions into technology adopted across borders. This is a long-term ambition, not a forecast or current operating footprint.',
+    gate: 'Durable research and education partnerships, locally shared value, repeatable venture formation and international customers with independently verified results.',
     current: false,
   },
 ];
@@ -138,7 +164,7 @@ export const reach = [
   },
   {
     domain: 'Finance',
-    now: 'Document processing, risk scoring and compliance tooling.',
+    now: 'Explore document review and risk software. No financial services are offered.',
     later: 'Compliance and risk products for regulated mid-market institutions.',
   },
   {

@@ -25,6 +25,12 @@ const csp = [
 
 /** Retired URLs from the previous site → closest new destination (permanent). */
 const legacyRedirects: [string, string][] = [
+  ["/vision","/company/vision"], ["/mission","/company/vision"], ["/strategy","/company/vision"],
+  ["/founder","/company#leadership"], ["/labs","/research"], ["/labs/:slug","/research/:slug"],
+  ["/platforms","/products"], ["/platforms/central-brain","/products/central-brain"],
+  ["/ventures","/ecosystem/ventures"], ["/infrastructure","/ecosystem/infrastructure"],
+  ["/security","/technologies/security"], ["/partners","/offers#partner-title"],
+  ["/privacy","/legal/privacy"], ["/terms","/legal/terms"],
   ["/about", "/company"],
   ["/team/:slug*", "/company#leadership"],
   ["/careers", "/company/careers"],

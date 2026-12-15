@@ -61,3 +61,9 @@ server.log
 /upload/
 /tool-results/
 /screenshot*.png
+
+# Environment template is committed on purpose (no secrets).
+!.env.example
+
+# concierge evaluation reports (full answers; regenerate with npm run concierge:eval)
+/evals/concierge/results/

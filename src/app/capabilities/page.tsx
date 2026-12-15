@@ -52,8 +52,8 @@ export default function CapabilitiesPage() {
       <Section tone="white" labelledBy="pillars-title">
         <SectionHeader
           label="Brand architecture" id="pillars-title"
-          title="One company, four pillars."
-          intro="Our capabilities are delivered through four strategic pillars of a single company. They describe how we organize expertise, not separate legal entities."
+          title="Eleven areas of work and ambition."
+          intro="These are strategic directions, including proposed initiatives. They do not represent separate legal entities."
         />
         <dl data-reveal className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {brandPillars.map((p) => (

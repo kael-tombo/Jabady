@@ -1,3 +1,4 @@
+import {serviceRecord} from '@/ecosystem/services';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -45,7 +46,7 @@ export default async function CapabilityPage({ params }: Props) {
           name: c.title,
           description: c.description,
           serviceType: c.title,
-          provider: { '@id': absoluteUrl('/#organization'), name: site.name },
+          provider: { '@id': absoluteUrl('/#organization'), name: site.brandName },
           url: absoluteUrl(`/capabilities/${c.slug}`),
         }}
       />
@@ -55,6 +56,7 @@ export default async function CapabilityPage({ params }: Props) {
         title={c.title}
         intro={c.description}
       >
+        <p className="text-sm text-accent">{serviceRecord('capabilities',c.slug).label}</p>
         <ButtonLink href="/contact" variant="onDark">Talk to us about {c.title}</ButtonLink>
       </PageHero>
 

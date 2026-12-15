@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { rateLimit, getClientIP } from '@/lib/rate-limit';
+import { rateLimitShared, getClientIP } from '@/lib/rate-limit';
 import { sendEmail } from '@/lib/email';
 import { absoluteUrl } from '@/config/site';
 
@@ -17,7 +17,7 @@ interface NewsletterPayload {
 export async function POST(request: NextRequest) {
   try {
     const ip = getClientIP(request);
-    const rl = rateLimit({ key: `newsletter:${ip}`, limit: 3, windowMs: 10 * 60 * 1000 });
+    const rl = await rateLimitShared({ key: `newsletter:${ip}`, limit: 3, windowMs: 10 * 60 * 1000 });
     if (!rl.allowed) {
       return NextResponse.json(
         { error: 'Too many requests. Please try again later.' },

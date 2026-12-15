@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { mainNav } from '@/config/navigation';
 import { ButtonLink } from '@/components/site/ui';
-import Mascot from '@/components/site/Mascot';
+import BrandSymbol from '@/components/site/BrandSymbol';
 
-export const metadata: Metadata = { title: 'Page not found', robots: { index: false } };
+export const metadata: Metadata = { title: 'Page not found', alternates: null, robots: { index: false } };
 
 export default function NotFound() {
   return (
@@ -22,7 +22,7 @@ export default function NotFound() {
           <div className="mt-12"><ButtonLink href="/" variant="onDark">Back to home</ButtonLink></div>
         </div>
         <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
-          <Mascot />
+          <BrandSymbol />
         </div>
       </div>
     </div>

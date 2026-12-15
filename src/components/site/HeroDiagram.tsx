@@ -47,7 +47,7 @@ export default function HeroDiagram() {
           <g key={i}>
             <path d={d} stroke="white" strokeOpacity="0.16" strokeWidth="1" />
             {signalEdges.includes(i) && (
-              <path d={d} stroke="#38c6e6" strokeWidth="1.6" strokeLinecap="round" className="signal-path" style={{ animationDelay: `${(i % 5) * -1.2}s` }} />
+              <path d={d} stroke="var(--color-accent)" strokeWidth="1.6" strokeLinecap="round" className="signal-path" style={{ animationDelay: `${(i % 5) * -1.2}s` }} />
             )}
           </g>
         );
@@ -57,8 +57,8 @@ export default function HeroDiagram() {
           const key = li === 0 && ni === 1;
           return (
             <g key={`${li}-${ni}`}>
-              <rect x={x - 5} y={layer.y - 5} width="10" height="10" rx="1.5" fill="#0a1628" stroke={key ? '#38c6e6' : 'white'} strokeOpacity={key ? 1 : 0.5} />
-              {key && <rect x={x - 11} y={layer.y - 11} width="22" height="22" rx="3" stroke="#38c6e6" strokeOpacity="0.4" className="node-breathe" />}
+              <rect x={x - 5} y={layer.y - 5} width="10" height="10" rx="1.5" fill="var(--color-ink)" stroke={key ? 'var(--color-accent)' : 'white'} strokeOpacity={key ? 1 : 0.5} />
+              {key && <rect x={x - 11} y={layer.y - 11} width="22" height="22" rx="3" stroke="var(--color-accent)" strokeOpacity="0.4" className="node-breathe" />}
             </g>
           );
         }),

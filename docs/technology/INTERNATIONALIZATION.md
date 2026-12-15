@@ -1,0 +1,7 @@
+# INTERNATIONALIZATION
+
+12 December 2026 · Working revision 1 · Owner unassigned · Basis: transformation brief v1 and Jabady 9b54746 unless cited below.
+
+English at /, French at /fr, stable shared slugs. src/ecosystem uses EN then FR pairs, locale-aware dates and accent folding. Titles, summaries, methods, guide, navigation, cookie choice and category labels are localized. Glossary: proposed = proposition, research interest = piste de recherche, free tool = outil gratuit, evidence = éléments de preuve, digital sovereignty = souveraineté numérique. Keep product names stable. Retain industry-specific terminology for reviewer confirmation.
+
+The shared document root is English with French language attributes on localized regions. The starter offers, ROI calculator, maturity assessment and contact form exist in both languages: French text is in src/content/fr, one shared view per page, and src/lib/locale-pages.ts lists the routes. Tests check that offer lists, durations and exit weeks match the English. Change both languages together. The contact form always submits the English option values; French leads carry the source contact-page-fr. Remaining editorial, legal and solution routes are English and linked from French pages with "(EN)". Never generate policy translations at runtime. Have a native technical reviewer approve terms, safety wording and legacy content before a full bilingual release. Extend the locale model and fixtures with Malagasy only with speaker review.

@@ -2,28 +2,11 @@ import type { BrandPillar, FAQ } from './types';
 import { frontierAreas } from './frontier';
 import type { FrontierStatus } from './types';
 
-export const brandPillars: BrandPillar[] = [
-  {
-    id: 'consulting',
-    name: 'JABADY Consulting',
-    scope: 'Enterprise advisory, digital transformation, architecture, AI strategy and technology consulting.',
-  },
-  {
-    id: 'intelligence',
-    name: 'JABADY Intelligence',
-    scope: 'Enterprise AI, data engineering, machine learning, intelligent automation, decision intelligence and industrial AI.',
-  },
-  {
-    id: 'technology',
-    name: 'JABADY Technology',
-    scope: 'Software engineering, enterprise integration, platforms, infrastructure and technology operations.',
-  },
-  {
-    id: 'labs',
-    name: 'JABADY Labs',
-    scope: 'Research, experimentation, prototypes, proprietary intellectual property and future products, including the frontier areas: robotics, embedded electronics, edge AI, energy and quantum technologies.',
-  },
-];
+import { pillars } from '@/ecosystem/pillars';
+
+export const brandPillars: BrandPillar[] = pillars.map(([id,name,scope]) => ({
+  id, name:'Jabady '+name, scope
+}));
 
 /** Homepage positioning pillars — how value is created, not org units. */
 export const positioningPillars = [
@@ -80,7 +63,7 @@ export const faqs: FAQ[] = [
   {
     question: 'What does JABADY do?',
     answer:
-      'JABADY is a technology and intelligence company. We design, build and operate intelligent systems for businesses and industrial operations: enterprise AI, data and decision intelligence, intelligent automation, industrial intelligence and the enterprise software and infrastructure that supports them.',
+      'Jabady Technology connects engineering, research and product development in Madagascar. We start with enterprise and industrial problems and explore where a solution could serve more than one organization.',
   },
   {
     question: 'Is JABADY a consultancy or a software company?',

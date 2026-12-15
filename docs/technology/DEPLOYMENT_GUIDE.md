@@ -1,0 +1,9 @@
+# DEPLOYMENT GUIDE
+
+12 December 2026 · Working revision 1 · Owner unassigned · Basis: transformation brief v1 and Jabady 9b54746 unless cited below.
+
+1. Use Node 22 and the locked install. Run npm ci, npx prisma generate, npx tsc --noEmit, npx eslint src --max-warnings 0 and npm test. Keep local changes separate from reviewed branch changes. Reconcile the pre-existing recovery work before staging a release.
+2. For database work use a disposable PostgreSQL 16 + pgvector instance. Verify TEST_DATABASE_URL points to a dedicated jabady_test database before npm run test:integration. The harness migrates and truncates test tables. Do not supply live model or mail credentials. Follow existing docs/jabady-ai-concierge/operations for service configuration.
+3. Run npm run build then node scripts/check-ecosystem.mjs. This starts a transient loopback server on port 41783. Inspect /fr, /fr/industries/mining, /products, /research, /convergence, /explore and /concierge. Check keyboard, alternate links, mobile navigation, decline analytics and failed submissions. Keep unapproved material out of artifacts.
+4. In isolated preview configure the canonical site host, scoped secrets and non-indexing. Check vercel.json and scripts/vercel-build.mjs. Production builds may run migrations. No production command is required for this branch. Verify the database snapshot, previous artifact and content approvals first. Publish only on authorization.
+5. After promotion, sync the matching public corpus using npm run concierge:ingest only against the intended database and approved embedding service. Check /api/v1/health, retention, errors, access logs and source labels. On errors or exposure, disable the affected feature, restore the earlier artifact and its index, clear stale caches and investigate. Never reset production data. See MIGRATION_PLAN.

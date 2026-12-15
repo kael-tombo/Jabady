@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container-x border-b border-line-dark py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo />
+            <Logo className="-ml-1.5 h-12" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{site.valueProposition}</p>
             <FooterNewsletter />
           </div>
@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container-x flex flex-col gap-4 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {year} {site.legalName ?? site.name}. {site.tagline}</p>
+        <p>© {year} {site.legalName ?? site.brandName}. {site.tagline}</p>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {socialLinks.map((s) => (
             <li key={s.network}><a href={s.href} rel="noopener noreferrer" target="_blank" className="hover:text-white">{socialLabel[s.network] ?? s.network}</a></li>

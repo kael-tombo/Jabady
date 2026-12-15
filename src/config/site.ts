@@ -17,22 +17,25 @@ function clean(value: string | undefined): string | undefined {
 }
 
 export const site = {
+  /** Short name, for page-title suffixes and running text. */
   name: 'JABADY',
+  /** Full brand name since brand kit v6. Not a registered company name: see legalName. */
+  brandName: 'Jabady Technology',
   legalName: clean(env.NEXT_PUBLIC_LEGAL_NAME), // e.g. registered company name — unset until confirmed
-  tagline: 'Engineering the Intelligent Future.',
+  tagline: 'Engineering Tomorrow.',
   /** The home page headline: what we do, in words a buyer would use. */
-  headline: 'AI systems that run inside real operations.',
+  headline: 'Born in Madagascar. Built for the world.',
   valueProposition:
-    'We design, build and run AI, data and automation systems for enterprises and industrial operations.',
+    'Jabady brings engineering, research and software together to solve practical problems across industries.',
   narrative:
     'Every engagement starts with a fixed-scope offer and an early exit, so you see evidence on your own data before you commit to a build.',
-  pillarsLine: 'Enterprise AI. Data Intelligence. Industrial Intelligence. Technology Engineering.',
+  pillarsLine: 'Intelligence. Engineering. Science. Impact.',
   /** Entity definition used for SEO / answer engines. Keep consistent everywhere. */
   description:
-    'JABADY is a technology and intelligence company that designs, builds and operates intelligent systems: enterprise AI, data and decision intelligence, industrial intelligence, intelligent automation and enterprise software engineering. It is extending into edge and physical AI, energy technology, robotics, embedded electronics and quantum technologies.',
-  url: (clean(env.NEXT_PUBLIC_SITE_URL) ?? 'https://jabady.vercel.app').replace(/\/$/, ''),
+    'Jabady Technology is a multidisciplinary engineering, research and innovation ecosystem originating in Madagascar. We connect enterprise consulting with product development and applied science.',
+  url: (clean(env.NEXT_PUBLIC_SITE_URL) ?? 'https://www.jabady-ai.com').replace(/\/$/, ''),
   locale: 'en',
-  /** Languages the content architecture is prepared for. Only `en` is published. */
+  /** Languages the content architecture is prepared for. English and French discovery. */
   plannedLocales: ['en', 'fr'] as const,
   contact: {
     /** Public inbox. Rendered only when configured — the contact form is the primary channel. */

@@ -1,3 +1,4 @@
+import {catalog,stages} from '@/ecosystem/catalog';
 import { absoluteUrl, site } from '@/config/site';
 import { capabilities } from '@/content/capabilities';
 import { solutions } from '@/content/solutions';
@@ -19,7 +20,7 @@ function section(title: string, links: Link[]) {
  */
 export function buildLlmsTxt() {
   return [
-    `# ${site.name}`,
+    `# ${site.brandName}`,
     '',
     `> ${site.description}`,
     '',
@@ -39,6 +40,8 @@ export function buildLlmsTxt() {
     ),
     '',
     section('Insights', articles.map((a) => ({ title: a.title, path: `/insights/${a.slug}`, note: a.excerpt }))),
+    '',
+    section('Ecosystem and research directions',catalog.map(e=>({title:e.title[0],path:'/'+e.id,note:stages[e.maturity][0]+'. '+e.summary[0]}))),
     '',
     section('Company', [
       { title: 'About JABADY', path: '/company', note: 'Who we are, principles and FAQ.' },

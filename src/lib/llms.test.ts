@@ -9,7 +9,7 @@ describe('buildLlmsTxt', () => {
 
   it('starts with the site name as the only H1 and a summary quote', () => {
     const lines = txt.split('\n');
-    expect(lines[0]).toBe('# JABADY');
+    expect(lines[0]).toBe('# Jabady Technology');
     expect(lines.filter((l) => /^# /.test(l))).toHaveLength(1);
     expect(lines[2].startsWith('> ')).toBe(true);
   });

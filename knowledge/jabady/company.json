@@ -1,0 +1,32 @@
+{
+  "$schema": "./schema/company.schema.json",
+  "schemaVersion": 1,
+  "documentVersion": "0.1",
+  "lastUpdated": "2026-12-12",
+  "approvedBy": null,
+  "facts": {
+    "tradingName": { "value": "JABADY", "status": "UNVERIFIED", "sources": ["src/config/site.ts#site.name"] },
+    "legalName": { "value": null, "status": "UNKNOWN", "sources": [], "note": "Rendered only when NEXT_PUBLIC_LEGAL_NAME is set; not set in any readable file." },
+    "tagline": { "value": "Engineering the Intelligent Future.", "status": "UNVERIFIED", "sources": ["src/config/site.ts#site.tagline"] },
+    "headline": { "value": "AI systems that run inside real operations.", "status": "UNVERIFIED", "sources": ["src/config/site.ts#site.headline"] },
+    "valueProposition": { "value": "We design, build and run AI, data and automation systems for enterprises and industrial operations.", "status": "UNVERIFIED", "sources": ["src/config/site.ts#site.valueProposition"] },
+    "purpose": { "value": "Put working intelligence into the operations that run economies, including the places, languages and organizations that off-the-shelf AI serves poorly.", "status": "UNVERIFIED", "sources": ["src/content/vision.ts#purpose"] },
+    "website": { "value": "https://jabady.vercel.app", "status": "VERIFIED", "sources": ["src/config/site.ts#site.url", "owner decision: jabady.vercel.app is canonical"] },
+    "brandPillars": { "value": ["JABADY Consulting", "JABADY Intelligence", "JABADY Technology", "JABADY Labs"], "status": "UNVERIFIED", "sources": ["src/content/company.ts#brandPillars"], "note": "Whether these are entities, teams or brand groupings is unknown." },
+    "currentHorizon": { "value": "Horizon 1: Engineering partner", "status": "UNVERIFIED", "sources": ["src/content/vision.ts#horizons"] },
+    "foundingDate": { "value": null, "status": "UNKNOWN", "sources": [] },
+    "headquarters": { "value": null, "status": "UNKNOWN", "sources": [], "note": "Deliberately unpublished (site.ts integrity rules)." },
+    "teamSize": { "value": null, "status": "UNKNOWN", "sources": [], "note": "Deliberately absent until verified." },
+    "clientCount": { "value": null, "status": "UNKNOWN", "sources": [], "note": "Deliberately absent until verified." },
+    "publishedCaseStudies": { "value": 0, "status": "VERIFIED", "sources": ["src/content/labs.ts (\"JABADY has no published client case studies yet\")"] },
+    "publishedTestimonials": { "value": 0, "status": "VERIFIED", "sources": ["src/content/proof.ts#testimonials"] },
+    "primaryWorkingLanguage": { "value": "English", "status": "UNVERIFIED", "sources": ["src/content/company.ts#faqs"] },
+    "geography": { "value": "Remote work with organizations in any region", "status": "UNVERIFIED", "sources": ["src/content/company.ts#faqs"] },
+    "contactChannels": { "value": ["Contact form at /contact"], "status": "VERIFIED", "sources": ["src/app/contact", "src/app/api/contact/route.ts"], "note": "Public email shown only if NEXT_PUBLIC_CONTACT_EMAIL is set; no phone by policy." },
+    "responseCommitment": { "value": "We reply to every qualified inquiry, usually within two business days.", "status": "UNVERIFIED", "sources": ["src/config/site.ts#site.contact.responseCommitment"] },
+    "funding": { "value": "Bootstrapped; services fund the company", "status": "UNVERIFIED", "sources": ["src/content/company.ts#principles"] },
+    "starterOffers": { "value": ["ai-opportunity-sprint", "knowledge-assistant-pilot", "document-automation-pilot", "equipment-health-pilot"], "status": "UNVERIFIED", "sources": ["src/content/offers.ts#offers"], "note": "Source says: confirm each one before publishing." },
+    "pricing": { "value": null, "status": "UNKNOWN", "sources": [], "note": "Not published. One price per starter offer after a 30-minute scoping call (FAQ)." },
+    "availableProducts": { "value": ["Automation ROI Calculator", "Digital & AI Maturity Assessment"], "status": "VERIFIED", "sources": ["src/content/labs.ts#products", "src/app/tools"], "note": "The owner has said other products exist; not supplied." }
+  }
+}

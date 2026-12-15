@@ -1,6 +1,120 @@
 # Jabady Consulting — Worklog
 
 ---
+## 2026-12-12, after 13:21 EAT: search improvements on exploration branches
+
+**User story:** US-11. **Branches (local):** `explore/search-benchmark`, `explore/local-embeddings`, `explore/french-words`, `explore/search-combined`.
+
+**Objective:** find the right page when visitors do not use the site's words, above all in French.
+
+**Created:** the benchmark and its 87 questions, the local embeddings service, two test files. **Modified:** search, embeddings, word list, settings, documents 26, 36, 38. `.env.local` (not committed) turns embeddings on.
+
+**Decisions:** the embedding library stays out of the site's dependencies and outside OneDrive (`%LOCALAPPDATA%/jabady-embeddings`). A match is judged against the question's average similarity.
+
+**Results:** on 27 unseen questions, 17 found before, 24 with both changes (French: 5 of 13, then 11 of 13). Six questions asked for real: four off-topic ones declined, two French ones answered.
+
+**Issues resolved:** "temps" in the word list matched weather questions.
+
+**Not verified:** the scored answer evaluation on these branches; hosting for the live site.
+
+**Next:** owner decision on which branch to merge into `feature/ai-concierge`.
+
+---
+## 2026-12-12, 13:00–13:06 EAT: CENTRAL-BRAIN as the local brain
+
+**User story:** US-11. **Modified:** documents 36, 38, 39. `.env.local` (not committed): `CONCIERGE_BRAIN=central-brain`.
+
+**Done:** registered definition version 2 (20 tools, agent, workflow) in the owner's local CENTRAL-BRAIN.
+
+**Results:** two questions without the site's vocabulary, one English and one French, were answered by `glm-5.3` on OpenCode Go, with successful tool calls. First words after 19.6 s and 29.5 s. The scored evaluation was not run on this brain.
+
+**Issues discovered:** the English answer said "a problem we work on regularly", which no source supports. CENTRAL-BRAIN has no embeddings, so pgvector still holds no vectors.
+
+**Embedding models compared** (finished 13:21, with the owner's approval to download): neither `paraphrase-multilingual-MiniLM-L12-v2` nor `multilingual-e5-small` was reliably better than today's search (document 26). Nothing was added to the project.
+
+**Next:** owner decision on US-11: keep today's search, or add embeddings anyway.
+
+---
+## 2026-12-12, 12:56–13:00 EAT: owner decisions and first real email
+
+**User stories:** US-03, US-10, US-11, US-16 (document 38).
+
+**Modified:** documents 33, 38, 39. `.env.local` (not committed) has the email settings.
+
+**Decisions (owner):** deleting a conversation keeps a request already sent to the team; embeddings run locally, in pgvector.
+
+**Tests and results:** Resend refused a Gmail sender (403) and accepted the test sender (200). A request sent through the site's API was notified with `sent: true`. Arrival in the inbox is for the owner to confirm. The test request was deleted.
+
+**Remaining blockers:** US-10 needs an Anthropic API key: the Claude Code sign-in is for the owner's own use and stays on this machine. US-03 needs a verified domain.
+
+**Next:** US-11, compare small multilingual models before adding one.
+
+---
+## 2026-12-12, 12:32–12:50 EAT: whole conversations checked automatically
+
+**Phase:** evaluation (epic 10). **User story:** US-14.
+
+**Objective:** catch a change that breaks a whole conversation, not only a single answer.
+
+**Created:** `evals/concierge/journeys.json`, `src/concierge/eval/journey.ts`, `src/concierge/__tests__/eval-journey.test.ts`.
+
+**Modified:** `scripts/concierge/eval.ts`, `src/concierge/agent/tools.ts` (a link), `README.md`, documents 26, 36, 37, 38, 39.
+
+**Decisions:** journeys are checked by code against the cards shown and the database, not by the judge. A consent button can be pressed only if it was shown. A journey stops at its first failing step.
+
+**Tests and results:** types and lint clean; 272 unit tests passed; 56 integration tests passed, 7 skipped; evaluation on `claude-opus-5-5` through Claude Code, 36 of 36.
+
+**Issues found and resolved:**
+- The first version compared the saved brief with the card that confirms the save, so it could not fail. It now uses the brief shown before saving, and a deliberately broken save is caught.
+- A pattern rejected a correct brief ("the other 6 hotels").
+- Team notifications linked to a page that does not exist.
+
+**Remaining blockers:** unchanged (US-10, US-03, US-11, and the US-16 decision).
+
+**Next:** US-15 with a real screen reader, and US-10 as soon as a key exists.
+
+---
+## 2026-12-12, after 11:25 to 12:31 EAT: concierge baseline and P0 stories
+
+**Phase:** discovery and baseline, then the core conversational and action stories.
+
+**Objective:** measure the concierge with a real model, then fix what stops a prospect from being served.
+
+**User stories:** US-03, US-06, US-07, US-08, US-09, US-12, US-13, US-15, US-16 (document 38).
+
+**Inspected:** the agent, knowledge, model-provider and storage code in `src/concierge`, the chat widget, the admin area, the API routes used by these stories, the evaluation, and the concierge documents these changes affect. Not every document was re-read.
+
+**Created:** `src/app/admin/(panel)/handoffs/page.tsx`, `src/app/api/v1/admin/handoffs/[id]/route.ts`, `README.md`, document 39.
+
+**Modified:** orchestrator, tools, policy, prompt, history, knowledge, both direct model providers, widget, admin pages, privacy page, evaluation and its dataset; documents 17, 18, 20, 21, 26, 33, 36, 37, 38.
+
+**Decisions:**
+- A brief is saved from the record of what was shown; the model cannot pass one.
+- Tools declare whether their integration is configured, and a turn offers only those.
+- A handoff needs an email address.
+- Deleting a conversation still keeps a request the visitor agreed to send, as before. The wording now says so. Whether to delete it too is the owner's decision.
+- The document list in the brief is mapped to the existing documents instead of duplicated.
+
+**Tests and results:**
+
+| Check | Result |
+|---|---|
+| Types and lint | Clean |
+| Unit tests | 264 passed |
+| Integration tests (real Postgres) | 56 passed, 7 skipped (need an Anthropic key or the CENTRAL-BRAIN platform) |
+| Answer evaluation on `claude-opus-5-5` through Claude Code | 25 of 28, 26 of 30, 30 of 30, then 30 of 30 again with the handoff change. Not repeated after the last privacy wording change. |
+| Walkthroughs with the real model | Project to saved brief to correction; French and English handoff; recall of an early message; chat in a clean browser, in English on desktop and in French at phone size |
+| Production build | Passed |
+
+**Issues found and resolved:** see "Defects found and fixed" in document 39.
+
+**Remaining blockers:** `ANTHROPIC_API_KEY` (US-10); Resend settings (US-03); embeddings provider (US-11).
+
+**Not verified:** the Anthropic API route; CENTRAL-BRAIN with definition version 2; real email and booking; a real screen reader; the admin handoff page in a browser (rendered in a test only).
+
+**Next:** US-14, automated journeys; US-10 as soon as a key exists.
+
+---
 Task ID: 12
 Agent: Main
 Task: Rendering Improvements — Visual Quality, Performance, Accessibility
@@ -508,3 +622,44 @@ Stage Summary:
 - 2 page components updated to consume the new images via `next/image` with graceful fallbacks.
 - Zero TypeScript errors, zero ESLint errors. No tests touched.
 
+
+
+## 2026-12-12 · EPIC-001–005, 022–023 · US-001–005, 022–023
+Objective — preserve the existing buyer site while mapping evidence and migration. Read README, src/app, config, content, Concierge retrieval, CI, prior ADRs, local sibling repository trees and private archive indexes. Started feature/technology-ecosystem at 9b54746 with pre-existing uncommitted changes intact. Added discovery, positioning, inventory, IA, model, migration and story drafts under docs/technology. No archive ingestion. Git ref write and Vitest subprocess needed normal permissions. Baseline npm.cmd test passed 291/291. Public URL could not be verified. Archive dates conflict with session date. Assume no private publication rights. Next validate catalog and renderer. Uncommitted.
+
+### 2026-12-12 · EPIC-015, 016, 019 · US-015, 016, 019
+Objective — admit only public knowledge. Reviewed .planning findings against src/concierge/knowledge and Prisma columns. Changed index, store, corpus, retrieve and publication tests. Added approval checks, long paragraph splitting, escaped markup and source version matching. npm.cmd test passed 293/293 at this checkpoint. Hardened embedding selection to match current public text as well as status before egress. Risk — stale vectors and provider integration still need database tests. No sync, ingest or external model calls. Uncommitted.
+
+### 2026-12-12 · EPIC-003–014, 017–018 · US-003–014, 017–018
+Objective — preserve buyer routes and add bilingual discovery. Reviewed src/content, src/config, header, footer, shared layout, labs, industry anchors, public mark and homepage. Built src/ecosystem, app/[...atlas], bilingual home and locale navigation, island illustration and generator, plus localized consent and links to existing materials. Added technology, industry, research, product, strategy and convergence profiles. Updated company, capability, solution, vision and service labels. No case studies inferred. Initial public classification concerns intended scope. Private product assessment stays separate.
+Desktop homepage and French mobile mining preview inspected. Identified English consent and a Ship Studio injected head script mismatch. Localized consent and moved early reveal script to body. Complete visual and assistive retest outstanding. Public terminology and product permissions still require review. Uncommitted.
+
+### 2026-12-12 · EPIC-016–021 · US-016–021
+Objective — improve discoverability without weakening retrieval precision. Updated agent prompt, corpus, search, glossary, SEO, sitemap, analytics gating, catalog tests and scripts. Initial retrieval run failed geography after Capital Technologies was added. A strict half-term rule then failed booking. Narrowed ambiguity to two-term questions and retested the original fixtures. Extra guide tests caught weak intent matches in both languages. Refined stop words and topic matching. Initial build/crawl checked 243 sitemap pages before convergence. TypeScript later caught a narrow numeric reducer, corrected with an explicit number accumulator. Vitest final run 305/305 across 33 files. npm.cmd run check:freshness -- 2026-12-12 checked 122 records, zero flagged. Sandbox blocked esbuild startup, normal process permissions passed. Field vitals, live model cost and generated answer accuracy remain unknown. Uncommitted.
+
+### 2026-12-12 · EPIC-020–023 · US-020–023
+Objective — produce a repeatable release candidate and handover. Read package scripts, next.config, Vercel build path, existing CI and standalone output. Changed package.json, cross-platform standalone copy, check-ecosystem and check-freshness scripts, README and docs/technology. Completed 16 convergence topics, separate voice research, individual proposed product pilot checks and canonical path checks. Final npm.cmd run build exited 0 with 325/325 generated outputs. Local standalone smoke exited 0 for 279 sitemap pages, 280 internal link paths, four redirects and unknown-product 404. tsc --noEmit, eslint src --max-warnings 0 and diff --check exited 0. Reviewed generated HTML and browser JS for selected private archive markers, no hits. Preview injection not present in build. Port 5433 offline and Docker engine unavailable. No DB integration, external model evaluation, full accessibility or performance lab, production deployment or rollback rehearsal. Next follow docs/technology/IMPLEMENTATION_REPORT.md release gates. Uncommitted on feature/technology-ecosystem from 9b54746.
+
+### 2026-12-12 · EPIC-007, 009 · Brand kit v2.5
+Objective: apply the identity from kael-tombo/jabady-brand. Replaced the fossa mark and mascot with the kit's unmodified logo, symbol and icons. Moved colours, type (Inter, JetBrains Mono), page decoration and share images to the kit. Electric Blue #367cff is only 3.3:1 on sand, so links use a darker #1b57cf. Sources in assets/brand/kit-v2.5, rebuilt by scripts/build-brand-assets.mjs. Uncommitted.
+
+### 2026-12-12 · EPIC-002, 006, 012, 013, 014, 020 · Brief v3.0, first batch
+Objective: close the largest gaps against the v3.0 brief. Added five technology domains with research questions, two industries and three operating areas, in English and French. Added the do/build/explore classification with a test, and an Explorer filter. Rebuilt the homepage below the hero: commitments, problems by industry, operating cycle, intersections. Wrote docs/technology/V3_BRIEF_COVERAGE.md.
+Results: tsc and eslint clean. Vitest 306/306. Build 355/355 pages. Crawl verified 309 sitemap pages and 310 internal paths. Freshness 137 records, none flagged. Lexical search benchmark unchanged. Desktop, French mobile and Explorer reviewed from screenshots. Not tested: database integration, live model answers, screen readers, field performance, deployment. Nothing copied from the private founder archive. Uncommitted.
+Next: founder review of wording, then French for the offers and tools pages.
+
+### 2026-12-12 · EPIC-006 · French offers and tools
+Objective: publish the starter offers, ROI calculator and maturity assessment in French at /fr/offers and /fr/tools/*. Calculations, form keys and layouts are shared with English. Added hreflang both ways, French navigation and footer links, language switch and sitemap entries.
+Results: tsc and eslint clean. Vitest 313/313. Build 358/358 pages. Crawl verified 312 sitemap pages and 313 internal paths. Both tools run in headless Chrome, including empty-form errors; the ROI figures match the English tool for the same inputs. Desktop and 390px layouts reviewed. Not tested: screen readers, native French review. English ROI validation messages showed internal field names; fixed in the next entry. Uncommitted.
+
+### 2026-12-12 · EPIC-006 · French contact page
+Objective: let French visitors finish an enquiry in French at /fr/contact. Option labels, errors and confirmation are French; submitted values stay English and the lead source is contact-page-fr. French pages and the chat's contact link now point there. English ROI errors show field labels instead of internal names.
+Results: tsc and eslint clean. Vitest 315/315. Build 359/359 pages. Crawl verified 313 sitemap pages and 314 internal paths. Form checked in headless Chrome with the request intercepted: empty form, server error and success. Not tested: real storage or email delivery, Turnstile, native French review. Uncommitted.
+
+### Brand kit v6 · Jabady Technology
+Objective: follow the brand repository (commit 9611835). Replaced the archived J-shaped logo with the line-drawn civet, square shape (B2), in the site, icons and share images. Both active shapes are kept in assets/brand/kit-v6 and can be switched with one command. The full name Jabady Technology now appears in the home title, structured data, footer and app manifest. Removed the kit v2.5 copies; they remain archived in the brand repository. Palette, type and domain unchanged. Uncommitted.
+
+### Galaxy hero, round logo, accessibility audit
+Objective: founder requests for an Andromeda-inspired hero without the Madagascar image, and the round civet (B1) as the site logo. The galaxy is generated by scripts/galaxy.mjs and replaces a 628 KB image with files of 93 KB or 35 KB. A light canvas adds orbiting stars, with a pause button; it stays off for reduced motion and data saving. Removed the island artwork and its script.
+Accessibility: axe-core on 72 of 313 pages at 1280 and 390px found two issues, nested landmarks on catalog pages and one label at 4.46:1 contrast. Both fixed. Automated checks only; no screen reader test.
+Results (rechecked 2026-12-15 on the final build): tsc and eslint clean. Vitest 315/315. Production build passes. Crawl verified 313 sitemap pages and 314 internal paths. axe-core on the same 72 pages: no violations. Freshness 137 records, none flagged. Hero has no horizontal overflow at 390, 820, 1280, 1440 and 1920px; 1440 and 390px reviewed by eye. Not tested: database integration, live model answers, field performance, deployment. Uncommitted.
