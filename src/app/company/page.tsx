@@ -27,7 +27,7 @@ export default function CompanyPage() {
       <PageHero
         crumbs={[{ label: 'Company', href: '/company' }]}
         eyebrow="About JABADY"
-        title="A technology and intelligence company, built to engineering standards."
+        title="Engineering from Madagascar, for the world."
         intro={site.description}
       />
 
@@ -81,7 +81,7 @@ export default function CompanyPage() {
       </Section>
 
       <Section tone="paper" labelledBy="pillars-title">
-        <SectionHeader index="04" label="Brand architecture" id="pillars-title" title="One company, four pillars." intro="The pillars organize our expertise. They are part of one company, not separate subsidiaries." />
+        <SectionHeader index="04" label="Brand architecture" id="pillars-title" title="Eleven areas of work and ambition." intro="These are strategic directions, including proposed initiatives. They do not represent separate legal entities." />
         <RuleList items={brandPillars.map((p) => <span key={p.id}><strong className="font-medium text-ink">{p.name}.</strong> {p.scope}</span>)} />
       </Section>
 

@@ -1,3 +1,5 @@
+import Directory from '@/ecosystem/Directory';
+import { metadataFor } from '@/ecosystem/meta';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { industries } from '@/content/industries';
@@ -5,30 +7,17 @@ import { getCapability } from '@/content/capabilities';
 import { getFrontierFor } from '@/content/frontier';
 import { offersForIndustry } from '@/content/offers';
 import FrontierLinks from '@/components/site/FrontierLinks';
-import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import OnThisPage from '@/components/site/OnThisPage';
 import { Icon } from '@/components/site/icons';
-import { JumpNav, RuleList, Section } from '@/components/site/ui';
+import { RuleList, Section } from '@/components/site/ui';
 
-export const metadata: Metadata = {
-  title: 'Industries — Enterprise and Industrial Operations',
-  description:
-    'Where JABADY applies intelligent systems: business operations; mining, manufacturing, energy, logistics and infrastructure; and specialized digital ecosystems.',
-  alternates: { canonical: '/industries' },
-};
+export const metadata: Metadata = metadataFor('industries',false);
 
 export default function IndustriesPage() {
   return (
     <>
-      <PageHero
-        crumbs={[{ label: 'Industries', href: '/industries' }]}
-        eyebrow="Industries"
-        title="Three market families where intelligence changes operations."
-        intro="The same recurring problems show up in every sector: documents re-keyed by hand, knowledge nobody can find, equipment that fails without warning. Each family below lists where to start. The sectors show where our capabilities apply; they are not a list of past clients."
-      >
-        <JumpNav label="Industry families" items={industries} />
-      </PageHero>
+      <Directory id="industries"/>
       <OnThisPage items={industries.map((f) => ({ id: `${f.id}-title`, title: f.title }))} />
 
       {industries.map((f, i) => {

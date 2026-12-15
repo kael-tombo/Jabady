@@ -32,7 +32,7 @@ export interface CapabilityDomain {
   relatedSolutions: string[]; // solution slugs
 }
 
-export type BrandPillarId = 'consulting' | 'intelligence' | 'technology' | 'labs';
+export type BrandPillarId = (typeof import('../ecosystem/pillars').pillars)[number][0] | 'consulting' | 'intelligence' | 'technology' | 'labs';
 
 export interface BrandPillar {
   id: BrandPillarId;

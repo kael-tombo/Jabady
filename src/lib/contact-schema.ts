@@ -36,9 +36,10 @@ export function parseProjectType(value: unknown): ProjectType | undefined {
   return typeof value === 'string' && (projectTypes as readonly string[]).includes(value) ? (value as ProjectType) : undefined;
 }
 
-/** Link to the contact form, pre-selecting a project type when one applies. */
-export function contactHref(type?: ProjectType): string {
-  return type ? `/contact?type=${encodeURIComponent(type)}` : '/contact';
+/** Link to the contact form in the reader's language, pre-selecting a project type when one applies. */
+export function contactHref(type?: ProjectType, fr = false): string {
+  const path = fr ? '/fr/contact' : '/contact';
+  return type ? `${path}?type=${encodeURIComponent(type)}` : path;
 }
 
 export const timelines = ['Exploring options', 'Within 3 months', '3–6 months', 'More than 6 months'] as const;

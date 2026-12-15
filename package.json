@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
+    "build": "next build && node scripts/standalone.mjs",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:freshness": "tsx scripts/check-freshness.ts",
     "check:site": "node scripts/check-site.mjs",
     "analyze": "ANALYZE=true next build",
     "db:push": "prisma db push",

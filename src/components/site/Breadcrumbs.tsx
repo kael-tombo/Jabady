@@ -5,11 +5,11 @@ import JsonLd from './JsonLd';
 export interface Crumb { label: string; href: string }
 
 /** Visual breadcrumbs + BreadcrumbList structured data. "Home" is implicit. */
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const all = [{ label: 'Home', href: '/' }, ...items];
+export default function Breadcrumbs({ items, fr = false }: { items: Crumb[]; fr?: boolean }) {
+  const all = [fr ? { label: 'Accueil', href: '/fr' } : { label: 'Home', href: '/' }, ...items];
   return (
     <>
-      <nav aria-label="Breadcrumb">
+      <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
         <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-white/50">
           {all.map((c, i) => (
             <li key={c.href} className="flex items-center gap-2">

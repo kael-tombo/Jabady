@@ -4,13 +4,19 @@ import { offers } from '@/content/offers';
 export interface NavChild { label: string; href: string; desc?: string }
 export interface NavItem { label: string; href: string; children?: NavChild[]; footer?: NavChild }
 
-/**
- * Six top-level items, ordered by what a buyer needs first: how to start (Offers),
- * what we build (Solutions), where (Industries), proof and the long term (Labs),
- * thinking (Insights), and who we are (Company). Capabilities and Frontier stay
- * one click away, inside Solutions and Labs.
- */
+/** Discovery and buyer routes share the same desktop and mobile menu. */
 export const mainNav: NavItem[] = [
+  {
+    label: 'Explore', href:'/explore',
+    children: [
+      {label:'Explore everything', href:'/explore'},
+      {label:'Our ecosystem', href:'/ecosystem'},
+      {label:'Technologies', href:'/technologies'},
+      {label:'Technology intersections', href:'/convergence'},
+      {label:'Products', href:'/products'},
+      {label:'Ask Jabady AI', href:'/concierge'},
+    ]
+  },
   {
     label: 'Offers',
     href: '/offers',
@@ -28,9 +34,9 @@ export const mainNav: NavItem[] = [
   },
   { label: 'Industries', href: '/industries' },
   {
-    label: 'Labs',
-    href: '/products-labs',
+    label: 'Research', href: '/research',
     children: [
+      {label:'Research programs', href:'/research'},
       { label: 'Products & free tools', href: '/products-labs', desc: 'What you can use today' },
       { label: 'Engineering demonstrations', href: '/products-labs#demonstrations', desc: 'Reference designs, labelled honestly' },
       { label: 'Frontier technologies', href: '/frontier', desc: 'Edge AI, energy, robotics, electronics, quantum' },
@@ -59,8 +65,8 @@ export const mainNav: NavItem[] = [
 
 export const footerNav = [
   {
-    title: 'Start here',
-    links: [
+    title: 'Start here', links: [
+      {label:'Explore the ecosystem',href:'/explore'},
       ...offers.map((o) => ({ label: o.title, href: `/offers#${o.slug}` })),
       { label: 'Design partners', href: '/offers#partner-title' },
     ],

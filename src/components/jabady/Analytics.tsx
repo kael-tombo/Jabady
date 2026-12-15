@@ -1,11 +1,12 @@
 'use client';
 
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import Script from 'next/script';
 import { useConsent } from '@/lib/consent';
 
 /**
  * Loads third-party analytics only after the user accepts cookies.
- * - Vercel Analytics (always on, cookieless, aggregated — mounted in layout)
+ * - Vercel Analytics (optional)
  * - Plausible (loaded only after consent, if NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set)
  * - Sentry error tracking (only if NEXT_PUBLIC_SENTRY_DSN is set)
  */
@@ -17,8 +18,8 @@ export default function Analytics() {
 
   return (
     <>
-      {/* Sentry — error tracking (always loaded; no PII) */}
-      {sentryDsn && (
+      {consent === 'accepted' && <VercelAnalytics />}
+      {consent === 'accepted' && sentryDsn && (
         <Script
           id="sentry-loader"
           src="https://browser.sentry-cdn.com/7.118.0/bundle.tracing.min.js"

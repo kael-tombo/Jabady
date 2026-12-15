@@ -7,13 +7,13 @@ import Breadcrumbs, { type Crumb } from './Breadcrumbs';
  * never pushes the heading or form down.
  */
 export default function PageHero({
-  eyebrow, title, intro, crumbs, children, aside,
-}: { eyebrow: string; title: ReactNode; intro?: ReactNode; crumbs: Crumb[]; children?: ReactNode; aside?: ReactNode }) {
+  eyebrow, title, intro, crumbs, children, aside, fr = false,
+}: { eyebrow: string; title: ReactNode; intro?: ReactNode; crumbs: Crumb[]; children?: ReactNode; aside?: ReactNode; fr?: boolean }) {
   return (
-    <div className="on-dark relative overflow-hidden bg-ink text-white">
-      <div aria-hidden className="grid-lines absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+    <div className="on-dark relative overflow-hidden bg-night text-white">
+      <div aria-hidden className="coat-rows absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="container-x relative pb-16 pt-10 sm:pb-24 sm:pt-12">
-        <Breadcrumbs items={crumbs} />
+        <Breadcrumbs items={crumbs} fr={fr} />
         <div className={aside ? 'lg:grid lg:grid-cols-12 lg:items-center lg:gap-10' : undefined}>
           <div className={aside ? 'lg:col-span-7' : undefined}>
             <p className="eyebrow mt-12 text-accent sm:mt-16">{eyebrow}</p>

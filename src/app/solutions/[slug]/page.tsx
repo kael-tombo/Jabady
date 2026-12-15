@@ -1,3 +1,4 @@
+import {serviceRecord} from '@/ecosystem/services';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -40,7 +41,7 @@ export default async function SolutionPage({ params }: Props) {
           name: s.title,
           description: s.summary,
           serviceType: s.title,
-          provider: { '@id': absoluteUrl('/#organization'), name: site.name },
+          provider: { '@id': absoluteUrl('/#organization'), name: site.brandName },
           url: absoluteUrl(`/solutions/${s.slug}`),
         }}
       />
@@ -50,6 +51,7 @@ export default async function SolutionPage({ params }: Props) {
         title={s.title}
         intro={s.summary}
       >
+        <p className="text-sm text-accent">{serviceRecord('solutions',s.slug).label}</p>
         <ButtonLink href={contactHref(engagement && projectTypeForEngagement[engagement.slug])} variant="onDark">Discuss this solution</ButtonLink>
       </PageHero>
 
