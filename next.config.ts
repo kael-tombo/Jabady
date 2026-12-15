@@ -45,6 +45,8 @@ const legacyRedirects: [string, string][] = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // npm run dev:owner keeps its own folder, so it can run beside another local server.
+  distDir: process.env.JABADY_DIST_DIR || ".next",
   reactStrictMode: true,
   poweredByHeader: false,
   async redirects() {
