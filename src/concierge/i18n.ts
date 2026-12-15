@@ -29,7 +29,8 @@ const starters: Record<ConciergeLocale, Starter[]> = {
 };
 
 /** Page-aware starters: the first suggestion follows the page the visitor is reading. */
-export function startersFor(locale: ConciergeLocale, pagePath = '/'): Starter[] {
+export function startersFor(locale: ConciergeLocale, path = '/'): Starter[] {
+  const pagePath = path.replace(/^\/fr(?=\/)/, '');
   const base = starters[locale];
   const fr = locale === 'fr';
   const contextual: Starter | null = pagePath.startsWith('/solutions/')

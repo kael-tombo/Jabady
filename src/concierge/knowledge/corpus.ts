@@ -1,3 +1,5 @@
+import { serviceRecord } from '@/ecosystem/services';
+import {catalog,stages} from '@/ecosystem/catalog';
 /**
  * The knowledge corpus: every document the concierge may cite, built from the
  * same typed content modules that render the site. The concierge therefore
@@ -16,7 +18,7 @@ import { industries } from '@/content/industries';
 import { offers, designPartner } from '@/content/offers';
 import { engagements, engagementModels } from '@/content/engagements';
 import { brandPillars, positioningPillars, challenges, methodology, principles, faqs } from '@/content/company';
-import { purpose, vision, positioning, beliefs, antiGoals, horizons } from '@/content/vision';
+import { purpose, vision, positioning, beliefs, antiGoals, horizons, longRangeVision } from '@/content/vision';
 import { demonstrations, products, researchAreas, productStatusLabel } from '@/content/labs';
 import { frontierAreas, frontierStatus } from '@/content/frontier';
 import { articles } from '@/content/insights';
@@ -59,7 +61,7 @@ function doc(
     verificationStatus: 'verified',
     accessClass: 'public',
     ...input,
-    version: createHash('sha256').update(input.title + body).digest('hex').slice(0, 16),
+    version: createHash('sha256').update('chunks-v2' + input.url + input.title + body).digest('hex').slice(0, 16),
     lastUpdated: CONTENT_DATE,
   };
 }
@@ -89,6 +91,7 @@ export function buildCorpus(): CorpusDocument[] {
       { heading: 'Beliefs', text: bullets(beliefs.map((b) => `${b.title}: ${b.text}`)) },
       { heading: 'Anti-goals', text: bullets(antiGoals.map((a) => `${a.title}: ${a.text}`)) },
       { heading: 'Long-term horizons (only the current one describes today)', text: bullets(horizons.map((h) => `${h.phase} (${h.timeframe}) ${h.title}${h.current ? ' [CURRENT]' : ' [AMBITION, not current operations]'}: ${h.text} Gate: ${h.gate}`)) },
+      { heading: 'Long-range ambition (2040+; proposed direction)', text: `${longRangeVision.statement}\n${bullets(longRangeVision.foundations.map(x => `${x.title}: ${x.text}`))}\n${bullets([...longRangeVision.principles])}` },
     ],
   }));
 
@@ -97,7 +100,7 @@ export function buildCorpus(): CorpusDocument[] {
     docs.push(doc({
       sourceKey: `capability:${c.slug}`, collection: 'services', title: c.title, url: `/capabilities/${c.slug}`,
       sections: [
-        { heading: 'Summary', text: `${c.summary} ${c.description}` },
+        { heading: 'Summary', text: `${serviceRecord('capabilities',c.slug).label}. ${c.summary} ${c.description}` },
         { heading: 'Disciplines', text: bullets(c.disciplines.map((d) => `${d.name}: ${d.detail}`)) },
         { heading: 'Problems addressed', text: bullets(c.problems) },
         { heading: 'Deliverables', text: bullets(c.deliverables) },
@@ -138,7 +141,7 @@ export function buildCorpus(): CorpusDocument[] {
     docs.push(doc({
       sourceKey: `solution:${s.slug}`, collection: 'solutions', title: s.title, url: `/solutions/${s.slug}`,
       sections: [
-        { heading: 'Problem', text: `${s.summary} ${s.problem}` },
+        { heading: 'Problem', text: `${serviceRecord('solutions',s.slug).label}. ${s.summary} ${s.problem}` },
         { heading: 'Impact', text: bullets(s.impact) },
         { heading: 'Approach', text: s.approach },
         { heading: 'Architecture', text: bullets(s.architecture.map((a) => `${a.layer}: ${a.detail}`)) },
@@ -244,6 +247,14 @@ export function buildCorpus(): CorpusDocument[] {
     }],
   }));
 
+  for (const e of catalog) {
+    const passage = doc({
+      sourceKey:'ecosystem:'+e.id, collection:e.group==='industries'?'industries':'portfolio',
+      title:e.title[0],url:'/'+e.id,
+      sections:[{heading:stages[e.maturity][0],text:e.summary[0]+' '+e.detail[0]+' Status: '+stages[e.maturity][0]+'.'}],
+    });
+    docs.push({...passage,lastUpdated:e.lastVerifiedAt});
+  }
   return docs;
 }
 

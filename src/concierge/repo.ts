@@ -38,10 +38,16 @@ export function bearerToken(request: Request): string | null {
   return request.headers.get('x-concierge-token');
 }
 
+/**
+ * Times are stored to the millisecond, so two records can share one. Ids are issued in increasing order within a
+ * server process, and settle such a tie: the later record is the latest.
+ */
+export const newestFirst: [{ createdAt: 'desc' }, { id: 'desc' }] = [{ createdAt: 'desc' }, { id: 'desc' }];
+
 export async function history(conversationId: string, limit: number) {
   const rows = await db.message.findMany({
     where: { conversationId },
-    orderBy: { createdAt: 'desc' },
+    orderBy: newestFirst,
     take: limit,
     select: { role: true, content: true, cards: true },
   });
@@ -84,7 +90,7 @@ export async function appendMessage(input: {
 }
 
 export async function hasConsent(conversationId: string, purpose: string): Promise<boolean> {
-  const latest = await db.consentRecord.findFirst({ where: { conversationId, purpose }, orderBy: { createdAt: 'desc' } });
+  const latest = await db.consentRecord.findFirst({ where: { conversationId, purpose }, orderBy: newestFirst });
   return Boolean(latest?.granted);
 }
 

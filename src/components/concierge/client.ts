@@ -34,6 +34,8 @@ export interface ChatMessage {
   feedback?: number | null;
   status?: 'streaming' | 'done' | 'error';
   activity?: string;
+  error?: string;
+  stopped?: boolean;
   /** On a failed turn: matching pages of the site, and (internal testing only) the real reason. */
   pages?: Page[];
   internal?: InternalReason;
@@ -45,8 +47,9 @@ export function loadSession(): Session | null {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return null;
-    const s = JSON.parse(raw) as Session;
-    return s.conversationId && s.token ? s : null;
+    const s = JSON.parse(raw) as Partial<Session> | null;
+    return s && typeof s.conversationId === 'string' && s.conversationId.length > 0
+      && typeof s.token === 'string' && s.token.length > 0 && (s.locale === 'en' || s.locale === 'fr') ? s as Session : null;
   } catch {
     return null;
   }
@@ -70,6 +73,7 @@ export class ApiError extends Error {
 async function call<T>(path: string, init: RequestInit & { token?: string; idempotencyKey?: string } = {}): Promise<T> {
   const { token, idempotencyKey, headers, ...rest } = init;
   const res = await fetch(`${API_BASE}${path}`, {
+    signal: AbortSignal.timeout(20_000),
     ...rest,
     headers: {
       'Content-Type': 'application/json',
@@ -141,21 +145,33 @@ export async function* streamChat(s: Session, message: string, pagePath: string,
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buf = '';
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buf += decoder.decode(value, { stream: true });
-    let idx: number;
-    while ((idx = buf.indexOf('\n\n')) >= 0) {
-      const block = buf.slice(0, idx);
-      buf = buf.slice(idx + 2);
-      const data = block.split('\n').find((l) => l.startsWith('data: '));
-      if (!data) continue; // comments / keep-alives
-      try {
-        yield JSON.parse(data.slice(6)) as StreamEvent;
-      } catch {
-        // ignore a malformed event rather than breaking the stream
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) throw new ApiError('The reply was interrupted.', 502, 'stream_interrupted');
+      buf += decoder.decode(value, { stream: true });
+      let boundary: RegExpExecArray | null;
+      while ((boundary = /\r?\n\r?\n/.exec(buf))) {
+        const block = buf.slice(0, boundary.index);
+        buf = buf.slice(boundary.index + boundary[0].length);
+        const data = block.split(/\r?\n/).filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).replace(/^ /, '')).join('\n');
+        if (!data) continue; // comments / keep-alives
+        let event: StreamEvent;
+        try {
+          event = JSON.parse(data) as StreamEvent;
+        } catch {
+          throw new ApiError('The reply could not be read.', 502, 'stream_interrupted');
+        }
+        if (!event || typeof event.type !== 'string') {
+          throw new ApiError('The reply could not be read.', 502, 'stream_interrupted');
+        }
+        yield event;
+        if (event.type === 'done' || event.type === 'error') return;
       }
     }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
   }
 }

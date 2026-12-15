@@ -6,7 +6,7 @@
  */
 import { db } from '@/lib/db';
 import { buildCorpus } from './corpus';
-import { chunkDocuments } from './index';
+import { approved, chunkDocuments } from './index';
 import { embeddingKey, embeddingProvider, toVectorLiteral } from './embeddings';
 import { conciergeConfig } from '../config';
 
@@ -25,8 +25,9 @@ export interface SyncResult {
 }
 
 export async function syncKnowledge(): Promise<SyncResult> {
-  const docs = buildCorpus();
+  const docs = buildCorpus().filter(approved);
   const chunks = chunkDocuments(docs);
+  const allowed = new Map(chunks.map(c => [c.id,c]));
   const result: SyncResult = { documents: docs.length, created: 0, updated: 0, unchanged: 0, removed: 0, chunks: chunks.length, embedded: 0, embeddingModel: null };
 
   const existing = new Map((await db.knowledgeDocument.findMany({ select: { id: true, sourceKey: true, version: true } })).map((d) => [d.sourceKey, d]));
@@ -69,12 +70,18 @@ export async function syncKnowledge(): Promise<SyncResult> {
   if (provider) {
     result.embeddingModel = embeddingKey(provider);
     try {
-      const pending = await db.$queryRawUnsafe<{ id: string; text: string }[]>(
-        `SELECT id, text FROM knowledge_chunks WHERE embedding IS NULL OR embedding_model IS DISTINCT FROM $1`,
+      const pending = await db.$queryRawUnsafe<{ id: string; text: string; source_key:string; ordinal:number; version:string }[]>(
+        `SELECT c.id, c.text, d.source_key, c.ordinal, d.version FROM knowledge_chunks c JOIN knowledge_documents d ON c.document_id=d.id
+         WHERE d.access_class='public' AND d.verification_status='verified' AND d.approval_status='approved'
+           AND (c.embedding IS NULL OR c.embedding_model IS DISTINCT FROM $1)`,
         embeddingKey(provider),
       );
       for (let i = 0; i < pending.length; i += 32) {
-        const batch = pending.slice(i, i + 32);
+        const batch = pending.slice(i, i + 32).filter(row => {
+          const chunk=allowed.get(row.source_key+'#'+row.ordinal);
+          return chunk && chunk.version===row.version && chunk.text===row.text;
+        });
+        if (!batch.length) continue;
         const vectors = await provider.embed(batch.map((b) => b.text), 'passage');
         for (let j = 0; j < batch.length; j++) {
           await db.$executeRawUnsafe(

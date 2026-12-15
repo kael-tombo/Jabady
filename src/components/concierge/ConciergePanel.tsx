@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, Check, Copy, Ellipsis, Square, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, Copy, Ellipsis, Square, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import Markdown from './Markdown';
 import { ApprovalDialog, ConsentCard, EmailDraft, HumanHandoff, LeadQualification, LinkCard, ProjectBriefCard, SlotPicker } from './cards';
 import { api, ApiError, loadSession, saveSession, streamChat, type Card, type ChatMessage, type Locale, type Session, type Source } from './client';
 import { t } from './strings';
 import { AssistantMark } from './ConciergeLauncher';
+import { greeting, startersFor } from '@/concierge/i18n';
 
 interface Starter { id: string; label: string; prompt: string }
 
@@ -58,7 +59,7 @@ function ConciergeHeader({ locale, onClose, onLocale, onNew, onErase, onTeam }: 
           <Ellipsis size={18} aria-hidden />
         </button>
         {menu && (
-          <div role="menu" className="absolute right-0 top-9 z-10 w-56 rounded-[4px] border border-line bg-white p-1 shadow-xl" onKeyDown={(e) => e.key === 'Escape' && setMenu(false)}>
+          <div role="menu" className="absolute right-0 top-9 z-10 w-56 rounded-[4px] border border-line bg-white p-1 shadow-xl" onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setMenu(false); } }}>
             <button role="menuitem" type="button" className={item} onClick={() => { setMenu(false); onTeam(); }}>{t(locale, 'talkToTeam')}</button>
             <button role="menuitem" type="button" className={item} onClick={() => { setMenu(false); onNew(); }}>{t(locale, 'newChat')}</button>
             <button role="menuitem" type="button" className={`${item} text-danger`} onClick={() => { setMenu(false); onErase(); }}>{t(locale, 'erase')}</button>
@@ -77,7 +78,7 @@ function StreamingIndicator({ label }: { label: string }) {
   return (
     <span className="inline-flex items-center gap-2 text-[0.8rem] text-slate">
       <span className="flex gap-1" aria-hidden>
-        {[0, 1, 2].map((i) => <span key={i} className="size-1.5 animate-pulse rounded-full bg-accent-ink" style={{ animationDelay: `${i * 160}ms` }} />)}
+        {[0, 1, 2].map((i) => <span key={i} className="size-1.5 motion-safe:animate-pulse rounded-full bg-accent-ink" style={{ animationDelay: `${i * 160}ms` }} />)}
       </span>
       {label}
     </span>
@@ -157,7 +158,7 @@ function MessageBubble({ message, locale, session, children, onRetry, onTeam }: 
   if (message.role === 'user') {
     return (
       <div className="flex justify-end">
-        <p className="max-w-[85%] whitespace-pre-wrap rounded-[6px] rounded-br-[2px] bg-ink px-3.5 py-2 text-[0.875rem] text-white">{message.content}</p>
+        <p className="max-w-[85%] whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-[6px] rounded-br-[2px] bg-ink px-3.5 py-2 text-[0.875rem] text-white">{message.content}</p>
       </div>
     );
   }
@@ -169,6 +170,8 @@ function MessageBubble({ message, locale, session, children, onRetry, onTeam }: 
         {streaming && message.content && message.activity && <div className="mt-1.5"><StreamingIndicator label={message.activity} /></div>}
       </div>
       {children}
+      {message.error && <p role="alert" className="mt-2 text-[0.8rem] text-danger">{message.error}</p>}
+      {message.stopped && <p className="mt-2 text-[0.75rem] text-slate">{t(locale, 'stopped')}</p>}
       {!streaming && message.sources && message.sources.length > 0 && <SourceReferences sources={message.sources} locale={locale} />}
       {message.status === 'error' && <FailedTurn message={message} locale={locale} onRetry={onRetry} onTeam={onTeam} />}
       {message.status !== 'error' && !streaming && message.content && !message.id.startsWith('local-') && <MessageActions message={message} locale={locale} session={session} />}
@@ -176,11 +179,11 @@ function MessageBubble({ message, locale, session, children, onRetry, onTeam }: 
   );
 }
 
-function SuggestedPrompts({ starters, onPick }: { starters: Starter[]; onPick: (s: Starter) => void }) {
+function SuggestedPrompts({ starters, onPick, disabled }: { starters: Starter[]; onPick: (s: Starter) => void; disabled: boolean }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="grid gap-2">
       {starters.map((s) => (
-        <button key={s.id} type="button" onClick={() => onPick(s)} className="rounded-[3px] border border-line-strong bg-white px-3 py-1.5 text-left text-[0.8rem] text-ink transition-colors hover:border-accent-ink hover:text-accent-ink">
+        <button key={s.id} type="button" disabled={disabled} onClick={() => onPick(s)} className="rounded-[4px] border border-line-strong bg-white px-3 py-2.5 text-left text-[0.8rem] text-ink transition-colors hover:border-accent-ink hover:text-accent-ink disabled:opacity-50">
           {s.label}
         </button>
       ))}
@@ -237,56 +240,96 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
   const [busy, setBusy] = useState(false);
   const [showLead, setShowLead] = useState(false);
   const [announce, setAnnounce] = useState('');
+  const [connecting, setConnecting] = useState(true);
+  const [bootError, setBootError] = useState(false);
+  const [atBottom, setAtBottom] = useState(true);
+  const followRef = useRef(true);
+  const generationRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastUserText = useRef('');
 
   const boot = useCallback(async (loc: Locale, fresh = false) => {
-    const saved = fresh ? null : loadSession();
-    if (saved) {
-      try {
-        const tr = await api.transcript(saved);
-        setSession(saved);
-        setLocale(saved.locale);
-        setMessages(tr.messages.map((m) => ({ id: m.id, role: m.role, content: m.content, sources: m.sources ?? undefined, cards: m.cards ?? undefined, feedback: m.feedback, status: 'done' })));
-        return;
-      } catch {
-        saveSession(null); // expired, deleted or foreign — start over
+    const generation = ++generationRef.current;
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+    setSession(null);
+    setConnecting(true);
+    setBootError(false);
+    setShowLead(false);
+    setAnnounce('');
+    lastUserText.current = '';
+    followRef.current = true;
+    setAtBottom(true);
+    if (fresh) { saveSession(null); setMessages([]); setStarters([]); }
+    try {
+      const saved = fresh ? null : loadSession();
+      if (saved) {
+        try {
+          const tr = await api.transcript(saved);
+          if (generation !== generationRef.current) return;
+          setSession(saved);
+          setLocale(saved.locale);
+          setMessages(tr.messages.length ? tr.messages.map((m) => ({
+            id: m.id, role: m.role, content: m.content, sources: m.sources ?? undefined,
+            cards: m.cards ?? undefined, feedback: m.feedback, status: 'done',
+          })) : [{ id: 'local-greeting', role: 'assistant', content: greeting[saved.locale], status: 'done' }]);
+          setStarters(tr.messages.length ? [] : startersFor(saved.locale, pathRef.current));
+          return;
+        } catch (err) {
+          if (generation !== generationRef.current) return;
+          if (!(err instanceof ApiError && [401, 403, 404, 410].includes(err.status))) throw err;
+          saveSession(null); // expired, deleted or foreign — start over
+        }
       }
+      const started = await (fresh ? api.start(loc, pathRef.current) : startOnce(loc, pathRef.current));
+      if (generation !== generationRef.current) return;
+      const s = { conversationId: started.conversationId, token: started.token, locale: started.locale };
+      saveSession(s);
+      setSession(s);
+      setLocale(started.locale);
+      setStarters(started.starters);
+      setMessages([{ id: 'local-greeting', role: 'assistant', content: started.greeting, status: 'done' }]);
+    } catch {
+      if (generation === generationRef.current) setBootError(true);
+    } finally {
+      if (generation === generationRef.current) setConnecting(false);
     }
-    const started = await (fresh ? api.start(loc, pathRef.current) : startOnce(loc, pathRef.current));
-    const s = { conversationId: started.conversationId, token: started.token, locale: started.locale };
-    saveSession(s);
-    setSession(s);
-    setStarters(started.starters);
-    setMessages([{ id: 'local-greeting', role: 'assistant', content: started.greeting, status: 'done' }]);
   }, []);
 
   useEffect(() => {
-    boot(initialLocale).catch(() => setMessages([{ id: 'local-err', role: 'assistant', content: t(initialLocale, 'errorGeneric'), status: 'error' }]));
+    void boot(initialLocale);
     inputRef.current?.focus();
-    return () => abortRef.current?.abort();
+    return () => { generationRef.current++; abortRef.current?.abort(); };
   }, [boot, initialLocale]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (followRef.current) scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'auto' });
   }, [messages, showLead]);
 
-  const patchLast = (fn: (m: ChatMessage) => ChatMessage) => setMessages((ms) => ms.map((m, i) => (i === ms.length - 1 ? fn(m) : m)));
-
   const send = useCallback(async (text: string) => {
-    if (!session || busy) return;
+    if (!session || busy || abortRef.current || !text.trim()) return;
+    const generation = generationRef.current;
+    const answerId = `local-${uid()}`;
+    const patchLast = (fn: (m: ChatMessage) => ChatMessage) => {
+      if (generation !== generationRef.current) return;
+      setMessages((ms) => ms.map((m) => m.id === answerId ? fn(m) : m));
+    };
+    followRef.current = true;
+    setAtBottom(true);
     lastUserText.current = text;
     setStarters([]);
     setBusy(true);
-    setMessages((ms) => [...ms, { id: `local-${uid()}`, role: 'user', content: text }, { id: `local-${uid()}`, role: 'assistant', content: '', status: 'streaming' }]);
+    setMessages((ms) => [...ms, { id: `local-${uid()}`, role: 'user', content: text }, { id: answerId, role: 'assistant', content: '', status: 'streaming' }]);
     const abort = new AbortController();
     abortRef.current = abort;
     let answer = '';
     setAnnounce('');
     try {
       for await (const ev of streamChat(session, text, pathname, abort.signal)) {
+        if (generation !== generationRef.current) return;
         if (ev.type === 'meta' && ev.locale !== locale) setLocale(ev.locale);
         else if (ev.type === 'delta') {
           answer += ev.text;
@@ -298,18 +341,21 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
         else if (ev.type === 'done') {
           patchLast((m) => ({ ...m, id: ev.messageId, status: 'done', activity: undefined }));
           setAnnounce(spoken(answer)); // once, when complete: reading every fragment would be noise
-        } else if (ev.type === 'error') patchLast((m) => ({ ...m, content: ev.message, status: 'error', activity: undefined, pages: ev.pages, internal: ev.internal }));
+        } else if (ev.type === 'error') patchLast((m) => ({ ...m, error: ev.message, status: 'error', activity: undefined, pages: ev.pages, internal: ev.internal }));
       }
     } catch (err) {
-      if (abort.signal.aborted) patchLast((m) => ({ ...m, status: 'done' }));
-      else patchLast((m) => ({ ...m, content: err instanceof ApiError ? (err.status === 429 ? t(locale, 'rateLimited') : err.message) : t(locale, 'connectionLost'), status: 'error' }));
+      if (abort.signal.aborted) patchLast((m) => ({ ...m, status: 'done', stopped: true, activity: undefined }));
+      else patchLast((m) => ({ ...m, error: err instanceof ApiError && err.status === 429 ? t(locale, 'rateLimited') : t(locale, 'connectionLost'), status: 'error', activity: undefined }));
     } finally {
-      setBusy(false);
-      abortRef.current = null;
+      if (generation === generationRef.current) {
+        setBusy(false);
+        abortRef.current = null;
+      }
     }
   }, [session, busy, pathname, locale]);
 
   const retry = () => {
+    if (!session || busy || abortRef.current) return;
     setMessages((ms) => ms.slice(0, -2));
     void send(lastUserText.current);
   };
@@ -353,26 +399,47 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
 
   return (
     <div
-      role="dialog" aria-labelledby="concierge-title"
+      role="dialog" aria-labelledby="concierge-title" lang={locale}
       className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-paper sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(680px,calc(100dvh-8rem))] sm:w-[400px] sm:rounded-[6px] sm:border sm:border-line sm:shadow-[0_24px_64px_-16px_rgb(10_22_40/0.35)] motion-safe:animate-[concierge-in_220ms_var(--ease-out-expo)]"
       onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
     >
       <ConciergeHeader
         locale={locale}
         onClose={onClose}
-        onLocale={() => setLocale((l) => (l === 'en' ? 'fr' : 'en'))}
-        onNew={() => { abortRef.current?.abort(); saveSession(null); void boot(locale, true); }}
+        onLocale={() => {
+          const next = locale === 'en' ? 'fr' : 'en';
+          setLocale(next);
+          if (session) saveSession({ ...session, locale: next });
+          if (messages.length === 1 && messages[0].id === 'local-greeting') {
+            setMessages([{ ...messages[0], content: greeting[next] }]);
+            setStarters(startersFor(next, pathname));
+          }
+        }}
+        onNew={() => { void boot(locale, true); }}
         onErase={erase}
         onTeam={() => setShowLead(true)}
       />
-      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="off">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4" aria-live="off" onScroll={(e) => {
+        const el = e.currentTarget;
+        const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 64;
+        followRef.current = nearBottom;
+        setAtBottom(nearBottom);
+      }}>
+        {connecting && <div role="status"><StreamingIndicator label={t(locale, 'connecting')} /></div>}
+        {bootError && <div className="rounded-[4px] border border-line-strong bg-white p-4">
+          <p role="alert" className="text-sm text-graphite">{t(locale, 'connectionFailed')}</p>
+          <div className="mt-3 flex items-center gap-4 text-sm">
+            <button type="button" onClick={() => void boot(locale)} className="rounded bg-ink px-3 py-2 text-white">{t(locale, 'tryAgain')}</button>
+            <a href={locale === 'fr' ? '/fr/contact' : '/contact'} className="text-accent-ink underline underline-offset-2">{t(locale, 'talkToTeam')}</a>
+          </div>
+        </div>}
         {messages.map((m, i) => (
           <MessageBubble key={m.id} message={m} locale={locale} session={session} onRetry={m.status === 'error' && i === messages.length - 1 && lastUserText.current ? retry : undefined}
             onTeam={session && !showLead && i === messages.length - 1 ? () => setShowLead(true) : undefined}>
             {m.cards && m.cards.length > 0 && <div className="mt-2.5 space-y-2">{m.cards.map((c, j) => renderCard(c, `${m.id}-${j}`))}</div>}
           </MessageBubble>
         ))}
-        {starters.length > 0 && messages.length <= 1 && <SuggestedPrompts starters={starters} onPick={(s) => send(s.prompt)} />}
+        {starters.length > 0 && messages.length <= 1 && <SuggestedPrompts starters={starters} disabled={!session || busy} onPick={(s) => send(s.prompt)} />}
         {showLead && session && (
           <LeadQualification locale={locale} need={messages.findLast((m) => m.role === 'user')?.content.slice(0, 2000)} onCancel={() => setShowLead(false)} onSubmit={async (v) => {
             await api.lead(session, v);
@@ -381,6 +448,11 @@ export default function ConciergePanel({ initialLocale, onClose }: { initialLoca
           }} />
         )}
       </div>
+      {!atBottom && <button type="button" className="mx-auto mb-2 flex items-center gap-2 rounded-full border border-line-strong bg-white px-3 py-2 text-xs text-ink shadow-sm" onClick={() => {
+        followRef.current = true;
+        setAtBottom(true);
+        scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'auto' });
+      }}><ArrowDown size={14} aria-hidden />{t(locale, 'latestReply')}</button>}
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
       <ChatComposer locale={locale} ready={session !== null} busy={busy} onSend={send} onStop={() => abortRef.current?.abort()} inputRef={inputRef} />
     </div>

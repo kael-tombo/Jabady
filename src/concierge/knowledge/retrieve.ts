@@ -48,7 +48,9 @@ export function lexicalIndex() {
 export function offTopic(query: string, has: (term: string) => boolean): boolean {
   if (looksFrench(query)) return false;
   const terms = tokenize(query);
-  return terms.length > 0 && terms.filter((t) => !has(t)).length / terms.length > 0.5;
+  const known = terms.filter(has).length;
+  // One ambiguous match cannot ground a multi-term question (e.g. capital vs Capital Technologies).
+  return terms.length > 0 && (known < terms.length / 2 || (terms.length === 2 && known === 1));
 }
 
 /** BM25 is unbounded; map it to 0..1 so it can share a threshold with cosine similarity. */
@@ -63,12 +65,12 @@ export async function vectorSearch(query: string, limit: number, collections?: C
   if (!provider) return null;
   const [vec] = await provider.embed([query], 'query');
   const { db } = await import('@/lib/db');
-  const rows = await db.$queryRawUnsafe<{ source_key: string; ordinal: number; similarity: number; average: number }[]>(
-    `SELECT d.source_key, c.ordinal, 1 - (c.embedding <=> $1::vector) AS similarity,
+  const rows = await db.$queryRawUnsafe<{ version: string; source_key: string; ordinal: number; similarity: number; average: number }[]>(
+    `SELECT d.version, d.source_key, c.ordinal, 1 - (c.embedding <=> $1::vector) AS similarity,
             AVG(1 - (c.embedding <=> $1::vector)) OVER () AS average
        FROM knowledge_chunks c JOIN knowledge_documents d ON d.id = c.document_id
       WHERE c.embedding IS NOT NULL AND c.embedding_model = $2
-        AND d.verification_status = 'verified' AND d.access_class = 'public'
+        AND d.approval_status = 'approved' AND d.verification_status = 'verified' AND d.access_class = 'public'
         AND ($3::text[] IS NULL OR d.collection = ANY($3::text[]))
       ORDER BY c.embedding <=> $1::vector
       LIMIT $4`,
@@ -77,7 +79,7 @@ export async function vectorSearch(query: string, limit: number, collections?: C
     collections?.length ? collections : null,
     limit,
   );
-  return rows.map((r) => ({ id: `${r.source_key}#${r.ordinal}`, similarity: Number(r.similarity), average: Number(r.average) }));
+  return rows.filter(r => lexicalIndex().byId.get(`${r.source_key}#${r.ordinal}`)?.version === r.version).map((r) => ({ id: `${r.source_key}#${r.ordinal}`, similarity: Number(r.similarity), average: Number(r.average) }));
 }
 
 export async function retrieve(
@@ -140,9 +142,9 @@ export function formatPassages(passages: Passage[]): string {
   if (!passages.length) return '<knowledge>\nNo verified passage matched this question.\n</knowledge>';
   return [
     '<knowledge>',
-    ...passages.map((p, i) => `<passage index="${i + 1}" id="${p.id}" title="${escapeAttr(p.title)}" url="${p.url}">\n${p.text}\n</passage>`),
+    ...passages.map((p, i) => `<passage index="${i + 1}" id="${escapeAttr(p.id)}" title="${escapeAttr(p.title)}" url="${escapeAttr(p.url)}">\n${escapeAttr(p.text)}\n</passage>`),
     '</knowledge>',
   ].join('\n');
 }
 
-const escapeAttr = (s: string) => s.replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const escapeAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

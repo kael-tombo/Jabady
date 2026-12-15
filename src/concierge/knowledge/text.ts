@@ -39,6 +39,9 @@ export function tokenize(text: string): string[] {
 
 /** French (accent-stripped, lowercase) → English search terms, plus English synonyms for words visitors use that the site does not. */
 const FR_EN: [string, string][] = [
+  ['malgache','malagasy'], ['robotique','robotics'], ['mines','mining'], ['miniere','mining'],
+  ['bio-informatique','bioinformatics'], ['quantique','quantum'], ['recherche','research'],
+  ['cybersecurite','cybersecurity'], ['geospatial','geospatial'], ['agriculture','agriculture'],
   ['intelligence artificielle', 'artificial intelligence ai'],
   ['apprentissage automatique', 'machine learning'],
   ['maintenance predictive', 'predictive maintenance'],

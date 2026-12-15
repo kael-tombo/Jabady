@@ -28,7 +28,7 @@ import { bookingAdapter, BookingError } from '../booking';
 import { briefSchema, renderBrief, qualificationSchema, qualificationCompleteness, stageFor } from './brief';
 import { consentText, type ConciergeLocale } from '../i18n';
 import { redactEmail } from '../security';
-import { audit } from '../repo';
+import { audit, newestFirst } from '../repo';
 import { CitationRegistry, type CitedPassage } from './citations';
 
 export type ExecutionClass = 'autonomous' | 'conditional' | 'approval';
@@ -279,7 +279,7 @@ export const tools: ToolDef[] = [
     schema: z.object({}).strict(),
     async run(_i, ctx) {
       const shown = await db.toolExecution.findFirst({
-        where: { conversationId: ctx.conversationId, tool: 'generate_project_brief', status: 'succeeded' }, orderBy: { createdAt: 'desc' },
+        where: { conversationId: ctx.conversationId, tool: 'generate_project_brief', status: 'succeeded' }, orderBy: newestFirst,
       });
       if (!shown) return { status: 'error', error: 'No brief has been shown in this conversation. Show one with generate_project_brief first.' };
       const brief = briefSchema.parse(shown.input);

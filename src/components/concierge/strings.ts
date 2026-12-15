@@ -2,6 +2,7 @@ import type { Locale } from './client';
 
 const strings = {
   en: {
+    connecting: 'Connecting to Jabady AI…', connectionFailed: 'We couldn’t connect to your conversation. Try again, or contact the team directly.', stopped: 'Reply stopped.', latestReply: 'Latest reply',
     open: 'Open Jabady AI assistant', close: 'Close assistant', title: 'Jabady AI', subtitle: 'Business assistant · answers from verified JABADY sources',
     placeholder: 'Ask about services, automation, AI…', send: 'Send', stop: 'Stop', menu: 'Assistant options', newChat: 'New conversation', erase: 'Delete my conversation',
     eraseConfirm: 'Delete this conversation from JABADY servers? Contact details and a request you already agreed to send to the team are kept; ask the team to delete them.', eraseFailed: 'Your conversation was not deleted. Check your connection and try again.', talkToTeam: 'Talk to the team', language: 'Français',
@@ -24,6 +25,7 @@ const strings = {
     internalReason: 'Internal testing: the AI model’s allowance is used up. It reopens at', internalOther: 'Internal testing:',
   },
   fr: {
+    connecting: 'Connexion à Jabady AI…', connectionFailed: 'Impossible de se connecter à votre conversation. Réessayez ou contactez directement l’équipe.', stopped: 'Réponse arrêtée.', latestReply: 'Dernière réponse',
     open: "Ouvrir l'assistant Jabady AI", close: "Fermer l'assistant", title: 'Jabady AI', subtitle: 'Assistant métier · réponses issues de sources JABADY vérifiées',
     placeholder: 'Posez une question sur nos services, l’automatisation, l’IA…', send: 'Envoyer', stop: 'Arrêter', menu: "Options de l'assistant", newChat: 'Nouvelle conversation', erase: 'Supprimer ma conversation',
     eraseConfirm: "Supprimer cette conversation des serveurs JABADY ? Les coordonnées et la demande que vous avez accepté d'envoyer à l'équipe sont conservées ; demandez à l'équipe de les supprimer.", eraseFailed: "Votre conversation n'a pas été supprimée. Vérifiez votre connexion et réessayez.", talkToTeam: "Parler à l'équipe", language: 'English',

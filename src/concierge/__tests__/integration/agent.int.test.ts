@@ -10,7 +10,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/lib/db';
 import { resetDb } from './helpers';
-import { appendMessage, createConversation, history, openHandoffs } from '../../repo';
+import { appendMessage, createConversation, hasConsent, history, openHandoffs } from '../../repo';
 import { runTurn, type ConciergeEvent } from '../../agent/orchestrator';
 import { executeToolCall, recordConsent } from '../../agent/policy';
 import { CitationRegistry } from '../../agent/citations';
@@ -198,6 +198,20 @@ describe('US-07: the brief that is saved is the brief the visitor saw', () => {
     expect(saved.card).toMatchObject({ type: 'brief', saved: true, markdown: (shown.card as { markdown: string }).markdown });
     const rows = await db.projectBrief.findMany();
     expect(rows.map((r) => r.title)).toEqual(['Hotel bookings']);
+  });
+
+  it('takes the later record when two were written in the same millisecond', async () => {
+    const { conversation } = await createConversation({ locale: 'en' });
+    await recordConsent(conversation, 'contact_follow_up', false, 'en');
+    await recordConsent(conversation, 'contact_follow_up', true, 'en');
+    await call(conversation, 'generate_project_brief', { ...brief, projectTitle: 'First draft' });
+    await call(conversation, 'generate_project_brief', brief);
+    const createdAt = new Date();
+    await db.consentRecord.updateMany({ data: { createdAt } });
+    await db.toolExecution.updateMany({ data: { createdAt } });
+    expect(await hasConsent(conversation.id, 'contact_follow_up')).toBe(true);
+    expect((await call(conversation, 'save_project_brief', {})).status).toBe('succeeded');
+    expect((await db.projectBrief.findMany()).map((r) => r.title)).toEqual(['Hotel bookings']);
   });
 
   it('never saves a brief from another conversation', async () => {

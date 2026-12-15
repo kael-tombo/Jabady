@@ -7,6 +7,7 @@ import { tokenize } from './text';
 export interface Chunk {
   /** Stable id: `${sourceKey}#${ordinal}` */
   id: string;
+  version: string;
   sourceKey: string;
   ordinal: number;
   collection: Collection;
@@ -19,16 +20,21 @@ export interface Chunk {
 
 const MAX_CHARS = 1100;
 
-/** One chunk per section; long sections split on line boundaries. */
+/** Shared by indexing and synchronization. Unknown values fail closed. */
+export function approved(d: CorpusDocument) {
+  return d.approvalStatus === 'approved' && d.verificationStatus === 'verified' && d.accessClass === 'public';
+}
+
 export function chunkDocuments(docs: CorpusDocument[]): Chunk[] {
   const chunks: Chunk[] = [];
   for (const d of docs) {
-    if (d.verificationStatus !== 'verified' || d.accessClass !== 'public') continue;
+    if (!approved(d)) continue;
     let ordinal = 0;
     for (const s of d.sections) {
       for (const piece of splitText(s.text)) {
         chunks.push({
           id: `${d.sourceKey}#${ordinal}`,
+          version: d.version,
           sourceKey: d.sourceKey,
           ordinal,
           collection: d.collection,
@@ -48,7 +54,7 @@ function splitText(text: string): string[] {
   if (text.length <= MAX_CHARS) return [text];
   const out: string[] = [];
   let buf = '';
-  for (const line of text.split('\n')) {
+  for (const line of text.split('\n').flatMap(row => row.match(new RegExp(".{1," + MAX_CHARS + "}", "gsu")) ?? [''])) {
     if (buf && buf.length + line.length + 1 > MAX_CHARS) {
       out.push(buf);
       buf = '';

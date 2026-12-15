@@ -13,7 +13,7 @@ export const GET = route<{ id: string }>(async (request, { rid, params }) => {
   if (!conversation) return error(404, 'not_found', 'Conversation not found', rid);
   const messages = await db.message.findMany({
     where: { conversationId: conversation.id },
-    orderBy: { createdAt: 'asc' },
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     take: 200,
     select: { id: true, role: true, content: true, sources: true, cards: true, feedback: true, createdAt: true },
   });
