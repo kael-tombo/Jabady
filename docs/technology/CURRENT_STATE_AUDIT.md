@@ -1,0 +1,11 @@
+# CURRENT STATE AUDIT
+
+12 December 2026 · Working revision 1 · Owner unassigned · Basis: transformation brief v1 and Jabady 9b54746 unless cited below.
+
+Baseline on feature/ai-concierge plus local recovery edits in the conversations API, repo, agent tools, panel, client, strings and tests. Preserve these and .planning. New branch feature/technology-ecosystem. npm.cmd test under normal Windows subprocess permissions passed 291/291 across 31 files in 7.55s. Public URL fetch failed. This audit concerns source, not the deployed revision.
+
+- Next 16 App Router, TypeScript, React 19, Tailwind 4, Geist via Google, Lucide, server-rendered pages, client disclosure navigation, reveal, tools and forms. src/content holds six capabilities, six solutions, four reference designs, two browser tools, three industry families, six frontier areas and editorial articles. No evidence here of client authority to publish results. No inference from a founder job to corporate delivery.
+- Prisma 6/Postgres with optional pgvector. /api/contact and /api/newsletter coexist with v1 conversations, chat, feedback, briefs, leads, approvals, availability, bookings, callbacks and retention. Admin routes use separate sign-in. Review src/concierge, prisma and docs/jabady-ai-concierge/operations before rotating credentials. No DB migration needed for a catalog.
+- Retrieval combines BM25, a French glossary and optional vector fusion. Site-local tools and existing approval paths are valuable. Pending documents bypassed one chunk filter, vector rows were matched by ordinal alone, context XML lacked body escaping. No archive ingest is warranted.
+- next.config.ts has redirects, HSTS, frame policy and CSP with inline exceptions. Vercel analytics mounted separately from opt-in analytics. GitHub CI uses Node 22, Prisma generation, tsc, strict eslint, Vitest, Next build and pgvector integration on PRs to main. package build uses Unix cp. vercel.json and standalone output indicate deployment options, not a verified live setup.
+- Sticky header, skip link, motion preferences and native forms are useful. English metadata, home AI pitch, Google font dependency, no multilingual discovery and no measured field vitals are release risks.

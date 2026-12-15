@@ -1,6 +1,8 @@
 # JABADY website and Jabady AI Concierge
 
-The JABADY Consulting site (Next.js, Prisma, Postgres with pgvector) and its assistant: a chat, in French and English, that answers from the site's content, writes project briefs and passes requests to the team.
+The JABADY Technology site (Next.js, Prisma, Postgres with pgvector) and its assistant: a chat, in French and English, that answers from the site's content, writes project briefs and passes requests to the team.
+
+See [the transformation report](docs/technology/IMPLEMENTATION_REPORT.md), [positioning](docs/technology/CORPORATE_POSITIONING.md) and [release guide](docs/technology/DEPLOYMENT_GUIDE.md). The bilingual catalog and local guide work without credentials. Keep private founder material outside this repository.
 
 ## Run it
 
