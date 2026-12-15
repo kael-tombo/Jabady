@@ -15,7 +15,12 @@ function run(cmd, args) {
 }
 
 const env = process.env.VERCEL_ENV;
-if (env === 'production') {
+// No database connected and the AI chat off: there is no schema to migrate, and the pages do not need one.
+// Forms still answer with an error until a database or email is configured. Anything half configured fails below.
+const withoutDatabase = !process.env.DATABASE_URL && !process.env.DATABASE_URL_UNPOOLED && process.env.NEXT_PUBLIC_CONCIERGE_ENABLED !== 'true';
+if (env === 'production' && withoutDatabase) {
+  console.warn('vercel-build: WARNING no database is configured. Migrations skipped; enquiries cannot be stored.');
+} else if (env === 'production') {
   if (!process.env.DATABASE_URL_UNPOOLED) {
     console.error('vercel-build: DATABASE_URL_UNPOOLED is not set; refusing to build production without migrating.');
     process.exit(1);
