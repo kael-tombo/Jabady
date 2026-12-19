@@ -18,6 +18,7 @@
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset",
     "test:integration": "vitest run --config vitest.integration.config.ts",
+    "concierge:local": "node scripts/concierge/local.mjs",
     "concierge:ingest": "tsx --env-file-if-exists=.env.local scripts/concierge/ingest.ts",
     "concierge:approve": "tsx --env-file-if-exists=.env.local scripts/concierge/approve.ts",
     "concierge:hash-password": "tsx scripts/concierge/hash-password.ts",

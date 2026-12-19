@@ -101,8 +101,9 @@ export async function retrieve(
   try {
     vector = opts.vector === null ? null : await (opts.vector ?? vectorSearch)(asked, pool, opts.collections);
     vector = vector && vector.filter((r) => r.similarity - r.average >= embeddings.minAboveAverage);
-  } catch {
+  } catch (err) {
     vector = null; // vectors are an enhancement; lexical retrieval still answers
+    console.warn(JSON.stringify({ level: 'warn', msg: 'retrieval.vector_unavailable', error: err instanceof Error ? err.message : String(err) }));
   }
 
   const K = 60;

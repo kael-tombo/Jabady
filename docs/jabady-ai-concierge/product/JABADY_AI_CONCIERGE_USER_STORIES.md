@@ -36,7 +36,7 @@
 | US-08 | Talk to a person | 05 | P0 | Done locally; email as US-03 |
 | US-09 | Same quality in French | 01 | P0 | Done locally |
 | US-10 | Production brain | 02 | P0 | **Blocked**: needs `ANTHROPIC_API_KEY` |
-| US-11 | Understand my own words | 04 | P2 | In progress: works locally on `explore/search-combined` |
+| US-11 | Understand my own words | 04 | P2 | In progress: works locally with `npm run concierge:local` |
 | US-12 | Only offer what works | 05 | P0 | Done locally |
 | US-13 | Remember what I said | 01 | P1 | Done locally |
 | US-14 | Journeys checked automatically | 10 | P1 | Done locally |

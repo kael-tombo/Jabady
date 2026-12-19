@@ -13,7 +13,7 @@
 
 | Signal | Source | Notes |
 |---|---|---|
-| Health | `GET /api/v1/health` (public) | `status` (ok or degraded; 200 or 503), database, `llm.brain`, `llm.configured`, `llm.lastSuccessfulInference` (the last real success, never a probe), `llm.centralBrain.ready`, knowledge chunk counts and embeddings mode, booking provider, email configured. Never names secrets. |
+| Health | `GET /api/v1/health` (public) | `status` (ok or degraded; 200 or 503), database, `llm.brain`, `llm.configured`, `llm.lastSuccessfulInference` (the last real success, never a probe), `llm.centralBrain.ready`, knowledge chunk counts, the search mode really in use and what to fix (`knowledge.search`), booking provider, email configured. Never names secrets. |
 | Runs | `agent_runs` | Provider, model as answered, status, steps, tokens, cost (null = unknown), first-token latency, total latency, retrieval time and top score, error |
 | Tools | `tool_executions` | Every call, with class, status and duration |
 | Approvals and consent | `approval_requests`, `consent_records` | Status lifecycle; exact consent wording |

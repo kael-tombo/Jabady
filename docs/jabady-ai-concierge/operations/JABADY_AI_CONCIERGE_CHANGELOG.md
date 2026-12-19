@@ -11,6 +11,12 @@
 
 ## Unreleased (`feature/ai-concierge`, not yet merged to `main`)
 
+### 2026-12-19
+- **One command runs everything locally:** `npm run concierge:local` (database, embedding model, tables, index, site).
+- **Search by meaning works again.** The index held 219 passages of older page versions, so every vector was ignored and the search used words only, while health reported them as fine. Re-indexed: 346 of 346.
+- **Health and the log now say when search falls back to words**, why, and what to run.
+- **Integration tests on real pgvector:** a match with no shared word, an outdated index, and the embedding service down.
+
 ### 2026-12-12
 - **Whole conversations are evaluated** by `npm run concierge:eval`: brief, handoff and refused consent, in English and French, checked against the database at each step.
 - **Team notifications link to the conversation.** The link went to a lead page that does not exist.
