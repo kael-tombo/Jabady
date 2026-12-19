@@ -100,6 +100,12 @@ export class BrainClient {
     return runtimes.flatMap((r) => (r.routes ?? []).map((route) => ({ runtime: r.name, licence: r.licence, tier: route.tier, model: route.model })));
   }
 
+  /** Whether a tier has a model route open right now for work someone is waiting for. Null when the platform does not say. */
+  async attendedRoute(tier: string, signal?: AbortSignal): Promise<BrainTierMode | null> {
+    const { tiers } = await this.call<{ tiers: Record<string, Record<string, BrainTierMode>> }>('GET', '/v1/execution-modes', undefined, {}, signal);
+    return tiers?.[tier]?.attended ?? null;
+  }
+
   startRun(req: { workflow: { id: string; version: number }; tenant: string; input: Record<string, unknown>; attended?: boolean }, idempotencyKey: string, signal?: AbortSignal) {
     return this.call<{ id: string }>('POST', '/v1/runs', req, { 'idempotency-key': idempotencyKey }, signal);
   }

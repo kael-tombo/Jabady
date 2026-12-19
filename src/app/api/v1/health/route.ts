@@ -5,7 +5,7 @@ import { conciergeConfig } from '@/concierge/config';
 import { providerChain } from '@/concierge/llm';
 import { lexicalIndex } from '@/concierge/knowledge/retrieve';
 import { searchStatus } from '@/concierge/knowledge/store';
-import { brainClient } from '@/concierge/llm/central-brain';
+import { attendedRoute, brainClient, closedRoute } from '@/concierge/llm/central-brain';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,13 +38,19 @@ export const GET = route(async (_request, { rid }) => {
     const last = await db.agentRun.findFirst({ where: { status: 'succeeded', provider: { in: ['anthropic', 'central-brain', 'claude-code'] } }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true, provider: true, model: true } }).catch(() => null);
     if (last?.finishedAt) lastSuccessfulInference = { at: last.finishedAt.toISOString(), provider: last.provider, model: last.model };
   }
-  // With CENTRAL-BRAIN as the brain, its readiness (database reachable) is a dependency check, not a model call.
-  let centralBrain: { selected: true; configured: boolean; ready: boolean | null } | undefined;
+  // With CENTRAL-BRAIN as the brain, its readiness (database reachable) and an open model route are dependency checks, not model calls.
+  // The reason can name internal hosts, so it is shown only on the owner's machine.
+  let centralBrain: { selected: true; configured: boolean; ready: boolean | null; routeOpen: boolean | null; problem?: string } | undefined;
   if (cfg.llm.provider === 'central-brain') {
     const client = brainClient();
-    centralBrain = { selected: true, configured: Boolean(client), ready: client ? (await client.healthCheck()).ok : null };
+    const [health, mode] = client ? await Promise.all([client.healthCheck(), attendedRoute(client)]) : [null, null];
+    const closed = closedRoute(mode);
+    centralBrain = {
+      selected: true, configured: Boolean(client), ready: health?.ok ?? null, routeOpen: mode ? !closed : null,
+      ...(closed && cfg.internalDev ? { problem: closed } : {}),
+    };
   }
-  const status = database === 'ok' && configured.length && centralBrain?.ready !== false ? 'ok' : 'degraded';
+  const status = database === 'ok' && configured.length && centralBrain?.ready !== false && centralBrain?.routeOpen !== false ? 'ok' : 'degraded';
   return json({
     status,
     backend: 'nextjs',
