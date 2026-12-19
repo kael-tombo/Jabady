@@ -37,6 +37,8 @@ if (!await listening()) {
   const up = spawnSync('docker', ['compose', 'up', '-d', '--wait', 'db'], { stdio: 'inherit' });
   if (up.status !== 0) stop('The database did not start. Open Docker Desktop, wait until it is ready, and try again.');
 }
+// Recent npm versions skip Prisma's install script, which creates this. Only when missing: Windows locks it while a site runs.
+if (!existsSync('node_modules/.prisma/client/index.js') && !run(['node_modules/prisma/build/index.js', 'generate'])) stop('The database client could not be generated.');
 if (!run(['node_modules/prisma/build/index.js', 'migrate', 'deploy'])) stop('The tables could not be created.');
 
 // 2. Embeddings. Another provider set in .env.local is respected; otherwise the model runs here.
