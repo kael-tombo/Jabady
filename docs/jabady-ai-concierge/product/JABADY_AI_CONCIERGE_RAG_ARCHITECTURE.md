@@ -5,7 +5,7 @@
 | Purpose | How knowledge is built, indexed and retrieved as evidence |
 | Scope | `src/concierge/knowledge/*`, `scripts/concierge/ingest.ts`, `/api/v1/admin/knowledge/sync` |
 | Version | 0.1 |
-| Status | Describes the implementation. Lexical path VERIFIED; vector path implemented but NOT VERIFIED live (no embeddings provider configured). |
+| Status | Describes the implementation. Lexical and vector paths VERIFIED locally (2026-12-19). No embedding host for production. |
 | Last updated | 2026-12-12 |
 | Sources | `knowledge/corpus.ts`, `knowledge/text.ts`, `knowledge/retrieve.ts`, `knowledge/embeddings.ts`, `knowledge/store.ts` |
 
@@ -27,6 +27,9 @@ The canonical business documents 01–16 are **not** in the corpus. They mix UNV
   - Stored in an unsized pgvector column, keyed by `embeddingKey` = `provider/model`.
 - `npm run concierge:ingest` or the admin sync. With no provider configured, ingest reports `embeddingSkipped` and exits with code 2. It never stores fake vectors.
 
+- **A stored vector is used only if its page version is current.** After a content change, the old vectors are ignored until the next ingest. `searchStatus()` reports this in `/api/v1/health`.
+- **Why pgvector and not Qdrant:** a few hundred passages, already in Postgres with their approval status, need no index and no second database to run, secure and keep in step. Reconsider at about 100,000 passages.
+
 ## Retrieval (`retrieve()`)
 
 0. The query is cleaned first: injection phrases (the `screenInput` patterns) are removed, and an English question whose words are mostly absent from the site is treated as off topic and retrieves nothing. French is exempt, because the corpus is English. A glossary maps French terms and visitor synonyms (cost, start, chat…) to the site's words.
@@ -39,7 +42,7 @@ The canonical business documents 01–16 are **not** in the corpus. They mix UNV
 
 ## Unverified
 
-- **Hybrid retrieval quality:** no embeddings provider has been configured, so only lexical mode was evaluated.
+- **Hybrid retrieval in production:** measured locally only (document 26); the live site has no embedding host.
 - **Retrieval evaluation:** the owner's uncommitted `eval.test.ts` (dataset `evals/concierge/dataset.json`) failed 9 cases and the recall@6 ≥ 95% target on 2026-12-11. Passing since 2026-12-12 (eeaab5e): 27 of 27, recall@6 100% in each language, nothing retrieved for the off-topic and injection questions. Lexical retrieval only; no embeddings involved. See document 26.
 
 ## Open questions

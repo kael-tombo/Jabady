@@ -4,6 +4,7 @@ import { json } from '@/concierge/http';
 import { conciergeConfig } from '@/concierge/config';
 import { providerChain } from '@/concierge/llm';
 import { lexicalIndex } from '@/concierge/knowledge/retrieve';
+import { searchStatus } from '@/concierge/knowledge/store';
 import { brainClient } from '@/concierge/llm/central-brain';
 
 export const runtime = 'nodejs';
@@ -27,6 +28,7 @@ export const GET = route(async (_request, { rid }) => {
   } catch {
     database = 'error';
   }
+  const search = database === 'ok' ? await searchStatus().catch(() => null) : null;
   // "Configured" means a key is set, not that the model answers. The only evidence that it answers is the
   // most recent successful run, reported as is. No probe call is made, and nothing here claims "online".
   const configured = providerChain().map((p) => ({ id: p.id, requestedModel: p.model }));
@@ -49,7 +51,7 @@ export const GET = route(async (_request, { rid }) => {
     enabled: cfg.enabled,
     database,
     llm: { brain: cfg.llm.provider, configured, lastSuccessfulInference, ...(centralBrain ? { centralBrain } : {}) },
-    knowledge: { corpusChunks: lexicalIndex().index.size, indexedChunks, embeddedChunks, embeddings: cfg.embeddings.provider === 'none' ? 'not configured (lexical retrieval)' : cfg.embeddings.model },
+    knowledge: { corpusChunks: lexicalIndex().index.size, indexedChunks, embeddedChunks, embeddings: cfg.embeddings.provider === 'none' ? 'not configured (lexical retrieval)' : cfg.embeddings.model, search },
     booking: cfg.booking.provider,
     email: Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),
     time: new Date().toISOString(),

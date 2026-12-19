@@ -8,7 +8,7 @@ import { db } from '@/lib/db';
 import { buildCorpus } from './corpus';
 import { approved, chunkDocuments } from './index';
 import { embeddingKey, embeddingProvider, toVectorLiteral } from './embeddings';
-import { conciergeConfig } from '../config';
+import { conciergeConfig, isLoopbackHost } from '../config';
 
 export interface SyncResult {
   documents: number;
@@ -22,6 +22,33 @@ export interface SyncResult {
   embeddingError?: string;
   /** Set when no embedding provider is configured: vectors were not generated, and why. */
   embeddingSkipped?: string;
+}
+
+/**
+ * Whether visitors' questions are really searched by meaning, and if not, why. Stored vectors prove nothing by
+ * themselves: those of an older page version or another model are ignored by the search.
+ */
+export async function searchStatus(): Promise<{ mode: 'hybrid' | 'lexical'; currentChunks: number; problem?: string }> {
+  const provider = embeddingProvider();
+  if (!provider) return { mode: 'lexical', currentChunks: 0, problem: 'embeddings are not configured' };
+  const chunks = chunkDocuments(buildCorpus());
+  const rows = await db.$queryRawUnsafe<{ source_key: string; ordinal: number; version: string }[]>(
+    `SELECT d.source_key, c.ordinal, d.version FROM knowledge_chunks c JOIN knowledge_documents d ON d.id = c.document_id
+      WHERE c.embedding IS NOT NULL AND c.embedding_model = $1`, embeddingKey(provider));
+  const stored = new Map(rows.map((r) => [`${r.source_key}#${r.ordinal}`, r.version]));
+  const currentChunks = chunks.filter((c) => stored.get(c.id) === c.version).length;
+  // Only a service on this machine is tried: a commercial one is paid per call, and health is public.
+  if (isLoopbackHost(new URL(conciergeConfig().embeddings.baseUrl).hostname)) {
+    try {
+      await provider.embed(['ready?'], 'query');
+    } catch {
+      return { mode: 'lexical', currentChunks, problem: 'the local embedding service is not answering: npm run concierge:embeddings' };
+    }
+  }
+  if (currentChunks < chunks.length) {
+    return { mode: currentChunks ? 'hybrid' : 'lexical', currentChunks, problem: 'the index is out of date: npm run concierge:ingest' };
+  }
+  return { mode: 'hybrid', currentChunks };
 }
 
 export async function syncKnowledge(): Promise<SyncResult> {

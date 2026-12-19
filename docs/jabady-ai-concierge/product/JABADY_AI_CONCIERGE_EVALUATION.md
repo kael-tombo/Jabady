@@ -94,6 +94,17 @@ The only gain depends on a 0.01 change in the minimum score, which was chosen on
 - The holdout half has now been read for four variants. Write new questions before tuning further.
 - `concierge:eval` uses the test database, which holds no vectors, so it does not measure embeddings.
 
+### Same benchmark on today's pages (2026-12-19)
+
+The site grew from 219 to 346 passages. Totals on the holdout half; nothing was tuned.
+
+| Search | English | French | Off-topic questions given passages |
+|---|---|---|---|
+| Words only (what visitors got while the index was out of date) | 12 of 14 | 8 of 13 | 5 of 16 |
+| **Words and pgvector, re-indexed** | **13 of 14** | **9 of 13** | 11 of 16 |
+
+Two off-topic questions (one English, one French) were asked for real through Claude Code and both were declined. French is lower than the 11 of 13 measured on 219 passages.
+
 ## Unverified
 
 - Every behavioural claim in document 19, until the live and model-graded evaluations run.
