@@ -5,15 +5,26 @@
  * Everything beyond Horizon 1 is an ambition and is labelled as one. Each
  * horizon names the gate that must be true before the company moves to it,
  * so the long-term story stays tied to evidence rather than to wishes.
+ *
+ * One idea runs through all of it: technology designed for the conditions most technology ignores.
+ * The French text is in fr/vision.ts; change both together.
  */
 
 /** Why the company exists. */
 export const purpose =
-  'Turn scientific knowledge and engineering into practical, secure systems that people can operate, understand and improve.';
+  'Make advanced technology work for the people and places it usually leaves out: on unreliable connections, in under-served languages, on modest budgets, and under the control of those who depend on it.';
 
 /** The world we are working toward, and our role in it. */
 export const vision =
-  'Build a multidisciplinary technology ecosystem from Madagascar that develops original products, research and infrastructure for shared global challenges. Over time, connect intelligence, engineering and science across industries while keeping systems understandable, interoperable and locally useful.';
+  'A world where knowledge from any country can become technology used in every country. We want Madagascar to be a place where that technology is invented, not only a place where it arrives.';
+
+/** The conditions we design for, and what each one changes in how we work. Commitments, not results. */
+export const conditions = [
+  { title: 'Connections drop', text: 'We decide what must keep working offline before we choose where a system runs.', link: { label: 'Private and local computing', path: 'technologies/sovereign' } },
+  { title: 'Records are incomplete', text: 'We check your data first, and tell you when it cannot support the system you have in mind.', link: { label: 'How a pilot starts', path: 'offers' } },
+  { title: 'Teams work in several languages', text: 'We test with the words people actually use, not only with clean English.', link: { label: 'Language technology', path: 'technologies/language' } },
+  { title: 'Every expense must earn its place', text: 'A first project has a fixed scope and a point where you can stop.', link: { label: 'Starter offers', path: 'offers' } },
+];
 
 /** Long-range ambition, distinct from present operating capacity. */
 export const longRangeVision = {
@@ -38,14 +49,18 @@ export const positioning = {
   forWho:
     'Organizations whose results depend on operations: enterprises running complex processes, and industrial sites where downtime, quality and visibility decide performance.',
   whatWeAre:
-    'The engineering partner that builds AI, data and automation systems that run inside those operations, from the data on a sensor or in an ERP to the decision a person makes with it.',
+    'The engineering partner that builds AI, data and software systems for real conditions, from the reading on a sensor or the record in an ERP to the decision a person makes with it.',
   unlike:
-    'Consultancies that stop at the strategy deck, and platform vendors that sell one tool for every problem.',
+    'Consultancies that stop at the strategy deck, and products designed for perfect connections, clean data and a single language.',
   because:
-    'We start with a fixed-scope pilot on your own data, keep an exit at every stage, engineer the whole system, and turn what we solve repeatedly into products you can rely on.',
+    'We start from your constraints, test on your own data with an exit at every stage, engineer the whole system, and leave you able to inspect it, run it and move it elsewhere.',
 };
 
 export const beliefs = [
+  {
+    title: 'Constraints are the design brief',
+    text: 'Poor connectivity, sparse data, under-resourced languages and tight budgets are where generic AI fails and where engineering matters most. We design for them first.',
+  },
   {
     title: 'Decisions first',
     text: 'Value comes from better decisions, not from a model or a platform. We measure the decision a system improves, not the technology it uses.',
@@ -57,10 +72,6 @@ export const beliefs = [
   {
     title: 'Evidence before scale',
     text: 'Every engagement has a point where it can stop. We would rather end a project early than build one that will not pay off.',
-  },
-  {
-    title: 'Constraints are the design brief',
-    text: 'Poor connectivity, sparse data, under-resourced languages and tight budgets are where generic AI fails and where engineering matters most. We design for them first.',
   },
   {
     title: 'Own what recurs',
@@ -99,7 +110,7 @@ export const horizons: Horizon[] = [
     phase: 'Horizon 1',
     timeframe: 'Years 0–2',
     title: 'Engineering foundations',
-    text: 'Prioritize enterprise engineering, private computing, industrial intelligence and computer vision. Use the Jabady Concierge and Central Brain integration to test reusable software boundaries.',
+    text: 'Solve costly operational problems for enterprises and industrial sites, starting with fixed-scope offers. Build shared parts, such as the Jabady Concierge and Central Brain, that later products can reuse.',
     gate: 'Each starter offer delivered for several clients with referenceable results, and the same components rebuilt more than once.',
     current: true,
   },

@@ -683,3 +683,9 @@ Remaining: the production blockers in ADR-0003, then structured product profiles
 Next.js 16.1.3 to 16.4.6, plus npm audit fix: known vulnerabilities in the full audit went from 10 in production packages to none. Prepared twice: fix/nextjs-security (from main, for the live site) and integration/concierge-and-security (with the Concierge page). This replaces PR #10, which targets an older branch.
 A French conversation on a 390px screen produced a project brief and was deleted again. The assistant had said the brief was above its reply; the instruction was corrected, but that wording was not retested with the model.
 Results on the combined branch: tsc and eslint clean, Vitest 334/334, database integration 58 passed and 7 skipped, build and 313-page crawl with chat on and off, axe-core on 4 pages in each build without violations. Not tested: a real model answer on Next.js 16.4.6, deployment.
+
+### 2026-12-19 · One positioning, in both languages
+Objective: say clearly who Jabady is. The site gave several definitions, and its strongest idea, designing for hard conditions, sat at the bottom of the home page.
+Completed: one idea ("technology designed for the conditions most technology ignores") now leads the home, company and vision pages, the search descriptions and the assistant's knowledge. New home section with four conditions and a commitment for each. Vision page available in French at /fr/company/vision, with one shared layout. Fixed two sections both numbered 06, "Horizons 2–4" where there are five, and an English link at the end of the French offers page.
+Not changed: tagline, offers, prices, product statuses, the timing of the horizons and the conditions for moving between them.
+Remaining: founder approval of the four commitments, native French review, and a first measured pilot as evidence.

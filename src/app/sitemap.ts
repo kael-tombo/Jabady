@@ -8,7 +8,7 @@ import { articles } from '@/content/insights';
 import { frontierAreas } from '@/content/frontier';
 
 // Bump when site content meaningfully changes.
-const SITE_UPDATED = new Date('2026-12-12');
+const SITE_UPDATED = new Date('2026-12-19');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number][] = [

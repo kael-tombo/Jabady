@@ -47,7 +47,7 @@ export const methodology = [
   { step: '05', title: 'Optimize', text: 'Monitor performance, evaluate outcomes and improve continuously.' },
 ];
 
-/** Long-term model, defined in content/vision.ts. Horizons 2–4 are ambitions, not current operations. */
+/** Long-term model, defined in content/vision.ts. Horizons 2–5 are ambitions, not current operations. */
 export { horizons as evolution } from './vision';
 
 export const principles = [
@@ -63,7 +63,7 @@ export const faqs: FAQ[] = [
   {
     question: 'What does JABADY do?',
     answer:
-      'Jabady Technology connects engineering, research and product development in Madagascar. We start with enterprise and industrial problems and explore where a solution could serve more than one organization.',
+      'We build AI, data and software systems for enterprises and industrial sites, and design them for real conditions: dropped connections, incomplete data, several languages and tight budgets. Jabady Technology comes from Madagascar, where those conditions are part of daily work. A first project has a fixed scope and a point where you can stop.',
   },
   {
     question: 'Is JABADY a consultancy or a software company?',

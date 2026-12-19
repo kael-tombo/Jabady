@@ -4,10 +4,14 @@ import AskField from '@/components/concierge/AskField';
 import JabadyAiSection from '@/components/concierge/JabadyAiSection';
 import LivingGalaxy from './LivingGalaxy';
 import { catalog, pathFor, stances, type Stance } from './catalog';
+import { site } from '@/config/site';
+import { conditions as conditionsEn } from '@/content/vision';
+import { conditionsFr, siteFr } from '@/content/fr/vision';
 
 export default function Home({fr=false}:{fr?:boolean}){
   const l=fr?1:0;
   const url=(id:string)=>pathFor(id,fr);
+  const conditions=fr?conditionsFr:conditionsEn;
   const topics=['ai','vision','sovereign','language','robotics','finance'];
   const icons=[Orbit,ScanLine,ShieldCheck,AudioLines,Cpu,ChartSpline];
   const t=(en:string,f:string)=>fr?f:en;
@@ -41,7 +45,7 @@ export default function Home({fr=false}:{fr?:boolean}){
       <div className="container-x relative z-10">
         <div className="pt-14 md:max-w-[54%] md:py-20">
           <h1 className="text-[clamp(2.65rem,6.4vw,5.5rem)] leading-[1.04] font-semibold tracking-[-.02em] text-white">{t('Engineering','Concevoir')}<br/>{t('Tomorrow','demain')}<span className="text-accent">.</span></h1>
-          <p className="mt-6 max-w-[31rem] text-lg leading-relaxed text-white/85 lg:text-xl">{t('We design and build AI, data and software systems for companies whose hardest problems cut across several disciplines.','Nous concevons et construisons des systèmes d’IA, de données et de logiciel pour les entreprises dont les problèmes les plus difficiles touchent plusieurs disciplines.')}</p>
+          <p className="mt-6 max-w-[31rem] text-lg leading-relaxed text-white/85 lg:text-xl">{fr?siteFr.valueProposition:site.valueProposition}</p>
           <div className="mt-9 max-w-xl">
             <AskField fr={fr} label={t('Ask Jabady AI','Interrogez Jabady AI')} placeholder={t('What are you trying to solve?','Que cherchez-vous à résoudre ?')} questions={[t('Which process should we automate first?','Quel processus automatiser en premier ?'),t('What can I use today?','Que puis-je utiliser aujourd’hui ?'),t('How do you run a first project?','Comment se déroule un premier projet ?')]}/>
           </div>
@@ -52,6 +56,15 @@ export default function Home({fr=false}:{fr?:boolean}){
         </div>
       </div>
       <p className="galaxy-origin text-sm text-white/85">{t('Born in Madagascar. Built for the world.','Né à Madagascar. Conçu pour le monde.')}</p>
+    </section>
+    <section className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-[2fr_3fr]" aria-labelledby="conditions">
+      <div><h2 id="conditions" className="max-w-md text-h2">{t('Designed for the conditions most technology ignores','Conçu pour les conditions que la plupart des technologies ignorent')}</h2>
+      <p className="mt-5 max-w-md text-lead text-slate">{t('We come from Madagascar, where these four are part of daily work. You may know them too, if you run a mine, a warehouse or a company in several countries.','Nous venons de Madagascar, où ces quatre situations font partie du quotidien. Vous les connaissez peut-être aussi, si vous dirigez une mine, un entrepôt ou une entreprise présente dans plusieurs pays.')}</p>
+      <Link className="mt-7 inline-flex min-h-11 items-center gap-2 font-medium text-accent-ink" href={url('company/vision')}>{t('Read our vision','Lire notre vision')} <ArrowRight aria-hidden size={17}/></Link></div>
+      <dl className="border-t border-line-strong">{conditions.map(c=><div key={c.title} className="grid gap-1 border-b py-6 sm:grid-cols-[2fr_3fr] sm:gap-8">
+        <dt className="text-lg font-medium text-ink">{c.title}</dt>
+        <dd className="leading-relaxed text-slate">{c.text} <Link href={url(c.link.path)} className="inline-block font-medium text-accent-ink underline-offset-4 hover:underline">{c.link.label}</Link></dd>
+      </div>)}</dl>
     </section>
     <JabadyAiSection fr={fr}/>
     <section className="bg-white" aria-labelledby="commitments"><div className="container-x py-16 md:py-24">
@@ -98,9 +111,9 @@ export default function Home({fr=false}:{fr?:boolean}){
       <Link className="flex min-h-11 items-center gap-3 text-sm font-medium text-accent-ink" href={url('convergence')}>{t('All intersections','Tous les croisements')} <ArrowRight aria-hidden size={17}/></Link></div>
       <div className="mt-10 grid gap-8 md:grid-cols-3">{crossings.map(e=><Link key={e.id} href={url(e.id)} className="group border-t border-line-strong pt-5"><span className="text-sm text-slate">{e.detail[l]}</span><h3 className="mt-2 text-h3 group-hover:text-accent-ink">{e.title[l]}</h3><p className="mt-3 leading-relaxed text-slate">{e.summary[l]}</p></Link>)}</div>
     </section>
-    <section className="container-x py-20"><h2 className="text-h2">{fr?'Conçu à Madagascar pour des conditions réelles':'Built in Madagascar, for real conditions'}</h2>
-      <p className="mt-5 max-w-3xl text-lead text-slate">{fr?'Ici, la connexion se coupe, une conversation passe d’une langue à l’autre et chaque dépense doit se justifier. Nous voulons créer des technologies qui tiennent dans ces conditions, puis les proposer au monde entier. Ingénieurs, universités, entreprises : apportez-nous un problème concret.':'Here, connections drop, conversations switch between languages and every expense has to earn its place. We want to build technology that holds up in those conditions, then take it to the world. Engineers, universities and companies: bring us a real problem.'}</p>
-      <div className="mt-7 flex flex-wrap gap-6 font-medium text-accent-ink">{[['/company/vision','Founder vision','Vision'],[url('offers'),'Consulting','Conseil'],['/insights','Engineering insights','Articles'],[url('contact'),'Propose a partnership','Partenariats']].map(([href,en,f])=><Link key={href} href={href}>{fr?f+(href.startsWith('/fr/')?'':' (EN)'):en} ↗</Link>)}</div>
+    <section className="container-x py-20"><h2 className="text-h2">{fr?'Madagascar, lieu d’invention':'Madagascar, a place where technology is invented'}</h2>
+      <p className="mt-5 max-w-3xl text-lead text-slate">{fr?'Nous voulons un monde où le savoir de chaque pays peut devenir une technologie utilisée partout. Cela se construit à plusieurs. Ingénieurs, universités, entreprises : apportez-nous un problème concret.':'We want a world where knowledge from any country can become technology used in every country. That takes more than one company. Engineers, universities and businesses: bring us a real problem.'}</p>
+      <div className="mt-7 flex flex-wrap gap-6 font-medium text-accent-ink">{[[url('company/vision'),'Our vision','Notre vision'],[url('offers'),'Consulting','Conseil'],['/insights','Engineering insights','Articles'],[url('contact'),'Propose a partnership','Partenariats']].map(([href,en,f])=><Link key={href} href={href}>{fr?f+(href.startsWith('/fr/')?'':' (EN)'):en} ↗</Link>)}</div>
     </section>
   </div>
 }

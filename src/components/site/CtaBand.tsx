@@ -6,7 +6,8 @@ export default function CtaBand({
   text = 'Tell us about one process, document flow or asset that costs you too much. We will tell you honestly whether a starter offer fits, and which one.',
   cta = 'Start a conversation',
   href = '/contact',
-}: { title?: string; text?: string; cta?: string; href?: string }) {
+  fr = false,
+}: { title?: string; text?: string; cta?: string; href?: string; fr?: boolean }) {
   return (
     <section aria-labelledby="cta-band-title" className="on-dark relative overflow-hidden bg-ink text-white">
       <div aria-hidden className="coat-rows absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_70%)]" />
@@ -17,7 +18,7 @@ export default function CtaBand({
         </div>
         <div className="lg:col-span-4 lg:text-right" data-reveal>
           <ButtonLink href={href} variant="onDark">{cta}</ButtonLink>
-          <p className="mt-5"><TextLink dark href={modeUrl(false, 'solve')}>Or think it through with the AI Concierge</TextLink></p>
+          <p className="mt-5"><TextLink dark href={modeUrl(fr, 'solve')}>{fr ? 'Ou réfléchissez-y avec le Concierge IA' : 'Or think it through with the AI Concierge'}</TextLink></p>
         </div>
       </div>
     </section>

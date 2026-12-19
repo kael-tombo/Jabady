@@ -128,7 +128,7 @@ export default function OffersView({ fr = false }: { fr?: boolean }) {
         />
       </Section>
 
-      <CtaBand href={contactHref(undefined, fr)} title={t("Not sure which offer fits?", "Vous hésitez entre les offres ?")} text={t("Describe the problem in a few sentences. We will tell you which offer fits, or whether none of them does.", "Décrivez le problème en quelques phrases. Nous vous dirons quelle offre convient, ou si aucune ne convient.")} cta={t("Ask us", "Nous écrire")} />
+      <CtaBand fr={fr} href={contactHref(undefined, fr)} title={t("Not sure which offer fits?", "Vous hésitez entre les offres ?")} text={t("Describe the problem in a few sentences. We will tell you which offer fits, or whether none of them does.", "Décrivez le problème en quelques phrases. Nous vous dirons quelle offre convient, ou si aucune ne convient.")} cta={t("Ask us", "Nous écrire")} />
     </div>
   );
 }
