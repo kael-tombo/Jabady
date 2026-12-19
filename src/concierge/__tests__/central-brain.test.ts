@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { conciergeConfig } from '../config';
 import { internalDevGuard } from '../http';
 import { providerChain } from '../llm';
-import { deferredPastDeadline, reopensAt } from '../llm/central-brain';
+import { closedRoute, deferredPastDeadline, reopensAt } from '../llm/central-brain';
 import { tools } from '../agent/tools';
 import { SYSTEM_PROMPT } from '../agent/prompt';
 import { parseSse, verifyBrainSignature } from '../brain/client';
@@ -150,6 +150,19 @@ describe('a run the platform puts off', () => {
   it('is waited for when a slot frees up in time', () => {
     expect(deferredPastDeadline({ reason: 'All permitted runtimes are at capacity.', seconds: 2 }, 55_000)).toBeNull();
     expect(deferredPastDeadline({}, 55_000)).toBeNull();
+  });
+});
+
+describe('asking for an open route before starting a run', () => {
+  // What CENTRAL-BRAIN answered on 2026-12-19 with OpenCode not running. The run itself recorded no deferral.
+  const down = { available: false, waitSeconds: 30, reason: 'Every permitted route is closed. runtime opencode-go: unhealthy.' };
+
+  it('ends the turn at once when the model runtime is down', () => expect(closedRoute(down)).toBe(down.reason));
+  it('does not need the platform to give a reason or a wait', () => expect(closedRoute({ available: false })).toBe('no model route is open'));
+  it('waits for a route that opens within seconds', () => expect(closedRoute({ ...down, waitSeconds: 2 })).toBeNull());
+  it('goes ahead when a route is open, or the platform does not say', () => {
+    expect(closedRoute({ available: true })).toBeNull();
+    expect(closedRoute(null)).toBeNull();
   });
 });
 

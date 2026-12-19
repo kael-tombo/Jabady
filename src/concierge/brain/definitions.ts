@@ -13,6 +13,8 @@ import { tools, toolSpecs } from '../agent/tools';
 export const BRAIN_DEFINITION_VERSION = 2;
 export const BRAIN_AGENT_ID = 'jabady-concierge';
 export const BRAIN_WORKFLOW_ID = 'jabady-concierge-turn';
+/** The model tier every turn runs on. */
+export const BRAIN_AGENT_TIER = 'strong' as const;
 export const BRAIN_TOOL_PATH = '/api/v1/brain/tool';
 
 /** CENTRAL-BRAIN wraps the run input in a <data> block it tells the model never to obey. Say what that block holds. */
@@ -49,7 +51,7 @@ export function brainAgentDefinition() {
     version: BRAIN_DEFINITION_VERSION,
     description: 'Jabady AI Concierge: answers website visitors from Jabady knowledge and tools.',
     instructions: brainInstructions(),
-    tier: 'strong' as const,
+    tier: BRAIN_AGENT_TIER,
     tools: toolSpecs().map((s) => s.name),
     output: { format: 'text' as const },
     // A visitor is waiting and text has already streamed: a retry would repeat it. One try, then an honest failure.

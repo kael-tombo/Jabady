@@ -8,8 +8,8 @@
  * comes from the run, and a run that fails is a failure, never a substitute answer.
  */
 import { conciergeConfig } from '../config';
-import { BrainClient, BrainError } from '../brain/client';
-import { BRAIN_DEFINITION_VERSION, BRAIN_WORKFLOW_ID } from '../brain/definitions';
+import { BrainClient, BrainError, type BrainTierMode } from '../brain/client';
+import { BRAIN_AGENT_TIER, BRAIN_DEFINITION_VERSION, BRAIN_WORKFLOW_ID } from '../brain/definitions';
 import { readEffects } from '../brain/effects';
 import { ProviderClosedError, ProviderUnavailableError, type LlmProvider, type LlmSession, type StepResult, type ToolEffect } from './types';
 
@@ -55,6 +55,25 @@ export function deferredPastDeadline(data: Record<string, unknown>, remainingMs:
   return String(data.reason ?? `no route for ${seconds} s`);
 }
 
+/** A route that opens within this time is worth a visitor's wait. Past it, they are told now. */
+const ROUTE_WAIT_SECONDS = 10;
+
+/**
+ * Why no model can take the turn now, or null when one can. Asked before the run starts, because the platform does not
+ * always record a deferral: with its model runtime down, a run sat silent until the visitor's turn timed out.
+ */
+export function closedRoute(mode: BrainTierMode | null): string | null {
+  if (!mode || mode.available !== false) return null;
+  if (typeof mode.waitSeconds === 'number' && mode.waitSeconds <= ROUTE_WAIT_SECONDS) return null;
+  return mode.reason ?? 'no model route is open';
+}
+
+/** Null when the platform cannot be asked: starting the run then reports the real problem. */
+export async function attendedRoute(client: BrainClient, signal?: AbortSignal): Promise<BrainTierMode | null> {
+  const quick = AbortSignal.timeout(5_000);
+  return client.attendedRoute(BRAIN_AGENT_TIER, signal ? AbortSignal.any([signal, quick]) : quick).catch(() => null);
+}
+
 /** When the first closed route opens again, if the platform's reason says so. */
 export function reopensAt(reason: string): string | null {
   const times = [...reason.matchAll(/reopens (\d{4}-\d{2}-\d{2}T[\d:.]+Z)/g)].map((m) => m[1]);
@@ -74,6 +93,9 @@ async function runTurn(
   const abort = AbortSignal.any([AbortSignal.timeout(timeoutMs), ...(signal ? [signal] : [])]);
   const prior = history.slice(0, -1);
   const current = history[history.length - 1]?.content ?? '';
+
+  const closed = closedRoute(await attendedRoute(client, abort));
+  if (closed) throw new ProviderClosedError(`CENTRAL-BRAIN has no open route: ${closed}`, 'central-brain', reopensAt(closed));
 
   let runId: string;
   try {
