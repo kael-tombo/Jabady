@@ -6,14 +6,14 @@
 | Scope | Jabady on Vercel and its Postgres. CENTRAL-BRAIN hosting is in `central-brain/DOCKER_DEPLOYMENT.md`. |
 | Version | 0.1 |
 | Status | Pipeline VERIFIED from configuration. The concierge is not enabled in production. |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-19 |
 | Sources | `package.json`, `.github/workflows/ci.yml`, `prisma/migrations/*`, `docker-compose.yml` (Jabady), hosting decision 2026-12-10 |
 
 ## Pipeline
 
-- **Hosting:** Vercel. Merges to `main` deploy to https://jabady.vercel.app (canonical, by owner decision), and each pull request gets a preview deployment.
+- **Hosting:** Vercel. Merges to `main` deploy to https://www.jabady-ai.com (the canonical address in `src/config/site.ts`), and each pull request gets a preview deployment.
 - **CI** (`.github/workflows/ci.yml`): `npm ci`, `prisma generate`, `tsc --noEmit`, `eslint src --max-warnings 0`, `vitest run`, `next build`. `package-lock.json` must stay in sync, because CI uses `npm ci`.
-- **Integration tests** (real Postgres) are **not** in CI. Run them locally: `docker compose up -d db` (pgvector on port 5433), then `npm run test:integration`.
+- **Integration tests** run in CI against a real Postgres with pgvector (job `integration`). Locally: `docker compose up -d db` (port 5433), then `npm run test:integration`.
 
 ## Database
 
@@ -23,7 +23,9 @@
 
 ## Release steps
 
-1. Merge `feature/ai-concierge` to `main` through a pull request (CI green).
+First go-live: follow `JABADY_AI_CONCIERGE_GO_LIVE_SETTINGS.md`, which lists the settings in order.
+
+1. Merge to `main` through a pull request (CI green).
 2. Migrations apply in the production build (above). To apply them ahead of a deploy: `npm run db:migrate:deploy`.
 3. Set the environment (document 33) in Vercel: at least `DATABASE_URL*`, `CONCIERGE_ADMIN_SESSION_SECRET`, `CONCIERGE_ADMIN_USERS`, `CRON_SECRET`, and one brain (`ANTHROPIC_API_KEY`, or the four `CENTRAL_BRAIN_*` values).
 4. Index knowledge: `npm run concierge:ingest`, or admin, then Knowledge sync.
