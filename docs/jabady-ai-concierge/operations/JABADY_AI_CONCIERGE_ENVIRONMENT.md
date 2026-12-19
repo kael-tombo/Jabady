@@ -17,7 +17,7 @@ Secrets go in Vercel project settings, or in `.env.local` locally (git-ignored).
 |---|---|---|
 | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | | Postgres with pgvector. `DATABASE_URL_UNPOOLED` is required at build time in production: the build applies migrations with it |
 | `NEXT_PUBLIC_CONCIERGE_ENABLED` | unset (off) | `true` shows the widget; build-time |
-| `NEXT_PUBLIC_SITE_URL` | unset → jabady.vercel.app | Kept unset by decision |
+| `NEXT_PUBLIC_SITE_URL` | unset → www.jabady-ai.com | Kept unset by decision |
 
 ## Brain (ADR-0001, ADR-0002)
 
