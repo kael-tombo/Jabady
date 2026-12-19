@@ -10,7 +10,7 @@ import { RuleList, Section, SectionHeader, Tag, TextLink } from '@/components/si
 export const metadata: Metadata = {
   title: 'Company — Who We Are',
   description:
-    'About JABADY: a technology and intelligence company that designs, builds and operates intelligent systems, and how it intends to grow over the next decade.',
+    'About Jabady Technology: an engineering and research company from Madagascar that designs AI, data and software systems for real operating conditions.',
   alternates: { canonical: '/company' },
 };
 
@@ -35,11 +35,11 @@ export default function CompanyPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow"><span className="text-accent-ink">01</span> · Who we are</p>
-            <h2 id="about-title" className="mt-5 text-h2">Strategy, engineering and operations in one practice.</h2>
+            <h2 id="about-title" className="mt-5 text-h2">We design for the conditions most technology ignores.</h2>
           </div>
           <div className="space-y-5 text-lead text-graphite lg:col-span-7" data-reveal>
-            <p>JABADY combines strategic consulting, enterprise technology engineering, applied artificial intelligence, data and decision intelligence, industrial intelligence, intelligent automation and proprietary software.</p>
-            <p className="text-slate">We work on problems where technology and operations meet. We write about business problems, engineering decisions and measurable outcomes rather than technology trends, because those are what our clients care about.</p>
+            <p>Much technology assumes a fast connection, clean data, one language and a generous budget. Many organizations work without at least one of them. In Madagascar, all four gaps are part of daily work, so we start there.</p>
+            <p className="text-slate">We cover the whole path, from choosing the problem to running the system: consulting, AI, data, software and integration. We believe a system that holds up in hard conditions will serve easier ones too, and we test that belief one project at a time.</p>
           </div>
         </div>
       </Section>
@@ -65,7 +65,7 @@ export default function CompanyPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-white/55">Horizons 2–4 describe our long-term direction, not current operations.</p><TextLink dark href="/company/vision">Read the full vision and philosophy</TextLink></div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-white/55">Horizons 2–5 describe our long-term direction, not current operations.</p><TextLink dark href="/company/vision">Read the full vision and philosophy</TextLink></div>
       </Section>
 
       <Section tone="white" labelledBy="principles-title">
@@ -81,7 +81,7 @@ export default function CompanyPage() {
       </Section>
 
       <Section tone="paper" labelledBy="pillars-title">
-        <SectionHeader index="04" label="Brand architecture" id="pillars-title" title="Eleven areas of work and ambition." intro="These are strategic directions, including proposed initiatives. They do not represent separate legal entities." />
+        <SectionHeader index="04" label="Brand architecture" id="pillars-title" title="One company, eleven lines of work." intro="These are strategic directions, including proposed initiatives. They do not represent separate legal entities." />
         <RuleList items={brandPillars.map((p) => <span key={p.id}><strong className="font-medium text-ink">{p.name}.</strong> {p.scope}</span>)} />
       </Section>
 

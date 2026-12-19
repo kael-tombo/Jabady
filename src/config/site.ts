@@ -26,13 +26,13 @@ export const site = {
   /** The home page headline: what we do, in words a buyer would use. */
   headline: 'Born in Madagascar. Built for the world.',
   valueProposition:
-    'We design and build AI, data and software systems for companies whose hardest problems cut across several disciplines.',
+    'We build AI, data and software systems for organizations that run real operations, designed for real conditions: dropped connections, incomplete data, several languages and tight budgets.',
   narrative:
     'Every engagement starts with a fixed-scope offer and an early exit, so you see evidence on your own data before you commit to a build.',
   pillarsLine: 'Intelligence. Engineering. Science. Impact.',
   /** Entity definition used for SEO / answer engines. Keep consistent everywhere. */
   description:
-    'Jabady Technology is a multidisciplinary engineering, research and innovation ecosystem originating in Madagascar. We connect enterprise consulting with product development and applied science.',
+    'Jabady Technology is an engineering and research company from Madagascar. It builds AI, data and software systems designed for real operating conditions.',
   url: (clean(env.NEXT_PUBLIC_SITE_URL) ?? 'https://www.jabady-ai.com').replace(/\/$/, ''),
   locale: 'en',
   /** Languages the content architecture is prepared for. English and French discovery. */

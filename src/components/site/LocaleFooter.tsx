@@ -16,6 +16,7 @@ export default function LocaleFooter({children}:{children:React.ReactNode}) {
         <Link href="/fr/explore">Explorer</Link>
         <Link href="/fr/convergence">Croisements technologiques</Link>
         <Link href="/fr/ai-concierge">Concierge IA</Link>
+        <Link href="/fr/company/vision">Vision</Link>
         <Link href="/fr/contact">Contact</Link>
         <Link href="/legal/privacy">Confidentialité (EN)</Link>
         <Link href="/legal/terms">Conditions (EN)</Link>

@@ -6,7 +6,7 @@
 | Scope | Identity, positioning, mission, vision, business model, target customers, company facts |
 | Version | 0.1 |
 | Status | Draft for owner review. Not approved |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-19 |
 | Sources | `src/config/site.ts`, `src/content/company.ts`, `src/content/vision.ts`, `src/content/proof.ts`, `src/content/labs.ts` |
 | Related | [02](JABADY_VISION_2027_2031.md), [03](JABADY_POSITIONING_AND_DIFFERENTIATION.md), [04](JABADY_BUSINESS_MODEL.md) |
 
@@ -16,9 +16,9 @@
 | --- | --- | --- | --- |
 | Trading name | JABADY | UNVERIFIED | `site.name` |
 | Legal / registered name | Not published; rendered only when `NEXT_PUBLIC_LEGAL_NAME` is set | UNKNOWN | `site.legalName` |
-| Tagline | "Engineering the Intelligent Future." | UNVERIFIED | `site.tagline` |
-| Headline | "AI systems that run inside real operations." | UNVERIFIED | `site.headline` |
-| Entity definition | "JABADY is a technology and intelligence company that designs, builds and operates intelligent systems: enterprise AI, data and decision intelligence, industrial intelligence, intelligent automation and enterprise software engineering. It is extending into edge and physical AI, energy technology, robotics, embedded electronics and quantum technologies." | UNVERIFIED | `site.description` |
+| Tagline | "Engineering Tomorrow." | UNVERIFIED | `site.tagline` |
+| Headline | "Born in Madagascar. Built for the world." | UNVERIFIED | `site.headline` |
+| Entity definition | "Jabady Technology is an engineering and research company from Madagascar. It builds AI, data and software systems designed for real operating conditions." | UNVERIFIED | `site.description` |
 | Website | https://jabady.vercel.app (canonical by owner choice) | VERIFIED | `site.url`; owner decision |
 | Brand used by the master prompt | "Jabady Consulting" | UNVERIFIED: the site uses "JABADY" and names "JABADY Consulting" as one of four brand pillars, not as the company name | `brandPillars` |
 | Headquarters, offices, address | Not published, by policy | UNKNOWN | `site.ts` header |
@@ -32,11 +32,10 @@
 
 ## Mission and vision
 
-- **Purpose (UNVERIFIED):** "Put working intelligence into the operations that run economies, including the places,
-  languages and organizations that off-the-shelf AI serves poorly." (`purpose`)
-- **Vision (UNVERIFIED):** "Every organization that runs real operations, wherever it is and whatever language it works
-  in, has intelligent systems it can trust, own and afford. JABADY intends to be the engineering group that builds them:
-  first as a partner, then through products, sector platforms and ventures." (`vision`)
+- **Purpose (UNVERIFIED):** "Make advanced technology work for the people and places it usually leaves out: on unreliable
+  connections, in under-served languages, on modest budgets, and under the control of those who depend on it." (`purpose`)
+- **Vision (UNVERIFIED):** "A world where knowledge from any country can become technology used in every country. We want
+  Madagascar to be a place where that technology is invented, not only a place where it arrives." (`vision`)
 - No separate "mission statement" is published. The purpose above is the closest equivalent. **UNKNOWN** whether
   the owner wants a distinct mission statement.
 

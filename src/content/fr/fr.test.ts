@@ -6,6 +6,9 @@ import { designPartnerFr, industryTitlesFr, linkedTitlesFr, offersFr } from './o
 import { budgetRanges, projectTypes, timelines, validateContact } from '@/lib/contact-schema';
 import { readFileSync } from 'node:fs';
 import { budgetRangesFr, hasContactMessageFr, projectTypesFr, timelinesFr } from './contact';
+import * as en from '../vision';
+import * as fr from './vision';
+import { site } from '@/config/site';
 import { dimensionsFr, levelsFr, roiMessageFr } from './tools';
 
 const digits = (s: string) => s.match(/\d+/g) ?? [];
@@ -59,5 +62,28 @@ describe('French contact form', () => {
     found.push(...[...api.matchAll(/error: '([^']+)'/g)].map((m) => m[1]).filter((m) => m !== 'Invalid request body.'));
     expect(new Set(found).size).toBe(15);
     for (const m of found) expect(hasContactMessageFr(m), m).toBe(true);
+  });
+});
+
+describe('French vision and positioning claim the same thing as the English ones', () => {
+  const pairs = [
+    [en.conditions, fr.conditionsFr], [en.beliefs, fr.beliefsFr], [en.antiGoals, fr.antiGoalsFr], [en.horizons, fr.horizonsFr], [en.reach, fr.reachFr],
+    [en.longRangeVision.foundations, fr.longRangeVisionFr.foundations],
+  ] as const;
+  it('translates every entry, and keeps the figures', () => {
+    for (const [english, french] of pairs) {
+      expect(french).toHaveLength(english.length);
+      english.forEach((e, i) => {
+        const strings = (x: object) => Object.entries(x).filter(([k, v]) => typeof v === 'string' && k !== 'phase').map(([, v]) => v as string);
+        const [a, b] = [strings(e), strings(french[i])];
+        expect(b).toHaveLength(a.length);
+        b.forEach((text, j) => { expect(text).toBeTruthy(); if (a[j].includes(' ')) expect(text).not.toBe(a[j]); expect(digits(text)).toEqual(digits(a[j])); });
+      });
+    }
+    expect(fr.longRangeVisionFr.principles).toHaveLength(en.longRangeVision.principles.length);
+  });
+  it('marks the same horizon as today', () => expect(fr.horizonsFr.map((h) => h.current)).toEqual(en.horizons.map((h) => h.current)));
+  it('describes the company in one search result, in both languages', () => {
+    for (const d of [site.description, fr.siteFr.description]) expect(d.length, d).toBeLessThanOrEqual(165);
   });
 });

@@ -6,7 +6,7 @@
 | Scope | Market positioning, value proposition, differentiators, ICP summary, problems addressed, competition, claims register |
 | Version | 0.1 |
 | Status | Draft for owner review |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-19 |
 | Sources | `src/content/vision.ts` (`positioning`, `beliefs`), `src/config/site.ts`, `src/content/company.ts` (`challenges`, `positioningPillars`) |
 | Related | [01](JABADY_COMPANY_PROFILE.md), [09](JABADY_IDEAL_CUSTOMER_PROFILES.md), [15](JABADY_OBJECTION_HANDLING.md) |
 
@@ -14,15 +14,16 @@
 
 - **For:** organizations whose results depend on operations: enterprises running complex processes, and industrial
   sites where downtime, quality and visibility decide performance.
-- **JABADY is:** the engineering partner that builds AI, data and automation systems that run inside those operations,
-  from the data on a sensor or in an ERP to the decision a person makes with it.
-- **Unlike:** consultancies that stop at the strategy deck, and platform vendors that sell one tool for every problem.
-- **Because:** it starts with a fixed-scope pilot on your own data, keeps an exit at every stage, engineers the whole
-  system, and turns what it solves repeatedly into products.
+- **JABADY is:** the engineering partner that builds AI, data and software systems for real conditions, from the reading
+  on a sensor or the record in an ERP to the decision a person makes with it.
+- **Unlike:** consultancies that stop at the strategy deck, and products designed for perfect connections, clean data
+  and a single language.
+- **Because:** it starts from your constraints, tests on your own data with an exit at every stage, engineers the whole
+  system, and leaves you able to inspect it, run it and move it elsewhere.
 
 ## Value proposition (UNVERIFIED, `site.valueProposition`, `site.narrative`)
 
-"We design, build and run AI, data and automation systems for enterprises and industrial operations." "Every
+"We build AI, data and software systems for organizations that run real operations, designed for real conditions: dropped connections, incomplete data, several languages and tight budgets." "Every
 engagement starts with a fixed-scope offer and an early exit, so you see evidence on your own data before you commit to
 a build."
 
@@ -71,6 +72,7 @@ evidence.
 | "We reply to every qualified inquiry, usually within two business days" | Owner confirmation that this is staffed |
 | Work in "any region", adapting to time zone, language and compliance | Owner confirmation of the compliance regimes actually supported |
 | "Founder-level involvement from first call to handover" (design partner programme) | Owner confirmation. The source says "confirm the terms before publishing" |
+| The four condition commitments (`conditions` in `vision.ts`): offline needs decided first, data checked first, testing in people's own words, fixed scope with a stop point | Owner confirmation that every engagement will honour them |
 | Data handling: NDAs, least privilege, deploy in the client's cloud | Owner confirmation of standard terms |
 | Technology stacks listed per capability | Confirmation that the team has delivered with them |
 | Industrial focus "a strategic focus area" | Distinguish ambition from delivered work ([07](JABADY_INDUSTRY_EXPERTISE.md)) |

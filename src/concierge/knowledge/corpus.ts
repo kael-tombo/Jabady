@@ -18,7 +18,7 @@ import { industries } from '@/content/industries';
 import { offers, designPartner } from '@/content/offers';
 import { engagements, engagementModels } from '@/content/engagements';
 import { brandPillars, positioningPillars, challenges, methodology, principles, faqs } from '@/content/company';
-import { purpose, vision, positioning, beliefs, antiGoals, horizons, longRangeVision } from '@/content/vision';
+import { conditions, purpose, vision, positioning, beliefs, antiGoals, horizons, longRangeVision } from '@/content/vision';
 import { demonstrations, products, researchAreas, productStatusLabel } from '@/content/labs';
 import { frontierAreas, frontierStatus } from '@/content/frontier';
 import { articles } from '@/content/insights';
@@ -91,6 +91,7 @@ export function buildCorpus(): CorpusDocument[] {
       { heading: 'Purpose', text: purpose },
       { heading: 'Vision', text: vision },
       { heading: 'Positioning', text: `For: ${positioning.forWho}\nWhat we are: ${positioning.whatWeAre}\nUnlike: ${positioning.unlike}\nBecause: ${positioning.because}` },
+      { heading: 'Conditions we design for (commitments in how we work, not results)', text: bullets(conditions.map((c) => `${c.title}: ${c.text}`)) },
       { heading: 'Beliefs', text: bullets(beliefs.map((b) => `${b.title}: ${b.text}`)) },
       { heading: 'Anti-goals', text: bullets(antiGoals.map((a) => `${a.title}: ${a.text}`)) },
       { heading: 'Long-term horizons (only the current one describes today)', text: bullets(horizons.map((h) => `${h.phase} (${h.timeframe}) ${h.title}${h.current ? ' [CURRENT]' : ' [AMBITION, not current operations]'}: ${h.text} Gate: ${h.gate}`)) },
