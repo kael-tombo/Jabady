@@ -4,21 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
-import { conciergeNav, mainNav as english, mobileGroupLinks } from '@/config/navigation';
+import { mainNav as english, mainNavFr, mobileGroupLinks } from '@/config/navigation';
 import { Logo } from './Logo';
 import { cn } from '@/lib/utils';
-import { isBilingualPage } from '@/lib/locale-pages';
+import { isBilingualPage, isFrenchPath } from '@/lib/locale-pages';
 
 export default function Header() {
   const pathname = usePathname();
-  const fr = /^\/fr(?:\/|$)/.test(pathname);
+  const fr = isFrenchPath(pathname);
   const alternate = fr ? pathname.slice(3)||'/' : /^\/(technologies|convergence|industries|products|ecosystem|explore|research|ai-concierge)(\/|$)/.test(pathname)||isBilingualPage(pathname)?'/fr'+pathname:'/fr';
-  const mainNav: typeof english = fr ? [
-    conciergeNav(true),
-    {label:'Offres',href:'/fr/offers'}, {label:'Explorer',href:'/fr/explore'}, {label:'Écosystème',href:'/fr/ecosystem'},
-    {label:'Technologies',href:'/fr/technologies'}, {label:'Secteurs',href:'/fr/industries'},
-    {label:'Produits',href:'/fr/products'}, {label:'Recherche',href:'/fr/research'},
-  ] : english;
+  const mainNav = fr ? mainNavFr : english;
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);

@@ -1,20 +1,27 @@
 import type { Metadata } from 'next';
-import { absoluteUrl } from '@/config/site';
+import { absoluteUrl, pageTitle } from '@/config/site';
+import { solutions } from '@/content/solutions';
 
 /** Buyer pages outside the ecosystem catalog that exist in both languages: English at the path, French under /fr. */
-export const bilingualPages = ['/offers', '/tools/roi-calculator', '/tools/maturity-assessment', '/contact', '/company/vision'] as const;
-export type BilingualPage = (typeof bilingualPages)[number];
+const buyerPages = ['/offers', '/solutions', '/tools/roi-calculator', '/tools/maturity-assessment', '/contact', '/company/vision'] as const;
+export type BilingualPage = (typeof buyerPages)[number] | `/solutions/${string}`;
+export const bilingualPages: readonly BilingualPage[] = [...buyerPages, ...solutions.map((s) => `/solutions/${s.slug}` as const)];
 
 export const isBilingualPage = (path: string): path is BilingualPage => (bilingualPages as readonly string[]).includes(path);
 
+/** Every French page lives under /fr. */
+export const isFrenchPath = (path: string | null) => /^\/fr(?:\/|$)/.test(path ?? '');
+
 export const languageUrls = (path: BilingualPage) => ({ en: absoluteUrl(path), fr: absoluteUrl('/fr' + path) });
 
-export function localizedMetadata(path: BilingualPage, fr: boolean, title: string, description: string): Metadata {
+/** `ownImage`: the route has its own opengraph-image file, so no shared image is named here. */
+export function localizedMetadata(path: BilingualPage, fr: boolean, title: string, description: string, { ownImage = false } = {}): Metadata {
+  const images = ownImage ? {} : { images: ['/opengraph-image'] };
   const url = (fr ? '/fr' : '') + path;
   return {
-    title, description,
+    title: pageTitle(title), description,
     alternates: { canonical: url, languages: languageUrls(path) },
-    openGraph: { title, description, url, locale: fr ? 'fr_FR' : 'en_US', images: ['/opengraph-image'] },
-    twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
+    openGraph: { title, description, url, locale: fr ? 'fr_FR' : 'en_US', ...images },
+    twitter: { card: 'summary_large_image', title, description, ...images },
   };
 }

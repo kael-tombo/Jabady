@@ -79,6 +79,19 @@ export const mainNav: NavItem[] = [
   },
 ];
 
+/** French pages keep one flat level: only the sections that exist in French. */
+export const mainNavFr: NavItem[] = [
+  conciergeNav(true),
+  { label: 'Offres', href: '/fr/offers' },
+  { label: 'Solutions', href: '/fr/solutions' },
+  { label: 'Explorer', href: '/fr/explore' },
+  { label: 'Écosystème', href: '/fr/ecosystem' },
+  { label: 'Technologies', href: '/fr/technologies' },
+  { label: 'Secteurs', href: '/fr/industries' },
+  { label: 'Produits', href: '/fr/products' },
+  { label: 'Recherche', href: '/fr/research' },
+];
+
 export const footerNav = [
   {
     title: 'Start here', links: [

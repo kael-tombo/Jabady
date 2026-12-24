@@ -9,6 +9,9 @@ import { budgetRangesFr, hasContactMessageFr, projectTypesFr, timelinesFr } from
 import * as en from '../vision';
 import * as fr from './vision';
 import { site } from '@/config/site';
+import { solutions } from '../solutions';
+import { engagements } from '../engagements';
+import { capabilityTitlesFr, engagementModelsFr, engagementsFr, solutionsFr } from './solutions';
 import { dimensionsFr, levelsFr, roiMessageFr } from './tools';
 
 const digits = (s: string) => s.match(/\d+/g) ?? [];
@@ -85,5 +88,20 @@ describe('French vision and positioning claim the same thing as the English ones
   it('marks the same horizon as today', () => expect(fr.horizonsFr.map((h) => h.current)).toEqual(en.horizons.map((h) => h.current)));
   it('describes the company in one search result, in both languages', () => {
     for (const d of [site.description, fr.siteFr.description]) expect(d.length, d).toBeLessThanOrEqual(165);
+  });
+});
+
+describe('French solutions promise the same thing as the English ones', () => {
+  it.each(solutions.map((s, i) => [s.slug, s, solutionsFr[i]] as const))('%s', (_slug, en, fr) => {
+    for (const k of ['impact', 'architecture', 'components', 'implementation', 'outcomes'] as const) expect(fr[k], k).toHaveLength(en[k].length);
+    for (const k of ['title', 'summary', 'problem', 'approach'] as const) expect(fr[k], k).not.toBe(en[k]);
+    en.architecture.forEach((a, i) => expect(fr.architecture[i].detail).not.toBe(a.detail));
+    en.implementation.forEach((p, i) => expect(fr.implementation[i].detail).not.toBe(p.detail));
+    expect(digits(JSON.stringify(fr))).toEqual(digits(JSON.stringify(en)));
+    expect(fr.summary.length).toBeLessThanOrEqual(160);
+    const engagement = engagements.find((e) => e.slug === en.engagement)!;
+    expect(engagementsFr[engagement.slug]).toBeTruthy();
+    engagement.models.forEach((m) => expect(engagementModelsFr[m], m).toBeTruthy());
+    en.capabilities.forEach((c) => expect(capabilityTitlesFr[c], c).toBeTruthy());
   });
 });

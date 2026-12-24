@@ -94,7 +94,7 @@ export default function OffersView({ fr = false }: { fr?: boolean }) {
                 {(solution || demo) && (
                   <ul className="space-y-2 sm:col-span-2">
                     {demo && <li><TextLink href={`/products-labs#${demo.slug}`}>{fr ? `Modèle de référence\u00a0: ${linkedTitlesFr[demo.slug]} (EN)` : `Reference design: ${demo.title}`}</TextLink></li>}
-                    {solution && <li><TextLink href={`/solutions/${solution.slug}`}>{fr ? `Pour aller plus loin\u00a0: ${linkedTitlesFr[solution.slug]} (EN)` : `Where it leads: ${solution.title}`}</TextLink></li>}
+                    {solution && <li><TextLink href={`${fr ? '/fr' : ''}/solutions/${solution.slug}`}>{fr ? `Pour aller plus loin\u00a0: ${linkedTitlesFr[solution.slug]}` : `Where it leads: ${solution.title}`}</TextLink></li>}
                   </ul>
                 )}
               </div>

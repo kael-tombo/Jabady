@@ -8,7 +8,7 @@ import { articles } from '@/content/insights';
 import { frontierAreas } from '@/content/frontier';
 
 // Bump when site content meaningfully changes.
-const SITE_UPDATED = new Date('2026-12-19');
+const SITE_UPDATED = new Date('2026-12-24');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number][] = [
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages.map(([path, priority]) => ({ url: absoluteUrl(path), lastModified: SITE_UPDATED, priority, ...(isBilingualPage(path) ? { alternates: { languages: languageUrls(path) } } : {}) })),
     ...bilingualPages.map((path) => ({ url: absoluteUrl('/fr' + path), lastModified: SITE_UPDATED, priority: 0.6, alternates: { languages: languageUrls(path) } })),
     ...capabilities.map((c) => ({ url: absoluteUrl(`/capabilities/${c.slug}`), lastModified: SITE_UPDATED, priority: 0.8 })),
-    ...solutions.map((s) => ({ url: absoluteUrl(`/solutions/${s.slug}`), lastModified: SITE_UPDATED, priority: 0.8 })),
+    ...solutions.map((s) => ({ url: absoluteUrl(`/solutions/${s.slug}`), lastModified: SITE_UPDATED, priority: 0.8, alternates: { languages: languageUrls(`/solutions/${s.slug}`) } })),
     ...frontierAreas.map((a) => ({ url: absoluteUrl(`/frontier/${a.slug}`), lastModified: SITE_UPDATED, priority: 0.6 })),
     ...articles.map((a) => ({ url: absoluteUrl(`/insights/${a.slug}`), lastModified: new Date(a.date), priority: 0.6 })),
   ];
