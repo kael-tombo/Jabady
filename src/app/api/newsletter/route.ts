@@ -65,6 +65,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Welcome email — the visitor is told about it only if it was actually sent.
+    const unsubscribeUrl = absoluteUrl(`/api/newsletter/unsubscribe?token=${token}`);
     const welcome = await sendEmail({
       to: email,
       subject: 'Welcome to JABADY Insights',
@@ -75,10 +76,12 @@ export async function POST(request: NextRequest) {
         'data and industrial intelligence. We write when we have something useful to share.',
         '',
         'Unsubscribe at any time:',
-        absoluteUrl(`/api/newsletter/unsubscribe?token=${token}`),
+        unsubscribeUrl,
         '',
         'JABADY',
       ].join('\n'),
+      // Lets mail apps show their own unsubscribe button (RFC 8058).
+      headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     });
 
     return NextResponse.json(

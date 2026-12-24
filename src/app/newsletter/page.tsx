@@ -7,7 +7,7 @@ import BrandSymbol from '@/components/site/BrandSymbol';
 import { articles } from '@/content/insights';
 import { formatDate } from '@/lib/utils';
 
-type Props = { searchParams: Promise<{ status?: string }> };
+type Props = { searchParams: Promise<{ status?: string; token?: string | string[] }> };
 
 const messages: Record<string, { title: string; text: string }> = {
   unsubscribed: { title: 'You have been unsubscribed.', text: 'You will not receive further newsletter emails from us.' },
@@ -28,7 +28,16 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function NewsletterPage({ searchParams }: Props) {
-  const { status } = await searchParams;
+  const { status, token } = await searchParams;
+  if (status === 'confirm' && typeof token === 'string') {
+    return (
+      <PageHero crumbs={[{ label: 'Newsletter', href: '/newsletter' }]} eyebrow="Newsletter" title="Unsubscribe from the newsletter?" intro="Confirm below and we will stop sending you newsletter emails.">
+        <form method="post" action={`/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}`}>
+          <button type="submit" className="inline-flex min-h-12 items-center rounded-[3px] bg-accent px-6 font-medium text-ink transition-colors hover:bg-white">Unsubscribe</button>
+        </form>
+      </PageHero>
+    );
+  }
   const m = status ? messages[status] : undefined;
   if (m) {
     return (
@@ -45,7 +54,7 @@ export default async function NewsletterPage({ searchParams }: Props) {
         crumbs={[{ label: 'Newsletter', href: '/newsletter' }]}
         eyebrow="Newsletter"
         title="JABADY Insights"
-        intro="Notes on the engineering decisions behind intelligent systems, sent when there is something worth reading. One click to unsubscribe."
+        intro="Notes on the engineering decisions behind intelligent systems, sent when there is something worth reading. Unsubscribe at any time."
         aside={<BrandSymbol />}
       >
         <NewsletterForm source="newsletter-page" label="Work email" />

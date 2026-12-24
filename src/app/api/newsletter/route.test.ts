@@ -101,6 +101,8 @@ describe('POST /api/newsletter', () => {
     expect(sendArgs.subject).toMatch(/Welcome/i);
     // Welcome email should contain the unsubscribe link with the token
     expect(sendArgs.text).toContain(createArgs.data.token);
+    expect(sendArgs.headers['List-Unsubscribe']).toContain(createArgs.data.token);
+    expect(sendArgs.headers['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
   });
 
   it('is idempotent when the subscriber already exists and is active', async () => {
