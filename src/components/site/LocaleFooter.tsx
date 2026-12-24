@@ -11,6 +11,7 @@ export default function LocaleFooter({children}:{children:React.ReactNode}) {
       <Link href="/fr" aria-label="Accueil Jabady Technology"><Logo className="-ml-1.5 h-12" /></Link>
       <nav aria-label="Pied de page" className="mt-6 flex flex-wrap gap-5 text-sm">
         <Link href="/fr/offers">Offres de démarrage</Link>
+        <Link href="/fr/solutions">Solutions</Link>
         <Link href="/fr/tools/roi-calculator">Calculateur de ROI</Link>
         <Link href="/fr/tools/maturity-assessment">Évaluation de maturité</Link>
         <Link href="/fr/explore">Explorer</Link>

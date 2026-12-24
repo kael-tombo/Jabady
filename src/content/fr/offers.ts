@@ -97,7 +97,7 @@ export const industryTitlesFr: Record<string, string> = {
   'specialized-ecosystems': 'Écosystèmes numériques spécialisés',
 };
 
-/** Link labels only. The pages they open are still in English. */
+/** Link labels only. The reference designs they open are still in English; the solutions are in French. */
 export const linkedTitlesFr: Record<string, string> = {
   'permission-aware-rag': 'assistant documentaire respectant les droits d’accès',
   'invoice-workflow-orchestration': 'du document à l’ERP avec validation humaine',

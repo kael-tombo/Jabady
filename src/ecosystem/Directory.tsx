@@ -82,7 +82,7 @@ function Profile({e,fr}:{e:Entry;fr:boolean}){
       <p className="text-sm">{t('Entry reviewed','Fiche revue')} · {new Intl.DateTimeFormat(fr?'fr':'en',{dateStyle:'long',timeZone:'UTC'}).format(new Date(e.lastVerifiedAt))}</p>
       <div className="flex flex-wrap gap-5 text-base font-medium text-accent-ink">
         <Link href={fr&&['/ai-concierge','/industries','/technologies','/ecosystem/infrastructure','/ecosystem/products'].includes(e.source)||fr&&isBilingualPage(e.source)?'/fr'+e.source:e.source}>{e.maturity==='FREE_TOOL'?t('Use tool','Utiliser l’outil'):t('View context','Voir le contexte')} ↗</Link>
-        {sector&&solution&&<Link href={'/solutions/'+solution.slug}>{t('Solution approach','Approche (EN)')} ↗</Link>}
+        {sector&&solution&&<Link href={(fr?'/fr':'')+'/solutions/'+solution.slug}>{t('Solution approach','Notre approche')} ↗</Link>}
         <Link href="/insights">{t('Engineering notes','Articles (EN)')} ↗</Link>
       </div>
     </div>

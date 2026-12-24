@@ -15,6 +15,8 @@ interface EmailPayload {
   subject: string;
   text: string;
   replyTo?: string;
+  /** Extra mail headers, e.g. List-Unsubscribe. */
+  headers?: Record<string, string>;
 }
 
 export interface EmailResult {
@@ -44,6 +46,7 @@ export async function sendEmail(payload: EmailPayload): Promise<EmailResult> {
         reply_to: payload.replyTo,
         subject: payload.subject,
         text: payload.text,
+        headers: payload.headers,
       }),
     });
     if (!res.ok) return { success: false, message: `Email provider returned ${res.status}` };

@@ -689,3 +689,10 @@ Objective: say clearly who Jabady is. The site gave several definitions, and its
 Completed: one idea ("technology designed for the conditions most technology ignores") now leads the home, company and vision pages, the search descriptions and the assistant's knowledge. New home section with four conditions and a commitment for each. Vision page available in French at /fr/company/vision, with one shared layout. Fixed two sections both numbered 06, "Horizons 2–4" where there are five, and an English link at the end of the French offers page.
 Not changed: tagline, offers, prices, product statuses, the timing of the horizons and the conditions for moving between them.
 Remaining: founder approval of the four commitments, native French review, and a first measured pilot as evidence.
+
+### 2026-12-24 · French solutions, safer unsubscribe, error pages
+Completed: the solutions list and the six solution pages exist in French at /fr/solutions, with shared layouts, share images, hreflang, sitemap and links from the French menu, footer, offers and industry pages. A test compares both languages. The 404 and error pages are French under /fr.
+Fixed: opening the newsletter's unsubscribe link unsubscribed at once, so a mail scanner could do it. The link now opens a page with a button, and emails carry the headers for a mail app's own unsubscribe button. "Try again" on the error page now fetches the page again.
+Results: tsc and eslint clean. Vitest 351/351. Build passes. Both crawls pass on 321 pages. Four pages reviewed at 1280px.
+Not tested: native French review, 390px layout, a real newsletter email, database integration (Docker was off), the error page in a browser.
+Found on the live site: the database answers, but email is not configured, so enquiries are stored without telling the team.
