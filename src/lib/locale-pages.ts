@@ -3,9 +3,19 @@ import { absoluteUrl, pageTitle } from '@/config/site';
 import { solutions } from '@/content/solutions';
 
 /** Buyer pages outside the ecosystem catalog that exist in both languages: English at the path, French under /fr. */
-const buyerPages = ['/offers', '/solutions', '/tools/roi-calculator', '/tools/maturity-assessment', '/contact', '/company/vision'] as const;
-export type BilingualPage = (typeof buyerPages)[number] | `/solutions/${string}`;
-export const bilingualPages: readonly BilingualPage[] = [...buyerPages, ...solutions.map((s) => `/solutions/${s.slug}` as const)];
+/** Slugs only: the header loads this file in the browser, and the capability texts are long. locale-pages.test.ts checks the list. */
+const capabilitySlugs = [
+  'enterprise-ai-engineering', 'data-intelligence-engineering', 'enterprise-software-integration',
+  'intelligent-automation', 'ai-infrastructure-operations', 'applied-industrial-intelligence',
+] as const;
+
+const buyerPages = ['/offers', '/solutions', '/capabilities', '/engagements', '/tools/roi-calculator', '/tools/maturity-assessment', '/contact', '/company/vision'] as const;
+export type BilingualPage = (typeof buyerPages)[number] | `/solutions/${string}` | `/capabilities/${string}`;
+export const bilingualPages: readonly BilingualPage[] = [
+  ...buyerPages,
+  ...solutions.map((s) => `/solutions/${s.slug}` as const),
+  ...capabilitySlugs.map((s) => `/capabilities/${s}` as const),
+];
 
 export const isBilingualPage = (path: string): path is BilingualPage => (bilingualPages as readonly string[]).includes(path);
 

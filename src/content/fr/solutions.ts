@@ -162,37 +162,3 @@ const text: Record<string, SolutionText> = {
 };
 
 export const solutionsFr: Solution[] = solutions.map((s) => ({ ...s, ...text[s.slug] }));
-
-/** Text of the engagement cards shown on solution pages. The pages they open are still in English. */
-export const engagementsFr: Record<string, { title: string; audience: string }> = {
-  'ai-enterprise-transformation': {
-    title: 'IA et transformation de l’entreprise',
-    audience: 'Dirigeants et responsables de la transformation qui décident où l’IA et la modernisation doivent d’abord créer de la valeur.',
-  },
-  'enterprise-ai-systems': {
-    title: 'Systèmes d’IA d’entreprise',
-    audience: 'Organisations prêtes à mettre en production des assistants IA, des agents ou des flux intelligents.',
-  },
-  'data-industrial-intelligence': {
-    title: 'Données et intelligence industrielle',
-    audience: 'Responsables des opérations, des données et de l’ingénierie qui ont besoin de données fiables, d’analyses ou de modèles prédictifs.',
-  },
-};
-
-export const engagementModelsFr: Record<string, string> = {
-  'Strategic assessment': 'Évaluation stratégique',
-  'Architecture & technical advisory': 'Conseil technique et architecture',
-  'Proof of concept': 'Preuve de concept',
-  'MVP development': 'Développement d’un MVP',
-  'Production implementation': 'Mise en production',
-};
-
-/** Link labels only. The pages they open are still in English. */
-export const capabilityTitlesFr: Record<string, string> = {
-  'enterprise-ai-engineering': 'Ingénierie de l’IA d’entreprise',
-  'data-intelligence-engineering': 'Ingénierie des données et de l’analyse',
-  'enterprise-software-integration': 'Logiciels d’entreprise et intégration',
-  'intelligent-automation': 'Automatisation intelligente',
-  'ai-infrastructure-operations': 'Infrastructure et exploitation de l’IA',
-  'applied-industrial-intelligence': 'Intelligence appliquée et industrielle',
-};

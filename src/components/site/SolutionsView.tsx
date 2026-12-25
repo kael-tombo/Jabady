@@ -29,7 +29,7 @@ export default function SolutionsView({ fr = false }: { fr?: boolean }) {
         title={t('Engineered answers to recurring business problems.', 'Des réponses d’ingénierie à des problèmes d’entreprise récurrents.')}
         intro={t('Solutions are approaches we deliver as projects and adapt to your systems and constraints. They are not off-the-shelf software. Each one starts by defining how success will be measured.', 'Nos solutions sont des approches livrées sous forme de projets et adaptées à vos systèmes et à vos contraintes. Ce ne sont pas des logiciels prêts à l’emploi. Chacune commence par définir comment la réussite sera mesurée.')}
       >
-        <TextLink dark href="/engagements">{t('See how engagements are structured', 'Voir nos modes de collaboration (EN)')}</TextLink>
+        <TextLink dark href={fr ? '/fr/engagements' : '/engagements'}>{t('See how engagements are structured', 'Voir nos modes de collaboration')}</TextLink>
       </PageHero>
 
       <Section tone="paper" bordered={false} labelledBy="solutions-list">

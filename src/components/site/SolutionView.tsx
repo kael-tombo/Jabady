@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { getCapability } from '@/content/capabilities';
+import { capabilities } from '@/content/capabilities';
 import { engagements } from '@/content/engagements';
-import { capabilityTitlesFr, engagementModelsFr, engagementsFr } from '@/content/fr/solutions';
+import { capabilitiesFr } from '@/content/fr/capabilities';
+import { engagementModelNameFr, engagementsFr } from '@/content/fr/engagements';
 import { getArticlesFor } from '@/content/insights';
 import type { Solution } from '@/content/types';
 import { absoluteUrl, site } from '@/config/site';
@@ -19,7 +20,7 @@ export default function SolutionView({ solution: s, fr = false }: { solution: So
   const t = (en: string, f: string) => (fr ? f : en);
   const base = fr ? '/fr/solutions' : '/solutions';
   const path = `${base}/${s.slug}`;
-  const engagement = engagements.find((e) => e.slug === s.engagement);
+  const engagement = (fr ? engagementsFr : engagements).find((e) => e.slug === s.engagement);
 
   return (
     <div lang={fr ? 'fr' : undefined}>
@@ -109,19 +110,19 @@ export default function SolutionView({ solution: s, fr = false }: { solution: So
             <p className="eyebrow"><span className="text-accent-ink">08</span> · {t('Engagement model', 'Mode de collaboration')}</p>
             {engagement && (
               <div className="mt-6 rounded-[4px] border border-line bg-white p-7">
-                <h3 className="text-h3">{fr ? engagementsFr[engagement.slug].title : engagement.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate">{fr ? engagementsFr[engagement.slug].audience : engagement.audience}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">{engagement.models.map((m) => <li key={m}><Tag tone="accent">{fr ? engagementModelsFr[m] : m}</Tag></li>)}</ul>
-                <TextLink href={`/engagements#${engagement.slug}`} className="mt-6">{t('How this engagement works', 'Comment se déroule cette collaboration (EN)')}</TextLink>
+                <h3 className="text-h3">{engagement.title}</h3>
+                <p className="mt-2 leading-relaxed text-slate">{engagement.audience}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">{engagement.models.map((m) => <li key={m}><Tag tone="accent">{fr ? engagementModelNameFr(m) : m}</Tag></li>)}</ul>
+                <TextLink href={`${fr ? '/fr' : ''}/engagements#${engagement.slug}`} className="mt-6">{t('How this engagement works', 'Comment se déroule cette collaboration')}</TextLink>
               </div>
             )}
-            <p className="eyebrow mt-10">{t('Capabilities involved', 'Compétences mobilisées (EN)')}</p>
+            <p className="eyebrow mt-10">{t('Capabilities involved', 'Compétences mobilisées')}</p>
             <ul className="mt-4 border-t border-line">
               {s.capabilities.map((slug) => {
-                const c = getCapability(slug);
+                const c = (fr ? capabilitiesFr : capabilities).find((x) => x.slug === slug);
                 return c ? (
                   <li key={slug} className="border-b border-line py-3">
-                    <Link href={`/capabilities/${c.slug}`} className="text-ink hover:text-accent-ink"><span className="mr-3 font-mono text-xs text-mist">{c.code}</span>{fr ? capabilityTitlesFr[c.slug] : c.title}</Link>
+                    <Link href={`${fr ? '/fr' : ''}/capabilities/${c.slug}`} className="text-ink hover:text-accent-ink"><span className="mr-3 font-mono text-xs text-mist">{c.code}</span>{c.title}</Link>
                   </li>
                 ) : null;
               })}

@@ -1,4 +1,5 @@
 import { frontierStatus } from '@/content/frontier';
+import { frontierStatusFr } from '@/content/fr/frontier';
 import type { FrontierStatus } from '@/content/types';
 import { cn } from '@/lib/utils';
 
@@ -9,8 +10,8 @@ const tone: Record<FrontierStatus, { light: string; dark: string }> = {
 };
 
 /** Status label for a frontier area. The title attribute carries what the label promises. */
-export default function FrontierStatusTag({ status, dark = false }: { status: FrontierStatus; dark?: boolean }) {
-  const s = frontierStatus[status];
+export default function FrontierStatusTag({ status, dark = false, fr = false }: { status: FrontierStatus; dark?: boolean; fr?: boolean }) {
+  const s = (fr ? frontierStatusFr : frontierStatus)[status];
   return (
     <span
       title={s.meaning}

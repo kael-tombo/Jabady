@@ -124,7 +124,7 @@ export default function OffersView({ fr = false }: { fr?: boolean }) {
           layout="inline" index={String(offers.length + 2).padStart(2, '0')} label={t("After a pilot", "Après un pilote")} id="after-title"
           title={t("When the pilot works, the work continues.", "Quand le pilote réussit, le travail continue.")}
           intro={t("A successful pilot moves into production implementation, dedicated engineering or managed operations, scoped from what the pilot proved.", "Un pilote réussi se poursuit par une mise en production, une équipe d’ingénierie dédiée ou une exploitation gérée, dont le périmètre découle de ce que le pilote a prouvé.")}
-          action={<TextLink href="/engagements">{t("Engagement models", "Modes de collaboration (EN)")}</TextLink>}
+          action={<TextLink href={fr ? '/fr/engagements' : '/engagements'}>{t("Engagement models", "Modes de collaboration")}</TextLink>}
         />
       </Section>
 

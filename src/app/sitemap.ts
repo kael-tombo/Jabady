@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     ...pages.map(([path, priority]) => ({ url: absoluteUrl(path), lastModified: SITE_UPDATED, priority, ...(isBilingualPage(path) ? { alternates: { languages: languageUrls(path) } } : {}) })),
     ...bilingualPages.map((path) => ({ url: absoluteUrl('/fr' + path), lastModified: SITE_UPDATED, priority: 0.6, alternates: { languages: languageUrls(path) } })),
-    ...capabilities.map((c) => ({ url: absoluteUrl(`/capabilities/${c.slug}`), lastModified: SITE_UPDATED, priority: 0.8 })),
+    ...capabilities.map((c) => ({ url: absoluteUrl(`/capabilities/${c.slug}`), lastModified: SITE_UPDATED, priority: 0.8, alternates: { languages: languageUrls(`/capabilities/${c.slug}`) } })),
     ...solutions.map((s) => ({ url: absoluteUrl(`/solutions/${s.slug}`), lastModified: SITE_UPDATED, priority: 0.8, alternates: { languages: languageUrls(`/solutions/${s.slug}`) } })),
     ...frontierAreas.map((a) => ({ url: absoluteUrl(`/frontier/${a.slug}`), lastModified: SITE_UPDATED, priority: 0.6 })),
     ...articles.map((a) => ({ url: absoluteUrl(`/insights/${a.slug}`), lastModified: new Date(a.date), priority: 0.6 })),

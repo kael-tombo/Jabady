@@ -11,7 +11,13 @@ import * as fr from './vision';
 import { site } from '@/config/site';
 import { solutions } from '../solutions';
 import { engagements } from '../engagements';
-import { capabilityTitlesFr, engagementModelsFr, engagementsFr, solutionsFr } from './solutions';
+import { engagementModels } from '../engagements';
+import { capabilities, capabilityMetaDescription } from '../capabilities';
+import { frontierAreas } from '../frontier';
+import { capabilitiesFr } from './capabilities';
+import { engagementModelsFr, engagementsFr } from './engagements';
+import { frontierLinksFr } from './frontier';
+import { solutionsFr } from './solutions';
 import { dimensionsFr, levelsFr, roiMessageFr } from './tools';
 
 const digits = (s: string) => s.match(/\d+/g) ?? [];
@@ -99,9 +105,30 @@ describe('French solutions promise the same thing as the English ones', () => {
     en.implementation.forEach((p, i) => expect(fr.implementation[i].detail).not.toBe(p.detail));
     expect(digits(JSON.stringify(fr))).toEqual(digits(JSON.stringify(en)));
     expect(fr.summary.length).toBeLessThanOrEqual(160);
-    const engagement = engagements.find((e) => e.slug === en.engagement)!;
-    expect(engagementsFr[engagement.slug]).toBeTruthy();
-    engagement.models.forEach((m) => expect(engagementModelsFr[m], m).toBeTruthy());
-    en.capabilities.forEach((c) => expect(capabilityTitlesFr[c], c).toBeTruthy());
+  });
+});
+
+describe('French capabilities promise the same thing as the English ones', () => {
+  it.each(capabilities.map((c, i) => [c.slug, c, capabilitiesFr[i]] as const))('%s', (_slug, en, fr) => {
+    for (const k of ['disciplines', 'problems', 'deliverables', 'stack'] as const) expect(fr[k], k).toHaveLength(en[k].length);
+    for (const k of ['title', 'summary', 'description'] as const) expect(fr[k], k).not.toBe(en[k]);
+    en.disciplines.forEach((d, i) => expect(fr.disciplines[i].detail).not.toBe(d.detail));
+    en.problems.forEach((p, i) => expect(fr.problems[i]).not.toBe(p));
+    expect(digits(JSON.stringify(fr))).toEqual(digits(JSON.stringify(en)));
+    expect(capabilityMetaDescription(fr).length).toBeLessThanOrEqual(160);
+  });
+  it('labels every frontier link', () => frontierAreas.forEach((a) => expect(frontierLinksFr[a.slug], a.slug).toBeTruthy()));
+});
+
+describe('French engagements promise the same thing as the English ones', () => {
+  it.each(engagements.map((e, i) => [e.slug, e, engagementsFr[i]] as const))('%s', (_slug, en, fr) => {
+    for (const k of ['deliverables', 'boundaries', 'stages'] as const) expect(fr[k], k).toHaveLength(en[k].length);
+    for (const k of ['title', 'audience', 'problem'] as const) expect(fr[k], k).not.toBe(en[k]);
+    en.boundaries.forEach((b, i) => expect(fr.boundaries[i]).not.toBe(b));
+    expect(digits(JSON.stringify(fr))).toEqual(digits(JSON.stringify(en)));
+  });
+  it('describes every model', () => {
+    expect(engagementModelsFr).toHaveLength(engagementModels.length);
+    engagementModelsFr.forEach((m, i) => expect(m.text).not.toBe(engagementModels[i].text));
   });
 });
