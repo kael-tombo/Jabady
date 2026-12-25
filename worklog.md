@@ -696,3 +696,9 @@ Fixed: opening the newsletter's unsubscribe link unsubscribed at once, so a mail
 Results: tsc and eslint clean. Vitest 351/351. Build passes. Both crawls pass on 321 pages. Four pages reviewed at 1280px.
 Not tested: native French review, 390px layout, a real newsletter email, database integration (Docker was off), the error page in a browser.
 Found on the live site: the database answers, but email is not configured, so enquiries are stored without telling the team.
+
+### 2026-12-24 · French capabilities and engagement models
+Completed: the capabilities list, the six capability pages and the engagement models page exist in French at /fr/capabilities and /fr/engagements, with shared layouts, share images, hreflang, sitemap and footer links. French offers and solution pages now lead to them instead of the English pages. Tests compare the lists and figures of both languages.
+Results: tsc and eslint clean. Vitest 365/365. Build passes. Crawl passes on 329 pages. axe-core found no violations on eight pages at 390 and 1280px, and none scrolls sideways.
+Not tested: native French review, screen readers.
+Remaining in English: articles, frontier pages, reference designs and legal pages. They are marked (EN) where French pages link to them.
